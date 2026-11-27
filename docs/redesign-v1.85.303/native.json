@@ -1,0 +1,242 @@
+{
+  "trayOpen": {
+    "status": "passed",
+    "indexSha256": "36a8c8e5a5e79fed0ae38510e4b846db5b6ee60954f92880cb922f74a24866e6",
+    "mainSha256": "2e39c4b9c013536f1a9c4b534bf5ed5af37ac15a50196e40bebe4b5037de087e",
+    "dashboardPreloadSha256": "1f8e90246390539b19c41576e416aadf159cb64d740d4ac0437b6b79875fbf62",
+    "processTerminal": {
+      "pid": 45636,
+      "code": 0,
+      "signal": null
+    },
+    "limitations": [
+      "actual compiled production main/preload/web; native window visible on current desktop during this test",
+      "synthetic in-memory daemon, adapters disabled, isolated profile; not physical tray input",
+      "paint operations and accepted buckets; not CPU benchmark or exhaustive listener/timer leak coverage",
+      "hidden refresh may defer by production coordinator; latest asserted after real resume API completion; no replay means settled latest has no further paints during observed idle window",
+      "taskbar option remains actual unmodified production main; Electron has no skipTaskbar getter",
+      "theme click and navigation use renderer DOM; native state uses BrowserWindow directly"
+    ],
+    "stages": {
+      "visible-actual-theme": {
+        "requests": 69,
+        "hidden": false,
+        "nativeHidden": false,
+        "clear": 8,
+        "stroke": 8,
+        "maxTokens": 200,
+        "canvas": true
+      },
+      "actual-native-hide": {
+        "requests": 69,
+        "hidden": true,
+        "nativeHidden": true,
+        "clear": 8,
+        "stroke": 8,
+        "maxTokens": 200,
+        "canvas": true
+      },
+      "hidden-actual-SSE-theme-resize": {
+        "requests": 70,
+        "hidden": true,
+        "nativeHidden": true,
+        "clear": 8,
+        "stroke": 8,
+        "maxTokens": 200,
+        "canvas": true
+      },
+      "actual-native-show-latest-api": {
+        "requests": 82,
+        "hidden": false,
+        "nativeHidden": false,
+        "clear": 24,
+        "stroke": 24,
+        "maxTokens": 800,
+        "canvas": true
+      },
+      "show-latest-settled-no-replay": {
+        "requests": 82,
+        "hidden": false,
+        "nativeHidden": false,
+        "clear": 24,
+        "stroke": 24,
+        "maxTokens": 800,
+        "canvas": true
+      },
+      "actual-native-minimize": {
+        "requests": 82,
+        "hidden": true,
+        "nativeHidden": true,
+        "clear": 24,
+        "stroke": 24,
+        "maxTokens": 800,
+        "canvas": true
+      },
+      "minimized-actual-SSE-theme-resize": {
+        "requests": 82,
+        "hidden": true,
+        "nativeHidden": true,
+        "clear": 24,
+        "stroke": 24,
+        "maxTokens": 800,
+        "canvas": true
+      },
+      "actual-native-restore-latest-api": {
+        "requests": 106,
+        "hidden": false,
+        "nativeHidden": false,
+        "clear": 44,
+        "stroke": 44,
+        "maxTokens": 1700,
+        "canvas": true
+      },
+      "restore-latest-settled-no-replay": {
+        "requests": 106,
+        "hidden": false,
+        "nativeHidden": false,
+        "clear": 44,
+        "stroke": 44,
+        "maxTokens": 1700,
+        "canvas": true
+      },
+      "actual-navigation-unmounted": {
+        "requests": 114,
+        "hidden": false,
+        "nativeHidden": false,
+        "clear": 44,
+        "stroke": 44,
+        "maxTokens": null,
+        "canvas": false
+      },
+      "post-navigation-theme-resize": {
+        "requests": 114,
+        "hidden": false,
+        "nativeHidden": false,
+        "clear": 44,
+        "stroke": 44,
+        "maxTokens": null,
+        "canvas": false
+      }
+    }
+  },
+  "directRestore": {
+    "status": "passed",
+    "indexSha256": "36a8c8e5a5e79fed0ae38510e4b846db5b6ee60954f92880cb922f74a24866e6",
+    "mainSha256": "2e39c4b9c013536f1a9c4b534bf5ed5af37ac15a50196e40bebe4b5037de087e",
+    "dashboardPreloadSha256": "1f8e90246390539b19c41576e416aadf159cb64d740d4ac0437b6b79875fbf62",
+    "processTerminal": {
+      "pid": 4084,
+      "code": 0,
+      "signal": null
+    },
+    "limitations": [
+      "actual compiled production main/preload/web; native window visible on current desktop during this test",
+      "synthetic in-memory daemon, adapters disabled, isolated profile; not physical tray input",
+      "paint operations and accepted buckets; not CPU benchmark or exhaustive listener/timer leak coverage",
+      "hidden refresh may defer by production coordinator; latest asserted after real resume API completion; no replay means settled latest has no further paints during observed idle window",
+      "taskbar option remains actual unmodified production main; Electron has no skipTaskbar getter",
+      "theme click and navigation use renderer DOM; native state uses BrowserWindow directly"
+    ],
+    "stages": {
+      "visible-actual-theme": {
+        "requests": 64,
+        "hidden": false,
+        "nativeHidden": false,
+        "clear": 9,
+        "stroke": 9,
+        "maxTokens": 200,
+        "canvas": true
+      },
+      "actual-native-hide": {
+        "requests": 64,
+        "hidden": true,
+        "nativeHidden": true,
+        "clear": 10,
+        "stroke": 10,
+        "maxTokens": 200,
+        "canvas": true
+      },
+      "hidden-actual-SSE-theme-resize": {
+        "requests": 65,
+        "hidden": true,
+        "nativeHidden": true,
+        "clear": 10,
+        "stroke": 10,
+        "maxTokens": 200,
+        "canvas": true
+      },
+      "actual-native-show-latest-api": {
+        "requests": 77,
+        "hidden": false,
+        "nativeHidden": false,
+        "clear": 21,
+        "stroke": 21,
+        "maxTokens": 800,
+        "canvas": true
+      },
+      "show-latest-settled-no-replay": {
+        "requests": 77,
+        "hidden": false,
+        "nativeHidden": false,
+        "clear": 21,
+        "stroke": 21,
+        "maxTokens": 800,
+        "canvas": true
+      },
+      "actual-native-minimize": {
+        "requests": 77,
+        "hidden": true,
+        "nativeHidden": true,
+        "clear": 21,
+        "stroke": 21,
+        "maxTokens": 800,
+        "canvas": true
+      },
+      "minimized-actual-SSE-theme-resize": {
+        "requests": 77,
+        "hidden": true,
+        "nativeHidden": true,
+        "clear": 21,
+        "stroke": 21,
+        "maxTokens": 800,
+        "canvas": true
+      },
+      "actual-native-restore-latest-api": {
+        "requests": 89,
+        "hidden": false,
+        "nativeHidden": false,
+        "clear": 32,
+        "stroke": 32,
+        "maxTokens": 1700,
+        "canvas": true
+      },
+      "restore-latest-settled-no-replay": {
+        "requests": 89,
+        "hidden": false,
+        "nativeHidden": false,
+        "clear": 32,
+        "stroke": 32,
+        "maxTokens": 1700,
+        "canvas": true
+      },
+      "actual-navigation-unmounted": {
+        "requests": 97,
+        "hidden": false,
+        "nativeHidden": false,
+        "clear": 32,
+        "stroke": 32,
+        "maxTokens": null,
+        "canvas": false
+      },
+      "post-navigation-theme-resize": {
+        "requests": 97,
+        "hidden": false,
+        "nativeHidden": false,
+        "clear": 32,
+        "stroke": 32,
+        "maxTokens": null,
+        "canvas": false
+      }
+    }
+  }
+}
