@@ -2689,7 +2689,17 @@ function createDashboardWindow(): void {
   dashboard.on('show', publishVisibility);
   dashboard.on('hide', publishVisibility);
   dashboard.on('minimize', publishVisibility);
-  dashboard.on('restore', publishVisibility);
+  dashboard.on('restore', () => {
+    publishVisibility();
+    if (process.platform !== 'win32') return;
+    // Windows can restore the native window while Chromium still reports hidden.
+    // Reassert show after the restore settles, only for the foreground dashboard.
+    setTimeout(() => {
+      if (!dashboard.isDestroyed() && dashboard.isVisible() && !dashboard.isMinimized() && dashboard.isFocused()) {
+        dashboard.show();
+      }
+    }, 300).unref();
+  });
   dashboard.webContents.on('dom-ready', publishVisibility);
   popup.webContents.on('did-fail-load', (_event, errorCode, description, _url, isMainFrame) => {
     if (!isMainFrame || errorCode === -3) return;
