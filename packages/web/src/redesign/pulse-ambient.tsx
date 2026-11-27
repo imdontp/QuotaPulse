@@ -54,8 +54,8 @@ export function PulseAmbient({ reference = false }: { reference?: boolean }) {
     <defs>
       <linearGradient id={`${id}-waves`} x1="0" y1="0" x2={WIDTH} y2="0" gradientUnits="userSpaceOnUse">
         <stop stopColor="#16c9ff" stopOpacity="0"/>
-        <stop offset=".12" stopColor="#16c9ff" stopOpacity=".9"/>
-        <stop offset=".36" stopColor="#1cbeff"/>
+        <stop offset=".12" stopColor={reference ? "#147dff" : "#16c9ff"} stopOpacity=".9"/>
+        <stop offset=".36" stopColor={reference ? "#049cff" : "#1cbeff"}/>
         <stop offset=".56" stopColor="#3976ff"/>
         <stop offset=".79" stopColor="#ab61ff"/>
         <stop offset=".85" stopColor="#ad68ff" stopOpacity="0"/>
@@ -75,6 +75,11 @@ export function PulseAmbient({ reference = false }: { reference?: boolean }) {
         <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
       </filter>
       {reference && <>
+        <filter id={`${id}-orbit-star-glow`} x="-400%" y="-400%" width="900%" height="900%">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="halo"/>
+          <feGaussianBlur in="SourceGraphic" stdDeviation="1.8" result="glow"/>
+          <feMerge><feMergeNode in="halo"/><feMergeNode in="glow"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
         <linearGradient id={`${id}-orbit-left`} x1="110" y1="0" x2="250" y2="0" gradientUnits="userSpaceOnUse"><stop stopColor="#16c9ff" stopOpacity="0"/><stop offset=".38" stopColor="#16c9ff" stopOpacity=".85"/><stop offset="1" stopColor="#248fff" stopOpacity=".25"/></linearGradient>
         <linearGradient id={`${id}-orbit-right`} x1="480" y1="0" x2="630" y2="0" gradientUnits="userSpaceOnUse"><stop stopColor="#b663ff" stopOpacity=".25"/><stop offset=".32" stopColor="#c183ff" stopOpacity=".85"/><stop offset="1" stopColor="#a761ff" stopOpacity="0"/></linearGradient>
       </>}
@@ -88,7 +93,7 @@ export function PulseAmbient({ reference = false }: { reference?: boolean }) {
     </g>
     {reference && <g data-reference-orbits>{referenceOrbits.map(({ side, path, star, x, y, opacity }, index) => <g key={index} transform={`translate(${x},${y})`} opacity={opacity}>
       <path d={path} fill="none" stroke={`url(#${id}-orbit-${side})`} strokeLinecap="round" strokeWidth="1.1" strokeDasharray="1.1 3.2" opacity=".9"/>
-      <g filter={`url(#${id}-star-glow)`}><circle fill={side === 'left' ? '#46dfff' : '#c993ff'} cx={star[0]} cy={star[1]} r="2.3"/><circle fill="#f4f8ff" cx={star[0]} cy={star[1]} r=".7"/></g>
+      <g filter={`url(#${id}-orbit-star-glow)`}><circle fill={side === 'left' ? '#46dfff' : '#c993ff'} cx={star[0]} cy={star[1]} r="2.3"/><circle fill="#f4f8ff" cx={star[0]} cy={star[1]} r=".7"/></g>
     </g>)}</g>}
     <g filter={`url(#${id}-star-glow)`}>{junctions.map(({ x, wave, color }, index) => {
       const y = reference ? referenceJunctionY[index] : waveY(waves[wave], x);
