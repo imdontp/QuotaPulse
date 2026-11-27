@@ -325,8 +325,15 @@
   .qp-live-minute-total-heading { width:42px; }
   .qp-live-minute-range-times { padding-left:125px; }
 }
+/* Keep unrecorded, zero and measured minutes visually distinct in the dark rail. */
+[data-testid=production-live][data-theme=dark] .qp-live-minute-strip>i[data-state=missing],
+[data-testid=production-live][data-theme=dark] .qp-live-minute-legend [data-state=missing] i {
+  background:#11243b;
+}
 [data-testid=production-live][data-theme=dark] .qp-live-minute-strip>i[data-state=recorded] {
-  background:hsl(calc(196 + var(--qp-minute-intensity) * 181) 92% calc(38% + var(--qp-minute-intensity) * 26%));
+  background:linear-gradient(180deg,
+    hsl(calc(196 + var(--qp-minute-intensity) * 181) 92% calc(43% + var(--qp-minute-intensity) * 26%)),
+    hsl(calc(202 + var(--qp-minute-intensity) * 179) 94% calc(34% + var(--qp-minute-intensity) * 26%)));
   box-shadow:inset 0 1px #ffffff26,0 0 4px hsl(calc(196 + var(--qp-minute-intensity) * 181) 92% 60% / calc(.12 + var(--qp-minute-intensity) * .22));
 }
 @media(min-width:1536px) {
