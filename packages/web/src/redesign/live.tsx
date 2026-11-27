@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Activity, AlertTriangle, ArrowUpRight, CircleHelp, Clock3, GitBranch, Info, Layers3, Pause, Play, Radio, RefreshCw, Search, X } from 'lucide-react';
+import { Activity, AlertTriangle, ArrowUpRight, ChevronRight, CircleHelp, Clock3, GitBranch, Info, Layers3, Pause, Play, Radio, RefreshCw, Search, X } from 'lucide-react';
 import { api, type LiveSessionsResponse, type MinuteTrendResponse, type Overview, type ProviderModelMinuteResponse } from '@/api';
 import { useI18n, useT } from '@/i18n';
 import { useLiveRefresh, useRefreshStatus } from '@/lib/use-live';
@@ -263,7 +263,20 @@ export function ProductionLive() {
           </>}
         </div>
         <aside className="qp-live-rail">
-          {display ? <><section className="qp-panel qp-live-section"><h2><SectionMark icon={<AlertTriangle/>} size={28}/><span className="qp-section-heading-title">{t('redesign.liveAdvisory')}</span></h2>{advisories.length === 0 ? <p>{t('redesign.liveNoAdvisory')}</p> : <ol>{advisories.map(source => <li key={source.source_id}><AlertTriangle size={15}/><span>{source.display_name} · {t(source.telemetry.reason === 'usage_newer_than_quota' ? 'redesign.liveUsageAheadQuota' : source.telemetry.reason === 'reader_error' ? 'redesign.liveReaderErrorNote' : 'redesign.liveQuotaReview')}</span><a href="#settings?section=diagnostics">{t('redesign.liveDiagnostics')}</a></li>)}</ol>}</section>
+          {display ? <><section className="qp-panel qp-live-section qp-live-advisories">
+            <h2><SectionMark icon={<AlertTriangle/>} size={28}/><span className="qp-section-heading-title">{t('redesign.liveAdvisory')}</span></h2>
+            {advisories.length === 0 ? <p>{t('redesign.liveNoAdvisory')}</p> : <ol>{advisories.map(source => {
+              const reason = t(source.telemetry.reason === 'usage_newer_than_quota' ? 'redesign.liveUsageAheadQuota'
+                : source.telemetry.reason === 'reader_error' ? 'redesign.liveReaderErrorNote' : 'redesign.liveQuotaReview');
+              return <li key={source.source_id}>
+                <a href="#settings?section=diagnostics" aria-label={`${t('redesign.liveDiagnostics')} · ${source.display_name} · ${reason}`}>
+                  <i className="qp-live-advisory-mark" aria-hidden="true"><AlertTriangle size={16}/></i>
+                  <span className="qp-live-advisory-copy"><strong>{reason}</strong><small>{source.display_name}</small></span>
+                  <ChevronRight className="qp-live-advisory-arrow" size={15} aria-hidden="true"/>
+                </a>
+              </li>;
+            })}</ol>}
+          </section>
           <section className="qp-panel qp-live-section qp-live-matrix-section">
             <div className="qp-live-matrix-heading">
               <h2><SectionMark icon={<Radio/>} size={28}/><span className="qp-section-heading-title">{t('redesign.liveMatrix')}</span></h2>
