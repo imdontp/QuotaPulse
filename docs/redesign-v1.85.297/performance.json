@@ -1,0 +1,588 @@
+{
+  "productionIndexSha256": "fda79e16af7c6cd503462c0bb799c9c475da7eb3bdbff0fb9aa38bd40fb3dfb0",
+  "browser": "157.0.8103.79",
+  "environment": {
+    "platform": "win32",
+    "arch": "x64",
+    "node": "v22.13.1"
+  },
+  "fixture": "Reference synthetic database, fresh browser context for every sample, reduced motion, headless Chrome, no readers",
+  "results": [
+    {
+      "run": 1,
+      "route": "overview",
+      "viewport": [
+        1586,
+        992
+      ],
+      "readyMs": 5559.481200000002,
+      "domContentLoadedMs": 3286.5999999046326,
+      "paint": {
+        "first-paint": 3268,
+        "first-contentful-paint": 4884
+      },
+      "apiCount": 22,
+      "streamRequests": 2,
+      "measured": {
+        "Nodes": 3661,
+        "LayoutDuration": 0.504285,
+        "RecalcStyleDuration": 0.204916,
+        "ScriptDuration": 0.436564,
+        "TaskDuration": 2.754484,
+        "JSHeapUsedSize": 7389752
+      }
+    },
+    {
+      "run": 1,
+      "route": "live",
+      "viewport": [
+        1672,
+        941
+      ],
+      "readyMs": 3970.626799999998,
+      "domContentLoadedMs": 141.39999997615814,
+      "paint": {
+        "first-paint": 708,
+        "first-contentful-paint": 708
+      },
+      "apiCount": 9,
+      "streamRequests": 2,
+      "measured": {
+        "Nodes": 6813,
+        "LayoutDuration": 0.492703,
+        "RecalcStyleDuration": 0.120333,
+        "ScriptDuration": 0.408507,
+        "TaskDuration": 1.285795,
+        "JSHeapUsedSize": 6461988
+      }
+    },
+    {
+      "run": 1,
+      "route": "projects",
+      "viewport": [
+        1672,
+        941
+      ],
+      "readyMs": 4006.1159999999945,
+      "domContentLoadedMs": 274,
+      "paint": {
+        "first-paint": 280,
+        "first-contentful-paint": 680
+      },
+      "apiCount": 7,
+      "streamRequests": 2,
+      "measured": {
+        "Nodes": 2767,
+        "LayoutDuration": 1.265116,
+        "RecalcStyleDuration": 0.137308,
+        "ScriptDuration": 0.429052,
+        "TaskDuration": 2.045893,
+        "JSHeapUsedSize": 6008516
+      }
+    },
+    {
+      "run": 1,
+      "route": "models",
+      "viewport": [
+        1672,
+        941
+      ],
+      "readyMs": 5733.151300000005,
+      "domContentLoadedMs": 141.39999997615814,
+      "paint": {
+        "first-paint": 116,
+        "first-contentful-paint": 516
+      },
+      "apiCount": 7,
+      "streamRequests": 2,
+      "measured": {
+        "Nodes": 4972,
+        "LayoutDuration": 0.520414,
+        "RecalcStyleDuration": 0.139599,
+        "ScriptDuration": 1.70568,
+        "TaskDuration": 5.061861,
+        "JSHeapUsedSize": 8214064
+      }
+    },
+    {
+      "run": 1,
+      "route": "history",
+      "viewport": [
+        1672,
+        941
+      ],
+      "readyMs": 4090.333899999998,
+      "domContentLoadedMs": 1300.1000000238419,
+      "paint": {
+        "first-paint": 1288,
+        "first-contentful-paint": 1888
+      },
+      "apiCount": 8,
+      "streamRequests": 2,
+      "measured": {
+        "Nodes": 4242,
+        "LayoutDuration": 0.625783,
+        "RecalcStyleDuration": 0.236591,
+        "ScriptDuration": 0.450888,
+        "TaskDuration": 1.614238,
+        "JSHeapUsedSize": 7621664
+      }
+    },
+    {
+      "run": 1,
+      "route": "alerts",
+      "viewport": [
+        1672,
+        941
+      ],
+      "readyMs": 2150.1981000000014,
+      "domContentLoadedMs": 213.5,
+      "paint": {
+        "first-paint": 188,
+        "first-contentful-paint": 888
+      },
+      "apiCount": 11,
+      "streamRequests": 2,
+      "measured": {
+        "Nodes": 2136,
+        "LayoutDuration": 0.78253,
+        "RecalcStyleDuration": 0.128107,
+        "ScriptDuration": 0.255861,
+        "TaskDuration": 1.413293,
+        "JSHeapUsedSize": 5306120
+      }
+    },
+    {
+      "run": 1,
+      "route": "providers",
+      "viewport": [
+        1672,
+        941
+      ],
+      "readyMs": 1988.5227000000014,
+      "domContentLoadedMs": 719.6000000238419,
+      "paint": {
+        "first-paint": 732,
+        "first-contentful-paint": 1500
+      },
+      "apiCount": 5,
+      "streamRequests": 2,
+      "measured": {
+        "Nodes": 1178,
+        "LayoutDuration": 0.700735,
+        "RecalcStyleDuration": 0.087836,
+        "ScriptDuration": 0.305787,
+        "TaskDuration": 1.248929,
+        "JSHeapUsedSize": 5392852
+      }
+    },
+    {
+      "run": 1,
+      "route": "cost",
+      "viewport": [
+        1672,
+        941
+      ],
+      "readyMs": 2376.228700000007,
+      "domContentLoadedMs": 194.10000002384186,
+      "paint": {
+        "first-paint": 192,
+        "first-contentful-paint": 760
+      },
+      "apiCount": 5,
+      "streamRequests": 2,
+      "measured": {
+        "Nodes": 2376,
+        "LayoutDuration": 0.473173,
+        "RecalcStyleDuration": 0.129886,
+        "ScriptDuration": 0.436897,
+        "TaskDuration": 1.332844,
+        "JSHeapUsedSize": 5466132
+      }
+    },
+    {
+      "run": 2,
+      "route": "overview",
+      "viewport": [
+        1586,
+        992
+      ],
+      "readyMs": 3013.838499999998,
+      "domContentLoadedMs": 623.1999999284744,
+      "paint": {
+        "first-paint": 640,
+        "first-contentful-paint": 1540
+      },
+      "apiCount": 22,
+      "streamRequests": 2,
+      "measured": {
+        "Nodes": 3662,
+        "LayoutDuration": 0.755279,
+        "RecalcStyleDuration": 0.370564,
+        "ScriptDuration": 0.597635,
+        "TaskDuration": 2.199488,
+        "JSHeapUsedSize": 6708224
+      }
+    },
+    {
+      "run": 2,
+      "route": "live",
+      "viewport": [
+        1672,
+        941
+      ],
+      "readyMs": 3472.5877000000037,
+      "domContentLoadedMs": 404.7999999523163,
+      "paint": {
+        "first-paint": 128,
+        "first-contentful-paint": 1128
+      },
+      "apiCount": 9,
+      "streamRequests": 2,
+      "measured": {
+        "Nodes": 6540,
+        "LayoutDuration": 0.697235,
+        "RecalcStyleDuration": 0.132026,
+        "ScriptDuration": 0.413222,
+        "TaskDuration": 1.51526,
+        "JSHeapUsedSize": 6131260
+      }
+    },
+    {
+      "run": 2,
+      "route": "projects",
+      "viewport": [
+        1672,
+        941
+      ],
+      "readyMs": 1672.6579000000056,
+      "domContentLoadedMs": 174.59999990463257,
+      "paint": {
+        "first-paint": 144,
+        "first-contentful-paint": 808
+      },
+      "apiCount": 7,
+      "streamRequests": 2,
+      "measured": {
+        "Nodes": 2776,
+        "LayoutDuration": 0.653949,
+        "RecalcStyleDuration": 0.141886,
+        "ScriptDuration": 0.397685,
+        "TaskDuration": 1.418383,
+        "JSHeapUsedSize": 6240076
+      }
+    },
+    {
+      "run": 2,
+      "route": "models",
+      "viewport": [
+        1672,
+        941
+      ],
+      "readyMs": 14184.270499999999,
+      "domContentLoadedMs": 147.19999992847443,
+      "paint": {
+        "first-paint": 136,
+        "first-contentful-paint": 11268
+      },
+      "apiCount": 7,
+      "streamRequests": 2,
+      "measured": {
+        "Nodes": 4981,
+        "LayoutDuration": 11.518475,
+        "RecalcStyleDuration": 0.583864,
+        "ScriptDuration": 0.822185,
+        "TaskDuration": 13.739883,
+        "JSHeapUsedSize": 7912528
+      }
+    },
+    {
+      "run": 2,
+      "route": "history",
+      "viewport": [
+        1672,
+        941
+      ],
+      "readyMs": 5920.96130000001,
+      "domContentLoadedMs": 357.5,
+      "paint": {
+        "first-paint": 352,
+        "first-contentful-paint": 968
+      },
+      "apiCount": 8,
+      "streamRequests": 2,
+      "measured": {
+        "Nodes": 4251,
+        "LayoutDuration": 1.302176,
+        "RecalcStyleDuration": 0.163565,
+        "ScriptDuration": 0.524511,
+        "TaskDuration": 2.272626,
+        "JSHeapUsedSize": 7866084
+      }
+    },
+    {
+      "run": 2,
+      "route": "alerts",
+      "viewport": [
+        1672,
+        941
+      ],
+      "readyMs": 3765.6636,
+      "domContentLoadedMs": 504.09999990463257,
+      "paint": {
+        "first-paint": 528,
+        "first-contentful-paint": 912
+      },
+      "apiCount": 11,
+      "streamRequests": 2,
+      "measured": {
+        "Nodes": 2136,
+        "LayoutDuration": 0.614084,
+        "RecalcStyleDuration": 0.098191,
+        "ScriptDuration": 0.336248,
+        "TaskDuration": 1.260635,
+        "JSHeapUsedSize": 5228028
+      }
+    },
+    {
+      "run": 2,
+      "route": "providers",
+      "viewport": [
+        1672,
+        941
+      ],
+      "readyMs": 2681.168000000005,
+      "domContentLoadedMs": 207.29999995231628,
+      "paint": {
+        "first-paint": 196,
+        "first-contentful-paint": 696
+      },
+      "apiCount": 5,
+      "streamRequests": 2,
+      "measured": {
+        "Nodes": 1178,
+        "LayoutDuration": 0.404284,
+        "RecalcStyleDuration": 0.106964,
+        "ScriptDuration": 0.269317,
+        "TaskDuration": 0.953841,
+        "JSHeapUsedSize": 5077744
+      }
+    },
+    {
+      "run": 2,
+      "route": "cost",
+      "viewport": [
+        1672,
+        941
+      ],
+      "readyMs": 2395.5420999999915,
+      "domContentLoadedMs": 644.5,
+      "paint": {
+        "first-paint": 556,
+        "first-contentful-paint": 1088
+      },
+      "apiCount": 5,
+      "streamRequests": 2,
+      "measured": {
+        "Nodes": 2367,
+        "LayoutDuration": 0.418831,
+        "RecalcStyleDuration": 0.120331,
+        "ScriptDuration": 0.52477,
+        "TaskDuration": 1.288645,
+        "JSHeapUsedSize": 5371728
+      }
+    },
+    {
+      "run": 3,
+      "route": "overview",
+      "viewport": [
+        1586,
+        992
+      ],
+      "readyMs": 5074.784500000009,
+      "domContentLoadedMs": 118.5,
+      "paint": {
+        "first-paint": 120,
+        "first-contentful-paint": 568
+      },
+      "apiCount": 22,
+      "streamRequests": 2,
+      "measured": {
+        "Nodes": 3653,
+        "LayoutDuration": 3.552677,
+        "RecalcStyleDuration": 0.176986,
+        "ScriptDuration": 0.526317,
+        "TaskDuration": 4.556001,
+        "JSHeapUsedSize": 7485996
+      }
+    },
+    {
+      "run": 3,
+      "route": "live",
+      "viewport": [
+        1672,
+        941
+      ],
+      "readyMs": 9382.189099999989,
+      "domContentLoadedMs": 344,
+      "paint": {
+        "first-paint": 1396,
+        "first-contentful-paint": 1396
+      },
+      "apiCount": 9,
+      "streamRequests": 2,
+      "measured": {
+        "Nodes": 6540,
+        "LayoutDuration": 1.325307,
+        "RecalcStyleDuration": 0.150007,
+        "ScriptDuration": 0.293088,
+        "TaskDuration": 2.104408,
+        "JSHeapUsedSize": 6185844
+      }
+    },
+    {
+      "run": 3,
+      "route": "projects",
+      "viewport": [
+        1672,
+        941
+      ],
+      "readyMs": 2228.8437000000267,
+      "domContentLoadedMs": 212.79999995231628,
+      "paint": {
+        "first-paint": 252,
+        "first-contentful-paint": 588
+      },
+      "apiCount": 7,
+      "streamRequests": 2,
+      "measured": {
+        "Nodes": 2767,
+        "LayoutDuration": 0.341006,
+        "RecalcStyleDuration": 0.154553,
+        "ScriptDuration": 0.411999,
+        "TaskDuration": 1.104533,
+        "JSHeapUsedSize": 6188276
+      }
+    },
+    {
+      "run": 3,
+      "route": "models",
+      "viewport": [
+        1672,
+        941
+      ],
+      "readyMs": 6007.991799999989,
+      "domContentLoadedMs": 399.39999997615814,
+      "paint": {
+        "first-paint": 400,
+        "first-contentful-paint": 1052
+      },
+      "apiCount": 7,
+      "streamRequests": 2,
+      "measured": {
+        "Nodes": 4972,
+        "LayoutDuration": 0.667547,
+        "RecalcStyleDuration": 0.344644,
+        "ScriptDuration": 0.737496,
+        "TaskDuration": 2.070402,
+        "JSHeapUsedSize": 7450180
+      }
+    },
+    {
+      "run": 3,
+      "route": "history",
+      "viewport": [
+        1672,
+        941
+      ],
+      "readyMs": 3617.974200000026,
+      "domContentLoadedMs": 624,
+      "paint": {
+        "first-paint": 408,
+        "first-contentful-paint": 1292
+      },
+      "apiCount": 8,
+      "streamRequests": 2,
+      "measured": {
+        "Nodes": 4666,
+        "LayoutDuration": 0.621382,
+        "RecalcStyleDuration": 0.256513,
+        "ScriptDuration": 0.535941,
+        "TaskDuration": 1.731879,
+        "JSHeapUsedSize": 8228944
+      }
+    },
+    {
+      "run": 3,
+      "route": "alerts",
+      "viewport": [
+        1672,
+        941
+      ],
+      "readyMs": 5323.271500000003,
+      "domContentLoadedMs": 100.19999992847443,
+      "paint": {
+        "first-paint": 88,
+        "first-contentful-paint": 440
+      },
+      "apiCount": 11,
+      "streamRequests": 2,
+      "measured": {
+        "Nodes": 2145,
+        "LayoutDuration": 0.63474,
+        "RecalcStyleDuration": 0.069641,
+        "ScriptDuration": 0.365089,
+        "TaskDuration": 1.854254,
+        "JSHeapUsedSize": 5415256
+      }
+    },
+    {
+      "run": 3,
+      "route": "providers",
+      "viewport": [
+        1672,
+        941
+      ],
+      "readyMs": 4365.627700000012,
+      "domContentLoadedMs": 476.3000000715256,
+      "paint": {
+        "first-paint": 456,
+        "first-contentful-paint": 1008
+      },
+      "apiCount": 5,
+      "streamRequests": 2,
+      "measured": {
+        "Nodes": 1187,
+        "LayoutDuration": 0.455004,
+        "RecalcStyleDuration": 0.091706,
+        "ScriptDuration": 0.225663,
+        "TaskDuration": 1.043697,
+        "JSHeapUsedSize": 5685856
+      }
+    },
+    {
+      "run": 3,
+      "route": "cost",
+      "viewport": [
+        1672,
+        941
+      ],
+      "readyMs": 4234.049999999988,
+      "domContentLoadedMs": 2353.3000000715256,
+      "paint": {
+        "first-paint": 2336,
+        "first-contentful-paint": 2936
+      },
+      "apiCount": 5,
+      "streamRequests": 2,
+      "measured": {
+        "Nodes": 2379,
+        "LayoutDuration": 0.502258,
+        "RecalcStyleDuration": 0.136432,
+        "ScriptDuration": 0.350188,
+        "TaskDuration": 1.702347,
+        "JSHeapUsedSize": 5399772
+      }
+    }
+  ]
+}
