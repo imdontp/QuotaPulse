@@ -1,0 +1,73 @@
+{
+  "status": "restore failed on both builds",
+  "runs": [
+    {
+      "version": "Review295",
+      "status": "failed",
+      "error": "Error: Native visibility predicate timeout: native restore delivered to canvas, last=false\n    at wait (C:\\Users\\TH12367283\\Projects\\QuotaPulse\\tmp\\worktrees\\redesign-foundation\\tmp\\check-native-301-diagnostic.mts:46:197)\n    at async <anonymous> (C:\\Users\\TH12367283\\Projects\\QuotaPulse\\tmp\\worktrees\\redesign-foundation\\tmp\\check-native-301-diagnostic.mts:78:71)",
+      "window": {
+        "focused": true,
+        "visible": true,
+        "minimized": false
+      },
+      "renderer": {
+        "hidden": true,
+        "nativeHidden": false,
+        "visibility": "hidden"
+      },
+      "stages": [
+        "visible-actual-theme",
+        "actual-native-hide",
+        "hidden-actual-SSE-theme-resize",
+        "actual-native-show-latest-api",
+        "show-latest-settled-no-replay",
+        "actual-native-minimize",
+        "minimized-actual-SSE-theme-resize",
+        "native-restore-immediate"
+      ],
+      "processTerminal": {
+        "pid": 34496,
+        "closed": true,
+        "terminal": {
+          "code": 0,
+          "signal": null
+        },
+        "cleanupError": null
+      }
+    },
+    {
+      "version": "Review301",
+      "status": "failed",
+      "error": "Error: Native visibility predicate timeout: native restore delivered to canvas, last=false\n    at wait (C:\\Users\\TH12367283\\Projects\\QuotaPulse\\tmp\\worktrees\\redesign-foundation\\tmp\\check-native-301-diagnostic.mts:46:197)\n    at async <anonymous> (C:\\Users\\TH12367283\\Projects\\QuotaPulse\\tmp\\worktrees\\redesign-foundation\\tmp\\check-native-301-diagnostic.mts:78:71)",
+      "window": {
+        "focused": true,
+        "visible": true,
+        "minimized": false
+      },
+      "renderer": {
+        "hidden": true,
+        "nativeHidden": false,
+        "visibility": "hidden"
+      },
+      "stages": [
+        "visible-actual-theme",
+        "actual-native-hide",
+        "hidden-actual-SSE-theme-resize",
+        "actual-native-show-latest-api",
+        "show-latest-settled-no-replay",
+        "actual-native-minimize",
+        "minimized-actual-SSE-theme-resize",
+        "native-restore-immediate"
+      ],
+      "processTerminal": {
+        "pid": 20824,
+        "closed": true,
+        "terminal": {
+          "code": 0,
+          "signal": null
+        },
+        "cleanupError": null
+      }
+    }
+  ]
+}
