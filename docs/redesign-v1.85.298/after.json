@@ -1,0 +1,791 @@
+{
+  "productionIndexSha256": "d11325e88a2dda90f1508625ff5a44fe0e37049f717595139745fa5158cc13ce",
+  "browser": "157.0.8103.79",
+  "environment": {
+    "platform": "win32",
+    "arch": "x64",
+    "node": "v22.13.1"
+  },
+  "fixture": "Reference synthetic database, fresh browser context for every sample, reduced motion, headless Chrome, no readers",
+  "results": [
+    {
+      "run": 1,
+      "route": "models",
+      "viewport": [
+        1672,
+        941
+      ],
+      "readyMs": 3400.5493000000006,
+      "longTasks": [
+        {
+          "at": 261.2000000476837,
+          "duration": 101
+        },
+        {
+          "at": 524.8000000715256,
+          "duration": 56
+        },
+        {
+          "at": 1466.9000000953674,
+          "duration": 77
+        },
+        {
+          "at": 1626.6000000238419,
+          "duration": 172
+        },
+        {
+          "at": 1802.4000000953674,
+          "duration": 193
+        },
+        {
+          "at": 1996.1000000238419,
+          "duration": 59
+        },
+        {
+          "at": 2057.5,
+          "duration": 98
+        },
+        {
+          "at": 2211.9000000953674,
+          "duration": 1047
+        }
+      ],
+      "domContentLoadedMs": 260.10000002384186,
+      "paint": {
+        "first-paint": 324,
+        "first-contentful-paint": 992
+      },
+      "apiCount": 7,
+      "streamRequests": 2,
+      "streamsSeen": [
+        {
+          "event": "request",
+          "at": 1169.844799999999
+        },
+        {
+          "event": "response",
+          "at": 1662.7362999999987,
+          "status": 200
+        },
+        {
+          "event": "failed",
+          "at": 1675.3564999999999,
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "event": "request",
+          "at": 1675.9103999999988
+        },
+        {
+          "event": "response",
+          "at": 2167.2204,
+          "status": 200
+        }
+      ],
+      "hotFunctions": [
+        [
+          "(idle)::0:0",
+          1222.4259999999997
+        ],
+        [
+          "construct::5:14",
+          898.86
+        ],
+        [
+          "(program)::0:0",
+          653.3410000000002
+        ],
+        [
+          "j:models-crN4g5Ys.js:11:17484",
+          192.92
+        ],
+        [
+          "jm:index-D_0icG8y.js:186:58369",
+          60.412
+        ],
+        [
+          ":scope-notice-CR8RBiXQ.js:1:3251",
+          54.105000000000004
+        ],
+        [
+          "noteSuccess:index-D_0icG8y.js:186:44625",
+          53.005
+        ],
+        [
+          "(garbage collector)::0:0",
+          52.81499999999999
+        ],
+        [
+          "lg:index-D_0icG8y.js:41:14743",
+          25.102
+        ],
+        [
+          "we:index-D_0icG8y.js:34:4883",
+          21.08
+        ],
+        [
+          "So:index-D_0icG8y.js:39:16972",
+          18.68
+        ],
+        [
+          "An:models-crN4g5Ys.js:11:11997",
+          17.929
+        ],
+        [
+          "_e:index-D_0icG8y.js:39:10414",
+          14.825999999999999
+        ],
+        [
+          ":models-crN4g5Ys.js:11:25815",
+          14.135000000000002
+        ],
+        [
+          "Q:models-crN4g5Ys.js:11:17573",
+          13.772
+        ],
+        [
+          "appendChild::0:0",
+          10.536
+        ],
+        [
+          "v:index-D_0icG8y.js:18:275",
+          10.341999999999999
+        ],
+        [
+          "ad:index-D_0icG8y.js:41:40087",
+          10.189
+        ],
+        [
+          "$u:index-D_0icG8y.js:41:12578",
+          8.93
+        ],
+        [
+          "Kd:index-D_0icG8y.js:186:56428",
+          8.877
+        ]
+      ],
+      "requests": [
+        {
+          "path": "/api/overview",
+          "timing": {
+            "startTime": 1795754165655.346,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 25.178,
+            "responseStart": 89.937,
+            "responseEnd": 939.384
+          }
+        },
+        {
+          "path": "/api/settings",
+          "timing": {
+            "startTime": 1795754165655.408,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 31.2,
+            "responseStart": 94.649,
+            "responseEnd": 943.376
+          }
+        },
+        {
+          "path": "/api/overview",
+          "timing": {
+            "startTime": 1795754165857.4631,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 0.592,
+            "responseStart": 12.949,
+            "responseEnd": 40.263
+          }
+        },
+        {
+          "path": "/api/models",
+          "timing": {
+            "startTime": 1795754165857.6711,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 0.944,
+            "responseStart": 25.951,
+            "responseEnd": 50.896
+          }
+        },
+        {
+          "path": "/api/runtime-summary",
+          "timing": {
+            "startTime": 1795754166419.735,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 3.565,
+            "responseStart": 6.219,
+            "responseEnd": 149.087
+          }
+        },
+        {
+          "path": "/api/model-trends",
+          "timing": {
+            "startTime": 1795754166451.121,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 2.489,
+            "responseStart": 10.601,
+            "responseEnd": 183.25
+          }
+        },
+        {
+          "path": "/api/model-detail",
+          "timing": {
+            "startTime": 1795754166467.7798,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 0.538,
+            "responseStart": 4.856,
+            "responseEnd": 193.02
+          }
+        }
+      ],
+      "measured": {
+        "Nodes": 4972,
+        "LayoutDuration": 0.345791,
+        "RecalcStyleDuration": 0.133947,
+        "ScriptDuration": 1.582227,
+        "TaskDuration": 2.323913,
+        "JSHeapUsedSize": 9107616
+      }
+    },
+    {
+      "run": 2,
+      "route": "models",
+      "viewport": [
+        1672,
+        941
+      ],
+      "readyMs": 1556.6142,
+      "longTasks": [
+        {
+          "at": 274.60000002384186,
+          "duration": 114
+        },
+        {
+          "at": 785.7999999523163,
+          "duration": 73
+        },
+        {
+          "at": 1087.8999999761581,
+          "duration": 120
+        },
+        {
+          "at": 1208.2999999523163,
+          "duration": 117
+        },
+        {
+          "at": 1329.2999999523163,
+          "duration": 51
+        },
+        {
+          "at": 1412.1000000238419,
+          "duration": 76
+        }
+      ],
+      "domContentLoadedMs": 273.39999997615814,
+      "paint": {
+        "first-paint": 248,
+        "first-contentful-paint": 680
+      },
+      "apiCount": 7,
+      "streamRequests": 2,
+      "streamsSeen": [
+        {
+          "event": "request",
+          "at": 771.9635000000017
+        },
+        {
+          "event": "response",
+          "at": 1058.1554000000033,
+          "status": 200
+        },
+        {
+          "event": "failed",
+          "at": 1058.2115000000013,
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "event": "request",
+          "at": 1058.3865000000005
+        },
+        {
+          "event": "response",
+          "at": 1090.9926000000014,
+          "status": 200
+        }
+      ],
+      "hotFunctions": [
+        [
+          "(idle)::0:0",
+          724.728
+        ],
+        [
+          "(program)::0:0",
+          676.9120000000005
+        ],
+        [
+          "j:models-crN4g5Ys.js:11:17484",
+          83.316
+        ],
+        [
+          "::2:8",
+          46.05500000000001
+        ],
+        [
+          "(garbage collector)::0:0",
+          34.355999999999995
+        ],
+        [
+          "jm:index-D_0icG8y.js:186:58369",
+          29.984999999999996
+        ],
+        [
+          "$u:index-D_0icG8y.js:41:12578",
+          24.661
+        ],
+        [
+          "So:index-D_0icG8y.js:39:16972",
+          19.669999999999998
+        ],
+        [
+          "$:index-D_0icG8y.js:39:8926",
+          15.16
+        ],
+        [
+          "lg:index-D_0icG8y.js:41:14743",
+          14.694
+        ],
+        [
+          "construct::5:14",
+          13.797
+        ],
+        [
+          "computeBox::2987:20",
+          13.713000000000001
+        ],
+        [
+          ":scope-notice-CR8RBiXQ.js:1:3251",
+          13.624
+        ],
+        [
+          "_e:index-D_0icG8y.js:39:10414",
+          11.791
+        ],
+        [
+          "computeElementStyleVisibilityVisible::2971:46",
+          11.643
+        ],
+        [
+          "d:index-D_0icG8y.js:186:3661",
+          11.225
+        ],
+        [
+          "Q:models-crN4g5Ys.js:11:17573",
+          10.832
+        ],
+        [
+          "fetch::0:0",
+          10.058
+        ],
+        [
+          "we:index-D_0icG8y.js:34:4883",
+          9.158999999999999
+        ],
+        [
+          "cd:index-D_0icG8y.js:41:44000",
+          8.745000000000001
+        ]
+      ],
+      "requests": [
+        {
+          "path": "/api/overview",
+          "timing": {
+            "startTime": 1795754170629.092,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 0.968,
+            "responseStart": 31.461,
+            "responseEnd": 149.589
+          }
+        },
+        {
+          "path": "/api/settings",
+          "timing": {
+            "startTime": 1795754170629.3572,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 1.453,
+            "responseStart": 32.118,
+            "responseEnd": 149.097
+          }
+        },
+        {
+          "path": "/api/overview",
+          "timing": {
+            "startTime": 1795754170906.664,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 1.779,
+            "responseStart": 8.922,
+            "responseEnd": 193.165
+          }
+        },
+        {
+          "path": "/api/models",
+          "timing": {
+            "startTime": 1795754170906.917,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 2.008,
+            "responseStart": 14.663,
+            "responseEnd": 196.789
+          }
+        },
+        {
+          "path": "/api/runtime-summary",
+          "timing": {
+            "startTime": 1795754171245.176,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 1.869,
+            "responseStart": 5.53,
+            "responseEnd": 64.131
+          }
+        },
+        {
+          "path": "/api/model-trends",
+          "timing": {
+            "startTime": 1795754171245.533,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 2.627,
+            "responseStart": 12.012,
+            "responseEnd": 70.548
+          }
+        },
+        {
+          "path": "/api/model-detail",
+          "timing": {
+            "startTime": 1795754171245.6418,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 4.158,
+            "responseStart": 17.591,
+            "responseEnd": 74.879
+          }
+        }
+      ],
+      "measured": {
+        "Nodes": 4972,
+        "LayoutDuration": 0.400427,
+        "RecalcStyleDuration": 0.125469,
+        "ScriptDuration": 0.46704,
+        "TaskDuration": 1.258409,
+        "JSHeapUsedSize": 8248416
+      }
+    },
+    {
+      "run": 3,
+      "route": "models",
+      "viewport": [
+        1672,
+        941
+      ],
+      "readyMs": 2798.6761000000006,
+      "longTasks": [
+        {
+          "at": 177,
+          "duration": 111
+        },
+        {
+          "at": 1535.6000000238419,
+          "duration": 54
+        },
+        {
+          "at": 1809.1999999284744,
+          "duration": 149
+        },
+        {
+          "at": 2105.2999999523163,
+          "duration": 78
+        },
+        {
+          "at": 2246.5,
+          "duration": 67
+        },
+        {
+          "at": 2335.100000023842,
+          "duration": 88
+        }
+      ],
+      "domContentLoadedMs": 176.19999992847443,
+      "paint": {
+        "first-paint": 152,
+        "first-contentful-paint": 968
+      },
+      "apiCount": 7,
+      "streamRequests": 2,
+      "streamsSeen": [
+        {
+          "event": "request",
+          "at": 1583.7479999999996
+        },
+        {
+          "event": "response",
+          "at": 1630.707699999999,
+          "status": 200
+        },
+        {
+          "event": "failed",
+          "at": 1733.5051999999996,
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "event": "request",
+          "at": 1743.2805999999982
+        },
+        {
+          "event": "response",
+          "at": 1816.4483,
+          "status": 200
+        }
+      ],
+      "hotFunctions": [
+        [
+          "(program)::0:0",
+          1596.2259999999994
+        ],
+        [
+          "(idle)::0:0",
+          719.4240000000002
+        ],
+        [
+          "j:models-crN4g5Ys.js:11:17484",
+          104.57099999999998
+        ],
+        [
+          ":scope-notice-CR8RBiXQ.js:1:3251",
+          82.785
+        ],
+        [
+          "jm:index-D_0icG8y.js:186:58369",
+          42.00000000000001
+        ],
+        [
+          "An:models-crN4g5Ys.js:11:11997",
+          32.572
+        ],
+        [
+          "::2:8",
+          31.204
+        ],
+        [
+          "(garbage collector)::0:0",
+          30.815999999999995
+        ],
+        [
+          "lg:index-D_0icG8y.js:41:14743",
+          23.968000000000004
+        ],
+        [
+          "noteSuccess:index-D_0icG8y.js:186:44625",
+          21.674
+        ],
+        [
+          "we:index-D_0icG8y.js:34:4883",
+          14.771
+        ],
+        [
+          "appendChild::0:0",
+          14.096
+        ],
+        [
+          "v:index-D_0icG8y.js:18:275",
+          12.729000000000001
+        ],
+        [
+          "$:index-D_0icG8y.js:39:8926",
+          12.448
+        ],
+        [
+          "$u:index-D_0icG8y.js:41:12578",
+          11.367
+        ],
+        [
+          "k:models-crN4g5Ys.js:11:5158",
+          11.236
+        ],
+        [
+          "Nm:index-D_0icG8y.js:186:68908",
+          10.568000000000001
+        ],
+        [
+          "query::5607:21",
+          9.011
+        ],
+        [
+          "_e:index-D_0icG8y.js:39:10414",
+          8.902000000000001
+        ],
+        [
+          "construct::5:14",
+          7.8709999999999996
+        ]
+      ],
+      "requests": [
+        {
+          "path": "/api/overview",
+          "timing": {
+            "startTime": 1795754175563.884,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 0.785,
+            "responseStart": 13.458,
+            "responseEnd": 58.101
+          }
+        },
+        {
+          "path": "/api/settings",
+          "timing": {
+            "startTime": 1795754175564.075,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 1.064,
+            "responseStart": 14.488,
+            "responseEnd": 58.147
+          }
+        },
+        {
+          "path": "/api/overview",
+          "timing": {
+            "startTime": 1795754175799.859,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 2.36,
+            "responseStart": 14.813,
+            "responseEnd": 49.587
+          }
+        },
+        {
+          "path": "/api/models",
+          "timing": {
+            "startTime": 1795754175800.185,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 3.192,
+            "responseStart": 26.339,
+            "responseEnd": 59.067
+          }
+        },
+        {
+          "path": "/api/runtime-summary",
+          "timing": {
+            "startTime": 1795754176295.691,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 1.44,
+            "responseStart": 5.63,
+            "responseEnd": 125.33
+          }
+        },
+        {
+          "path": "/api/model-trends",
+          "timing": {
+            "startTime": 1795754176295.6719,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 1.785,
+            "responseStart": 8.677,
+            "responseEnd": 126.343
+          }
+        },
+        {
+          "path": "/api/model-detail",
+          "timing": {
+            "startTime": 1795754176295.865,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 1.828,
+            "responseStart": 8.745,
+            "responseEnd": 126.301
+          }
+        }
+      ],
+      "measured": {
+        "Nodes": 4977,
+        "LayoutDuration": 0.797275,
+        "RecalcStyleDuration": 0.145558,
+        "ScriptDuration": 0.614588,
+        "TaskDuration": 2.30535,
+        "JSHeapUsedSize": 9434392
+      }
+    }
+  ]
+}

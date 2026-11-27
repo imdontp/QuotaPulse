@@ -41,12 +41,19 @@ export function useModelSelectionMotion(rows: RefObject<HTMLDivElement>, detail:
   }, [rows, detail, options.rowsMounted]);
 
   useLayoutEffect(() => {
-    const row = Array.from(rows.current?.querySelectorAll<HTMLElement>('[data-model-pair-key]') ?? [])
-      .find(element => element.dataset.modelPairKey === options.selectedKey);
+    const enabled = options.enabled && !preference.reduced && !suspended.current && !dashboardHidden();
+    // Reading geometry can force layout, so measure only targets that may animate.
+    const freshIntent = enabled && !options.failed && options.intent !== null
+      && options.intent.serial > state.current.consumedSerial;
+    const row = freshIntent
+      ? Array.from(rows.current?.querySelectorAll<HTMLElement>('[data-model-pair-key]') ?? [])
+        .find(element => element.dataset.modelPairKey === options.selectedKey)
+      : undefined;
+    const measureDetail = enabled && !options.failed && (freshIntent || state.current.pending !== null);
     const decision = observeModelSelectionMotion(state.current, { ...options,
-      enabled: options.enabled && !preference.reduced && !suspended.current && !dashboardHidden(),
+      enabled,
       rowVisible: !!row && historyElementVisible(row, rows.current),
-      detailVisible: !!detail.current && historyElementVisible(detail.current) });
+      detailVisible: measureDetail && !!detail.current && historyElementVisible(detail.current) });
     state.current = decision.state;
     if (decision.cancel) { cancelRows.current(); cancelDetail.current(); }
     if (decision.row && row) { cancelRows.current(); cancelRows.current = playHistoryTransitions([row], false, 'outline'); }
