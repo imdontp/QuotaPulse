@@ -67,26 +67,30 @@ export function ProductionOverview() {
       const comparison = comparisonSpan > 0 && previousFrom >= 0
         ? api.compare({ from: scope.from, to: scope.to, previousFrom, previousTo: scope.from, groupBy: 'none', sourceId: route.sourceId }).catch(() => null)
         : Promise.resolve(null);
-      const [graph, recentTrend, metricUsage, metricComparison] = await Promise.all([
-        api.runtimeMap(scope),
+      // Activity queries need the graph, but can run while usage and comparison load.
+      const runtimeActivity = api.runtimeMap(scope).then(async graph => {
+        // The activity rail samples all projects independently from the selected map.
+        const activityRows = await readRuntimeObservations(graph, scope, overview.now, api.usageEvents);
+        const latestByHarness = latestActivityByHarness(activityRows);
+        const recent: ActivityItem[] = latestByHarness.map(row => ({ id: row.event_id, timestamp: row.timestamp_ms, harness: row.harness, provider: row.provider, model: row.model, tokens: row.total_tokens, grain: row.grain, sessionKey: row.session_key, sourceName: row.source_name }));
+        const trends = new Map<string, ReturnType<typeof api.minuteTrend>>();
+        await Promise.all(recent.map(async (item, index) => {
+          const trendScope = activityTrendScope(activityCallScope, latestByHarness[index], overview.now);
+          if (!trendScope) return;
+          const trendKey = usageEventParams(trendScope).toString();
+          let request = trends.get(trendKey);
+          if (!request) { request = api.minuteTrend(trendScope); trends.set(trendKey, request); }
+          // A chart failure must not discard the real activity records or quota snapshot.
+          try { item.trend = await request; } catch { item.trendError = true; }
+        }));
+        return { graph, activityRows, recent };
+      });
+      const [{ graph, activityRows, recent }, recentTrend, metricUsage, metricComparison] = await Promise.all([
+        runtimeActivity,
         activityCallScope ? api.minuteTrend(activityCallScope).catch(() => null) : Promise.resolve(null),
         api.usage({ range: usageRange, from: scope.from, to: scope.to, bucket: 'auto', sourceId: route.sourceId }).catch(() => null),
         comparison,
       ]);
-      // The activity rail samples all projects independently from the selected map.
-      const activityRows = await readRuntimeObservations(graph, scope, overview.now, api.usageEvents);
-      const latestByHarness = latestActivityByHarness(activityRows);
-      const recent: ActivityItem[] = latestByHarness.map(row => ({ id: row.event_id, timestamp: row.timestamp_ms, harness: row.harness, provider: row.provider, model: row.model, tokens: row.total_tokens, grain: row.grain, sessionKey: row.session_key, sourceName: row.source_name }));
-      const trends = new Map<string, ReturnType<typeof api.minuteTrend>>();
-      await Promise.all(recent.map(async (item, index) => {
-        const trendScope = activityTrendScope(activityCallScope, latestByHarness[index], overview.now);
-        if (!trendScope) return;
-        const trendKey = usageEventParams(trendScope).toString();
-        let request = trends.get(trendKey);
-        if (!request) { request = api.minuteTrend(trendScope); trends.set(trendKey, request); }
-        // A chart failure must not discard the real activity records or quota snapshot.
-        try { item.trend = await request; } catch { item.trendError = true; }
-      }));
       if (currentKey.current === key && scopeEpoch.current === requestedEpoch) { setSnapshot({ key, motion: { serial: ++acceptedSerial.current, reason: ctx.reason, scopeKey: key, sourceId: route.sourceId, rows: activityRows, requestEligibility }, overview, graph, recent, recentTrend, metricUsage, metricComparison }); setError(null); }
     } catch (cause) {
       if (!(currentKey.current === key && scopeEpoch.current === requestedEpoch)) return;
