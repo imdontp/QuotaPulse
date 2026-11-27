@@ -1280,6 +1280,10 @@
     font-size:12px;
   }
   [data-testid=production-overview] .qp-quota-reset small { font-size:10px; }
+  [data-testid=production-overview][data-theme=dark] .qp-quota-reset {
+    text-align:start;
+    padding-inline-start:11px;
+  }
 }
 @media(min-width:1500px) {
   .qp-redesign[data-testid=production-overview] { --qp-sidebar-width:211px; }
