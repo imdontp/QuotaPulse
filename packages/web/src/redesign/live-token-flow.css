@@ -217,3 +217,19 @@
     align-self:end;
   }
 }
+
+/* Keep the series labels beside the plot in the desktop header. */
+@media(min-width:1536px) {
+  .qp-redesign[data-testid=production-live][data-theme=dark][lang=en] .qp-live-flow-legend {
+    transform:translateX(56px);
+  }
+  .qp-redesign[data-testid=production-live][data-theme=dark] .qp-live-flow-legend>span {
+    border-color:transparent;
+    border-radius:999px;
+    background:#0c1735;
+    padding-inline:9px;
+  }
+  .qp-redesign[data-testid=production-live][data-theme=dark] .qp-live-flow-legend [data-series=output] { background:#191139; }
+  .qp-redesign[data-testid=production-live][data-theme=dark] .qp-live-flow-legend [data-series=total] { background:#052331; }
+  .qp-redesign[data-testid=production-live][data-theme=dark] .qp-live-flow-legend i { box-shadow:0 0 7px currentColor; }
+}
