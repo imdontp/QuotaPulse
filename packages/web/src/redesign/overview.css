@@ -1917,6 +1917,13 @@
   .qp-redesign[data-testid^=production-] .qp-tools { flex:none; }
 }
 
+/* Tighten the stats card gap on the reference layouts with a lower navigation rail. */
+@media(min-width:1536px) {
+  .qp-redesign[data-theme=dark]:is([data-testid=production-live],[data-testid=production-models],[data-testid=production-history],[data-testid=production-providers],[data-testid=production-cost]) .qp-sidebar>.qp-quick-stats {
+    margin-top:-8px;
+  }
+}
+
 /* Reference quota heading has a lighter scale; retain its existing line box. */
 @media(min-width:1536px) {
   .qp-redesign[data-testid=production-overview][data-theme=dark][lang=en] .qp-quotas-heading h2 { font-size:14.5px; font-weight:500; line-height:22.5px; transform:translateY(-1px); }

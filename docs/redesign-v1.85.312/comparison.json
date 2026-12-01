@@ -1,0 +1,60 @@
+{
+  "productionIndexSha256": "2fd92776b88aafc55960cc4d1bb57c56f390fcc52753501270c226d877acdb3b",
+  "crop": [
+    0,
+    480,
+    210,
+    860
+  ],
+  "metric": "Unmasked mean absolute RGB channel difference, 0\u2013255, English dark reduced-motion reference viewports",
+  "rows": [
+    {
+      "route": "overview",
+      "before": 7.424,
+      "after": 7.424,
+      "sha256": "986db3e470c60212c3675777da768f3493073322401359eb4bd37eb0ecc6d6a1"
+    },
+    {
+      "route": "live",
+      "before": 8.987,
+      "after": 8.8458,
+      "sha256": "1737247158f9cbd0b3938a240bb73650dc786525ecac61ed975720ba970ab80d"
+    },
+    {
+      "route": "projects",
+      "before": 6.6907,
+      "after": 6.6907,
+      "sha256": "2d648ecf1ecbae61ad1e2addf5573cb33ef94a4b094d87938ffadf5fa072f4db"
+    },
+    {
+      "route": "models",
+      "before": 8.6732,
+      "after": 8.508,
+      "sha256": "da522d5828274c47119c25e2b4eef4de2eb3a730c84479c5e1cf7207ad430faf"
+    },
+    {
+      "route": "history",
+      "before": 8.3331,
+      "after": 8.0665,
+      "sha256": "fa7e258160f277939b4382fd7fe927bd6ed575b26edd842237fc5018b26cdffe"
+    },
+    {
+      "route": "alerts",
+      "before": 7.0876,
+      "after": 7.0876,
+      "sha256": "64ba737b47f789b4b23290d8faa08e7996c0d1a179457f69fe8cf96e6e4eb98e"
+    },
+    {
+      "route": "providers",
+      "before": 8.8323,
+      "after": 8.5403,
+      "sha256": "defca5890e4bb227826e8d62e0030e03a9e938ceab689c1f83d0906d7279707d"
+    },
+    {
+      "route": "cost",
+      "before": 8.389,
+      "after": 8.2546,
+      "sha256": "c59e9c9229b321738f5a938811188f89f366c8c24b8004f7ec278d78c9bc5167"
+    }
+  ]
+}
