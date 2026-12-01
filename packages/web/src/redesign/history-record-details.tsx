@@ -43,7 +43,7 @@ export function HistoryRecordDetails({ row, harnessVendor, basis, date, asOf }: 
       [t('history.subagent'), row.is_subagent === null ? unknown : t(row.is_subagent ? 'history.yes' : 'history.no')],
     ] },
   ] satisfies Array<{ title: Parameters<typeof t>[0]; fields: Array<Array<string | number>> }>;
-  return <div className="qp-history-detail-groups">{groups.map(group => <section key={group.title} data-group={group.title} aria-label={t(group.title)}>
+  const renderGroup = (group: typeof groups[number]) => <section key={group.title} data-group={group.title} aria-label={t(group.title)}>
     <h3 className={group.title === 'history.eventSummary' || group.title === 'history.tokenBreakdown' ? 'qp-history-detail-accessible-heading' : undefined}>{t(group.title)}</h3>
     {group.title === 'history.eventSummary' ? <>
       <dl className="qp-history-detail-record-meta">
@@ -67,5 +67,9 @@ export function HistoryRecordDetails({ row, harnessVendor, basis, date, asOf }: 
     })}</dl>}
     {group.title === 'history.pricingSource' && <p className="qp-history-detail-coverage">{t('history.coverage')}</p>}
     {group.title === 'history.tokenBreakdown' && row.total_tokens !== row.input_tokens + row.cached_input_tokens + row.cache_write_tokens + row.output_tokens && <p className="qp-footnote">{t('history.partialBreakdown')}</p>}
-  </section>)}</div>;
+  </section>;
+  return <div className="qp-history-detail-groups">
+    <div className="qp-history-detail-summary">{groups.slice(0, 2).map(renderGroup)}</div>
+    {groups.slice(2).map(renderGroup)}
+  </div>;
 }

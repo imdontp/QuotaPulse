@@ -295,3 +295,24 @@
   .qp-redesign[data-testid=production-history][data-theme=dark] .qp-history-summary article:last-child>i { color:#338aff; }
   .qp-redesign[data-testid=production-history][data-theme=dark] .qp-history-summary strong { font-weight:550; }
 }
+
+/* Group the recorded identity and token breakdown like the desktop detail concept. */
+@media(min-width:1536px) {
+  .qp-redesign[data-testid=production-history][data-theme=dark] .qp-history-detail-summary {
+    margin-inline:-5px;
+    padding:11px 12px 12px;
+    border:1px solid #192f49;
+    border-radius:12px;
+    background:linear-gradient(145deg,#091321,#0a1525);
+  }
+  .qp-redesign[data-testid=production-history][data-theme=dark] .qp-history-detail-summary>[data-group="history.eventSummary"] {
+    margin-top:0;
+  }
+  .qp-redesign[data-testid=production-history][data-theme=dark] .qp-history-detail-summary .qp-history-detail-identities {
+    padding-inline-start:0;
+  }
+  .qp-redesign[data-testid=production-history][data-theme=dark] .qp-history-detail-summary>[data-group="history.tokenBreakdown"] {
+    padding-top:8px;
+    border-top:0;
+  }
+}
