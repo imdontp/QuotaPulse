@@ -356,6 +356,7 @@ export function buildServer(db: DB, scheduler: Scheduler, opts: ServerOptions): 
         ...(to == null ? {} : { to }),
         ...(bucket == null ? {} : { bucket }),
       });
+      if (s.range_only === '1') return { range: period };
       return q.usageSnapshot(db, period, sourceId);
     } catch (error) {
       return reply.code(400).send({ error: (error as Error).message });

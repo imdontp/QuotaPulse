@@ -119,7 +119,7 @@ export function HistorySection({ sources, harnesses = [], redesign = false, onSc
     const current = () => mounted.current && !pausedRef.current && currentKey.current === requestedKey && scopeEpoch.current === requestedEpoch;
     if (!live) setLoading(true);
     try {
-      const usage = await api.usage({ ...route.selection, bucket: route.selection.bucket ?? 'auto' });
+      const usage = await api.usagePeriod({ ...route.selection, bucket: route.selection.bucket ?? 'auto' });
       if (!current()) return;
       const scope = { from: usage.range.from, to: usage.range.to, sourceId: route.selection.sourceId, sessionId, ...filters };
       const [result, fullRange] = await Promise.all([api.usageEvents(scope, { limit: 50, offset }), redesign ? api.historySummary(scope) : Promise.resolve(null)]);

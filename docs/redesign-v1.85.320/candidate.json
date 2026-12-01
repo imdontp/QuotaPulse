@@ -1,0 +1,438 @@
+{
+  "checkpoint": "local-production-candidate",
+  "indexSha256": "4d5e9caabbfa083daf40ffb6ef3f7f443afacbdb83b98b2128b4d48e5e796769",
+  "daemonSha256": "9114c9db10be775816802720070804a663ed40a04a27a58f9300bd2f95c3c914",
+  "node": "v22.13.1",
+  "browser": "158.0.8127.37",
+  "scope": "Windows, compiled web and daemon, synthetic in-memory SQLite, two dataset sizes, 5 HTTP and 3 Chromium samples per size",
+  "results": [
+    {
+      "count": 20000,
+      "totalTokens": 20000000,
+      "http": [
+        {
+          "run": 1,
+          "endpoint": "/api/usage",
+          "rangeOnly": false,
+          "ms": 53.89989999999989,
+          "bytes": 1701
+        },
+        {
+          "run": 1,
+          "endpoint": "/api/usage-events",
+          "rangeOnly": false,
+          "ms": 11.787800000000061,
+          "bytes": 32999
+        },
+        {
+          "run": 1,
+          "endpoint": "/api/history-summary",
+          "rangeOnly": false,
+          "ms": 38.342499999999745,
+          "bytes": 9972
+        },
+        {
+          "run": 1,
+          "endpoint": "/api/usage",
+          "rangeOnly": true,
+          "ms": 2.144000000000233,
+          "bytes": 96
+        },
+        {
+          "run": 2,
+          "endpoint": "/api/usage",
+          "rangeOnly": false,
+          "ms": 45.77130000000034,
+          "bytes": 1701
+        },
+        {
+          "run": 2,
+          "endpoint": "/api/usage-events",
+          "rangeOnly": false,
+          "ms": 9.085199999999986,
+          "bytes": 32999
+        },
+        {
+          "run": 2,
+          "endpoint": "/api/history-summary",
+          "rangeOnly": false,
+          "ms": 33.42020000000002,
+          "bytes": 9972
+        },
+        {
+          "run": 2,
+          "endpoint": "/api/usage",
+          "rangeOnly": true,
+          "ms": 1.5329000000001543,
+          "bytes": 96
+        },
+        {
+          "run": 3,
+          "endpoint": "/api/usage",
+          "rangeOnly": false,
+          "ms": 46.46199999999999,
+          "bytes": 1701
+        },
+        {
+          "run": 3,
+          "endpoint": "/api/usage-events",
+          "rangeOnly": false,
+          "ms": 7.3453999999996995,
+          "bytes": 32999
+        },
+        {
+          "run": 3,
+          "endpoint": "/api/history-summary",
+          "rangeOnly": false,
+          "ms": 31.43000000000029,
+          "bytes": 9972
+        },
+        {
+          "run": 3,
+          "endpoint": "/api/usage",
+          "rangeOnly": true,
+          "ms": 1.1143999999999323,
+          "bytes": 96
+        },
+        {
+          "run": 4,
+          "endpoint": "/api/usage",
+          "rangeOnly": false,
+          "ms": 53.3429000000001,
+          "bytes": 1701
+        },
+        {
+          "run": 4,
+          "endpoint": "/api/usage-events",
+          "rangeOnly": false,
+          "ms": 9.066499999999905,
+          "bytes": 32999
+        },
+        {
+          "run": 4,
+          "endpoint": "/api/history-summary",
+          "rangeOnly": false,
+          "ms": 52.270200000000386,
+          "bytes": 9972
+        },
+        {
+          "run": 4,
+          "endpoint": "/api/usage",
+          "rangeOnly": true,
+          "ms": 1.9376999999999498,
+          "bytes": 96
+        },
+        {
+          "run": 5,
+          "endpoint": "/api/usage",
+          "rangeOnly": false,
+          "ms": 55.315900000000056,
+          "bytes": 1701
+        },
+        {
+          "run": 5,
+          "endpoint": "/api/usage-events",
+          "rangeOnly": false,
+          "ms": 7.489900000000034,
+          "bytes": 32999
+        },
+        {
+          "run": 5,
+          "endpoint": "/api/history-summary",
+          "rangeOnly": false,
+          "ms": 32.50160000000005,
+          "bytes": 9972
+        },
+        {
+          "run": 5,
+          "endpoint": "/api/usage",
+          "rangeOnly": true,
+          "ms": 1.191200000000208,
+          "bytes": 96
+        }
+      ],
+      "cold": [
+        {
+          "run": 1,
+          "readyMs": 650.8718999999996,
+          "rows": 50,
+          "completedRequests": [
+            {
+              "path": "/api/usage",
+              "rangeOnly": true,
+              "endMs": 422.7013999999999
+            },
+            {
+              "path": "/api/usage-events",
+              "rangeOnly": false,
+              "endMs": 519.4528
+            },
+            {
+              "path": "/api/history-summary",
+              "rangeOnly": false,
+              "endMs": 531.4924999999998
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "readyMs": 698.4367000000002,
+          "rows": 50,
+          "completedRequests": [
+            {
+              "path": "/api/usage",
+              "rangeOnly": true,
+              "endMs": 513.1153999999997
+            },
+            {
+              "path": "/api/usage-events",
+              "rangeOnly": false,
+              "endMs": 619.2240999999995
+            },
+            {
+              "path": "/api/history-summary",
+              "rangeOnly": false,
+              "endMs": 619.5689000000002
+            }
+          ]
+        },
+        {
+          "run": 3,
+          "readyMs": 691.6914999999999,
+          "rows": 50,
+          "completedRequests": [
+            {
+              "path": "/api/usage",
+              "rangeOnly": true,
+              "endMs": 442.6859999999997
+            },
+            {
+              "path": "/api/usage-events",
+              "rangeOnly": false,
+              "endMs": 522.2640000000001
+            },
+            {
+              "path": "/api/history-summary",
+              "rangeOnly": false,
+              "endMs": 575.8913000000002
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "count": 200000,
+      "totalTokens": 200000000,
+      "http": [
+        {
+          "run": 1,
+          "endpoint": "/api/usage",
+          "rangeOnly": false,
+          "ms": 1267.0211,
+          "bytes": 1726
+        },
+        {
+          "run": 1,
+          "endpoint": "/api/usage-events",
+          "rangeOnly": false,
+          "ms": 158.5544000000009,
+          "bytes": 33050
+        },
+        {
+          "run": 1,
+          "endpoint": "/api/history-summary",
+          "rangeOnly": false,
+          "ms": 982,
+          "bytes": 10427
+        },
+        {
+          "run": 1,
+          "endpoint": "/api/usage",
+          "rangeOnly": true,
+          "ms": 2.9799999999995634,
+          "bytes": 96
+        },
+        {
+          "run": 2,
+          "endpoint": "/api/usage",
+          "rangeOnly": false,
+          "ms": 1221.9869999999992,
+          "bytes": 1726
+        },
+        {
+          "run": 2,
+          "endpoint": "/api/usage-events",
+          "rangeOnly": false,
+          "ms": 146.6141000000007,
+          "bytes": 33050
+        },
+        {
+          "run": 2,
+          "endpoint": "/api/history-summary",
+          "rangeOnly": false,
+          "ms": 966.3573000000015,
+          "bytes": 10427
+        },
+        {
+          "run": 2,
+          "endpoint": "/api/usage",
+          "rangeOnly": true,
+          "ms": 1.381999999999607,
+          "bytes": 96
+        },
+        {
+          "run": 3,
+          "endpoint": "/api/usage",
+          "rangeOnly": false,
+          "ms": 1214.0190999999995,
+          "bytes": 1726
+        },
+        {
+          "run": 3,
+          "endpoint": "/api/usage-events",
+          "rangeOnly": false,
+          "ms": 161.1336999999985,
+          "bytes": 33050
+        },
+        {
+          "run": 3,
+          "endpoint": "/api/history-summary",
+          "rangeOnly": false,
+          "ms": 977.137999999999,
+          "bytes": 10427
+        },
+        {
+          "run": 3,
+          "endpoint": "/api/usage",
+          "rangeOnly": true,
+          "ms": 2.9112999999997555,
+          "bytes": 96
+        },
+        {
+          "run": 4,
+          "endpoint": "/api/usage",
+          "rangeOnly": false,
+          "ms": 1037.1263,
+          "bytes": 1726
+        },
+        {
+          "run": 4,
+          "endpoint": "/api/usage-events",
+          "rangeOnly": false,
+          "ms": 80.7358000000022,
+          "bytes": 33050
+        },
+        {
+          "run": 4,
+          "endpoint": "/api/history-summary",
+          "rangeOnly": false,
+          "ms": 923.2624000000033,
+          "bytes": 10427
+        },
+        {
+          "run": 4,
+          "endpoint": "/api/usage",
+          "rangeOnly": true,
+          "ms": 2.034299999999348,
+          "bytes": 96
+        },
+        {
+          "run": 5,
+          "endpoint": "/api/usage",
+          "rangeOnly": false,
+          "ms": 1265.0276000000013,
+          "bytes": 1726
+        },
+        {
+          "run": 5,
+          "endpoint": "/api/usage-events",
+          "rangeOnly": false,
+          "ms": 158.90909999999712,
+          "bytes": 33050
+        },
+        {
+          "run": 5,
+          "endpoint": "/api/history-summary",
+          "rangeOnly": false,
+          "ms": 988.2121000000006,
+          "bytes": 10427
+        },
+        {
+          "run": 5,
+          "endpoint": "/api/usage",
+          "rangeOnly": true,
+          "ms": 2.4791000000004715,
+          "bytes": 96
+        }
+      ],
+      "cold": [
+        {
+          "run": 1,
+          "readyMs": 4491.373799999998,
+          "rows": 50,
+          "completedRequests": [
+            {
+              "path": "/api/usage",
+              "rangeOnly": true,
+              "endMs": 3053.8704
+            },
+            {
+              "path": "/api/usage-events",
+              "rangeOnly": false,
+              "endMs": 4168.199199999999
+            },
+            {
+              "path": "/api/history-summary",
+              "rangeOnly": false,
+              "endMs": 4169.4519999999975
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "readyMs": 4566.583699999999,
+          "rows": 50,
+          "completedRequests": [
+            {
+              "path": "/api/usage",
+              "rangeOnly": true,
+              "endMs": 3143.3070000000007
+            },
+            {
+              "path": "/api/usage-events",
+              "rangeOnly": false,
+              "endMs": 4177.4817
+            },
+            {
+              "path": "/api/history-summary",
+              "rangeOnly": false,
+              "endMs": 4178.7442999999985
+            }
+          ]
+        },
+        {
+          "run": 3,
+          "readyMs": 4611.332700000003,
+          "rows": 50,
+          "completedRequests": [
+            {
+              "path": "/api/usage",
+              "rangeOnly": true,
+              "endMs": 3186.433500000003
+            },
+            {
+              "path": "/api/usage-events",
+              "rangeOnly": false,
+              "endMs": 4333.736200000003
+            },
+            {
+              "path": "/api/history-summary",
+              "rangeOnly": false,
+              "endMs": 4335.501800000002
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

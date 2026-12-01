@@ -681,6 +681,16 @@ export interface PricingRefresh {
 
 const loadModelSummary = createModelSummaryLoader<DetailedModelResponse | ModelSummaryResponse>(path => get(path));
 
+type UsageQuery = { range: UsageRangeKey; from?: number; to?: number; bucket?: UsageBucket | 'auto'; sourceId?: number };
+
+function usagePath(p: UsageQuery): string {
+  return `/api/usage?range=${p.range}`
+    + (p.from == null ? '' : `&from=${p.from}`)
+    + (p.to == null ? '' : `&to=${p.to}`)
+    + (p.bucket == null ? '' : `&bucket=${p.bucket}`)
+    + (p.sourceId == null ? '' : `&source_id=${p.sourceId}`);
+}
+
 export const api = {
   detailedProjects: (scope: UsageEventScope, trends = false) => get<DetailedProjectResponse>(`/api/projects?detailed=1&${trends ? 'trends=1&' : ''}${usageEventParams(scope)}`),
   projectDetail: (scope: UsageEventScope, offset = 0) => get<ProjectDetailResponse>(`/api/project-detail?${usageEventParams(scope)}&limit=20&offset=${offset}`),
@@ -741,14 +751,8 @@ export const api = {
       harnesses: HarnessStatus[];
       accounts: AccountStatus[];
     }>('/api/limits'),
-  usage: (p: { range: UsageRangeKey; from?: number; to?: number; bucket?: UsageBucket | 'auto'; sourceId?: number }) =>
-    get<UsageResponse>(
-      `/api/usage?range=${p.range}` +
-        (p.from == null ? '' : `&from=${p.from}`) +
-        (p.to == null ? '' : `&to=${p.to}`) +
-        (p.bucket == null ? '' : `&bucket=${p.bucket}`) +
-        (p.sourceId == null ? '' : `&source_id=${p.sourceId}`),
-    ),
+  usage: (p: UsageQuery) => get<UsageResponse>(usagePath(p)),
+  usagePeriod: (p: UsageQuery) => get<Pick<UsageResponse, 'range'>>(usagePath(p) + '&range_only=1'),
   trend: (p: { bucket: UsageBucket; from: number; to: number; groupBy: string; sourceId?: number }) =>
     get<{ bucket: string; from: number; to: number; rows: TrendRow[] }>(
       `/api/trend?bucket=${p.bucket}&from=${p.from}&to=${p.to}&group_by=${p.groupBy}` +

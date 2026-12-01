@@ -65,6 +65,18 @@ test('usage endpoint returns normalized range, calendar timeline, and source tot
     assert.equal(body.bySource[0]!.display_name, 'Codex');
     assert.equal(body.bySource[0]!.calls, 2);
 
+    const rangeOnly = await app.inject({
+      url: '/api/usage?range=custom&from=0&to=' + now + '&bucket=month&range_only=1',
+      headers: { 'x-quotapulse-token': 'usage-token' },
+    });
+    assert.equal(rangeOnly.statusCode, 200);
+    assert.deepEqual(rangeOnly.json(), { range: body.range });
+    const invalidRangeOnly = await app.inject({
+      url: '/api/usage?range=custom&from=20&to=10&range_only=1',
+      headers: { 'x-quotapulse-token': 'usage-token' },
+    });
+    assert.equal(invalidRangeOnly.statusCode, 400);
+
     const last30Response = await app.inject({ url: '/api/usage?range=last30', headers: { 'x-quotapulse-token': 'usage-token' } });
     assert.equal(last30Response.statusCode, 200);
     const last30 = last30Response.json().range as { range: string; from: number; to: number; bucket: string };
