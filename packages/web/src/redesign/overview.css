@@ -1715,6 +1715,24 @@
     pointer-events:none;
     background:url("./assets/native-active-rim.png") 0 0/100% 100% no-repeat;
   }
+  /* The wider concepts align the nav lower, except for the Projects reference. */
+  .qp-redesign[data-testid^=production-][data-theme=dark]:not([data-testid=production-overview],[data-testid=production-projects]) .qp-sidebar nav {
+    transform:translateY(9px);
+  }
+  .qp-redesign[data-testid^=production-][data-theme=dark] .qp-sidebar nav>a[data-nav-id=live] { position:relative; }
+  .qp-redesign[data-testid^=production-][data-theme=dark]:has(.qp-daemon-badge[data-state=live]) .qp-sidebar nav>a[data-nav-id=live]::after {
+    content:"";
+    position:absolute;
+    inset-inline-end:17px;
+    inset-block-start:50%;
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:#a46cff;
+    box-shadow:0 0 8px #9957f881;
+    transform:translateY(-50%);
+    pointer-events:none;
+  }
   /* Each original row has its own navy falloff. Preserve the border space
      and decorative rim while using measured, page-specific paint. */
   .qp-redesign[data-testid=production-overview] { --qp-source-active-border:transparent; --qp-source-active-paint:linear-gradient(90deg,#0b1f56,#0c1a49 20%,#0b1940 45%,#0c152b); }
