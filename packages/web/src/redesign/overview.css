@@ -1415,6 +1415,11 @@
 @media(min-width:1600px) {
   .qp-redesign[data-testid^=production-]:not([data-testid=production-overview]) .qp-topbar-actions>button[aria-haspopup=dialog] { width:408px; }
 }
+@media(min-width:1536px) {
+  .qp-redesign[data-testid^=production-][data-theme=dark][lang=en] .qp-topbar-actions>button[aria-haspopup=dialog] {
+    width:360px;
+  }
+}
 @media(max-width:500px) {
   .qp-machine-scope {
     display:none;
