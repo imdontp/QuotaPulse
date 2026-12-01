@@ -30,3 +30,19 @@
  .qp-redesign [data-testid=usage-history] .qp-history-filter-form>fieldset { grid-template-columns:minmax(180px,2.6fr) repeat(4,minmax(80px,1fr)) minmax(110px,1.1fr) 35px 35px auto; }
  .qp-redesign [data-testid=usage-history] .qp-history-filter-form .qp-history-filter-search { grid-column:auto; }
 }
+
+/* Preserve the metadata filters while giving the search field the reference width. */
+@media(min-width:1536px) {
+  .qp-redesign[data-testid=production-history][data-theme=dark][lang=en] .qp-history-filter-form>fieldset {
+    grid-template-columns:minmax(180px,3.35fr) repeat(4,minmax(80px,1fr)) minmax(110px,1.1fr) 35px 35px auto;
+    padding-inline:4px;
+  }
+  .qp-redesign[data-testid=production-history][data-theme=dark] .qp-history-filter-form :is(input:not([type=checkbox]),select,button,summary) {
+    border-color:#1d3558;
+    background:#07111f;
+  }
+  .qp-redesign[data-testid=production-history][data-theme=dark] .qp-history-filter-form .qp-history-filter-search input {
+    border-color:#243e7b;
+    background:linear-gradient(110deg,#0b1730,#081225);
+  }
+}
