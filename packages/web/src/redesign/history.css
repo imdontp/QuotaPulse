@@ -316,3 +316,21 @@
     border-top:0;
   }
 }
+
+/* Project badges identify the recorded project, independent of record status. */
+@media(min-width:1536px) {
+  .qp-redesign[data-testid=production-history][data-theme=dark] .qp-history-project {
+    --qp-history-project-color:#a6b9d3;
+    display:inline-flex;
+    padding:2px 5px;
+    border-radius:6px;
+    background:color-mix(in srgb,var(--qp-history-project-color) 12%,#06101c);
+    color:var(--qp-history-project-color);
+  }
+  .qp-redesign[data-testid=production-history][data-theme=dark] .qp-history-project[data-tone=cyan] { --qp-history-project-color:#9da2ff; }
+  .qp-redesign[data-testid=production-history][data-theme=dark] .qp-history-project[data-tone=blue] { --qp-history-project-color:#59b8ff; }
+  .qp-redesign[data-testid=production-history][data-theme=dark] .qp-history-project[data-tone=violet] { --qp-history-project-color:#c49fff; }
+  .qp-redesign[data-testid=production-history][data-theme=dark] .qp-history-project[data-tone=orange] { --qp-history-project-color:#ffc47f; }
+  .qp-redesign[data-testid=production-history][data-theme=dark] .qp-history-project>svg { width:13px; height:13px; color:currentColor; }
+  .qp-redesign[data-testid=production-history][data-theme=dark] .qp-history-table :is(th,tbody td:first-child) { color:#a8bedc; }
+}
