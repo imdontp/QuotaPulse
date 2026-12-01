@@ -1,0 +1,51 @@
+{
+    "scope":  "cost",
+    "browser":  "158.0.8127.37",
+    "timezone":  "Asia/Bangkok",
+    "clock":  "2025-05-17T13:42:00.000Z",
+    "dpr":  1,
+    "reducedMotion":  true,
+    "beforeProductionIndexSha256":  "4d5e9caabbfa083daf40ffb6ef3f7f443afacbdb83b98b2128b4d48e5e796769",
+    "candidateProductionIndexSha256":  "20dad8fdc329041c08bff9c7204d43d2bb761917c43905a95ccaf8c1718a6622",
+    "candidateCostStyles":  [
+                                {
+                                    "file":  "cost-wWuGFj58.css",
+                                    "sha256":  "f4b49769f95e7b2ef786b6ccd03442779ebb6f0a8de60198eba1eb4cfe77211e"
+                                }
+                            ],
+    "cases":  [
+                  {
+                      "lang":  "en",
+                      "theme":  "dark",
+                      "sha256":  "c197e3f762ffcf99e58935503417a92df2daec22f1588e06c9fbfd0b41427f9f",
+                      "repeatSha256":  "c197e3f762ffcf99e58935503417a92df2daec22f1588e06c9fbfd0b41427f9f",
+                      "changedPixels":  0,
+                      "maxChannelDelta":  0
+                  },
+                  {
+                      "lang":  "en",
+                      "theme":  "light",
+                      "sha256":  "7e4d3b7b1886c265144473a45e3397db5db672cae6a6a6be5d0a16d8eeb314a1",
+                      "repeatSha256":  "7e4d3b7b1886c265144473a45e3397db5db672cae6a6a6be5d0a16d8eeb314a1",
+                      "changedPixels":  0,
+                      "maxChannelDelta":  0
+                  },
+                  {
+                      "lang":  "th",
+                      "theme":  "dark",
+                      "sha256":  "8ba8da3bae88ea061eebcac3ce2c55dce1be4fc92646b1e1991f91791a16a557",
+                      "repeatSha256":  "8ba8da3bae88ea061eebcac3ce2c55dce1be4fc92646b1e1991f91791a16a557",
+                      "changedPixels":  0,
+                      "maxChannelDelta":  0
+                  },
+                  {
+                      "lang":  "th",
+                      "theme":  "light",
+                      "sha256":  "a46d85b99f216dd15244c9a3dda338eb294b08f8bd1f84c3bcf12ebb4d26068d",
+                      "repeatSha256":  "a46d85b99f216dd15244c9a3dda338eb294b08f8bd1f84c3bcf12ebb4d26068d",
+                      "changedPixels":  0,
+                      "maxChannelDelta":  0
+                  }
+              ],
+    "verifiedCostAxisCases":  12
+}

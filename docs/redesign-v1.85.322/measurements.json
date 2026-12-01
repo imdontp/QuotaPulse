@@ -1,0 +1,61 @@
+{
+  "fixture": "English dark, deterministic synthetic Cost capture, 1672x941, scale 1, reduced motion",
+  "metric": "Mean absolute RGB channel difference, 0 to 255, lower is closer",
+  "sha256": {
+    "reference": "f90cf0c904c8dcc7872032207ba4aebf849d9f891809e66884c4c7bf5689f88a",
+    "before": "4642cec2d5313bf19b3c17e94bca7936d75408c5cb0bfc66a020f7312b40c15d",
+    "after": "c197e3f762ffcf99e58935503417a92df2daec22f1588e06c9fbfd0b41427f9f"
+  },
+  "full_frame_and_diagnostic_regions": {
+    "full_frame": {
+      "region": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "before": 17.02271837452776,
+      "after": 16.831132935710933
+    },
+    "models_table": {
+      "region": [
+        1046,
+        388,
+        1652,
+        633
+      ],
+      "before": 19.609092746009292,
+      "after": 18.2281964931187
+    },
+    "model_share_column": {
+      "region": [
+        1478,
+        388,
+        1642,
+        633
+      ],
+      "before": 18.65677783308445,
+      "after": 13.003700016592001
+    },
+    "projects_table": {
+      "region": [
+        246,
+        701,
+        719,
+        922
+      ],
+      "before": 14.805480884824249,
+      "after": 14.537718551398441
+    },
+    "sessions_table": {
+      "region": [
+        746,
+        701,
+        1184,
+        920
+      ],
+      "before": 27.639064378696578,
+      "after": 26.92577997400666
+    }
+  }
+}
