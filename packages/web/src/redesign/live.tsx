@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Activity, AlertTriangle, ArrowUpRight, ChevronRight, CircleHelp, Clock3, GitBranch, Info, Layers3, Pause, Play, Radio, RefreshCw, Search, X } from 'lucide-react';
 import { api, type LiveSessionsResponse, type MinuteTrendResponse, type Overview, type ProviderModelMinuteResponse } from '@/api';
 import { useI18n, useT } from '@/i18n';
-import { useLiveRefresh, useRefreshStatus } from '@/lib/use-live';
+import { FALLBACK_MS, useLiveRefresh, useRefreshStatus } from '@/lib/use-live';
 import { useTheme } from '@/lib/use-theme';
 import type { UsageEventScope, UsageEventsResponse } from '@/lib/usage-events';
 import { RedesignShell } from './shell';
@@ -39,30 +39,37 @@ function routeHash(route: LiveRoute) {
   if (route.feedOffset) p.set('feed_offset', String(route.feedOffset));
   return `#live${p.size ? `?${p}` : ''}`;
 }
-interface MetricObservation { at: number; counts: readonly number[] }
+const METRIC_WINDOW_MS = 300_000;
+interface MetricObservation { at: number; counts: readonly number[]; startsSegment: boolean }
 
 function isRecentObservation(at: number | null, now: number) {
   return at !== null && at <= now && now - at <= 300_000;
 }
 
-function metricObservation(overview: Overview, sessions: LiveSessionsResponse): MetricObservation {
+function metricObservation(overview: Overview, sessions: LiveSessionsResponse, startsSegment: boolean): MetricObservation {
   const now = overview.now;
   const sources = overview.sourceStatus;
   const reporting = sources.filter(source => source.enabled && isRecentObservation(source.last_event_ts, now)).length;
   const stale = sources.filter(source => source.enabled && source.limit_samples > 0 && source.last_limit_source_fetched_at !== null
     && source.last_limit_source_fetched_at <= now && now - source.last_limit_source_fetched_at > 3_600_000).length;
   const readerErrors = sources.filter(source => source.enabled && source.telemetry.reason === 'reader_error').length;
-  return { at: now, counts: [sessions.recentCount, reporting, stale, readerErrors] };
+  return { at: now, counts: [sessions.recentCount, reporting, stale, readerErrors], startsSegment };
 }
 
 function MetricSamples({ samples, index, label }: { samples: MetricObservation[]; index: number; label: string }) {
   const latest = samples[samples.length - 1]!;
   const peak = Math.max(1, ...samples.map(sample => sample.counts[index]!));
-  return <svg className="qp-live-metric-samples" viewBox="0 0 60 22" role="img" aria-label={label}>
+  const points = samples.map((sample, position) => ({
+    at: sample.at,
+    x: 72 - (latest.at - sample.at) / METRIC_WINDOW_MS * 70,
+    y: 20 - sample.counts[index]! / peak * 18,
+    connect: position > 0 && !sample.startsSegment && sample.at - samples[position - 1]!.at <= 2 * FALLBACK_MS,
+  }));
+  const path = points.map(({ x, y, connect }) => `${connect ? 'L' : 'M'}${x},${y}`).join(' ');
+  return <svg className="qp-live-metric-samples" viewBox="0 0 74 22" role="img" aria-label={label}>
     <title>{label}</title>
-    {samples.map(sample => <circle key={sample.at}
-      cx={58 - (latest.at - sample.at) / 300_000 * 56}
-      cy={20 - sample.counts[index]! / peak * 18} r="1.6" />)}
+    {points.some(point => point.connect) && <path d={path} />}
+    {points.map(point => <circle key={point.at} cx={point.x} cy={point.y} r={point.at === latest.at ? 1.6 : 1.1} />)}
   </svg>;
 }
 
@@ -80,6 +87,7 @@ export function ProductionLive() {
   const [paused, setPaused] = useState(false);
   const [retry, setRetry] = useState(0);
   const pausedRef = useRef(false);
+  const metricGap = useRef(false);
   const sessionsRegion = useRef<HTMLElement>(null);
   const feedRegion = useRef<HTMLElement>(null);
   const [sessionsLedger] = useState(() => new LivePresenceLedger());
@@ -140,12 +148,15 @@ export function ProductionLive() {
       ]);
       if (isCurrent()) {
         const serial = ++acceptedSerial.current;
-        const observation = metricObservation(overview, sessions);
+        const startsSegment = metricGap.current || context.reason === 'visible' || context.reason === 'online';
+        const observation = metricObservation(overview, sessions, startsSegment);
+        metricGap.current = false;
         setSnapshot(previous => {
-          const recent = previous?.key === requestedKey && previous.overview.now <= observation.at
-            ? previous.samples.filter(sample => sample.at >= observation.at - 300_000 && sample.at < observation.at).slice(-59)
-            : [];
-          return { samples: [...recent, observation], key: requestedKey, route, overview, scope, trend, feed, matrix, sessions,
+          const prior = previous?.key === requestedKey && previous.overview.now <= observation.at ? previous.samples : [];
+          const recent = prior.filter(sample => sample.at >= observation.at - METRIC_WINDOW_MS && sample.at < observation.at).slice(-59);
+          const replaced = prior.at(-1);
+          const latest = replaced?.at === observation.at && replaced.startsSegment ? { ...observation, startsSegment: true } : observation;
+          return { samples: [...recent, latest], key: requestedKey, route, overview, scope, trend, feed, matrix, sessions,
           sessionsMotion: { serial, reason: context.reason, requestEligibility: sessionsEligibility },
           feedMotion: { serial, reason: context.reason, requestEligibility: feedEligibility } };
         });
@@ -153,12 +164,14 @@ export function ProductionLive() {
       }
     } catch (cause) {
       if (!isCurrent()) return;
+      metricGap.current = true;
       setError(String(cause));
       throw cause;
     }
   }, [dataKey, paused, retry]);
   const togglePause = () => {
     requestEpoch.current++;
+    metricGap.current = true;
     pausedRef.current = !pausedRef.current;
     setPaused(pausedRef.current);
     if (!pausedRef.current) update({ sessionOffset: 0, feedOffset: 0 });

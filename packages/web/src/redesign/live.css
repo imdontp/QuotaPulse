@@ -516,6 +516,9 @@
 /* Reference header anchors; relative offsets preserve disclosure stacking and flow. */
 @media(min-width:1536px) {
   /* Reference tiles use quiet dark borders; the icons retain their data-state colours. */
+  .qp-redesign[data-testid=production-live][data-theme=dark][lang=en] .qp-live-metrics {
+    grid-template-columns:minmax(0,253fr) minmax(0,251fr) minmax(0,249fr) minmax(0,233fr);
+  }
   .qp-redesign[data-testid=production-live][data-theme=dark][lang=en] .qp-live-metrics>div {
     box-shadow:none;
   }
@@ -544,9 +547,16 @@
 
 .qp-live-metric-samples { display:none; }
 @media(min-width:1536px) {
-  .qp-live-metrics>div:has(.qp-live-metric-samples) { grid-template-columns:44px minmax(0,1fr) 60px; }
+  .qp-live-metrics>div:has(.qp-live-metric-samples) { grid-template-columns:44px minmax(0,1fr) 74px; }
   .qp-live-metrics>div:has(.qp-live-metric-samples) small { grid-column:2 / -1; }
-  .qp-live-metric-samples { display:block; grid-column:3; grid-row:1; align-self:center; width:60px; height:22px; fill:var(--qp-live-metric-tone); }
+  .qp-live-metric-samples { display:block; grid-column:3; grid-row:1; align-self:center; width:74px; height:22px; fill:var(--qp-live-metric-tone); }
+  .qp-live-metric-samples path {
+    fill:none;
+    stroke:var(--qp-live-metric-tone);
+    stroke-width:1.2;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+  }
 }
 
 @media(max-width:389px) {

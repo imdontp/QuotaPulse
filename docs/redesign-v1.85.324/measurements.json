@@ -1,0 +1,43 @@
+{
+  "baseline": "Review323",
+  "fixture": "isolated synthetic fixture with sixteen additional historical cost records",
+  "viewport": {
+    "width": 1672,
+    "height": 941
+  },
+  "productionIndexSha256": "d8dd13df5836afcbb707a3ddbbbb4c85826cbf668367670dae18a0ee41708634",
+  "referenceSha256": "35f1e735c0d020824f666285038475a6be4af6413c02b3a20f9af75a54e46db6",
+  "beforeSha256": "1737247158f9cbd0b3938a240bb73650dc786525ecac61ed975720ba970ab80d",
+  "afterSha256": "c3b75e3c7fba4de0489df3c5e1fd8c300c9868f0d021bb76df4295a94c6fec69",
+  "sampledImageSha256": "195e9e4ad9bfaa0213fbd6d8e49c6b65ad78d8c8dcc415ac68a0788b2d2a648f",
+  "repeatIdentical": true,
+  "changedBounds": [
+    250,
+    127,
+    1260,
+    205
+  ],
+  "metric": "Unmasked mean absolute RGB channel difference, 0 to 255, lower is closer.",
+  "regions": {
+    "full_frame": {
+      "box": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "before": 16.4559,
+      "after": 16.3955
+    },
+    "metric_cards": {
+      "box": [
+        248,
+        127,
+        1267,
+        207
+      ],
+      "before": 12.1824,
+      "after": 11.0152
+    }
+  }
+}
