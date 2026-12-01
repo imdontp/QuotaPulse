@@ -1,0 +1,138 @@
+{
+  "source": "0e91eb4",
+  "build": "2fd92776b88aafc55960cc4d1bb57c56f390fcc52753501270c226d877acdb3b",
+  "fixture": "isolated synthetic fixture with sixteen additional historical cost records",
+  "scope": "Full unmasked RGB mean absolute channel difference (0-255), English dark, scale 1, reduced motion. Includes data-dependent and approved content differences.",
+  "rows": [
+    {
+      "route": "overview",
+      "changed": true,
+      "before": 14.652,
+      "after": 14.65
+    },
+    {
+      "route": "live",
+      "changed": true,
+      "before": 16.643,
+      "after": 16.456
+    },
+    {
+      "route": "projects",
+      "changed": true,
+      "before": 15.194,
+      "after": 15.181
+    },
+    {
+      "route": "models",
+      "changed": true,
+      "before": 14.138,
+      "after": 13.957
+    },
+    {
+      "route": "history",
+      "changed": true,
+      "before": 16.323,
+      "after": 16.213
+    },
+    {
+      "route": "alerts",
+      "changed": true,
+      "before": 15.526,
+      "after": 15.418
+    },
+    {
+      "route": "providers",
+      "changed": true,
+      "before": 16.258,
+      "after": 16.158
+    },
+    {
+      "route": "cost",
+      "changed": true,
+      "before": 16.705,
+      "after": 16.459
+    }
+  ],
+  "captures": [
+    {
+      "route": "overview",
+      "viewport": {
+        "width": 1586,
+        "height": 992
+      },
+      "sha256": "986db3e470c60212c3675777da768f3493073322401359eb4bd37eb0ecc6d6a1",
+      "referenceSha256": "924849d96af48d5f0aae3ab330e01df929485020ef91e9c0516f1fd7cc0d96ce",
+      "repeatIdentical": true
+    },
+    {
+      "route": "live",
+      "viewport": {
+        "width": 1672,
+        "height": 941
+      },
+      "sha256": "1737247158f9cbd0b3938a240bb73650dc786525ecac61ed975720ba970ab80d",
+      "referenceSha256": "35f1e735c0d020824f666285038475a6be4af6413c02b3a20f9af75a54e46db6",
+      "repeatIdentical": true
+    },
+    {
+      "route": "projects",
+      "viewport": {
+        "width": 1672,
+        "height": 941
+      },
+      "sha256": "2d648ecf1ecbae61ad1e2addf5573cb33ef94a4b094d87938ffadf5fa072f4db",
+      "referenceSha256": "279a3d044139bac6d8bf2f0abc0d4ddbc7dfcf82a67d3378992cca19bff74e75",
+      "repeatIdentical": true
+    },
+    {
+      "route": "models",
+      "viewport": {
+        "width": 1672,
+        "height": 941
+      },
+      "sha256": "8841684034abe8347b634691b76bac61c43150306b06cbb9111cf716327e11a4",
+      "referenceSha256": "b055379b1469f65bcf85819a1b1e32ff431e72f4f0c7d4b23192d53212f83d2c",
+      "repeatIdentical": true
+    },
+    {
+      "route": "history",
+      "viewport": {
+        "width": 1672,
+        "height": 941
+      },
+      "sha256": "d8bfd956774993cb0c8f9957f3f107754d6c91c9cfee936c6a422ab13eb3f338",
+      "referenceSha256": "c1955ddc3343731812a4995223f0134cdba9dfa5932a7d25b6fa2e7f7eab5edf",
+      "repeatIdentical": true
+    },
+    {
+      "route": "alerts",
+      "viewport": {
+        "width": 1672,
+        "height": 941
+      },
+      "sha256": "64ba737b47f789b4b23290d8faa08e7996c0d1a179457f69fe8cf96e6e4eb98e",
+      "referenceSha256": "f2d05a17e7613035e2a41302baf6a8792ed519de66af0ab159dd56842062f104",
+      "repeatIdentical": true
+    },
+    {
+      "route": "providers",
+      "viewport": {
+        "width": 1672,
+        "height": 941
+      },
+      "sha256": "defca5890e4bb227826e8d62e0030e03a9e938ceab689c1f83d0906d7279707d",
+      "referenceSha256": "12b01fc5549c79cb3043619401b993d8ae265e3bcbde9ef8cf4efe0f3d2210a6",
+      "repeatIdentical": true
+    },
+    {
+      "route": "cost",
+      "viewport": {
+        "width": 1672,
+        "height": 941
+      },
+      "sha256": "c59e9c9229b321738f5a938811188f89f366c8c24b8004f7ec278d78c9bc5167",
+      "referenceSha256": "f90cf0c904c8dcc7872032207ba4aebf849d9f891809e66884c4c7bf5689f88a",
+      "repeatIdentical": true
+    }
+  ]
+}
