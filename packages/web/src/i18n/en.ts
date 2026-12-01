@@ -170,6 +170,7 @@ export const en = {
   'redesign.safePace': 'Safe pace',
   'redesign.pointsPerHour': 'percentage points/hour',
   'redesign.resetIn': 'Reset in',
+  'redesign.quotaConfirmationAge': '{age} ago',
   'redesign.resetPast': 'Past reset',
   'redesign.hours': 'hours',
   'redesign.now': 'Now',

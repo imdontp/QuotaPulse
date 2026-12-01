@@ -630,7 +630,7 @@
 [data-testid=production-overview][data-theme=dark] .qp-quota-group[data-provider=opencode] .qp-quota[data-window=daily] { --qp-window-start:#28adff; --qp-window-end:#147ff5; }
 [data-testid=production-overview][data-theme=dark] .qp-quota-group[data-provider=opencode] .qp-quota:is([data-window=monthly],[data-window=daily]) .qp-quota-number strong { color:var(--qp-window-start); }
 [data-testid=production-overview][data-theme=dark] .qp-quota-group .qp-quota .qp-bar>span { background:linear-gradient(90deg,var(--qp-window-start,#0bbbff),var(--qp-window-end,#6c52ff)); }
-.qp-quota-group .qp-quota-number small { font-size:9px; }
+.qp-quota-group .qp-quota-number :is(small,time) { color:var(--qp-muted); font-size:9px; }
 .qp-quota-reset { display:grid; gap:4px; text-align:right; font-size:11px; overflow-wrap:anywhere; }
 .qp-quota-reset small { font-size:9px; }
 .qp-quota-reset strong { font-weight:500; color:var(--qp-text); }
@@ -1273,7 +1273,17 @@
     grid-template-columns:90px minmax(0,1fr) 68px;
   }
   [data-testid=production-overview] .qp-quota-group .qp-quota-heading { font-size:12px; }
-  [data-testid=production-overview] .qp-quota-group .qp-quota-number { font-size:14px; }
+  [data-testid=production-overview] .qp-quota-group .qp-quota-number {
+    font-size:14px;
+    justify-content:space-between;
+    font-variant-numeric:tabular-nums;
+    gap:2px 8px;
+  }
+  [data-testid=production-overview] .qp-quota-group .qp-quota-number :is(small,time) { font-size:10px; }
+  [data-testid=production-overview] .qp-quota-usage .qp-bar { height:8px; }
+  [data-testid=production-overview][data-theme=dark] .qp-quota-usage { transform:translateY(2px); }
+  [data-testid=production-overview][data-theme=dark] .qp-quota-group[data-provider=opencode] .qp-quota-usage { transform:translateY(4px); }
+  [data-testid=production-overview][data-theme=dark] .qp-quota-group[data-provider=openai] .qp-quota[data-window=weekly] .qp-quota-number strong { color:var(--qp-accent); }
   [data-testid=production-overview] .qp-quota-reset {
     padding-left:10px;
     border-left:1px solid var(--qp-border);
@@ -1282,7 +1292,7 @@
   [data-testid=production-overview] .qp-quota-reset small { font-size:10px; }
   [data-testid=production-overview][data-theme=dark] .qp-quota-reset {
     text-align:start;
-    padding-inline-start:11px;
+    padding-inline-start:14px;
   }
 }
 @media(min-width:1500px) {

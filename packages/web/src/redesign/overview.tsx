@@ -4,7 +4,7 @@ import { Activity, ArrowRight, ArrowUpRight, Box, CircleGauge, Coins, Database, 
 import { VendorIcon } from '@/components/vendor-icon';
 import { ProviderMark } from './provider-mark';
 import { DashboardHarnessIcon as HarnessIcon, SubscriptionMark } from './dashboard-marks';
-import { countdown } from '@/format';
+import { age, countdown } from '@/format';
 import type { AccountState, CompareResult, MinuteTrendResponse, QuotaHistoryResponse, UsageResponse } from '@/api';
 import { CostValue, recordCostCoverage } from './cost-value';
 import { defaultQuota, dimensions, groupUsage, quotaState, RUNTIME_ACTIVITY_WINDOW_MS, runtimeActivityState, runtimeEdges, runwayState, summarize, type Dimension, type QuotaWindow, type RuntimeGraph, type UsageNode, type UsageRecord } from './model';
@@ -489,6 +489,7 @@ export function Overview({ initialState, quickStatsScope, runwayScopeKey, record
     restoreRuntimeInspectorFocus(selection?.contextKey === inspectionContext ? inspectionOpener.current : null, fallback, dialog.current);
   };
   const number = (value: number) => new Intl.NumberFormat(language === 'th' ? 'th-TH' : 'en-US', { maximumFractionDigits: 0 }).format(value);
+  const quotaClock = new Intl.DateTimeFormat(language === 'th' ? 'th-TH' : 'en-US', { dateStyle: 'medium', timeStyle: 'short' });
   const compactNumber = (value: number) => new Intl.NumberFormat(language === 'th' ? 'th-TH' : 'en-US', { notation: 'compact', maximumFractionDigits: 1 }).format(value);
   const totalActivityRate = activityTokensPerMinute(activityTrend);
   const money = (value: number) => new Intl.NumberFormat(language === 'th' ? 'th-TH' : 'en-US', { style: 'currency', currency }).format(currency === 'THB' ? value * rate : value);
@@ -608,10 +609,14 @@ export function Overview({ initialState, quickStatsScope, runwayScopeKey, record
                   const percent = used === null ? '—' : `${used}%`;
                   const knownReset = Number.isFinite(item.resetAt) && item.resetAt > 0;
                   const reset = !knownReset ? '—' : item.resetAt <= now ? t('redesign.resetPast') : item.resetAt - now < 60_000 ? '<1m' : countdown(item.resetAt, now);
-                  return <button className="qp-quota" key={item.id} data-owner={item.owner} data-window={item.window} data-stale={reading.stale} aria-pressed={quota?.id === item.id} aria-label={`${item.owner} · ${item.window} · ${percent} ${t('redesign.quotaUsed')} · ${t('redesign.resetIn')} ${reset} · ${t(riskLabel(reading))}`} onClick={() => { setQuotaId(item.id); onQuotaSelect?.(item.id); }}>
+                  const confirmedAt = item.confirmedAt ?? item.observedAt;
+                  const knownConfirmation = Number.isFinite(confirmedAt) && confirmedAt > 0 && confirmedAt <= now;
+                  const confirmationAge = knownConfirmation ? age((now - confirmedAt) / 1000) : null;
+                  const confirmationDetail = `${t('redesign.providerLatestConfirmed')} · ${knownConfirmation ? quotaClock.format(confirmedAt) : t('redesign.unavailable')}`;
+                  return <button className="qp-quota" key={item.id} data-owner={item.owner} data-window={item.window} data-stale={reading.stale} aria-pressed={quota?.id === item.id} aria-label={`${item.owner} · ${item.window} · ${percent} ${t('redesign.quotaUsed')} · ${t('redesign.resetIn')} ${reset} · ${t(riskLabel(reading))}`} aria-description={confirmationDetail} title={confirmationDetail} onClick={() => { setQuotaId(item.id); onQuotaSelect?.(item.id); }}>
                     <span className="qp-quota-heading"><span>{quotaWindowLabel(item.window, t)}</span>{reading.risk !== 'normal' && <span className="qp-status" data-risk={reading.risk}>{t(riskLabel(reading))}</span>}</span>
-                    <span className="qp-quota-usage"><span className="qp-quota-number"><strong>{percent}</strong><small>{t('redesign.quotaUsed')}</small></span><span className="qp-bar"><span style={{ width: `${used === null ? 0 : Math.min(100, used)}%` }}/></span></span>
-                    <span className="qp-quota-reset"><small>{t('redesign.resetIn')}</small><strong title={knownReset ? new Intl.DateTimeFormat(language === 'th' ? 'th-TH' : 'en-US', { dateStyle: 'medium', timeStyle: 'short' }).format(item.resetAt) : t('redesign.unavailable')}>{reset}</strong></span>
+                    <span className="qp-quota-usage"><span className="qp-quota-number"><strong>{percent}</strong>{confirmationAge === null ? <small>—</small> : <time dateTime={new Date(confirmedAt).toISOString()}>{t('redesign.quotaConfirmationAge').replace('{age}', confirmationAge)}</time>}</span><span className="qp-bar"><span style={{ width: `${used === null ? 0 : Math.min(100, used)}%` }}/></span></span>
+                    <span className="qp-quota-reset"><small>{t('redesign.resetIn')}</small><strong title={knownReset ? quotaClock.format(item.resetAt) : t('redesign.unavailable')}>{reset}</strong></span>
                   </button>;
                 })}
               </section>)}

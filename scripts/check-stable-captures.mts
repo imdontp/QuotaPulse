@@ -17,7 +17,7 @@ import { activeQuotaRiskCount, getQuotaRiskModel } from '../packages/web/src/red
 import { averageDailyTokenPace, cacheShareTrendSeries, metricTrendSeries } from '../packages/web/src/redesign/metric-series.js';
 import { cacheSharePercent, percentagePointChange, relativeChangePercent } from '../packages/web/src/redesign/insight-model.js';
 import type { UsageEventsResponse } from '../packages/web/src/lib/usage-events.js';
-import { countdown, tokens as formatTokens } from '../packages/web/src/format.js';
+import { age, countdown, tokens as formatTokens } from '../packages/web/src/format.js';
 import { usageEventParams } from '../packages/web/src/lib/usage-events.js';
 import { activityTokensPerMinute, activityTrendScope, latestActivityByHarness } from '../packages/web/src/redesign/activity-trend.js';
 import { ACTIVITY_SPARKLINE_HEIGHT } from '../packages/web/src/redesign/activity-sparkline.js';
@@ -168,7 +168,7 @@ const topModelScopeChecks: Array<{ lang: string; theme: string; model: string; s
 const modelMarkChecks: Array<{ lang: string; theme: string; vendors: string[]; unknown: number; tokens: number; legacyFallback: boolean; keyboardDrilldown: boolean; framedMarkContained: boolean }> = [];
 const overviewPeriodChecks: Array<{ lang: string; theme: string; tokensByRange: Record<string, number>; selectedQuotaPreserved: boolean; customSourcePreserved: boolean; focusRestored: boolean }> = [];
 const overviewInsightChecks: Array<{ lang: string; theme: string; cards: number; cacheShare: number | null; pricedCalls: number; totalCalls: number; states: string[] }> = [];
-const quotaGroupChecks: Array<{ lang: string; theme: string; owners: number; windows: number; sameNameSeparate: boolean; keyboardScrolled: boolean; historyIdentity: boolean }> = [];
+const quotaGroupChecks: Array<{ lang: string; theme: string; owners: number; windows: number; sameNameSeparate: boolean; keyboardScrolled: boolean; historyIdentity: boolean; readerConfirmation: boolean }> = [];
 const recentActivityChecks: Array<{ lang: string; theme: string; records: number; keyboardHistory: boolean; unknownGrain: boolean; largeTokens: boolean; perHarnessLatestQueries: boolean; futureRangeEmpty: boolean }> = [];
 const iconViewports = new Map<string, unknown>();
 const overviewVectors = new Map<string, unknown>();
@@ -2729,7 +2729,7 @@ async function checkQuotaGroups(page: Page, lang: string, theme: string, pending
   try {
     for (const source of [1, 2]) for (const [index, window] of ['weekly', 'monthly', 'weekly_opus'].entries()) {
       const at = fixedNow - 60_000;
-      insert.run(source, window, 20 + source * 7 + index * 9, fixedNow + (window === 'monthly' ? 31 : 7) * 86_400_000, at, at, at, 'quota-group-fixture');
+      insert.run(source, window, 20 + source * 7 + index * 9, fixedNow + (window === 'monthly' ? 31 : 7) * 86_400_000, at - 120_000, at, at, 'quota-group-fixture');
     }
     const old = fixedNow - 3 * 3_600_000;
     insert.run(1, 'weekly', 99, fixedNow + 7 * 86_400_000, old, old, old, 'quota-group-superseded');
@@ -2758,9 +2758,19 @@ async function checkQuotaGroups(page: Page, lang: string, theme: string, pending
       for (const window of expectedWindows) {
         const row = group.locator(`.qp-quota[data-window="${window}"]`);
         const actual = data.limits.filter(limit => (limit.subscription_key ?? limit.account_key) === key && limit.window_kind === window).sort((a, b) => b.last_seen_at - a.last_seen_at)[0];
+        if (actual.origin === 'quota-group-fixture') assert.notEqual(actual.last_seen_at, actual.observed_at);
         assert.equal(await row.locator('.qp-quota-number strong').textContent(), `${actual.used_percent}%`);
         assert.equal(await row.locator('.qp-bar>span').evaluate(element => (element as HTMLElement).style.width), `${Math.min(100, actual.used_percent!)}%`);
         assert.ok((await row.getAttribute('aria-label'))!.includes(lang === 'th' ? 'โควตาที่ใช้ไป' : 'Quota used'));
+        const dictionary = lang === 'th' ? th : en;
+        const confirmation = row.locator('.qp-quota-number time');
+        assert.equal(await confirmation.getAttribute('datetime'), new Date(actual.last_seen_at).toISOString());
+        assert.equal(await confirmation.textContent(), dictionary['redesign.quotaConfirmationAge'].replace('{age}', age((data.now - actual.last_seen_at) / 1000)));
+        const locale = lang === 'th' ? 'th-TH' : 'en-US';
+        const confirmed = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Bangkok' }).format(actual.last_seen_at);
+        const description = `${dictionary['redesign.providerLatestConfirmed']} · ${confirmed}`;
+        assert.equal(await row.getAttribute('title'), description);
+        assert.equal(await row.getAttribute('aria-description'), description);
       }
     }
     const rail = page.locator('.qp-quota-groups'); await rail.focus(); await page.keyboard.press('End'); await page.waitForTimeout(150);
@@ -2789,7 +2799,7 @@ async function checkQuotaGroups(page: Page, lang: string, theme: string, pending
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `Grouped quota overflow: ${lang}/${theme}/${width}`);
     }
     await page.setViewportSize({ width: 1586, height: 992 });
-    quotaGroupChecks.push({ lang, theme, owners: 2, windows: 8, sameNameSeparate: true, keyboardScrolled: true, historyIdentity: true });
+    quotaGroupChecks.push({ lang, theme, owners: 2, windows: 8, sameNameSeparate: true, keyboardScrolled: true, historyIdentity: true, readerConfirmation: true });
   } finally {
     db.prepare('DELETE FROM limit_sample WHERE origin IN (?,?)').run('quota-group-fixture', 'quota-group-superseded');
     for (const source of names) db.prepare('UPDATE source SET account_display_name=? WHERE id=?').run(source.account_display_name, source.id);
