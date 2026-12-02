@@ -387,7 +387,7 @@ async function checkLiveDensity(page: Page, lang: string, theme: string, pending
   }
   const feedResponse = await daemon.inject({ method: 'GET', url: `/api/usage-events?from=${fixedNow - 30 * 60_000}&to=${fixedNow + 1}&limit=8&offset=0`, headers: { 'x-quotapulse-token': 'stable-capture-test' } });
   assert.equal(feedResponse.statusCode, 200);
-  const feedRows = feedResponse.json<UsageEventsResponse>().rows;
+  const { rows: feedRows, scope: feedScope } = feedResponse.json<UsageEventsResponse>();
   const messages = lang === 'th' ? th : en;
   const feedNumber = new Intl.NumberFormat(lang === 'th' ? 'th-TH' : 'en-US');
   for (const [index, row] of feedRows.entries()) {
@@ -398,6 +398,19 @@ async function checkLiveDensity(page: Page, lang: string, theme: string, pending
     assert.equal(await record.locator('.qp-live-feed-kind>span').textContent(), messages[row.grain === 'call' ? 'redesign.callRecord' : row.grain === 'session_aggregate' ? 'redesign.aggregateUpdate' : 'history.unknown']);
     assert.deepEqual(await record.locator('.qp-live-feed-identity>span:last-child').allTextContents(), [row.harness, row.provider ?? messages['redesign.unknownValue']]);
     assert.equal(await record.locator('.qp-live-feed-model').textContent(), row.model ?? messages['redesign.unknownValue']);
+    const session = record.locator('.qp-live-feed-session');
+    if (row.session_key === null) {
+      assert.equal(await session.textContent(), messages['redesign.unknownValue']);
+      assert.equal(await session.getAttribute('href'), null);
+    } else {
+      assert.equal(await session.textContent(), `#${row.session_key}`);
+      const href = new URL(await session.getAttribute('href') ?? '', page.url());
+      const params = new URLSearchParams(href.hash.split('?')[1]);
+      assert.deepEqual(Object.fromEntries(params), {
+        range: 'custom', from: String(feedScope.from),
+        to: String(feedScope.to), session_id: String(row.session_key),
+      });
+    }
     assert.equal(await record.locator('strong').textContent(), feedNumber.format(row.total_tokens), 'No token rounding or lifecycle substitution');
   }
   const feedFrame = await page.locator('.qp-live-feed').boundingBox();

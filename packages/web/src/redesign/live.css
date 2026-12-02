@@ -454,7 +454,7 @@
 .qp-live-feed { min-width:0; max-width:100%; overflow:auto; }
 .qp-live-feed li {
   display:grid;
-  grid-template-columns:68px minmax(130px,1fr) minmax(100px,.8fr) minmax(100px,.8fr) minmax(130px,1.2fr) minmax(90px,max-content);
+  grid-template-columns:68px minmax(120px,1.15fr) minmax(82px,.8fr) minmax(90px,.74fr) minmax(84px,.76fr) minmax(112px,1fr) minmax(90px,max-content);
   min-width:740px;
   align-items:center;
   gap:8px;
@@ -501,6 +501,10 @@
 .qp-live-feed-time { color:var(--qp-muted); font-variant-numeric:tabular-nums; white-space:nowrap; }
 .qp-live-feed-kind,.qp-live-feed-identity { display:flex; align-items:center; gap:6px; min-width:0; }
 .qp-live-feed-kind { color:var(--qp-feed-tone); }
+.qp-live-feed-session { min-width:0; color:var(--qp-muted); font-variant-numeric:tabular-nums; }
+a.qp-live-feed-session { width:max-content; max-width:100%; color:var(--qp-accent); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+a.qp-live-feed-session:hover { text-decoration:underline; }
+a.qp-live-feed-session:focus-visible { outline:2px solid var(--qp-accent); outline-offset:1px; }
 .qp-live-feed-kind>svg,.qp-live-feed-identity>svg,.qp-live-feed-identity>span:first-child:not(:last-child) { width:14px; height:14px; flex:none; font-size:14px; }
 .qp-live-feed-kind>span,.qp-live-feed-identity>span:last-child,.qp-live-feed-model>span { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .qp-live-feed-model { display:flex; align-items:center; gap:6px; min-width:0; }
@@ -508,7 +512,10 @@
 .qp-live-feed-model>i>svg { width:14px; height:14px; }
 .qp-live-feed li strong { text-align:right; font-variant-numeric:tabular-nums; font-weight:500; }
 @media(min-width:1280px) {
-  .qp-live-feed li { min-height:18px; padding:0; line-height:17px; }
+  .qp-live-feed li {
+    grid-template-columns:68px minmax(130px,21%) minmax(80px,9%) minmax(80px,8%) minmax(95px,10%) minmax(112px,1fr) minmax(90px,max-content);
+    min-height:18px; padding:0; line-height:17px;
+  }
 }
 
 /* Native English dark section roles use their independently measured type scale. */
