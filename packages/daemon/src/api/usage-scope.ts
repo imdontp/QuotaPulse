@@ -1,6 +1,13 @@
 import { vendorSqlCase } from '../util/vendor.js';
 
 export type UsageGrain = 'call' | 'session_aggregate' | 'unknown';
+export const COST_COVERAGE_SQL = {
+  api: "u.cost_source IN ('computed','estimated') AND u.cost_usd IS NOT NULL",
+  native: "u.cost_source = 'native' AND u.cost_usd IS NOT NULL",
+  unpriced: "u.cost_usd IS NULL OR u.cost_source NOT IN ('native','computed','estimated')",
+  cache_savings: "u.cost_source IN ('computed','estimated') AND u.cost_cache_saving_usd IS NOT NULL",
+} as const;
+export type CostCoverage = keyof typeof COST_COVERAGE_SQL;
 export interface UsageScope {
   from: number;
   to: number;
@@ -14,6 +21,7 @@ export interface UsageScope {
   model?: string;
   q?: string;
   grain?: UsageGrain | 'all';
+  costCoverage?: CostCoverage;
 }
 
 // Explicit adapter declarations: future adapters are unknown, never assumed per-call.
@@ -21,7 +29,7 @@ export const USAGE_GRAIN_SQL = `CASE WHEN s.harness = 'hermes' THEN 'session_agg
   WHEN s.harness IN ('codex', 'claude-code', 'opencode') THEN 'call' ELSE 'unknown' END`;
 
 export function parseUsageScope(query: Record<string, unknown>, now: number, options: { requireRange?: boolean; extraKeys?: string[] } = {}): UsageScope {
-  const allowed = new Set(['from', 'to', 'source_id', 'session_id', 'project', 'project_missing', 'harness', 'provider', 'vendor', 'model', 'q', 'grain', ...(options.extraKeys ?? [])]);
+  const allowed = new Set(['from', 'to', 'source_id', 'session_id', 'project', 'project_missing', 'harness', 'provider', 'vendor', 'model', 'q', 'grain', 'cost_coverage', ...(options.extraKeys ?? [])]);
   for (const [key, value] of Object.entries(query)) {
     if (!allowed.has(key) || typeof value !== 'string') throw new Error(`Invalid query parameter: ${key}`);
   }
@@ -63,6 +71,10 @@ export function parseUsageScope(query: Record<string, unknown>, now: number, opt
     if (!['all', 'call', 'session_aggregate', 'unknown'].includes(query.grain as string)) throw new Error('Invalid grain');
     scope.grain = query.grain as UsageScope['grain'];
   }
+  if (query.cost_coverage !== undefined) {
+    if (typeof query.cost_coverage !== 'string' || !Object.hasOwn(COST_COVERAGE_SQL, query.cost_coverage)) throw new Error('Invalid cost_coverage');
+    scope.costCoverage = query.cost_coverage as CostCoverage;
+  }
   return scope;
 }
 
@@ -80,6 +92,7 @@ export function usageWhere(scope: UsageScope) {
     if (scope[key] !== undefined) { clauses.push(`${column} = @${key}`); params[key] = scope[key]!; }
   }
   if (scope.grain && scope.grain !== 'all') { clauses.push(`(${USAGE_GRAIN_SQL}) = @grain`); params.grain = scope.grain; }
+  if (scope.costCoverage) clauses.push(`(${COST_COVERAGE_SQL[scope.costCoverage]})`);
   if (scope.q !== undefined) {
     clauses.push(`(instr(lower(COALESCE(sess.project, '')), lower(@q)) > 0
       OR instr(lower(COALESCE(u.model, '')), lower(@q)) > 0

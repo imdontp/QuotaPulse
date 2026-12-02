@@ -1,12 +1,12 @@
 import { useRef } from 'react';
 import { Search, SlidersHorizontal } from 'lucide-react';
 import { useT } from '@/i18n';
-import type { UsageEventScope, UsageGrain } from '@/lib/usage-events';
+import { COST_COVERAGE_OPTIONS, type UsageEventScope, type UsageGrain } from '@/lib/usage-events';
 import { Button } from '@/components/ui/button';
 import { Select } from '@/components/ui/select';
 import './history-filters.css';
 
-type Filters = Pick<UsageEventScope, 'q' | 'project' | 'projectMissing' | 'provider' | 'vendor' | 'model' | 'harness' | 'grain'>;
+type Filters = Pick<UsageEventScope, 'q' | 'project' | 'projectMissing' | 'provider' | 'vendor' | 'model' | 'harness' | 'grain' | 'costCoverage'>;
 const primaryFields = ['q', 'project', 'harness', 'provider', 'model'] as const;
 
 /** Keep exact metadata inputs; no incomplete option list or invented status filter. */
@@ -17,7 +17,7 @@ export function HistoryFilters({ draft, disabled, onChange, onApply, onClear }: 
   const search = useRef<HTMLInputElement>(null);
   const apply = useRef<HTMLButtonElement>(null);
   const extra = useRef<HTMLDetailsElement>(null);
-  const extraCount = Number(Boolean(draft.vendor)) + Number(Boolean(draft.projectMissing));
+  const extraCount = Number(Boolean(draft.vendor)) + Number(Boolean(draft.projectMissing)) + Number(Boolean(draft.costCoverage));
   const field = (name: typeof primaryFields[number] | 'vendor') => <label key={name} className={`qp-history-filter-field${name === 'q' ? ' qp-history-filter-search' : ''}`}>
     <span>{t(name === 'q' ? 'history.search' : `history.${name}`)}</span>
     {name === 'q' && <Search size={17} aria-hidden="true"/>}
@@ -35,6 +35,10 @@ export function HistoryFilters({ draft, disabled, onChange, onApply, onClear }: 
         </summary>
         <div className="qp-history-extra-fields">
           {field('vendor')}
+          <Select label={t('history.costCoverage')} value={draft.costCoverage ?? ''} onChange={event => onChange({ ...draft, costCoverage: COST_COVERAGE_OPTIONS.find(option => option === event.target.value) })}>
+            <option value="">{t('history.costCoverage.all')}</option>
+            {COST_COVERAGE_OPTIONS.map(option => <option key={option} value={option}>{t(`history.costCoverage.${option}`)}</option>)}
+          </Select>
           <label className="qp-history-filter-missing"><input type="checkbox" checked={draft.projectMissing ?? false} onChange={event => onChange({ ...draft, projectMissing: event.target.checked })}/>{t('history.missing')}</label>
         </div>
       </details>

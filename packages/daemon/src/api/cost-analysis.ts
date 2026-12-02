@@ -1,6 +1,6 @@
 import type { DB } from '../db/index.js';
 import { vendorSqlCase } from '../util/vendor.js';
-import { USAGE_GRAIN_SQL, usageWhere, type UsageScope } from './usage-scope.js';
+import { COST_COVERAGE_SQL, USAGE_GRAIN_SQL, usageWhere, type UsageScope } from './usage-scope.js';
 
 export type CostBasis = 'api' | 'native';
 export type CostBucket = 'auto' | 'hour' | 'day' | 'week';
@@ -11,9 +11,7 @@ export function costAnalysis(db: DB, scope: UsageScope, basis: CostBasis, bucket
   const where = usageWhere(scope);
   const from = `FROM usage_event u JOIN source s ON s.id=u.source_id
     LEFT JOIN session sess ON sess.id=u.session_id WHERE ${where.sql}`;
-  const qualifies = basis === 'api'
-    ? "u.cost_source IN ('computed','estimated') AND u.cost_usd IS NOT NULL"
-    : "u.cost_source = 'native' AND u.cost_usd IS NOT NULL";
+  const qualifies = COST_COVERAGE_SQL[basis];
   const amount = `CASE WHEN ${qualifies} THEN u.cost_usd ELSE 0 END`;
   const calls = `CASE WHEN ${qualifies} THEN u.call_count ELSE 0 END`;
   const tokens = `CASE WHEN ${qualifies} THEN u.total_tokens ELSE 0 END`;
@@ -34,11 +32,11 @@ export function costAnalysis(db: DB, scope: UsageScope, basis: CostBasis, bucket
   const vendor = vendorSqlCase('u.model', 'u.provider');
   return db.transaction(() => {
     const totals = db.prepare(`SELECT ${facts},
-      COALESCE(SUM(CASE WHEN u.cost_usd IS NULL OR u.cost_source NOT IN ('native','computed','estimated') THEN u.call_count ELSE 0 END),0) AS unknownCalls,
+      COALESCE(SUM(CASE WHEN ${COST_COVERAGE_SQL.unpriced} THEN u.call_count ELSE 0 END),0) AS unknownCalls,
       COALESCE(SUM(CASE WHEN u.cost_source='estimated' AND u.cost_usd IS NOT NULL THEN u.call_count ELSE 0 END),0) AS estimatedCalls,
       COALESCE(SUM(CASE WHEN ${USAGE_GRAIN_SQL} <> 'call' THEN u.call_count ELSE 0 END),0) AS nonCallCalls,
-      COALESCE(SUM(CASE WHEN u.cost_source IN ('computed','estimated') AND u.cost_cache_saving_usd IS NOT NULL THEN u.cost_cache_saving_usd ELSE 0 END),0) AS knownCacheSavingUsd,
-      COALESCE(SUM(CASE WHEN u.cost_source IN ('computed','estimated') AND u.cost_cache_saving_usd IS NOT NULL THEN u.call_count ELSE 0 END),0) AS knownCacheSavingCalls
+      COALESCE(SUM(CASE WHEN ${COST_COVERAGE_SQL.cache_savings} THEN u.cost_cache_saving_usd ELSE 0 END),0) AS knownCacheSavingUsd,
+      COALESCE(SUM(CASE WHEN ${COST_COVERAGE_SQL.cache_savings} THEN u.call_count ELSE 0 END),0) AS knownCacheSavingCalls
       ${from}`).get(where.params);
     const points = db.prepare(`SELECT CAST((u.ts - @from) / @bucketMs AS INTEGER) AS bin,
       ${facts} ${from} GROUP BY bin ORDER BY bin ASC`)

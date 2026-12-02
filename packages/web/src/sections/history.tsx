@@ -14,7 +14,7 @@ import { refreshedHistorySelection, historyRelatedSessionHref, historySelectionO
 import { useI18n, useT } from '@/i18n';
 import { useFormat } from '@/i18n/format';
 import { useLiveRefresh } from '@/lib/use-live';
-import type { UsageEventRow, UsageEventScope, UsageEventsResponse, UsageGrain } from '@/lib/usage-events';
+import { COST_COVERAGE_OPTIONS, type UsageEventRow, type UsageEventScope, type UsageEventsResponse, type UsageGrain } from '@/lib/usage-events';
 import { UsageRangeBar, useUsageRoute, type UsageSelection } from '@/components/usage-range';
 import { Card, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -26,7 +26,7 @@ import { VendorIcon } from '@/components/vendor-icon';
 import { ProviderMark } from '@/redesign/provider-mark';
 import { DashboardHarnessIcon as HarnessIcon } from '@/redesign/dashboard-marks';
 
-type Filters = Pick<UsageEventScope, 'q' | 'project' | 'projectMissing' | 'provider' | 'vendor' | 'model' | 'harness' | 'grain'>;
+type Filters = Pick<UsageEventScope, 'q' | 'project' | 'projectMissing' | 'provider' | 'vendor' | 'model' | 'harness' | 'grain' | 'costCoverage'>;
 const FILTER_FIELDS = ['q', 'project', 'provider', 'vendor', 'model', 'harness'] as const;
 function routeFilters(hash = location.hash): Filters {
   const params = new URLSearchParams(hash.split('?')[1] ?? '');
@@ -36,6 +36,8 @@ function routeFilters(hash = location.hash): Filters {
   }
   if (params.get('project_missing') === '1') { filters.projectMissing = true; delete filters.project; }
   if (['call', 'session_aggregate', 'unknown'].includes(params.get('grain') ?? '')) filters.grain = params.get('grain') as UsageGrain;
+  const costCoverage = COST_COVERAGE_OPTIONS.find(option => option === params.get('cost_coverage'));
+  if (costCoverage) filters.costCoverage = costCoverage;
   return filters;
 }
 
@@ -106,6 +108,8 @@ export function HistorySection({ sources, harnesses = [], redesign = false, onSc
     }
     params.delete('project_missing');
     if (filters.projectMissing) { params.delete('project'); params.set('project_missing', '1'); }
+    params.delete('cost_coverage');
+    if (filters.costCoverage) params.set('cost_coverage', filters.costCoverage);
     params.delete('grain');
     if (filters.grain && filters.grain !== 'all') params.set('grain', filters.grain);
     const next = `#history?${params}`;
@@ -150,6 +154,7 @@ export function HistorySection({ sources, harnesses = [], redesign = false, onSc
   // replacement query loads the old table remains visible, but its counts must
   // not be presented as belonging to the newly applied scope.
   const displayedScope = paused || snapshotKey === queryKey ? snapshot?.scope ?? null : null;
+  const displayedCoverage = snapshot ? snapshot.scope.costCoverage : filters.costCoverage;
   useLayoutEffect(() => { onScopeChange?.(displayedScope); }, [onScopeChange, displayedScope]);
   useLayoutEffect(() => { onPauseChange?.(paused); }, [onPauseChange, paused]);
 
@@ -232,6 +237,7 @@ export function HistorySection({ sources, harnesses = [], redesign = false, onSc
   return <div className="flex min-w-0 flex-col gap-3.5" data-testid="usage-history">
     {sessionId !== undefined && <div className="flex items-center gap-3 text-xs" role="status"><span>{t('history.session')} #{sessionId}</span><a className="underline" href="#history?range=all">{t('history.clearSession')}</a></div>}
     <div className={redesign ? 'qp-history-heading' : undefined}>{redesign && <><div className="qp-history-heading-identity"><i aria-hidden="true"><History size={27}/></i><div><h1>{t('history.redesignTitle')}</h1><p>{t('history.redesignSubtitle')}</p></div></div>{viewActions}</>}<fieldset disabled={paused} className="min-w-0 border-0 p-0">{redesign ? <HistoryRangePicker selection={paused ? snapshotSelection ?? route.selection : route.selection} scope={displayedScope} sources={sources} disabled={paused}><UsageRangeBar route={route} sources={sources} showBucket={false} showHeading={false} onChange={next => { setOffset(0); updateRoute(next); }}/></HistoryRangePicker> : <UsageRangeBar route={route} sources={sources} showBucket={false} showHeading onChange={next => { setOffset(0); updateRoute(next); }}/>}</fieldset></div>
+    {displayedCoverage && <p className="qp-footnote" data-testid="history-cost-coverage" role="status">{t('history.costCoverage')} · {t(`history.costCoverage.${displayedCoverage}`)}</p>}
     {summary ? <HistoryTimeline data={summary}/> : redesign && <section className="qp-panel qp-history-timeline qp-history-initial-timeline" aria-label={t('history.timeline')}>
       <h2><i aria-hidden="true"><History size={19}/></i>{t('history.timeline')}</h2>
       <p className="qp-footnote">{t('history.timelineNote')}</p>

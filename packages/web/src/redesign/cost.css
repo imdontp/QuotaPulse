@@ -256,6 +256,10 @@
 .qp-cost-insights>div>span { grid-column:2; }
 .qp-cost-insights>div>strong { grid-column:3; }
 .qp-cost-insights>div>small { grid-column:2/-1; }
+.qp-cost-insights>div:has(.qp-cost-insight-link) { grid-template-columns:42px minmax(0,1fr) auto 28px; }
+.qp-cost-insights>div:has(.qp-cost-insight-link)>small { grid-column:2/4; }
+.qp-cost-insight-link { grid-column:4; grid-row:1/span 2; align-self:center; display:grid; place-items:center; width:28px; height:28px; border-radius:50%; background:color-mix(in srgb,var(--qp-accent) 10%,var(--qp-panel)); }
+.qp-cost-insight-link:hover,.qp-cost-insight-link:focus-visible { background:color-mix(in srgb,var(--qp-accent) 22%,var(--qp-panel)); }
 
 .qp-cost-chart-data { color:var(--qp-muted); font-size:10px; }
 @media(min-width:1280px) and (max-width:1499px) {

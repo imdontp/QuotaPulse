@@ -347,3 +347,57 @@ test('usage-events and CSV share exact scope, grain and complete pagination', as
     });
   } finally { await app.close(); db.close(); }
 });
+
+
+test('Cost coverage drill-down agrees with scoped History totals, rows, and CSV', async () => {
+  const db = openDb(':memory:');
+  const app = buildServer(db, new Scheduler(db, [], { pollMs: 1_000_000, detectMs: 1_000_000 }), { port: 0, token: 'test-events', webRoot: '.' });
+  const headers = { 'x-quotapulse-token': 'test-events' };
+  try {
+    db.exec(`INSERT INTO source(id,harness,profile,root_path,display_name,detected_at) VALUES
+      (1,'codex','default','/synthetic/codex','Reader',0),
+      (2,'claude-code','default','/synthetic/claude','Other reader',0)`);
+    const insert = db.prepare(`INSERT INTO usage_event
+      (source_id,dedup_key,ts,model,provider,call_count,cost_source,cost_usd,cost_cache_saving_usd)
+      VALUES (?, ?, ?, 'tested-model', 'openai', ?, ?, ?, ?)`);
+    insert.run(1, 'priced-api', 100, 3, 'computed', 5, null);
+    insert.run(1, 'priced-zero', 101, 2, 'estimated', 0, 0);
+    insert.run(1, 'native', 102, 4, 'native', 7, 99);
+    insert.run(1, 'missing-price', 103, 5, 'computed', null, null);
+    insert.run(1, 'uncertain-basis', 104, 1, 'unknown', 400, null);
+    insert.run(2, 'other-source', 103, 6, 'unknown', null, null);
+    insert.run(1, 'end-excluded', 110, 7, 'unknown', null, null);
+
+    const scope = 'from=100&to=110&source_id=1';
+    const costResponse = await app.inject({ url: '/api/cost-analysis?basis=api&' + scope, headers });
+    assert.equal(costResponse.statusCode, 200);
+    const { totals } = costResponse.json();
+    assert.equal(totals.allCalls, 15);
+    assert.equal(totals.unknownCalls, 6);
+    assert.equal(totals.knownCacheSavingCalls, 2);
+    assert.equal(totals.knownCacheSavingUsd, 0);
+
+    for (const [coverage, ids, calls] of [
+      ['unpriced', [5, 4], totals.unknownCalls],
+      ['cache_savings', [2], totals.knownCacheSavingCalls],
+      ['api', [2, 1], totals.pricedCalls],
+      ['native', [3], 4],
+    ] as const) {
+      const query = `${scope}&cost_coverage=${coverage}`;
+      const [page, summary, csv] = await Promise.all([
+        app.inject({ url: '/api/usage-events?' + query, headers }),
+        app.inject({ url: '/api/history-summary?' + query, headers }),
+        app.inject({ url: '/api/export/usage?order=desc&' + query, headers }),
+      ]);
+      for (const result of [page, summary, csv]) assert.equal(result.statusCode, 200, result.body);
+      assert.deepEqual(page.json().rows.map((row: { event_id: number }) => row.event_id), ids);
+      assert.equal(page.json().scope.costCoverage, coverage);
+      assert.equal(summary.json().totals.calls, calls);
+      assert.deepEqual(csv.body.trimEnd().split('\r\n').slice(1).map(line => Number(line.split(',')[0])), ids);
+    }
+    for (const query of ['invalid', 'toString', 'unpriced&cost_coverage=native']) {
+      const response = await app.inject({ url: '/api/usage-events?' + scope + '&cost_coverage=' + query, headers });
+      assert.equal(response.statusCode, 400);
+    }
+  } finally { await app.close(); db.close(); }
+});

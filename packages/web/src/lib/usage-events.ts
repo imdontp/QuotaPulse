@@ -1,4 +1,7 @@
 export type UsageGrain = 'all' | 'call' | 'session_aggregate' | 'unknown';
+export const COST_COVERAGE_OPTIONS = ['api', 'native', 'unpriced', 'cache_savings'] as const;
+export type CostCoverage = typeof COST_COVERAGE_OPTIONS[number];
+
 export interface UsageEventScope {
   from: number;
   to: number;
@@ -12,6 +15,7 @@ export interface UsageEventScope {
   model?: string;
   q?: string;
   grain?: UsageGrain;
+  costCoverage?: CostCoverage;
 }
 
 /** One encoder for display and whole-range export; pagination is deliberately separate. */
@@ -20,6 +24,7 @@ export function usageEventParams(scope: UsageEventScope): URLSearchParams {
   if (scope.sourceId !== undefined) params.set('source_id', String(scope.sourceId));
   if (scope.sessionId !== undefined) params.set('session_id', String(scope.sessionId));
   if (scope.projectMissing) params.set('project_missing', '1');
+  if (scope.costCoverage) params.set('cost_coverage', scope.costCoverage);
   for (const key of ['project', 'harness', 'provider', 'vendor', 'model', 'q', 'grain'] as const) {
     if (scope[key] !== undefined) params.set(key, scope[key]!);
   }

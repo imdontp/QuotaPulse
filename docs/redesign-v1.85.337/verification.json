@@ -1,0 +1,550 @@
+{
+  "indexSha256": "37465f7fa84af162d41782be169c621af1c814a293c109def11d8786355028d3",
+  "capture": {
+    "route": "cost",
+    "viewport": {
+      "width": 1672,
+      "height": 941
+    },
+    "referenceSha256": "f90cf0c904c8dcc7872032207ba4aebf849d9f891809e66884c4c7bf5689f88a",
+    "sha256": "ef24352020268529a4acd2d53d53c59e6b89ac159b634da5007c16b559279933",
+    "repeatSha256": "ef24352020268529a4acd2d53d53c59e6b89ac159b634da5007c16b559279933",
+    "repeatIdentical": true,
+    "geometry": {
+      "viewport": {
+        "width": 1672,
+        "height": 941
+      },
+      "pageOverflow": false,
+      "main": {
+        "x": 226,
+        "y": 60,
+        "width": 1446,
+        "height": 885.375,
+        "top": 60,
+        "right": 1672,
+        "bottom": 945.375,
+        "left": 226
+      },
+      "sidebar": {
+        "x": 0,
+        "y": 60,
+        "width": 226,
+        "height": 881,
+        "top": 60,
+        "right": 226,
+        "bottom": 941,
+        "left": 0
+      },
+      "quickStats": {
+        "x": 12,
+        "y": 514,
+        "width": 201,
+        "height": 290,
+        "top": 514,
+        "right": 213,
+        "bottom": 804,
+        "left": 12
+      },
+      "moreOpen": false,
+      "visibleNavigation": [
+        "#overview",
+        "#live",
+        "#projects",
+        "#models",
+        "#cost?range=month",
+        "#history",
+        "#alerts",
+        "#providers",
+        "#settings"
+      ],
+      "mainRegions": [
+        {
+          "tag": "DIV",
+          "className": "qp-cost-layout",
+          "x": 238,
+          "y": 72,
+          "width": 1422,
+          "height": 861.375,
+          "top": 72,
+          "right": 1660,
+          "bottom": 933.375,
+          "left": 238
+        }
+      ],
+      "navigationOrder": [
+        "Overview",
+        "Live",
+        "Projects",
+        "Models",
+        "Cost Analysis",
+        "History",
+        "Alerts",
+        "Providers",
+        "Settings"
+      ],
+      "headings": [
+        {
+          "text": "Cost Overview",
+          "x": 292,
+          "y": 86.75,
+          "width": 122.75,
+          "height": 22.5,
+          "top": 86.75,
+          "right": 414.75,
+          "bottom": 109.25,
+          "left": 292,
+          "fontSize": "18px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "Value by recorded provider",
+          "x": 1215.0625,
+          "y": 85.09375,
+          "width": 415.9375,
+          "height": 20.796875,
+          "top": 85.09375,
+          "right": 1631,
+          "bottom": 105.890625,
+          "left": 1215.0625,
+          "fontSize": "16px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "Value and priced-token trend",
+          "x": 250,
+          "y": 355,
+          "width": 264.046875,
+          "height": 20.796875,
+          "top": 355,
+          "right": 514.046875,
+          "bottom": 375.796875,
+          "left": 250,
+          "fontSize": "16px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "Value by model and route",
+          "x": 1048.828125,
+          "y": 358,
+          "width": 596.15625,
+          "height": 20.796875,
+          "top": 358,
+          "right": 1644.984375,
+          "bottom": 378.796875,
+          "left": 1048.828125,
+          "fontSize": "16px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "Value by project",
+          "x": 248,
+          "y": 668,
+          "width": 458.84375,
+          "height": 20.796875,
+          "top": 668,
+          "right": 706.84375,
+          "bottom": 688.796875,
+          "left": 248,
+          "fontSize": "16px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "Most expensive recorded sessions",
+          "x": 749.84375,
+          "y": 672,
+          "width": 428.578125,
+          "height": 20.796875,
+          "top": 672,
+          "right": 1178.421875,
+          "bottom": 692.796875,
+          "left": 749.84375,
+          "fontSize": "16px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "Coverage insights",
+          "x": 1214.421875,
+          "y": 670,
+          "width": 432.5625,
+          "height": 20.796875,
+          "top": 670,
+          "right": 1646.984375,
+          "bottom": 690.796875,
+          "left": 1214.421875,
+          "fontSize": "16px",
+          "fontWeight": "600"
+        }
+      ]
+    },
+    "errors": [],
+    "forbidden": [],
+    "totalStreamRequests": 2
+  },
+  "fixture": "isolated synthetic fixture with sixteen additional historical cost records",
+  "fullUnmaskedFrame": {
+    "before": 16.11154,
+    "after": 16.049
+  },
+  "insightsBounds": [
+    1201,
+    652,
+    1663,
+    928
+  ],
+  "insightsPanel": {
+    "before": 16.6231,
+    "after": 15.85144
+  },
+  "changedBounds": [
+    1275,
+    710,
+    1638,
+    905
+  ],
+  "browser": {
+    "indexSha256": "37465f7fa84af162d41782be169c621af1c814a293c109def11d8786355028d3",
+    "fixture": "isolated synthetic SQLite, compiled daemon and web",
+    "checks": [
+      {
+        "lang": "en",
+        "theme": "dark",
+        "width": 1672,
+        "outcomes": [
+          {
+            "coverage": "cache_savings",
+            "basis": "api",
+            "expectedIds": [
+              2,
+              1
+            ],
+            "expectedCalls": 5
+          },
+          {
+            "coverage": "api",
+            "basis": "api",
+            "expectedIds": [
+              2,
+              1
+            ],
+            "expectedCalls": 5
+          },
+          {
+            "coverage": "unpriced",
+            "basis": "api",
+            "expectedIds": [
+              5,
+              4
+            ],
+            "expectedCalls": 6
+          },
+          {
+            "coverage": "native",
+            "basis": "native",
+            "expectedIds": [
+              3
+            ],
+            "expectedCalls": 7
+          }
+        ],
+        "clearedWithAdvancedFilter": true,
+        "retainedLabelWhileRequestPending": true
+      },
+      {
+        "lang": "en",
+        "theme": "light",
+        "width": 390,
+        "outcomes": [
+          {
+            "coverage": "cache_savings",
+            "basis": "api",
+            "expectedIds": [
+              2,
+              1
+            ],
+            "expectedCalls": 5
+          },
+          {
+            "coverage": "api",
+            "basis": "api",
+            "expectedIds": [
+              2,
+              1
+            ],
+            "expectedCalls": 5
+          },
+          {
+            "coverage": "unpriced",
+            "basis": "api",
+            "expectedIds": [
+              5,
+              4
+            ],
+            "expectedCalls": 6
+          },
+          {
+            "coverage": "native",
+            "basis": "native",
+            "expectedIds": [
+              3
+            ],
+            "expectedCalls": 7
+          }
+        ],
+        "clearedWithAdvancedFilter": true,
+        "retainedLabelWhileRequestPending": true
+      },
+      {
+        "lang": "th",
+        "theme": "dark",
+        "width": 390,
+        "outcomes": [
+          {
+            "coverage": "cache_savings",
+            "basis": "api",
+            "expectedIds": [
+              2,
+              1
+            ],
+            "expectedCalls": 5
+          },
+          {
+            "coverage": "api",
+            "basis": "api",
+            "expectedIds": [
+              2,
+              1
+            ],
+            "expectedCalls": 5
+          },
+          {
+            "coverage": "unpriced",
+            "basis": "api",
+            "expectedIds": [
+              5,
+              4
+            ],
+            "expectedCalls": 6
+          },
+          {
+            "coverage": "native",
+            "basis": "native",
+            "expectedIds": [
+              3
+            ],
+            "expectedCalls": 7
+          }
+        ],
+        "clearedWithAdvancedFilter": true,
+        "retainedLabelWhileRequestPending": true
+      },
+      {
+        "lang": "th",
+        "theme": "light",
+        "width": 1672,
+        "outcomes": [
+          {
+            "coverage": "cache_savings",
+            "basis": "api",
+            "expectedIds": [
+              2,
+              1
+            ],
+            "expectedCalls": 5
+          },
+          {
+            "coverage": "api",
+            "basis": "api",
+            "expectedIds": [
+              2,
+              1
+            ],
+            "expectedCalls": 5
+          },
+          {
+            "coverage": "unpriced",
+            "basis": "api",
+            "expectedIds": [
+              5,
+              4
+            ],
+            "expectedCalls": 6
+          },
+          {
+            "coverage": "native",
+            "basis": "native",
+            "expectedIds": [
+              3
+            ],
+            "expectedCalls": 7
+          }
+        ],
+        "clearedWithAdvancedFilter": true,
+        "retainedLabelWhileRequestPending": true
+      }
+    ]
+  },
+  "unfilteredHistoryCapture": {
+    "entry": {
+      "route": "history",
+      "viewport": {
+        "width": 1672,
+        "height": 941
+      },
+      "referenceSha256": "c1955ddc3343731812a4995223f0134cdba9dfa5932a7d25b6fa2e7f7eab5edf",
+      "sha256": "857a7060e284f3949e13ae9ba839f3400600342038f7e0ac4e733cfc14af9f36",
+      "repeatSha256": "857a7060e284f3949e13ae9ba839f3400600342038f7e0ac4e733cfc14af9f36",
+      "repeatIdentical": true,
+      "geometry": {
+        "viewport": {
+          "width": 1672,
+          "height": 941
+        },
+        "pageOverflow": false,
+        "main": {
+          "x": 226,
+          "y": 60,
+          "width": 1446,
+          "height": 917.5,
+          "top": 60,
+          "right": 1672,
+          "bottom": 977.5,
+          "left": 226
+        },
+        "sidebar": {
+          "x": 0,
+          "y": 60,
+          "width": 226,
+          "height": 881,
+          "top": 60,
+          "right": 226,
+          "bottom": 941,
+          "left": 0
+        },
+        "quickStats": {
+          "x": 12,
+          "y": 514,
+          "width": 201,
+          "height": 292,
+          "top": 514,
+          "right": 213,
+          "bottom": 806,
+          "left": 12
+        },
+        "moreOpen": false,
+        "visibleNavigation": [
+          "#overview",
+          "#live",
+          "#projects",
+          "#models",
+          "#cost?range=month",
+          "#history",
+          "#alerts",
+          "#providers",
+          "#settings"
+        ],
+        "mainRegions": [
+          {
+            "tag": "DIV",
+            "className": "flex min-w-0 flex-col gap-3.5",
+            "x": 238,
+            "y": 72,
+            "width": 1126,
+            "height": 893.5,
+            "top": 72,
+            "right": 1364,
+            "bottom": 965.5,
+            "left": 238
+          }
+        ],
+        "navigationOrder": [
+          "Overview",
+          "Live",
+          "Projects",
+          "Models",
+          "Cost Analysis",
+          "History",
+          "Alerts",
+          "Providers",
+          "Settings"
+        ],
+        "headings": [
+          {
+            "text": "History & Logs",
+            "x": 305,
+            "y": 78.046875,
+            "width": 328.421875,
+            "height": 31.5,
+            "top": 78.046875,
+            "right": 633.421875,
+            "bottom": 109.546875,
+            "left": 305,
+            "fontSize": "22.5px",
+            "fontWeight": "450"
+          },
+          {
+            "text": "Usage timeline",
+            "x": 251,
+            "y": 156,
+            "width": 144.265625,
+            "height": 28,
+            "top": 156,
+            "right": 395.265625,
+            "bottom": 184,
+            "left": 251,
+            "fontSize": "15px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "Usage records",
+            "x": 238,
+            "y": 522,
+            "width": 103.5,
+            "height": 20.625,
+            "top": 522,
+            "right": 341.5,
+            "bottom": 542.625,
+            "left": 238,
+            "fontSize": "15px",
+            "fontWeight": "600"
+          },
+          {
+            "text": "Record details #1",
+            "x": 1391,
+            "y": 77.75,
+            "width": 123.046875,
+            "height": 22.5,
+            "top": 77.75,
+            "right": 1514.046875,
+            "bottom": 100.25,
+            "left": 1391,
+            "fontSize": "15px",
+            "fontWeight": "600"
+          }
+        ]
+      },
+      "errors": [],
+      "forbidden": [],
+      "totalStreamRequests": 2
+    },
+    "review335ChangedBounds": [
+      1108,
+      485,
+      1186,
+      495
+    ],
+    "changedPixels": 418
+  },
+  "captureRegressionsBeforeRetainedLabelCorrection": {
+    "cost": {
+      "indexSha256": "7c222825a7f99f5277e2f584a0c668d42c1ff005f7f600d6da346e053c14944c",
+      "pairs": 4,
+      "identical": 4
+    },
+    "history": {
+      "indexSha256": "7c222825a7f99f5277e2f584a0c668d42c1ff005f7f600d6da346e053c14944c",
+      "pairs": 8,
+      "identical": 6
+    }
+  }
+}
