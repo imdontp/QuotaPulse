@@ -1,0 +1,292 @@
+{
+  "productionIndexSha256": "e507615d893f79bca8397dc8d148275226f86bf1cd788bee4ca2bc9a48f2f508",
+  "fixture": {
+    "stable": "in-memory synthetic",
+    "referenceSize": "isolated synthetic fixture with sixteen additional historical cost records"
+  },
+  "browser": "158.0.8127.37",
+  "capture": {
+    "viewport": {
+      "width": 1672,
+      "height": 941
+    },
+    "beforeSha256": "ef24352020268529a4acd2d53d53c59e6b89ac159b634da5007c16b559279933",
+    "afterSha256": "76e90781e0e00e118d10282a0695548a2c5cc3c54a3ab27719d6564198548978",
+    "referenceSha256": "f90cf0c904c8dcc7872032207ba4aebf849d9f891809e66884c4c7bf5689f88a",
+    "repeatIdentical": true,
+    "changedBounds": [
+      737,
+      204,
+      920,
+      229
+    ],
+    "changedPixels": 2006,
+    "unmaskedMeanAbsoluteRgbDeltaAgainstConcept": {
+      "before": 16.049,
+      "after": 16.0221
+    }
+  },
+  "captureMatrix": {
+    "languages": [
+      "en",
+      "th"
+    ],
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "complete": true
+  },
+  "stableCases": [
+    {
+      "page": "cost",
+      "lang": "en",
+      "theme": "dark",
+      "filename": "cost-en-dark.png",
+      "sha256": "def8146f67cd0569fc2476577242a01bc4d8251464b5439636a7057d2b41f0ac",
+      "semanticContrasts": [
+        {
+          "role": "danger",
+          "color": "#ff6b75",
+          "minimumRatio": 6.908033471113596
+        },
+        {
+          "role": "warning",
+          "color": "#f3b25c",
+          "minimumRatio": 10.285557832200997
+        },
+        {
+          "role": "series",
+          "color": "#a873f9",
+          "minimumRatio": 5.885453812610461
+        },
+        {
+          "role": "success",
+          "color": "#38d4b3",
+          "minimumRatio": 10.197384625219907
+        },
+        {
+          "role": "muted",
+          "color": "#a6b9dc",
+          "minimumRatio": 9.61472249279132
+        }
+      ],
+      "checkedElements": [
+        ".qp-cost-chart-labels>span:nth-child(2)",
+        ".qp-daemon-badge[data-state=live]"
+      ],
+      "repeatSha256": "def8146f67cd0569fc2476577242a01bc4d8251464b5439636a7057d2b41f0ac",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "page": "cost",
+      "lang": "en",
+      "theme": "light",
+      "filename": "cost-en-light.png",
+      "sha256": "523e0935679b715242cc912f8e37878f16c88ebca29d38f84775e74bd76e1630",
+      "semanticContrasts": [
+        {
+          "role": "danger",
+          "color": "#b42335",
+          "minimumRatio": 5.303262686629763
+        },
+        {
+          "role": "warning",
+          "color": "#875000",
+          "minimumRatio": 5.394781813745665
+        },
+        {
+          "role": "series",
+          "color": "#7040bb",
+          "minimumRatio": 5.459668018288356
+        },
+        {
+          "role": "success",
+          "color": "#006b57",
+          "minimumRatio": 5.289808851177433
+        },
+        {
+          "role": "muted",
+          "color": "#52657c",
+          "minimumRatio": 4.882168252171452
+        }
+      ],
+      "checkedElements": [
+        ".qp-cost-chart-labels>span:nth-child(2)",
+        ".qp-daemon-badge[data-state=live]"
+      ],
+      "repeatSha256": "523e0935679b715242cc912f8e37878f16c88ebca29d38f84775e74bd76e1630",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "page": "cost",
+      "lang": "th",
+      "theme": "dark",
+      "filename": "cost-th-dark.png",
+      "sha256": "695851675999301c64d4b18edf8d40036c67a676ad2f8e786fe92abe158cdeaf",
+      "semanticContrasts": [
+        {
+          "role": "danger",
+          "color": "#ff6b75",
+          "minimumRatio": 6.908033471113596
+        },
+        {
+          "role": "warning",
+          "color": "#f3b25c",
+          "minimumRatio": 10.285557832200997
+        },
+        {
+          "role": "series",
+          "color": "#a873f9",
+          "minimumRatio": 5.885453812610461
+        },
+        {
+          "role": "success",
+          "color": "#38d4b3",
+          "minimumRatio": 10.197384625219907
+        },
+        {
+          "role": "muted",
+          "color": "#a6b9dc",
+          "minimumRatio": 9.61472249279132
+        }
+      ],
+      "checkedElements": [
+        ".qp-cost-chart-labels>span:nth-child(2)",
+        ".qp-daemon-badge[data-state=live]"
+      ],
+      "repeatSha256": "695851675999301c64d4b18edf8d40036c67a676ad2f8e786fe92abe158cdeaf",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "page": "cost",
+      "lang": "th",
+      "theme": "light",
+      "filename": "cost-th-light.png",
+      "sha256": "1b240912d125356dac31ca5d2f6e242f26069cfd0ec7adb50e6ae96316592bdf",
+      "semanticContrasts": [
+        {
+          "role": "danger",
+          "color": "#b42335",
+          "minimumRatio": 5.303262686629763
+        },
+        {
+          "role": "warning",
+          "color": "#875000",
+          "minimumRatio": 5.394781813745665
+        },
+        {
+          "role": "series",
+          "color": "#7040bb",
+          "minimumRatio": 5.459668018288356
+        },
+        {
+          "role": "success",
+          "color": "#006b57",
+          "minimumRatio": 5.289808851177433
+        },
+        {
+          "role": "muted",
+          "color": "#52657c",
+          "minimumRatio": 4.882168252171452
+        }
+      ],
+      "checkedElements": [
+        ".qp-cost-chart-labels>span:nth-child(2)",
+        ".qp-daemon-badge[data-state=live]"
+      ],
+      "repeatSha256": "1b240912d125356dac31ca5d2f6e242f26069cfd0ec7adb50e6ae96316592bdf",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    }
+  ],
+  "projectionBrowserChecks": [
+    {
+      "route": "cost?basis=api&range=month",
+      "lang": "en",
+      "theme": "dark",
+      "buckets": 17,
+      "collapsedBottom": 933.375
+    },
+    {
+      "route": "cost?basis=native&range=month&bucket=week",
+      "lang": "en",
+      "theme": "dark",
+      "buckets": 3,
+      "collapsedBottom": 931
+    },
+    {
+      "route": "cost?basis=native&range=month&source=2",
+      "lang": "en",
+      "theme": "dark",
+      "buckets": 17,
+      "collapsedBottom": 931
+    },
+    {
+      "route": "cost?basis=api&range=month",
+      "lang": "en",
+      "theme": "light",
+      "buckets": 17,
+      "collapsedBottom": 932.578125
+    },
+    {
+      "route": "cost?basis=native&range=month&bucket=week",
+      "lang": "en",
+      "theme": "light",
+      "buckets": 3,
+      "collapsedBottom": 931
+    },
+    {
+      "route": "cost?basis=native&range=month&source=2",
+      "lang": "en",
+      "theme": "light",
+      "buckets": 17,
+      "collapsedBottom": 931
+    },
+    {
+      "route": "cost?basis=api&range=month",
+      "lang": "th",
+      "theme": "dark",
+      "buckets": 17,
+      "collapsedBottom": 931
+    },
+    {
+      "route": "cost?basis=native&range=month&bucket=week",
+      "lang": "th",
+      "theme": "dark",
+      "buckets": 3,
+      "collapsedBottom": 931
+    },
+    {
+      "route": "cost?basis=native&range=month&source=2",
+      "lang": "th",
+      "theme": "dark",
+      "buckets": 17,
+      "collapsedBottom": 931
+    },
+    {
+      "route": "cost?basis=api&range=month",
+      "lang": "th",
+      "theme": "light",
+      "buckets": 17,
+      "collapsedBottom": 931
+    },
+    {
+      "route": "cost?basis=native&range=month&bucket=week",
+      "lang": "th",
+      "theme": "light",
+      "buckets": 3,
+      "collapsedBottom": 931
+    },
+    {
+      "route": "cost?basis=native&range=month&source=2",
+      "lang": "th",
+      "theme": "light",
+      "buckets": 17,
+      "collapsedBottom": 931
+    }
+  ]
+}

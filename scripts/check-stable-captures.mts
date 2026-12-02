@@ -1436,6 +1436,15 @@ async function checkModelCostAccess(page: Page, destination: 'models' | 'cost', 
       const shareFormat = new Intl.NumberFormat(locale, { style: 'percent', maximumFractionDigits: 1 });
       const canonicalProviders = new Map([['openai', 'OpenAI'], ['anthropic', 'Anthropic'], ['google', 'Google'], ['deepseek', 'DeepSeek'], ['openrouter', 'OpenRouter']]);
       const costMessages = lang === 'th' ? th : en;
+      const projection = page.locator('.qp-cost-summary article').filter({
+        has: page.getByText(costMessages['redesign.costProjection'], { exact: true }),
+      });
+      assert.equal(await projection.locator('strong').innerText(), costMessages['redesign.unknownValue']);
+      const projectionReason = route.includes('basis=native') ? 'redesign.costNativeProjection'
+        : cost.totals.nonCallCalls > 0 ? 'redesign.costProjectionNonCall'
+        : cost.totals.pricedCalls < cost.totals.allCalls ? 'redesign.costProjectionIncompleteValue'
+        : 'redesign.costProjectionUnavailable';
+      assert.equal(await projection.locator('small').innerText(), costMessages[projectionReason]);
       const renderedProviders = await legend.locator('.qp-cost-provider-name').evaluateAll(nodes =>
         nodes.map(node => ({ label: node.textContent, id: node.getAttribute('title') })));
       assert.deepEqual(renderedProviders, pricedProviders.map(row => ({
