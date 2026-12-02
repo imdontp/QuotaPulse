@@ -1,0 +1,230 @@
+{
+  "indexSha256": "e507615d893f79bca8397dc8d148275226f86bf1cd788bee4ca2bc9a48f2f508",
+  "fixture": "compiled daemon and web with synthetic SQL identities",
+  "checks": [
+    {
+      "lang": "en",
+      "theme": "dark",
+      "width": 1672,
+      "cases": [
+        {
+          "basis": "api",
+          "coverage": "api",
+          "model": null,
+          "provider": "",
+          "flags": {
+            "model_missing": "1",
+            "provider_empty": "1"
+          },
+          "ids": [
+            2,
+            1
+          ],
+          "calls": 5,
+          "count": 5,
+          "emptyIdentityLabel": true
+        },
+        {
+          "basis": "native",
+          "coverage": "native",
+          "model": "",
+          "provider": null,
+          "flags": {
+            "model_empty": "1",
+            "provider_missing": "1"
+          },
+          "ids": [
+            3
+          ],
+          "calls": 7,
+          "count": 7,
+          "emptyIdentityLabel": true
+        },
+        {
+          "basis": "api",
+          "coverage": null,
+          "model": "null",
+          "provider": "null",
+          "flags": {
+            "model": "null",
+            "provider": "null"
+          },
+          "ids": [
+            4
+          ],
+          "calls": 4,
+          "count": 4,
+          "emptyIdentityLabel": false
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "theme": "light",
+      "width": 390,
+      "cases": [
+        {
+          "basis": "api",
+          "coverage": "api",
+          "model": null,
+          "provider": "",
+          "flags": {
+            "model_missing": "1",
+            "provider_empty": "1"
+          },
+          "ids": [
+            2,
+            1
+          ],
+          "calls": 5,
+          "count": 5,
+          "emptyIdentityLabel": true
+        },
+        {
+          "basis": "native",
+          "coverage": "native",
+          "model": "",
+          "provider": null,
+          "flags": {
+            "model_empty": "1",
+            "provider_missing": "1"
+          },
+          "ids": [
+            3
+          ],
+          "calls": 7,
+          "count": 7,
+          "emptyIdentityLabel": true
+        },
+        {
+          "basis": "api",
+          "coverage": null,
+          "model": "null",
+          "provider": "null",
+          "flags": {
+            "model": "null",
+            "provider": "null"
+          },
+          "ids": [
+            4
+          ],
+          "calls": 4,
+          "count": 4,
+          "emptyIdentityLabel": false
+        }
+      ]
+    },
+    {
+      "lang": "th",
+      "theme": "dark",
+      "width": 390,
+      "cases": [
+        {
+          "basis": "api",
+          "coverage": "api",
+          "model": null,
+          "provider": "",
+          "flags": {
+            "model_missing": "1",
+            "provider_empty": "1"
+          },
+          "ids": [
+            2,
+            1
+          ],
+          "calls": 5,
+          "count": 5,
+          "emptyIdentityLabel": true
+        },
+        {
+          "basis": "native",
+          "coverage": "native",
+          "model": "",
+          "provider": null,
+          "flags": {
+            "model_empty": "1",
+            "provider_missing": "1"
+          },
+          "ids": [
+            3
+          ],
+          "calls": 7,
+          "count": 7,
+          "emptyIdentityLabel": true
+        },
+        {
+          "basis": "api",
+          "coverage": null,
+          "model": "null",
+          "provider": "null",
+          "flags": {
+            "model": "null",
+            "provider": "null"
+          },
+          "ids": [
+            4
+          ],
+          "calls": 4,
+          "count": 4,
+          "emptyIdentityLabel": false
+        }
+      ]
+    },
+    {
+      "lang": "th",
+      "theme": "light",
+      "width": 1672,
+      "cases": [
+        {
+          "basis": "api",
+          "coverage": "api",
+          "model": null,
+          "provider": "",
+          "flags": {
+            "model_missing": "1",
+            "provider_empty": "1"
+          },
+          "ids": [
+            2,
+            1
+          ],
+          "calls": 5,
+          "count": 5,
+          "emptyIdentityLabel": true
+        },
+        {
+          "basis": "native",
+          "coverage": "native",
+          "model": "",
+          "provider": null,
+          "flags": {
+            "model_empty": "1",
+            "provider_missing": "1"
+          },
+          "ids": [
+            3
+          ],
+          "calls": 7,
+          "count": 7,
+          "emptyIdentityLabel": true
+        },
+        {
+          "basis": "api",
+          "coverage": null,
+          "model": "null",
+          "provider": "null",
+          "flags": {
+            "model": "null",
+            "provider": "null"
+          },
+          "ids": [
+            4
+          ],
+          "calls": 4,
+          "count": 4,
+          "emptyIdentityLabel": false
+        }
+      ]
+    }
+  ]
+}

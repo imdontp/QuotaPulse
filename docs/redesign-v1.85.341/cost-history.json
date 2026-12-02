@@ -1,0 +1,182 @@
+{
+  "indexSha256": "e507615d893f79bca8397dc8d148275226f86bf1cd788bee4ca2bc9a48f2f508",
+  "fixture": "isolated synthetic SQLite, compiled daemon and web",
+  "checks": [
+    {
+      "lang": "en",
+      "theme": "dark",
+      "width": 1672,
+      "outcomes": [
+        {
+          "coverage": "cache_savings",
+          "basis": "api",
+          "expectedIds": [
+            2,
+            1
+          ],
+          "expectedCalls": 5
+        },
+        {
+          "coverage": "api",
+          "basis": "api",
+          "expectedIds": [
+            2,
+            1
+          ],
+          "expectedCalls": 5
+        },
+        {
+          "coverage": "unpriced",
+          "basis": "api",
+          "expectedIds": [
+            5,
+            4
+          ],
+          "expectedCalls": 6
+        },
+        {
+          "coverage": "native",
+          "basis": "native",
+          "expectedIds": [
+            3
+          ],
+          "expectedCalls": 7
+        }
+      ],
+      "clearedWithAdvancedFilter": true,
+      "retainedLabelWhileRequestPending": true
+    },
+    {
+      "lang": "en",
+      "theme": "light",
+      "width": 390,
+      "outcomes": [
+        {
+          "coverage": "cache_savings",
+          "basis": "api",
+          "expectedIds": [
+            2,
+            1
+          ],
+          "expectedCalls": 5
+        },
+        {
+          "coverage": "api",
+          "basis": "api",
+          "expectedIds": [
+            2,
+            1
+          ],
+          "expectedCalls": 5
+        },
+        {
+          "coverage": "unpriced",
+          "basis": "api",
+          "expectedIds": [
+            5,
+            4
+          ],
+          "expectedCalls": 6
+        },
+        {
+          "coverage": "native",
+          "basis": "native",
+          "expectedIds": [
+            3
+          ],
+          "expectedCalls": 7
+        }
+      ],
+      "clearedWithAdvancedFilter": true,
+      "retainedLabelWhileRequestPending": true
+    },
+    {
+      "lang": "th",
+      "theme": "dark",
+      "width": 390,
+      "outcomes": [
+        {
+          "coverage": "cache_savings",
+          "basis": "api",
+          "expectedIds": [
+            2,
+            1
+          ],
+          "expectedCalls": 5
+        },
+        {
+          "coverage": "api",
+          "basis": "api",
+          "expectedIds": [
+            2,
+            1
+          ],
+          "expectedCalls": 5
+        },
+        {
+          "coverage": "unpriced",
+          "basis": "api",
+          "expectedIds": [
+            5,
+            4
+          ],
+          "expectedCalls": 6
+        },
+        {
+          "coverage": "native",
+          "basis": "native",
+          "expectedIds": [
+            3
+          ],
+          "expectedCalls": 7
+        }
+      ],
+      "clearedWithAdvancedFilter": true,
+      "retainedLabelWhileRequestPending": true
+    },
+    {
+      "lang": "th",
+      "theme": "light",
+      "width": 1672,
+      "outcomes": [
+        {
+          "coverage": "cache_savings",
+          "basis": "api",
+          "expectedIds": [
+            2,
+            1
+          ],
+          "expectedCalls": 5
+        },
+        {
+          "coverage": "api",
+          "basis": "api",
+          "expectedIds": [
+            2,
+            1
+          ],
+          "expectedCalls": 5
+        },
+        {
+          "coverage": "unpriced",
+          "basis": "api",
+          "expectedIds": [
+            5,
+            4
+          ],
+          "expectedCalls": 6
+        },
+        {
+          "coverage": "native",
+          "basis": "native",
+          "expectedIds": [
+            3
+          ],
+          "expectedCalls": 7
+        }
+      ],
+      "clearedWithAdvancedFilter": true,
+      "retainedLabelWhileRequestPending": true
+    }
+  ]
+}
