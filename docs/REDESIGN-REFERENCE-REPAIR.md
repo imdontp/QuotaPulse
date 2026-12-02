@@ -1,4 +1,10 @@
-## Windows Review335
+## Windows Review338
+
+[ZIP, checksum, launch instructions, and tests](redesign-v1.85.338/README.md) · [Eight-screen concept comparison](redesign-v1.85.338/comparison.html) · [Dashboard replay](redesign-v1.85.338/dashboard-replay.json)
+
+Review338 delivers the Cost table alignment and exact price-coverage links to History. The packaged web assets passed the all-route capture replay in both languages and themes, and the extracted ZIP passed the Cost-to-History CSV cases. The open project gates include concept acceptance, real-account validation and production performance.
+
+## Previous Windows Review335
 
 [ZIP, checksum, launch instructions, and tests](redesign-v1.85.335/README.md) · [Eight-screen concept comparison](redesign-v1.85.335/comparison.html) · [Capture measurements](redesign-v1.85.335/verification.json)
 

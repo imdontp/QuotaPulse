@@ -1,0 +1,214 @@
+{
+  "source": "Windows Review338 extracted daemon and web",
+  "productionIndexSha256": "37465f7fa84af162d41782be169c621af1c814a293c109def11d8786355028d3",
+  "fixture": "isolated synthetic source, session and call",
+  "routes": [
+    {
+      "cycle": 1,
+      "route": "live",
+      "selectorReadyMs": 1009.0670999999993,
+      "stream": {
+        "created": 4,
+        "closed": 3,
+        "active": 1,
+        "peak": 1
+      }
+    },
+    {
+      "cycle": 1,
+      "route": "projects",
+      "selectorReadyMs": 349.28769999999895,
+      "stream": {
+        "created": 6,
+        "closed": 5,
+        "active": 1,
+        "peak": 1
+      }
+    },
+    {
+      "cycle": 1,
+      "route": "models",
+      "selectorReadyMs": 512.9465999999993,
+      "stream": {
+        "created": 8,
+        "closed": 7,
+        "active": 1,
+        "peak": 1
+      }
+    },
+    {
+      "cycle": 1,
+      "route": "cost",
+      "selectorReadyMs": 597.6643999999997,
+      "stream": {
+        "created": 10,
+        "closed": 9,
+        "active": 1,
+        "peak": 1
+      }
+    },
+    {
+      "cycle": 1,
+      "route": "history",
+      "selectorReadyMs": 473.9250000000011,
+      "stream": {
+        "created": 12,
+        "closed": 11,
+        "active": 1,
+        "peak": 1
+      }
+    },
+    {
+      "cycle": 1,
+      "route": "alerts",
+      "selectorReadyMs": 139.76450000000114,
+      "stream": {
+        "created": 14,
+        "closed": 13,
+        "active": 1,
+        "peak": 1
+      }
+    },
+    {
+      "cycle": 1,
+      "route": "providers",
+      "selectorReadyMs": 132.15020000000004,
+      "stream": {
+        "created": 16,
+        "closed": 15,
+        "active": 1,
+        "peak": 1
+      }
+    },
+    {
+      "cycle": 1,
+      "route": "settings",
+      "selectorReadyMs": 137.17209999999977,
+      "stream": {
+        "created": 17,
+        "closed": 16,
+        "active": 1,
+        "peak": 1
+      }
+    },
+    {
+      "cycle": 1,
+      "route": "overview",
+      "selectorReadyMs": 173.1369999999988,
+      "stream": {
+        "created": 18,
+        "closed": 17,
+        "active": 1,
+        "peak": 1
+      }
+    },
+    {
+      "cycle": 2,
+      "route": "live",
+      "selectorReadyMs": 185.64359999999942,
+      "stream": {
+        "created": 19,
+        "closed": 18,
+        "active": 1,
+        "peak": 1
+      }
+    },
+    {
+      "cycle": 2,
+      "route": "projects",
+      "selectorReadyMs": 117.26289999999972,
+      "stream": {
+        "created": 20,
+        "closed": 19,
+        "active": 1,
+        "peak": 1
+      }
+    },
+    {
+      "cycle": 2,
+      "route": "models",
+      "selectorReadyMs": 190.33230000000003,
+      "stream": {
+        "created": 21,
+        "closed": 20,
+        "active": 1,
+        "peak": 1
+      }
+    },
+    {
+      "cycle": 2,
+      "route": "cost",
+      "selectorReadyMs": 214.1218000000008,
+      "stream": {
+        "created": 22,
+        "closed": 21,
+        "active": 1,
+        "peak": 1
+      }
+    },
+    {
+      "cycle": 2,
+      "route": "history",
+      "selectorReadyMs": 171.32500000000073,
+      "stream": {
+        "created": 23,
+        "closed": 22,
+        "active": 1,
+        "peak": 1
+      }
+    },
+    {
+      "cycle": 2,
+      "route": "alerts",
+      "selectorReadyMs": 108.17159999999967,
+      "stream": {
+        "created": 24,
+        "closed": 23,
+        "active": 1,
+        "peak": 1
+      }
+    },
+    {
+      "cycle": 2,
+      "route": "providers",
+      "selectorReadyMs": 108.59629999999925,
+      "stream": {
+        "created": 25,
+        "closed": 24,
+        "active": 1,
+        "peak": 1
+      }
+    },
+    {
+      "cycle": 2,
+      "route": "settings",
+      "selectorReadyMs": 122.92639999999847,
+      "stream": {
+        "created": 26,
+        "closed": 25,
+        "active": 1,
+        "peak": 1
+      }
+    },
+    {
+      "cycle": 2,
+      "route": "overview",
+      "selectorReadyMs": 256.52070000000094,
+      "stream": {
+        "created": 27,
+        "closed": 26,
+        "active": 1,
+        "peak": 1
+      }
+    }
+  ],
+  "initial": {
+    "data": 0,
+    "settings": 0
+  },
+  "afterClose": {
+    "data": 0,
+    "settings": 0
+  },
+  "limits": "Browser-only navigation and SSE listener lifetime. Desktop visibility is tested separately."
+}
