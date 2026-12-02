@@ -1,0 +1,429 @@
+{
+  "review335": "4ddafe879f7a4a39b1957a86dcd74f091972f4cd",
+  "candidateIndexSha256": "f0c3cf5a0477b0f5184857da355fa979cb840c20574d304818e29d1309981be4",
+  "viewport": {
+    "width": 1672,
+    "height": 941
+  },
+  "fixtureCapture": {
+    "route": "cost",
+    "viewport": {
+      "width": 1672,
+      "height": 941
+    },
+    "referenceSha256": "f90cf0c904c8dcc7872032207ba4aebf849d9f891809e66884c4c7bf5689f88a",
+    "sha256": "346b958b385859ef61964f178afe2d43162eb81f007f2d6e8309b0d5d38cef85",
+    "repeatSha256": "346b958b385859ef61964f178afe2d43162eb81f007f2d6e8309b0d5d38cef85",
+    "repeatIdentical": true,
+    "geometry": {
+      "viewport": {
+        "width": 1672,
+        "height": 941
+      },
+      "pageOverflow": false,
+      "main": {
+        "x": 226,
+        "y": 60,
+        "width": 1446,
+        "height": 885.375,
+        "top": 60,
+        "right": 1672,
+        "bottom": 945.375,
+        "left": 226
+      },
+      "sidebar": {
+        "x": 0,
+        "y": 60,
+        "width": 226,
+        "height": 881,
+        "top": 60,
+        "right": 226,
+        "bottom": 941,
+        "left": 0
+      },
+      "quickStats": {
+        "x": 12,
+        "y": 514,
+        "width": 201,
+        "height": 290,
+        "top": 514,
+        "right": 213,
+        "bottom": 804,
+        "left": 12
+      },
+      "moreOpen": false,
+      "visibleNavigation": [
+        "#overview",
+        "#live",
+        "#projects",
+        "#models",
+        "#cost?range=month",
+        "#history",
+        "#alerts",
+        "#providers",
+        "#settings"
+      ],
+      "mainRegions": [
+        {
+          "tag": "DIV",
+          "className": "qp-cost-layout",
+          "x": 238,
+          "y": 72,
+          "width": 1422,
+          "height": 861.375,
+          "top": 72,
+          "right": 1660,
+          "bottom": 933.375,
+          "left": 238
+        }
+      ],
+      "navigationOrder": [
+        "Overview",
+        "Live",
+        "Projects",
+        "Models",
+        "Cost Analysis",
+        "History",
+        "Alerts",
+        "Providers",
+        "Settings"
+      ],
+      "headings": [
+        {
+          "text": "Cost Overview",
+          "x": 292,
+          "y": 86.75,
+          "width": 122.75,
+          "height": 22.5,
+          "top": 86.75,
+          "right": 414.75,
+          "bottom": 109.25,
+          "left": 292,
+          "fontSize": "18px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "Value by recorded provider",
+          "x": 1215.0625,
+          "y": 85.09375,
+          "width": 415.9375,
+          "height": 20.796875,
+          "top": 85.09375,
+          "right": 1631,
+          "bottom": 105.890625,
+          "left": 1215.0625,
+          "fontSize": "16px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "Value and priced-token trend",
+          "x": 250,
+          "y": 355,
+          "width": 264.046875,
+          "height": 20.796875,
+          "top": 355,
+          "right": 514.046875,
+          "bottom": 375.796875,
+          "left": 250,
+          "fontSize": "16px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "Value by model and route",
+          "x": 1048.828125,
+          "y": 358,
+          "width": 596.15625,
+          "height": 20.796875,
+          "top": 358,
+          "right": 1644.984375,
+          "bottom": 378.796875,
+          "left": 1048.828125,
+          "fontSize": "16px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "Value by project",
+          "x": 248,
+          "y": 668,
+          "width": 458.84375,
+          "height": 20.796875,
+          "top": 668,
+          "right": 706.84375,
+          "bottom": 688.796875,
+          "left": 248,
+          "fontSize": "16px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "Most expensive recorded sessions",
+          "x": 749.84375,
+          "y": 672,
+          "width": 428.578125,
+          "height": 20.796875,
+          "top": 672,
+          "right": 1178.421875,
+          "bottom": 692.796875,
+          "left": 749.84375,
+          "fontSize": "16px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "Coverage insights",
+          "x": 1214.421875,
+          "y": 670,
+          "width": 432.5625,
+          "height": 20.796875,
+          "top": 670,
+          "right": 1646.984375,
+          "bottom": 690.796875,
+          "left": 1214.421875,
+          "fontSize": "16px",
+          "fontWeight": "600"
+        }
+      ]
+    },
+    "errors": [],
+    "forbidden": [],
+    "totalStreamRequests": 2
+  },
+  "fullUnmaskedFrame": {
+    "review335": 16.34817,
+    "candidate": 16.11154
+  },
+  "providerLegend": {
+    "bounds": [
+      1434,
+      140,
+      1651,
+      309
+    ],
+    "review335": 26.38863,
+    "candidate": 26.70359
+  },
+  "modelsProviderColumn": {
+    "bounds": [
+      1174,
+      390,
+      1270,
+      630
+    ],
+    "review335": 26.68873,
+    "candidate": 19.37319
+  },
+  "changedBounds": [
+    1181,
+    163,
+    1641,
+    831
+  ],
+  "identityChecks": [
+    {
+      "lang": "en",
+      "theme": "dark",
+      "apiProviders": [
+        {
+          "id": "openai",
+          "label": "OpenAI"
+        },
+        {
+          "id": null,
+          "label": "Unspecified"
+        },
+        {
+          "id": "null",
+          "label": "null"
+        },
+        {
+          "id": null,
+          "label": "(empty provider value)"
+        },
+        {
+          "id": "constructor",
+          "label": "constructor"
+        },
+        {
+          "id": "OpenAI",
+          "label": "OpenAI"
+        }
+      ],
+      "nativeProviders": [
+        "Anthropic"
+      ],
+      "routeVariants": [
+        "openai",
+        "null",
+        "OpenAI"
+      ],
+      "nativeColumnOffsets": [
+        0,
+        40,
+        159.21875,
+        260.5625,
+        347,
+        427.46875
+      ],
+      "widths": [
+        390,
+        900,
+        1280,
+        1672
+      ]
+    },
+    {
+      "lang": "en",
+      "theme": "light",
+      "apiProviders": [
+        {
+          "id": "openai",
+          "label": "OpenAI"
+        },
+        {
+          "id": null,
+          "label": "Unspecified"
+        },
+        {
+          "id": "null",
+          "label": "null"
+        },
+        {
+          "id": null,
+          "label": "(empty provider value)"
+        },
+        {
+          "id": "constructor",
+          "label": "constructor"
+        },
+        {
+          "id": "OpenAI",
+          "label": "OpenAI"
+        }
+      ],
+      "nativeProviders": [
+        "Anthropic"
+      ],
+      "routeVariants": [
+        "openai",
+        "null",
+        "OpenAI"
+      ],
+      "nativeColumnOffsets": [
+        0,
+        40,
+        159.21875,
+        260.5625,
+        347,
+        427.46875
+      ],
+      "widths": [
+        390,
+        900,
+        1280,
+        1672
+      ]
+    },
+    {
+      "lang": "th",
+      "theme": "dark",
+      "apiProviders": [
+        {
+          "id": "openai",
+          "label": "OpenAI"
+        },
+        {
+          "id": null,
+          "label": "ไม่ระบุ"
+        },
+        {
+          "id": "null",
+          "label": "null"
+        },
+        {
+          "id": null,
+          "label": "(ค่าผู้ให้บริการเป็นค่าว่าง)"
+        },
+        {
+          "id": "constructor",
+          "label": "constructor"
+        },
+        {
+          "id": "OpenAI",
+          "label": "OpenAI"
+        }
+      ],
+      "nativeProviders": [
+        "Anthropic"
+      ],
+      "routeVariants": [
+        "openai",
+        "null",
+        "OpenAI"
+      ],
+      "nativeColumnOffsets": [
+        0,
+        40,
+        159.21875,
+        260.5625,
+        347,
+        427.46875
+      ],
+      "widths": [
+        390,
+        900,
+        1280,
+        1672
+      ]
+    },
+    {
+      "lang": "th",
+      "theme": "light",
+      "apiProviders": [
+        {
+          "id": "openai",
+          "label": "OpenAI"
+        },
+        {
+          "id": null,
+          "label": "ไม่ระบุ"
+        },
+        {
+          "id": "null",
+          "label": "null"
+        },
+        {
+          "id": null,
+          "label": "(ค่าผู้ให้บริการเป็นค่าว่าง)"
+        },
+        {
+          "id": "constructor",
+          "label": "constructor"
+        },
+        {
+          "id": "OpenAI",
+          "label": "OpenAI"
+        }
+      ],
+      "nativeProviders": [
+        "Anthropic"
+      ],
+      "routeVariants": [
+        "openai",
+        "null",
+        "OpenAI"
+      ],
+      "nativeColumnOffsets": [
+        0,
+        40,
+        159.21875,
+        260.5625,
+        347,
+        427.46875
+      ],
+      "widths": [
+        390,
+        900,
+        1280,
+        1672
+      ]
+    }
+  ]
+}

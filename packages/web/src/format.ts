@@ -438,4 +438,4 @@ export const VENDOR_LABELS: Record<string, string> = {
   unknown: 'Unknown',
 };
 
-export const vendorLabel = (id: string): string => VENDOR_LABELS[id] ?? id;
+export const vendorLabel = (id: string): string => Object.hasOwn(VENDOR_LABELS, id) ? VENDOR_LABELS[id]! : id;

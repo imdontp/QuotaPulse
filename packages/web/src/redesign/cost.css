@@ -297,6 +297,19 @@
   .qp-cost-donut-range { font-size:10px; line-height:13px; }
 }
 
+/* Keep model, provider, amount, and share landmarks stable at reference width. */
+@media(min-width:1536px) {
+  .qp-cost-models table { table-layout:fixed; }
+  .qp-cost-models th:nth-child(1) { width:7%; }
+  .qp-cost-models th:nth-child(2) { width:20%; }
+  .qp-cost-models th:nth-child(3) { width:17%; }
+  .qp-cost-models th:nth-child(4) { width:14.5%; }
+  .qp-cost-models th:nth-child(5) { width:13.5%; }
+  .qp-cost-models tbody tr { height:30px; }
+  .qp-cost-models .qp-cost-route { display:flex; }
+  .qp-cost-route-name { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+}
+
 /* Native reference table text and row rhythm. */
 @media(min-width:1536px) {
  .qp-redesign[data-testid=production-cost] .qp-cost-plot { grid-template-columns:minmax(40px,max-content) minmax(0,1fr) minmax(48px,max-content); grid-row:3; margin-top:4px; }

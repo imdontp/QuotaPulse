@@ -1,0 +1,92 @@
+{
+    "scope":  "cost",
+    "browser":  "158.0.8127.37",
+    "indexSha256":  "f0c3cf5a0477b0f5184857da355fa979cb840c20574d304818e29d1309981be4",
+    "fixture":  {
+                    "database":  "in-memory synthetic",
+                    "sessions":  12,
+                    "runtimeMapProject":  "QuotaPulse",
+                    "runtimeMapSessions":  12,
+                    "runtimeMapRecords":  39,
+                    "allRangeProjects":  5,
+                    "allRangeRecords":  43,
+                    "namedProjects":  5,
+                    "projectNames":  [
+                                         "QuotaPulse",
+                                         "Agent Platform",
+                                         "Edge Services",
+                                         "Developer Tools",
+                                         "Research Lab"
+                                     ],
+                    "models":  6,
+                    "modelNames":  [
+                                       "DeepSeek V4.1",
+                                       "GPT-5.x",
+                                       "Claude 3.7",
+                                       "Claude 3.5",
+                                       "Others",
+                                       "GPT-4.1 mini"
+                                   ],
+                    "modelShares":  [
+                                        38,
+                                        24,
+                                        18,
+                                        11,
+                                        9,
+                                        0
+                                    ],
+                    "providers":  4,
+                    "records":  39,
+                    "quotaOwners":  [
+                                        "OpenAI Subscription",
+                                        "OpenCode Go Subscription"
+                                    ],
+                    "cacheSharePercent":  42,
+                    "monthlySelection":  "OpenAI Subscription ยท monthly"
+                },
+    "captureMatrix":  {
+                          "languages":  [
+                                            "en",
+                                            "th"
+                                        ],
+                          "themes":  [
+                                         "dark",
+                                         "light"
+                                     ],
+                          "complete":  true
+                      },
+    "captures":  [
+                     {
+                         "lang":  "en",
+                         "theme":  "dark",
+                         "sha256":  "cadcea16f40826353b0d31e8e4ca1814533c2e5d4076e5d26a0d9040c75114a2",
+                         "repeatSha256":  "cadcea16f40826353b0d31e8e4ca1814533c2e5d4076e5d26a0d9040c75114a2",
+                         "changedPixels":  0,
+                         "maxChannelDelta":  0
+                     },
+                     {
+                         "lang":  "en",
+                         "theme":  "light",
+                         "sha256":  "d3b408f8624f5c5786c2ab420fc55fc3ee77b61fc10d052bc14ac5a51b758c0a",
+                         "repeatSha256":  "d3b408f8624f5c5786c2ab420fc55fc3ee77b61fc10d052bc14ac5a51b758c0a",
+                         "changedPixels":  0,
+                         "maxChannelDelta":  0
+                     },
+                     {
+                         "lang":  "th",
+                         "theme":  "dark",
+                         "sha256":  "059de3d1645c642a00dd3748e05007faa097962e363a75e1746b812aca62a63e",
+                         "repeatSha256":  "059de3d1645c642a00dd3748e05007faa097962e363a75e1746b812aca62a63e",
+                         "changedPixels":  0,
+                         "maxChannelDelta":  0
+                     },
+                     {
+                         "lang":  "th",
+                         "theme":  "light",
+                         "sha256":  "b75632ac3659e64bf9671baf45829ea541a31825fcd30c2d7d69ea63e37f6f41",
+                         "repeatSha256":  "b75632ac3659e64bf9671baf45829ea541a31825fcd30c2d7d69ea63e37f6f41",
+                         "changedPixels":  0,
+                         "maxChannelDelta":  0
+                     }
+                 ]
+}

@@ -1434,7 +1434,15 @@ async function checkModelCostAccess(page: Page, destination: 'models' | 'cost', 
       assert.deepEqual(legendColors.map(rgb), pricedProviders.map(row => rgb(sourcePalette.get(row.provider?.toLowerCase() ?? '') ?? '#7d8ba0')), 'Cost legend colors must follow source provider identities regardless of actual rank');
       const legend = page.locator('.qp-cost-providers ol>li');
       const shareFormat = new Intl.NumberFormat(locale, { style: 'percent', maximumFractionDigits: 1 });
-      assert.deepEqual(await legend.locator('.qp-cost-provider-name').allTextContents(), pricedProviders.map(row => row.provider === null ? (lang === 'th' ? th : en)['redesign.modelsUnspecified'] : row.provider === '' ? (lang === 'th' ? th : en)['redesign.emptyProject'] : row.provider));
+      const canonicalProviders = new Map([['openai', 'OpenAI'], ['anthropic', 'Anthropic'], ['google', 'Google'], ['deepseek', 'DeepSeek'], ['openrouter', 'OpenRouter']]);
+      const costMessages = lang === 'th' ? th : en;
+      const renderedProviders = await legend.locator('.qp-cost-provider-name').evaluateAll(nodes =>
+        nodes.map(node => ({ label: node.textContent, id: node.getAttribute('title') })));
+      assert.deepEqual(renderedProviders, pricedProviders.map(row => ({
+        label: row.provider === null ? costMessages['redesign.modelsUnspecified'] : row.provider === ''
+          ? costMessages['redesign.costEmptyProvider'] : canonicalProviders.get(row.provider) ?? row.provider,
+        id: row.provider || null,
+      })), 'Cost labels must preserve the raw provider identity alongside the canonical display name');
       assert.deepEqual(await legend.locator('.qp-cost-provider-amount .qp-cost-value>span:first-child').allTextContents(), pricedProviders.map(row => money.format(row.amount) + (row.pricedCalls < row.allCalls ? '+' : '')));
       assert.deepEqual(await legend.locator('.qp-cost-provider-share').allTextContents(), pricedProviders.map(row => cost.totals.amount > 0 ? shareFormat.format(row.amount / cost.totals.amount) : '—'));
       if (pricedProviders.length > 0) {
