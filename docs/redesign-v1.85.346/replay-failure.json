@@ -1,0 +1,24 @@
+{
+  "sourceCommit": "930adf11cc366be36de57c83d93814d27a3af9a0",
+  "indexSha256": "18cad1d4fa860c666dc79f4e558b5e997275f784773142d5b5a6fc151d42473e",
+  "scope": "full two-pass dashboard matrix",
+  "status": "failed on Thai light History raster gate",
+  "file": "history-th-light.png",
+  "changedPixels": 79,
+  "maxChannelDelta": 2,
+  "pixelCount": 1573352,
+  "changedBounds": [
+    570,
+    504,
+    1271,
+    507
+  ],
+  "firstSha256": "32dd5d34b4e0555c0bdfcd22f4c453609a3baa1af23b2127986846085deaa183",
+  "repeatSha256": "c3256ec04fa931986c0e290ef6c4c3837a11b4fda98665f08d6e5e564bc3f627",
+  "tolerance": {
+    "maxChangedPixelFraction": 5e-05,
+    "maxChannelDelta": 10,
+    "maximumChangedPixelsAtThisViewport": 78
+  },
+  "observation": "Changed pixels occupy three rows and localize to the lower edges of History filter controls. The cause of the raster difference has not been established."
+}

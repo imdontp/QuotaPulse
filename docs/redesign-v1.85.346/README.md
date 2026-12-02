@@ -17,4 +17,6 @@ SHA-256 `c21e3eb9d674bf099d49377dd3a01798be9b3eaa7405456bb5f475fab18a8fbf`. [Arc
 - The actual Review341 install, Review346 upgrade, Review341 rollback and Review346 recovery passed with the same isolated schema 7 profile. Native settings and stored usage were preserved. The extracted ZIP passed six reader opt-in cases and eleven native Activity lifecycle stages. [Rollback result](rollback.json) · [Rollback evidence](rollback-evidence.tar.gz) · [Reader checks](readers.json) · [Native lifecycle](native.json)
 - Cleanup reclaimed 3.47 GB in verified staging, extraction and rollback runtime files and eight identical older staging ZIP copies. The delivered archives and synthetic profiles were preserved. [Staging cleanup](staging-cleanup.json) · [Runtime cleanup](runtime-cleanup.json) · [Duplicate archive cleanup](duplicate-archive-cleanup.json)
 
+The full replay stopped at the Thai light History raster gate. The original pair changed 79 pixels at a maximum channel delta of 2. The threshold allows 78 changed pixels at that viewport. The changed pixels are on the lower edges of filter controls. [Replay failure](replay-failure.json)
+
 Visual baseline approval, production performance across realistic profiles and coverage for the monthly API-value projection remain open. The blueprint specifies isolated fixtures for provider and release testing.
