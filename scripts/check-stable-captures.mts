@@ -943,7 +943,7 @@ async function checkHistoryDetails(page: Page, lang: string, theme: string, pass
     const content = (await history.boundingBox())!;
     const backdrop = await page.locator(':modal').count();
     assert.ok(Math.abs(rail.x - 1374) <= 8, 'History detail rail differs from source desktop position estimate');
-    assert.equal(rail.width, 288); assert.equal(rail.y, 60); assert.ok(rail.height <= 867);
+    assert.equal(rail.width, 288); assert.equal(rail.y, 60); assert.equal(rail.height, 867);
     const contentGap = rail.x - content.x - content.width;
     assert.ok(contentGap >= 8 && contentGap <= 16, `History content/detail gap: ${contentGap}`);
     assert.equal(backdrop, 0, 'History must not add a modal backdrop');
@@ -982,6 +982,7 @@ async function checkHistoryDetails(page: Page, lang: string, theme: string, pass
         assert.ok(await disclosure.evaluate(element => element === document.activeElement));
         await page.keyboard.press('Enter');
         assert.ok(await disclosure.evaluate(element => (element.parentElement as HTMLDetailsElement).open));
+        if (width >= 1280) assert.deepEqual(await dialog.boundingBox(), box, 'Disclosures keep the docked rail within the same bounds');
         await page.keyboard.press('Space');
         assert.equal(await disclosure.evaluate(element => (element.parentElement as HTMLDetailsElement).open), false);
       }

@@ -50,7 +50,7 @@
   .qp-history-initial-timeline { min-height:309px; }
   .qp-history-initial-records { min-height:414px; }
   .qp-history-initial-timeline>.qp-history-initial-plot { grid-column:1/-1; grid-row:3; }
-  .qp-history-initial-detail { position:fixed; inset:60px 8px auto auto; width:288px; min-height:calc(100vh - 74px); max-height:calc(100vh - 74px); overflow:auto; }
+  .qp-history-initial-detail, .qp-redesign .qp-history-detail-rail { position:fixed; inset:60px 8px 14px auto; width:288px; min-height:0; overflow:auto; }
   .qp-redesign [data-testid=usage-history]:has([data-initial-region=history-detail]) { margin-right:296px; }
 }
 .qp-history-pagination { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:8px; padding:8px 12px; }
@@ -237,7 +237,7 @@
   .qp-redesign [data-testid="usage-history"] form label>span { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
   .qp-redesign [data-testid="usage-history"] form input:not([type=checkbox]),.qp-redesign [data-testid="usage-history"] form select,.qp-redesign [data-testid="usage-history"] form button { height:35px; min-height:35px; font-size:11px; }
   .qp-redesign [data-testid="usage-history"] form label:has([type=checkbox]) { align-self:center; }
-  .qp-redesign .qp-history-detail-rail { position:fixed; inset:60px 8px auto auto; margin:0; width:288px; max-height:calc(100vh - 74px); overflow:auto; overscroll-behavior:contain; padding-block:12px; }
+  .qp-redesign .qp-history-detail-rail { margin:0; overscroll-behavior:contain; padding-block:12px; }
   .qp-redesign .qp-history-detail-heading { top:-12px; padding:0 0 12px; }
   .qp-redesign .qp-history-detail-groups [data-group="history.eventSummary"] { margin-top:12px; }
   .qp-redesign .qp-history-detail-groups .qp-history-detail-identities { padding-inline-start:7px; gap:16px; margin-top:10px; }

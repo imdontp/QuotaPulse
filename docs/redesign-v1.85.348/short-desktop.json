@@ -1,0 +1,36 @@
+{
+  "productionIndexSha256": "b0a4993dc721e1b75dcad88761994e5e6fb4c19ef6b316104ea5b21e54202456",
+  "fixture": "in-memory synthetic SQLite with compiled daemon and web",
+  "checks": [
+    {
+      "lang": "en",
+      "theme": "dark",
+      "width": 1280,
+      "height": 720,
+      "rail": {
+        "x": 984,
+        "y": 60,
+        "width": 288,
+        "height": 646
+      },
+      "internalScroll": true,
+      "copyFocus": true,
+      "escapeRestored": true
+    },
+    {
+      "lang": "th",
+      "theme": "light",
+      "width": 1280,
+      "height": 720,
+      "rail": {
+        "x": 984,
+        "y": 60,
+        "width": 288,
+        "height": 646
+      },
+      "internalScroll": true,
+      "copyFocus": true,
+      "escapeRestored": true
+    }
+  ]
+}
