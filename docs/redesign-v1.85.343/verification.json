@@ -1,0 +1,206 @@
+{
+  "productionIndexSha256": "9a2a6fdc01ffed67a3b79758c13a6859d0b28278370171fe739ed3f3b788b900",
+  "browser": "158.0.8127.37",
+  "viewport": {
+    "width": 1672,
+    "height": 941
+  },
+  "fixture": "isolated synthetic fixture with sixteen additional historical cost records",
+  "beforeSha256": "203951e60f8007da330ad4b03bc4141f7bdce1a8d6923a3cb0d95874dd34d536",
+  "afterSha256": "2323ffc6682bae22a12104b0887b434673a49ca251277490e3627d5fc4c2ebd7",
+  "referenceSha256": "35f1e735c0d020824f666285038475a6be4af6413c02b3a20f9af75a54e46db6",
+  "repeatIdentical": true,
+  "changedBounds": [
+    1293,
+    73,
+    1647,
+    314
+  ],
+  "changedPixels": 25479,
+  "unmaskedMeanAbsoluteRgbDeltaAgainstConcept": {
+    "before": 16.4111,
+    "after": 16.4238
+  },
+  "webTests": {
+    "passed": 390,
+    "failed": 0
+  },
+  "stableCases": [
+    {
+      "page": "live",
+      "lang": "en",
+      "theme": "dark",
+      "filename": "live-en-dark.png",
+      "sha256": "98dfae5de5a5f56a9897761877404fd5571ca5970f749a6e2b51c5d0a2536b9b",
+      "semanticContrasts": [
+        {
+          "role": "danger",
+          "color": "#ff6b75",
+          "minimumRatio": 6.908033471113596
+        },
+        {
+          "role": "warning",
+          "color": "#f3b25c",
+          "minimumRatio": 10.285557832200997
+        },
+        {
+          "role": "series",
+          "color": "#a873f9",
+          "minimumRatio": 5.885453812610461
+        },
+        {
+          "role": "success",
+          "color": "#38d4b3",
+          "minimumRatio": 10.197384625219907
+        },
+        {
+          "role": "muted",
+          "color": "#a6b9dc",
+          "minimumRatio": 9.61472249279132
+        }
+      ],
+      "checkedElements": [
+        ".qp-daemon-badge[data-state=live]"
+      ],
+      "repeatSha256": "67382e9dd2fc9c1adff97a2de6419bb1ccf104b264162c27a2f7525dd01cfe9e",
+      "changedPixels": 3,
+      "maxChannelDelta": 3
+    },
+    {
+      "page": "live",
+      "lang": "en",
+      "theme": "light",
+      "filename": "live-en-light.png",
+      "sha256": "5b62ce4feb9e50a63bec36ef08cefd828564fbffc6f21bcb5210cfa245f0c03d",
+      "semanticContrasts": [
+        {
+          "role": "danger",
+          "color": "#b42335",
+          "minimumRatio": 5.303262686629763
+        },
+        {
+          "role": "warning",
+          "color": "#875000",
+          "minimumRatio": 5.394781813745665
+        },
+        {
+          "role": "series",
+          "color": "#7040bb",
+          "minimumRatio": 5.459668018288356
+        },
+        {
+          "role": "success",
+          "color": "#006b57",
+          "minimumRatio": 5.289808851177433
+        },
+        {
+          "role": "muted",
+          "color": "#52657c",
+          "minimumRatio": 4.882168252171452
+        }
+      ],
+      "checkedElements": [
+        ".qp-daemon-badge[data-state=live]"
+      ],
+      "repeatSha256": "5b62ce4feb9e50a63bec36ef08cefd828564fbffc6f21bcb5210cfa245f0c03d",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "page": "live",
+      "lang": "th",
+      "theme": "dark",
+      "filename": "live-th-dark.png",
+      "sha256": "6c022e9fdbe5787cf7833cd473e608d1df87c9851b586f8b16efbbb9edb3af16",
+      "semanticContrasts": [
+        {
+          "role": "danger",
+          "color": "#ff6b75",
+          "minimumRatio": 6.908033471113596
+        },
+        {
+          "role": "warning",
+          "color": "#f3b25c",
+          "minimumRatio": 10.285557832200997
+        },
+        {
+          "role": "series",
+          "color": "#a873f9",
+          "minimumRatio": 5.885453812610461
+        },
+        {
+          "role": "success",
+          "color": "#38d4b3",
+          "minimumRatio": 10.197384625219907
+        },
+        {
+          "role": "muted",
+          "color": "#a6b9dc",
+          "minimumRatio": 9.61472249279132
+        }
+      ],
+      "checkedElements": [
+        ".qp-daemon-badge[data-state=live]"
+      ],
+      "repeatSha256": "aed4ddd770289eb21fead66cb60a4c3490479e6154550b98a082d014887a0933",
+      "changedPixels": 24,
+      "maxChannelDelta": 1
+    },
+    {
+      "page": "live",
+      "lang": "th",
+      "theme": "light",
+      "filename": "live-th-light.png",
+      "sha256": "f22ffb02f96fafdb027b3493e55d2836202c3cf4d017e3ec868c491a31437dac",
+      "semanticContrasts": [
+        {
+          "role": "danger",
+          "color": "#b42335",
+          "minimumRatio": 5.303262686629763
+        },
+        {
+          "role": "warning",
+          "color": "#875000",
+          "minimumRatio": 5.394781813745665
+        },
+        {
+          "role": "series",
+          "color": "#7040bb",
+          "minimumRatio": 5.459668018288356
+        },
+        {
+          "role": "success",
+          "color": "#006b57",
+          "minimumRatio": 5.289808851177433
+        },
+        {
+          "role": "muted",
+          "color": "#52657c",
+          "minimumRatio": 4.882168252171452
+        }
+      ],
+      "checkedElements": [
+        ".qp-daemon-badge[data-state=live]"
+      ],
+      "repeatSha256": "f22ffb02f96fafdb027b3493e55d2836202c3cf4d017e3ec868c491a31437dac",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    }
+  ],
+  "captureMatrix": {
+    "languages": [
+      "en",
+      "th"
+    ],
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "complete": true
+  },
+  "stableTolerance": {
+    "maxChannelDelta": 10,
+    "maxChangedPixelFraction": 5e-05,
+    "masks": false
+  }
+}

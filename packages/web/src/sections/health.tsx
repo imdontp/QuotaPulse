@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { api, type Health } from '@/api';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
@@ -16,6 +16,7 @@ export function HealthSection() {
   const f = useFormat();
   const [h, setH] = useState<Health | null>(null);
   const [err, setErr] = useState<string | null>(null);
+  const focusedSource = useRef<string | null>(null);
 
   useLiveRefresh(() =>
     api
@@ -33,11 +34,17 @@ export function HealthSection() {
   useEffect(() => {
     if (!h) return;
     const scrollToSource = () => {
-    const route = location.hash.slice(1).split('?')[0];
-    const params = new URLSearchParams(location.hash.split('?')[1] ?? '');
-    if (route !== 'health' && !(route === 'settings' && params.get('section') === 'diagnostics')) return;
-    const sourceId = params.get('source') ?? params.get('source_id');
-    if (sourceId && /^\d+$/.test(sourceId)) document.getElementById(`health-source-${sourceId}`)?.scrollIntoView({ block: 'center' });
+      const [route, query] = location.hash.slice(1).split('?');
+      const params = new URLSearchParams(query);
+      const diagnostics = route === 'health' || (route === 'settings' && params.get('section') === 'diagnostics');
+      const sourceId = diagnostics ? params.get('source') ?? params.get('source_id') : null;
+      if (!sourceId || !/^\d+$/.test(sourceId)) { focusedSource.current = null; return; }
+      if (focusedSource.current === sourceId) return;
+      const row = document.getElementById(`health-source-${sourceId}`);
+      if (!row) return;
+      focusedSource.current = sourceId;
+      row.scrollIntoView({ block: 'center' });
+      row.focus({ preventScroll: true });
     };
     scrollToSource();
     addEventListener('hashchange', scrollToSource);
@@ -98,7 +105,7 @@ export function HealthSection() {
           </TableHeader>
           <TableBody>
             {h.sources.map((s) => (
-              <TableRow key={String(s.source_id)} id={`health-source-${s.source_id}`}>
+              <TableRow key={String(s.source_id)} id={`health-source-${s.source_id}`} tabIndex={-1}>
                 <TableCell>
                   <div>{String(s.display_name)}</div>
                   <div className="text-muted-foreground/60 font-mono text-[10.5px]">

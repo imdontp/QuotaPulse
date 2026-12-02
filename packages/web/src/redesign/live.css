@@ -54,7 +54,11 @@
 .qp-live-matrix .qp-bar { grid-column:1/-1; height:4px; width:100%; }
 .qp-live-rail h2 { display:flex; align-items:center; gap:8px; }
 .qp-live-rail h2 svg { color:var(--qp-accent); flex:none; }
-.qp-live-advisories li { display:block; padding:0; border:0; }
+.qp-live-advisory-heading { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:2px 12px; }
+.qp-live-advisory-heading>a { padding:4px 2px; }
+.qp-live-advisory-heading>a:focus-visible { outline:2px solid var(--qp-accent); outline-offset:2px; }
+.qp-live-advisories li { display:block; padding:0; border:0; --qp-live-advisory-tone:var(--qp-warning); }
+.qp-live-advisories li[data-reader-error] { --qp-live-advisory-tone:var(--qp-danger); }
 .qp-live-advisories li>a {
   display:grid;
   grid-template-columns:32px minmax(0,1fr) 15px;
@@ -68,6 +72,7 @@
   color:var(--qp-text);
   text-decoration:none;
 }
+.qp-live-advisories a:has(time) { grid-template-columns:32px minmax(0,1fr) auto 15px; }
 .qp-live-advisories li>a:hover { border-color:var(--qp-accent); }
 .qp-live-advisories li>a:focus-visible { outline:2px solid var(--qp-accent); outline-offset:2px; }
 .qp-live-advisory-mark {
@@ -76,13 +81,14 @@
   width:32px;
   height:32px;
   border-radius:50%;
-  color:var(--qp-warning);
-  background:color-mix(in srgb,var(--qp-warning) 12%,var(--qp-panel));
+  color:var(--qp-live-advisory-tone);
+  background:color-mix(in srgb,var(--qp-live-advisory-tone) 12%,var(--qp-panel));
 }
 .qp-live-advisory-copy { display:grid; gap:4px; overflow-wrap:anywhere; }
-.qp-live-advisory-copy strong { color:var(--qp-warning); font-size:12px; line-height:1.35; }
+.qp-live-advisory-copy strong { color:var(--qp-live-advisory-tone); font-size:12px; line-height:1.35; }
 .qp-live-advisory-copy small { color:var(--qp-muted); font-size:11px; line-height:1.35; }
-.qp-live-advisory-arrow { color:var(--qp-muted); }
+.qp-live-advisories time { grid-column:3; align-self:start; color:var(--qp-muted); font-size:11px; font-variant-numeric:tabular-nums; }
+.qp-live-advisory-arrow { grid-column:-2; color:var(--qp-muted); }
 .qp-live-dialog { max-width:min(520px,calc(100vw - 30px)); width:100%; border:1px solid var(--qp-border); border-radius:12px; background:var(--qp-panel); color:var(--qp-text); padding:18px; }
 .qp-live-dialog::backdrop { background:#000a; }
 .qp-live-dialog dl { display:grid; grid-template-columns:130px minmax(0,1fr); gap:8px 12px; font-size:12px; margin:16px 0; }

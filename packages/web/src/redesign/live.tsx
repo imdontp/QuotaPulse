@@ -55,6 +55,10 @@ function sessionCallPoints({ scope, now }: LiveSessionsResponse, minutes: NonNul
 }
 interface MetricObservation { at: number; counts: readonly number[]; startsSegment: boolean }
 
+function validObservation(at: number | null, now: number): at is number {
+  return at !== null && Number.isFinite(at) && at >= 0 && at <= now;
+}
+
 function isRecentObservation(at: number | null, now: number) {
   return at !== null && at <= now && now - at <= 300_000;
 }
@@ -200,7 +204,11 @@ export function ProductionLive() {
     display?.feed.rows.map(liveRecordMotionKey) ?? [], 'data-live-record', '.qp-live-feed', motionEnabled, !!display);
   useLiveSelectionMotion(sessionsRegion, dialog, selectedSession ? liveSessionMotionKey(selectedSession.sessionKey) : null, selectionSerial, dataKey, motionEnabled);
   const sources = display?.overview.sourceStatus ?? [];
-  const advisories = sources.filter(source => source.enabled && (source.telemetry.gap || source.telemetry.reason === 'reader_error'));
+  const advisoryAsOf = display?.overview.now ?? 0;
+  const advisories = sources.filter(source => {
+    const { reason, gap, latest_usage_at: at } = source.telemetry;
+    return source.enabled && (reason === 'reader_error' || (gap && validObservation(at, advisoryAsOf)));
+  });
   const number = (value: number) => new Intl.NumberFormat(lang === 'th' ? 'th-TH' : 'en-US').format(value);
   const date = (value: number | null) => value === null ? '—' : new Intl.DateTimeFormat(lang === 'th' ? 'th-TH' : 'en-US', { dateStyle: 'short', timeStyle: 'short' }).format(value);
   const compactTokens = (value: number) => <abbr title={number(value)} aria-label={number(value)}>{new Intl.NumberFormat(lang === 'th' ? 'th-TH' : 'en-US', { notation: 'compact', maximumFractionDigits: 1 }).format(value)}</abbr>;
@@ -210,6 +218,7 @@ export function ProductionLive() {
     return <span className="qp-live-session-identity" data-model-vendor={kind === 'model' ? modelVendor : undefined} title={label + (unknown ? ' · ' + unknownLabel : '')}>{kind === 'provider' && count === 1 && value ? <VendorIcon vendor={value} aria-hidden="true"/> : null}{kind === 'model' && count === 1 && value && modelVendor && modelVendor !== 'unknown' ? <i aria-hidden="true"><ModelVendorIcon vendor={modelVendor}/></i> : null}<span>{label}</span>{unknown > 0 && count > 0 ? <abbr title={unknownLabel}>+ ?</abbr> : null}</span>;
   };
   const recordTime = new Intl.DateTimeFormat(lang === 'th' ? 'th-TH' : 'en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+  const advisoryTime = new Intl.DateTimeFormat(lang === 'th' ? 'th-TH' : 'en-US', { timeStyle: 'short' });
   const recordDate = new Intl.DateTimeFormat(lang === 'th' ? 'th-TH' : 'en-US', { dateStyle: 'short', timeStyle: 'medium' });
   const sourceDate = (value: number | null, asOf: number) => value === null || value > asOf ? t('redesign.unknownValue') : date(value);
   const trend = display?.trend;
@@ -293,14 +302,23 @@ export function ProductionLive() {
         </div>
         <aside className="qp-live-rail">
           {display ? <><section className="qp-panel qp-live-section qp-live-advisories">
-            <h2><SectionMark icon={<AlertTriangle/>} size={28}/><span className="qp-section-heading-title">{t('redesign.liveAdvisory')}</span></h2>
+            <div className="qp-live-advisory-heading">
+              <h2><SectionMark icon={<AlertTriangle/>} size={28}/><span className="qp-section-heading-title">{t('redesign.liveAdvisory')}</span></h2>
+              <a href="#settings?section=diagnostics">{t('redesign.liveDiagnostics')}</a>
+            </div>
             {advisories.length === 0 ? <p>{t('redesign.liveNoAdvisory')}</p> : <ol>{advisories.map(source => {
               const reason = t(source.telemetry.reason === 'usage_newer_than_quota' ? 'redesign.liveUsageAheadQuota'
                 : source.telemetry.reason === 'reader_error' ? 'redesign.liveReaderErrorNote' : 'redesign.liveQuotaReview');
-              return <li key={source.source_id}>
-                <a href="#settings?section=diagnostics" aria-label={`${t('redesign.liveDiagnostics')} · ${source.display_name} · ${reason}`}>
+              const usageAt = source.telemetry.reason === 'usage_newer_than_quota' ? source.telemetry.latest_usage_at : null;
+              const observedAt = validObservation(usageAt, advisoryAsOf) ? usageAt : null;
+              const target = `#settings?${new URLSearchParams({ section: 'diagnostics', source: String(source.source_id) })}`;
+              const usageLabel = observedAt === null ? null : `${t('redesign.liveAdvisoryUsageTime')} ${recordDate.format(observedAt)}`;
+              const linkLabel = [t('redesign.liveDiagnostics'), source.display_name, reason, ...(usageLabel ? [usageLabel] : [])].join(' · ');
+              return <li key={source.source_id} data-reader-error={source.telemetry.reason === 'reader_error' || undefined}>
+                <a href={target} aria-label={linkLabel}>
                   <i className="qp-live-advisory-mark" aria-hidden="true"><AlertTriangle size={16}/></i>
                   <span className="qp-live-advisory-copy"><strong>{reason}</strong><small>{source.display_name}</small></span>
+                  {observedAt !== null && <time dateTime={new Date(observedAt).toISOString()} title={usageLabel ?? undefined}>{advisoryTime.format(observedAt)}</time>}
                   <ChevronRight className="qp-live-advisory-arrow" size={15} aria-hidden="true"/>
                 </a>
               </li>;
