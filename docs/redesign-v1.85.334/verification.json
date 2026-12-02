@@ -1,0 +1,111 @@
+{
+  "candidateIndexSha256": "e41cf4fe21ee198a3532118284e4e0b79b186d2ef382115190a9ee798ea55ddb",
+  "referenceSha256": "12b01fc5549c79cb3043619401b993d8ae265e3bcbde9ef8cf4efe0f3d2210a6",
+  "baselineSha256": "f9d6032ed91ca5f5c59c8cca5a31b2bfcc89e9195d08f14ff07c0049bc6447c3",
+  "candidateSha256": "f84aec5c2026f76ad6b99c3ee768f9f9437ac12312137653e6e92a9486af25d8",
+  "viewport": {
+    "width": 1672,
+    "height": 941
+  },
+  "repeatIdentical": true,
+  "compiledMatchesTrial": false,
+  "metric": "Mean absolute RGB channel difference (0-255); smaller is closer",
+  "fullUnmaskedFrame": {
+    "review332": 16.2561,
+    "candidate": 16.0654
+  },
+  "quotaCards": {
+    "bounds": [
+      238,
+      151,
+      945,
+      512
+    ],
+    "review332": 18.6721,
+    "candidate": 17.6914
+  },
+  "changedBounds": [
+    241,
+    151,
+    943,
+    513
+  ],
+  "browserCases": [
+    {
+      "lang": "en",
+      "theme": "dark",
+      "widths": [
+        390,
+        900,
+        1280,
+        1536,
+        1672
+      ],
+      "manageKeyboardLink": true,
+      "provenanceLayout": true,
+      "counts": {
+        "fresh": 1,
+        "review": 3,
+        "error": 1
+      },
+      "disabledSummaryHidden": true
+    },
+    {
+      "lang": "en",
+      "theme": "light",
+      "widths": [
+        390,
+        900,
+        1280,
+        1536,
+        1672
+      ],
+      "manageKeyboardLink": true,
+      "provenanceLayout": true,
+      "counts": {
+        "fresh": 1,
+        "review": 3,
+        "error": 1
+      },
+      "disabledSummaryHidden": true
+    },
+    {
+      "lang": "th",
+      "theme": "dark",
+      "widths": [
+        390,
+        900,
+        1280,
+        1536,
+        1672
+      ],
+      "manageKeyboardLink": true,
+      "provenanceLayout": true,
+      "counts": {
+        "fresh": 1,
+        "review": 3,
+        "error": 1
+      },
+      "disabledSummaryHidden": true
+    },
+    {
+      "lang": "th",
+      "theme": "light",
+      "widths": [
+        390,
+        900,
+        1280,
+        1536,
+        1672
+      ],
+      "manageKeyboardLink": true,
+      "provenanceLayout": true,
+      "counts": {
+        "fresh": 1,
+        "review": 3,
+        "error": 1
+      },
+      "disabledSummaryHidden": true
+    }
+  ]
+}
