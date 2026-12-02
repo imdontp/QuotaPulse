@@ -1,4 +1,10 @@
-## Windows Review332
+## Windows Review335
+
+[ZIP, checksum, launch instructions, and tests](redesign-v1.85.335/README.md) · [Eight-screen concept comparison](redesign-v1.85.335/comparison.html) · [Capture measurements](redesign-v1.85.335/verification.json)
+
+Review335 includes the Live plot alignment and the Providers quota card layout. All eight screenshots use the review ZIP's web assets and an isolated synthetic fixture. Reference fidelity acceptance, the integrated validation matrix, real-account validation, and production performance remain open.
+
+## Previous Windows Review332
 
 [Download path, checksum, and launch instructions](redesign-v1.85.332/README.md) · [Eight-screen concept comparison](redesign-v1.85.332/comparison.html) · [Capture measurements](redesign-v1.85.332/verification.json)
 

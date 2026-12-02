@@ -1,0 +1,71 @@
+{
+  "fixture": {
+    "database": "in-memory synthetic",
+    "records": 5000,
+    "tokens": 500000
+  },
+  "browser": "158.0.8127.37",
+  "limits": [
+    "single local machine and one browser run",
+    "first document cold; later routes share browser cache",
+    "route ready is selector readiness, not every asynchronous detail panel",
+    "no comparison against prior version; no CPU improvement claim",
+    "not packaged Electron or installed tray verification"
+  ],
+  "independentRouteChecks": 9,
+  "unauthenticatedHistoryRejected": true,
+  "externalRequests": [],
+  "writeRequests": [],
+  "httpErrors": [],
+  "pageErrors": [],
+  "historySummaryHttpMs": [
+    32.28690000000097,
+    28.57499999999891,
+    26.570999999999913,
+    31.404099999999744,
+    32.129399999999805,
+    29.342899999999645,
+    24.962100000000646,
+    32.99879999999939,
+    23.87800000000061,
+    25.98160000000098
+  ],
+  "routes": [
+    {
+      "route": "overview",
+      "readyMs": 3172.5824000000002
+    },
+    {
+      "route": "live",
+      "readyMs": 517.0661
+    },
+    {
+      "route": "projects",
+      "readyMs": 377.4321
+    },
+    {
+      "route": "providers",
+      "readyMs": 303.3053
+    },
+    {
+      "route": "models",
+      "readyMs": 318.8787000000002
+    },
+    {
+      "route": "cost",
+      "readyMs": 498.7622999999985
+    },
+    {
+      "route": "history",
+      "readyMs": 634.0763000000006
+    },
+    {
+      "route": "alerts",
+      "readyMs": 313.6335999999992
+    },
+    {
+      "route": "settings",
+      "readyMs": 177.85069999999905
+    }
+  ]
+}
