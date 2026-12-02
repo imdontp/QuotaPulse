@@ -1,0 +1,444 @@
+{
+  "sourceCommit": "d6a317f4b96dd398c6a498d1e512452817050c3f",
+  "productionIndexSha256": "e507615d893f79bca8397dc8d148275226f86bf1cd788bee4ca2bc9a48f2f508",
+  "scope": "all",
+  "browser": "158.0.8127.37",
+  "captureMatrix": {
+    "languages": [
+      "en",
+      "th"
+    ],
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "complete": true
+  },
+  "fixture": {
+    "database": "in-memory synthetic",
+    "sessions": 12,
+    "runtimeMapProject": "QuotaPulse",
+    "runtimeMapSessions": 12,
+    "runtimeMapRecords": 39,
+    "allRangeProjects": 5,
+    "allRangeRecords": 43,
+    "namedProjects": 5,
+    "projectNames": [
+      "QuotaPulse",
+      "Agent Platform",
+      "Edge Services",
+      "Developer Tools",
+      "Research Lab"
+    ],
+    "models": 6,
+    "modelNames": [
+      "DeepSeek V4.1",
+      "GPT-5.x",
+      "Claude 3.7",
+      "Claude 3.5",
+      "Others",
+      "GPT-4.1 mini"
+    ],
+    "modelShares": [
+      38,
+      24,
+      18,
+      11,
+      9,
+      0
+    ],
+    "providers": 4,
+    "records": 39,
+    "quotaOwners": [
+      "OpenAI Subscription",
+      "OpenCode Go Subscription"
+    ],
+    "cacheSharePercent": 42,
+    "monthlySelection": "OpenAI Subscription \u00b7 monthly"
+  },
+  "rasterTolerance": {
+    "maxChannelDelta": 10,
+    "maxChangedPixelFraction": 5e-05,
+    "masks": false
+  },
+  "pairs": 40,
+  "byteIdenticalPairs": 31,
+  "checks": [
+    "frozen daemon and browser Date",
+    "source-matched date on the screenshot clock",
+    "reference-matched Overview section labels and model rail accessible name",
+    "reference-matched synthetic project/model names, model shares, quota owners/windows and monthly runway selection",
+    "80 screenshots / 40 pairs within raster tolerance",
+    "independent browser process per language/theme set",
+    "fresh document per route",
+    "production web without Vite",
+    "fonts ready and API settled",
+    "no page overflow",
+    "no external or write requests",
+    "no browser errors",
+    "API-matched complete chart tables, keyboard and 390/900/1280 overflow",
+    "proportional one-token and zero bars/line points"
+  ],
+  "captures": [
+    {
+      "page": "overview",
+      "lang": "en",
+      "theme": "dark",
+      "sha256": "f69117f2016e429e38a39773bbce6001531d4cfc73986c487d42826c4070d1f0",
+      "repeatSha256": "f69117f2016e429e38a39773bbce6001531d4cfc73986c487d42826c4070d1f0",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "page": "live",
+      "lang": "en",
+      "theme": "dark",
+      "sha256": "c1fbe6ce16a27ce68dc06b946fc77de2d14fe1e27115a0a6a82df491264c28e0",
+      "repeatSha256": "2c68a738eec2e48a85804cbc40db77d1756c735f51d44495f9c01a536611aa14",
+      "changedPixels": 27,
+      "maxChannelDelta": 3
+    },
+    {
+      "page": "projects",
+      "lang": "en",
+      "theme": "dark",
+      "sha256": "b9fe1604b9882696a837094d3b0f7485eccd986d55ce1bfff625737974f43655",
+      "repeatSha256": "b9fe1604b9882696a837094d3b0f7485eccd986d55ce1bfff625737974f43655",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "page": "providers",
+      "lang": "en",
+      "theme": "dark",
+      "sha256": "286e70d104ca110651f17805c5e945bf513a3cb82b37eff2f4eacf4153ae4c8e",
+      "repeatSha256": "a705398fa8d57f43ec1b53900e4afaaf79f7b1c2e0a9a0a1ddfbf5d60b9b486f",
+      "changedPixels": 2,
+      "maxChannelDelta": 1
+    },
+    {
+      "page": "models",
+      "lang": "en",
+      "theme": "dark",
+      "sha256": "8722a3716adb486c3563e6b1397b0ee4fabe0fbd17352d785e86bf1114d62045",
+      "repeatSha256": "8722a3716adb486c3563e6b1397b0ee4fabe0fbd17352d785e86bf1114d62045",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "page": "cost",
+      "lang": "en",
+      "theme": "dark",
+      "sha256": "def8146f67cd0569fc2476577242a01bc4d8251464b5439636a7057d2b41f0ac",
+      "repeatSha256": "def8146f67cd0569fc2476577242a01bc4d8251464b5439636a7057d2b41f0ac",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "page": "history",
+      "lang": "en",
+      "theme": "dark",
+      "sha256": "6306f037c845b05e0b6d80f0b2cad28778932793c1d6f2202a221f90add104e8",
+      "repeatSha256": "b14ea64e5864087eee8a8ae261de7af347d172ee9be2194395ccb48a90af0529",
+      "changedPixels": 65,
+      "maxChannelDelta": 7
+    },
+    {
+      "page": "history-selected",
+      "lang": "en",
+      "theme": "dark",
+      "sha256": "a3800bcfb0aa72ebf85fbd029ff4c0212c3229a80f2d772510f907356a6bd626",
+      "repeatSha256": "3bfb37ba1b557a38cc3822d2043c4dbdd1124833160f1eee3720b23fe2f1e7bc",
+      "changedPixels": 59,
+      "maxChannelDelta": 7
+    },
+    {
+      "page": "alerts",
+      "lang": "en",
+      "theme": "dark",
+      "sha256": "d4e2d6de9aee23b0dc9bcabab76448814fb824d05f4e79d45bd114a25156a831",
+      "repeatSha256": "d4e2d6de9aee23b0dc9bcabab76448814fb824d05f4e79d45bd114a25156a831",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "page": "settings",
+      "lang": "en",
+      "theme": "dark",
+      "sha256": "45138e2353349ff41ed72cb4ed2f1b80cf1b9df27ff0f831e18cd3fb108dcb98",
+      "repeatSha256": "45138e2353349ff41ed72cb4ed2f1b80cf1b9df27ff0f831e18cd3fb108dcb98",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "page": "overview",
+      "lang": "en",
+      "theme": "light",
+      "sha256": "698a040bf9aa05a1cd007c1309767a041de8af10d98d135bb8eb1df855425654",
+      "repeatSha256": "698a040bf9aa05a1cd007c1309767a041de8af10d98d135bb8eb1df855425654",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "page": "live",
+      "lang": "en",
+      "theme": "light",
+      "sha256": "73b221f1923ed8fbbec7d51cfd68af7eae3d179c0366c9ae4cd30d302aa37059",
+      "repeatSha256": "73b221f1923ed8fbbec7d51cfd68af7eae3d179c0366c9ae4cd30d302aa37059",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "page": "projects",
+      "lang": "en",
+      "theme": "light",
+      "sha256": "65fbaa36164ffdec278da82228d070f7b2df86f97906d0b21c8e821ca12667f5",
+      "repeatSha256": "65fbaa36164ffdec278da82228d070f7b2df86f97906d0b21c8e821ca12667f5",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "page": "providers",
+      "lang": "en",
+      "theme": "light",
+      "sha256": "4dc02bfdd819663349dcd429e14150dc6be245b26a436388dde534388666673d",
+      "repeatSha256": "4dc02bfdd819663349dcd429e14150dc6be245b26a436388dde534388666673d",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "page": "models",
+      "lang": "en",
+      "theme": "light",
+      "sha256": "c8bfdfbffa5cbb3cdc287fa4a8b620d7c3f07d9e0f3abd4ef81061b4b247d1ae",
+      "repeatSha256": "c8bfdfbffa5cbb3cdc287fa4a8b620d7c3f07d9e0f3abd4ef81061b4b247d1ae",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "page": "cost",
+      "lang": "en",
+      "theme": "light",
+      "sha256": "523e0935679b715242cc912f8e37878f16c88ebca29d38f84775e74bd76e1630",
+      "repeatSha256": "523e0935679b715242cc912f8e37878f16c88ebca29d38f84775e74bd76e1630",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "page": "history",
+      "lang": "en",
+      "theme": "light",
+      "sha256": "fdecf07d802060a6ace7c2130f121ba91cf83f480ccccbc411f36df36e35fe93",
+      "repeatSha256": "fdecf07d802060a6ace7c2130f121ba91cf83f480ccccbc411f36df36e35fe93",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "page": "history-selected",
+      "lang": "en",
+      "theme": "light",
+      "sha256": "221dc4a0226ebdd2b44cd76cfcc49f377e7a9b32b4153960247ee05057ed6e5c",
+      "repeatSha256": "221dc4a0226ebdd2b44cd76cfcc49f377e7a9b32b4153960247ee05057ed6e5c",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "page": "alerts",
+      "lang": "en",
+      "theme": "light",
+      "sha256": "2ca756bac4d73abbe7e6bf54d6eb39b29af0e5bc85cb90791300d86d00ea973f",
+      "repeatSha256": "2ca756bac4d73abbe7e6bf54d6eb39b29af0e5bc85cb90791300d86d00ea973f",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "page": "settings",
+      "lang": "en",
+      "theme": "light",
+      "sha256": "9df7a4fd7b2949dbdfa8dd072680d2e64e75b481e67348046cc52748d2843b75",
+      "repeatSha256": "9df7a4fd7b2949dbdfa8dd072680d2e64e75b481e67348046cc52748d2843b75",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "page": "overview",
+      "lang": "th",
+      "theme": "dark",
+      "sha256": "2fa1bff5792b4516d3c072d7776d25e7ed5f69ab29bda6e7d85edfb2b30b989c",
+      "repeatSha256": "2fa1bff5792b4516d3c072d7776d25e7ed5f69ab29bda6e7d85edfb2b30b989c",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "page": "live",
+      "lang": "th",
+      "theme": "dark",
+      "sha256": "e4fa4f1fc39525842b677e62200beee679f6a4328d3e0d2c9d2b6c0a237c4346",
+      "repeatSha256": "e4fa4f1fc39525842b677e62200beee679f6a4328d3e0d2c9d2b6c0a237c4346",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "page": "projects",
+      "lang": "th",
+      "theme": "dark",
+      "sha256": "94da7a54c1d3fd55f17f6e5173aba94ec5efa133066652e21f16a3efe3c5f47b",
+      "repeatSha256": "94da7a54c1d3fd55f17f6e5173aba94ec5efa133066652e21f16a3efe3c5f47b",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "page": "providers",
+      "lang": "th",
+      "theme": "dark",
+      "sha256": "3bda7d3912280407b87be8927eda01f9f09b7af393869006a1a6ea8f714323e2",
+      "repeatSha256": "3684d7c0e1e793669e86ce353afe1d56693cd0cf5412d8c04a5fa224c1bd3e29",
+      "changedPixels": 9,
+      "maxChannelDelta": 7
+    },
+    {
+      "page": "models",
+      "lang": "th",
+      "theme": "dark",
+      "sha256": "3b8e2a06b725dfb7c513c8470a1f8121f062cec3b1b410caca0cd3b453251b97",
+      "repeatSha256": "de4f0a4bba4ce1eb2a97a1d145c0a5d5bbb8429d71bfc2bad288819e79de6352",
+      "changedPixels": 4,
+      "maxChannelDelta": 3
+    },
+    {
+      "page": "cost",
+      "lang": "th",
+      "theme": "dark",
+      "sha256": "695851675999301c64d4b18edf8d40036c67a676ad2f8e786fe92abe158cdeaf",
+      "repeatSha256": "695851675999301c64d4b18edf8d40036c67a676ad2f8e786fe92abe158cdeaf",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "page": "history",
+      "lang": "th",
+      "theme": "dark",
+      "sha256": "f24bfa5c0aee3f22b3ea672d7750d600cb73cacb58656e5c2abb68d0371b859b",
+      "repeatSha256": "98b726a28e14d5c7c55c37a22affdb645a67eea240b8cdc33972e301f666bdbe",
+      "changedPixels": 26,
+      "maxChannelDelta": 1
+    },
+    {
+      "page": "history-selected",
+      "lang": "th",
+      "theme": "dark",
+      "sha256": "2b493e775c414035305bf95a563ee00e93ae16b1f057f15fe9cdb1af1bde8b74",
+      "repeatSha256": "a9877c17012414e8068b43230ff043a82ede4becbc37e4164ec8f5e85372a2dc",
+      "changedPixels": 26,
+      "maxChannelDelta": 1
+    },
+    {
+      "page": "alerts",
+      "lang": "th",
+      "theme": "dark",
+      "sha256": "2ddca37ab45258e5fea0aadc3fb6ac0651d8ffa7fe43e367865a7f61f6f5784d",
+      "repeatSha256": "3e04d0d82647183de9c361254efb105508e4dc0723cfe0b27904a77581f1e6dc",
+      "changedPixels": 32,
+      "maxChannelDelta": 4
+    },
+    {
+      "page": "settings",
+      "lang": "th",
+      "theme": "dark",
+      "sha256": "03386826e9881e2f5a77e285ab2750fe7402e373e9c26b3c8c0a8439600b2228",
+      "repeatSha256": "03386826e9881e2f5a77e285ab2750fe7402e373e9c26b3c8c0a8439600b2228",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "page": "overview",
+      "lang": "th",
+      "theme": "light",
+      "sha256": "72fe08ca32ed196dec714ba45bc3d742ad58eb6fa16375b8672d416b2fe7f109",
+      "repeatSha256": "72fe08ca32ed196dec714ba45bc3d742ad58eb6fa16375b8672d416b2fe7f109",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "page": "live",
+      "lang": "th",
+      "theme": "light",
+      "sha256": "ee92895ecbf6c538f35b1fdb85c75a6d0a1b91692e1fe59e61651882a8d83054",
+      "repeatSha256": "ee92895ecbf6c538f35b1fdb85c75a6d0a1b91692e1fe59e61651882a8d83054",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "page": "projects",
+      "lang": "th",
+      "theme": "light",
+      "sha256": "e4864c86ba22abe7e069a554d0e403107352c4aaa82b9f46c2c603ad5d6259fc",
+      "repeatSha256": "e4864c86ba22abe7e069a554d0e403107352c4aaa82b9f46c2c603ad5d6259fc",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "page": "providers",
+      "lang": "th",
+      "theme": "light",
+      "sha256": "5963fe4360c112ad4dc747db02b8333ee0043cd18c90e8eda70323551a6b4d05",
+      "repeatSha256": "5963fe4360c112ad4dc747db02b8333ee0043cd18c90e8eda70323551a6b4d05",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "page": "models",
+      "lang": "th",
+      "theme": "light",
+      "sha256": "7b768a29d73d45665d6ed99d2a9724f2177e34590d887ca41a4d45a77ea9dd2c",
+      "repeatSha256": "7b768a29d73d45665d6ed99d2a9724f2177e34590d887ca41a4d45a77ea9dd2c",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "page": "cost",
+      "lang": "th",
+      "theme": "light",
+      "sha256": "1b240912d125356dac31ca5d2f6e242f26069cfd0ec7adb50e6ae96316592bdf",
+      "repeatSha256": "1b240912d125356dac31ca5d2f6e242f26069cfd0ec7adb50e6ae96316592bdf",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "page": "history",
+      "lang": "th",
+      "theme": "light",
+      "sha256": "32dd5d34b4e0555c0bdfcd22f4c453609a3baa1af23b2127986846085deaa183",
+      "repeatSha256": "32dd5d34b4e0555c0bdfcd22f4c453609a3baa1af23b2127986846085deaa183",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "page": "history-selected",
+      "lang": "th",
+      "theme": "light",
+      "sha256": "66fb57511ecc376b7b7c0490913c712fda5d5c807cad4f092f6fe6c00adc9999",
+      "repeatSha256": "66fb57511ecc376b7b7c0490913c712fda5d5c807cad4f092f6fe6c00adc9999",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "page": "alerts",
+      "lang": "th",
+      "theme": "light",
+      "sha256": "e27696a3aee0fbe6a6c4457eec56044b699842d6f3bb7cd88af6292d3dd3688c",
+      "repeatSha256": "e27696a3aee0fbe6a6c4457eec56044b699842d6f3bb7cd88af6292d3dd3688c",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "page": "settings",
+      "lang": "th",
+      "theme": "light",
+      "sha256": "41e5a023ec2f05cc53dc022cfdb361d3d55fbee692bd742956ecf7dce9010265",
+      "repeatSha256": "41e5a023ec2f05cc53dc022cfdb361d3d55fbee692bd742956ecf7dce9010265",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    }
+  ]
+}
