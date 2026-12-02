@@ -69,6 +69,15 @@ test('a reading that still describes the window beats a fresher one that rolled 
   assert.equal(out[0]!.primary.origin, 'older-but-alive');
 });
 
+test('a future confirmation cannot outrank a current reader or trigger quota warnings', () => {
+  const future = { ...reading({ origin: 'future', usedPercent: 99, ageSeconds: -30, full: now + HOUR }), last_seen_at: now + 30_000 };
+  const valid = { ...reading({ origin: 'valid', usedPercent: 82 }), last_seen_at: now - 60_000 };
+  assert.equal(primaryLimits([future, valid], now)[0]!.primary.origin, 'valid');
+  assert.deepEqual(thresholdLimits([future, valid], now), [valid]);
+  assert.deepEqual(thresholdLimits([future], now), []);
+  assert.equal(willExhaust(future, now), false);
+});
+
 test('different sources and windows are never merged', () => {
   const rows = [
     reading({ origin: 'a', source: 1, window: '5h' }),

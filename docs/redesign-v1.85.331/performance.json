@@ -1,0 +1,44 @@
+{
+  "fixture": "In-memory quota sample database. 20 sources, five windows each, 1,000 readings per window.",
+  "numberOfRows": 100000,
+  "selectionRows": 100,
+  "sha256": {
+    "before": "66bac9dbc6a60169f57cbbfbe3e4cebcadf56738560dd19a17c473fd893f94ec",
+    "after": "35f37ff0cf5cd4c0ed2474b573fc887b8c2246b24506984ad75b5a97f54c6ee4"
+  },
+  "timed": "latestLimits query and result materialization, 11 alternating pairs",
+  "identicalOrdinaryRows": true,
+  "futureFallbackMatchesExpected": true,
+  "timings": {
+    "before": [
+      28.8125,
+      36.140499999999975,
+      27.05040000000008,
+      23.494399999999814,
+      29.098200000000134,
+      30.838899999999967,
+      26.57619999999997,
+      35.04209999999989,
+      44.39390000000003,
+      27.05690000000004,
+      28.72180000000003
+    ],
+    "after": [
+      29.69920000000002,
+      22.36940000000004,
+      28.780899999999974,
+      23.295900000000074,
+      19.16619999999989,
+      16.797600000000102,
+      41.902900000000045,
+      41.71679999999992,
+      31.377199999999903,
+      30.181100000000015,
+      32.18229999999994
+    ]
+  },
+  "mediansMs": {
+    "before": 28.8125,
+    "after": 29.69920000000002
+  }
+}

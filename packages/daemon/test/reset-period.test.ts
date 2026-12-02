@@ -7,15 +7,15 @@ import { RESET_TOLERANCE_MS as TRAY_TOLERANCE, sameReset } from '../../tray/src/
 const now = 1_800_000_000_000;
 function evaluate(earlierReset: number | null, latestReset: number | null) {
   const db = new Database(':memory:');
-  db.exec('CREATE TABLE limit_sample (source_id INTEGER, window_kind TEXT, origin TEXT, used_percent REAL, resets_at INTEGER, observed_at INTEGER)');
-  const add = db.prepare('INSERT INTO limit_sample VALUES (?,?,?,?,?,?)');
-  add.run(1,'weekly','reader',70,earlierReset,now-3600000);
-  add.run(1,'weekly','reader',75,latestReset,now);
-  add.run(2,'weekly','reader',1,latestReset,now-7200000);
-  add.run(1,'weekly','other-reader',1,latestReset,now-7200000);
-  add.run(1,'5h','reader',1,latestReset,now-7200000);
+  db.exec('CREATE TABLE limit_sample (source_id INTEGER, window_kind TEXT, origin TEXT, used_percent REAL, resets_at INTEGER, observed_at INTEGER, last_seen_at INTEGER)');
+  const add = db.prepare('INSERT INTO limit_sample VALUES (?,?,?,?,?,?,?)');
+  add.run(1,'weekly','reader',70,earlierReset,now-3600000,now-3600000);
+  add.run(1,'weekly','reader',75,latestReset,now,now);
+  add.run(2,'weekly','reader',1,latestReset,now-7200000,now-7200000);
+  add.run(1,'weekly','other-reader',1,latestReset,now-7200000,now-7200000);
+  add.run(1,'5h','reader',1,latestReset,now-7200000,now-7200000);
   db.pragma('query_only = ON');
-  try { return burnRate(db,1,'weekly','reader'); } finally { db.close(); }
+  try { return burnRate(db,1,'weekly','reader',now); } finally { db.close(); }
 }
 
 test('daemon and tray agree at both sides of the reset-jitter boundary', () => {

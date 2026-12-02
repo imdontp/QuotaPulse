@@ -97,7 +97,7 @@ export function freshnessFor(
   now: number,
   resetAt: number | null = null,
 ): QuotaFreshness {
-  if (latestQuotaAt == null) return 'unknown';
+  if (latestQuotaAt == null || !Number.isFinite(latestQuotaAt) || latestQuotaAt > now) return 'unknown';
   if (resetAt != null && resetAt <= now) return 'expired';
   const age = now - latestQuotaAt;
   if (age < 120_000) return 'live';
@@ -381,7 +381,9 @@ export interface LimitRow {
  * a source can publish the same window through a live feed and a stale fallback, and
  * collapsing them would hide which number the reader is actually looking at.
  */
-export const latestLimits = (db: DB): LimitRow[] =>
+// Keep the indexed latest-observation lookup. Seek backward only for an
+// origin whose newest row is ahead of the snapshot clock.
+export const latestLimits = (db: DB, now = Date.now()): LimitRow[] =>
   db
     .prepare(
       `SELECT l.source_id, s.harness, s.profile, s.display_name, l.window_kind,
@@ -393,12 +395,19 @@ export const latestLimits = (db: DB): LimitRow[] =>
               ${ACCOUNT_KEY_SQL} AS subscription_key,
               ${ACCOUNT_PROVIDER_SQL} AS subscription_provider,
               ${ACCOUNT_DISPLAY_SQL} AS subscription_display_name
-         FROM limit_sample l
-         JOIN source s ON s.id = l.source_id
-         JOIN (SELECT source_id, window_kind, origin, MAX(observed_at) AS mx
+         FROM (SELECT source_id, window_kind, origin, MAX(observed_at) AS mx
                  FROM limit_sample GROUP BY source_id, window_kind, origin) t
-           ON t.source_id = l.source_id AND t.window_kind = l.window_kind
-          AND t.origin = l.origin AND t.mx = l.observed_at
+         JOIN limit_sample newest
+           ON newest.source_id = t.source_id AND newest.window_kind = t.window_kind
+          AND newest.origin = t.origin AND newest.observed_at = t.mx
+         JOIN limit_sample l ON l.id = CASE
+           WHEN newest.observed_at <= @now AND newest.last_seen_at <= @now THEN newest.id
+           ELSE COALESCE((SELECT eligible.id FROM limit_sample eligible
+                            WHERE eligible.source_id = t.source_id AND eligible.window_kind = t.window_kind
+                              AND eligible.origin = t.origin AND eligible.observed_at <= @now AND eligible.last_seen_at <= @now
+                            ORDER BY eligible.observed_at DESC LIMIT 1), newest.id)
+         END
+         JOIN source s ON s.id = l.source_id
         WHERE s.enabled = 1
           AND (s.source_kind = 'harness' OR COALESCE(s.account_state, 'waiting') <> 'inactive')
         ORDER BY s.harness, s.profile,
@@ -412,7 +421,7 @@ export const latestLimits = (db: DB): LimitRow[] =>
           END,
           l.window_kind`,
     )
-        .all() as LimitRow[];
+        .all({ now }) as LimitRow[];
 
 export interface AlertEventRow {
   id: number;
@@ -461,9 +470,11 @@ export const recordQuotaAlerts = (db: DB, now = Date.now()): AlertEventRow[] => 
                           WHERE l2.source_id = l.source_id
                             AND l2.window_kind = l.window_kind
                             AND l2.origin = l.origin
+                            AND l2.observed_at <= @now
+                            AND l2.last_seen_at <= @now
                           ORDER BY l2.observed_at DESC, l2.id DESC LIMIT 1)`,
       )
-      .all() as Array<{
+      .all({ now }) as Array<{
       id: number;
       source_id: number;
       window_kind: string;
@@ -478,7 +489,7 @@ export const recordQuotaAlerts = (db: DB, now = Date.now()): AlertEventRow[] => 
     const prior = db.prepare(
       `SELECT used_percent, resets_at FROM limit_sample
          WHERE source_id = ? AND window_kind = ? AND origin = ?
-           AND observed_at < ?
+           AND observed_at < ? AND last_seen_at <= ?
          ORDER BY observed_at DESC, id DESC LIMIT 1`,
     );
     const insert = db.prepare(
@@ -500,7 +511,7 @@ export const recordQuotaAlerts = (db: DB, now = Date.now()): AlertEventRow[] => 
     );
 
     for (const row of latest) {
-      const previous = prior.get(row.source_id, row.window_kind, row.origin, row.observed_at) as
+      const previous = prior.get(row.source_id, row.window_kind, row.origin, row.observed_at, now) as
         | { used_percent: number; resets_at: number | null }
         | undefined;
       if (!previous || !sameReset(previous.resets_at, row.resets_at)) continue;
@@ -842,13 +853,14 @@ function telemetryForSubscription(
   }
 
   const windows: QuotaWindowTelemetry[] = [...grouped.entries()].map(([windowKind, rows]) => {
-    const latest = [...rows].sort((a, b) => b.last_seen_at - a.last_seen_at)[0]!;
+    const latest = [...rows].sort((a, b) =>
+      Number(Math.max(a.observed_at, a.last_seen_at) > now) - Number(Math.max(b.observed_at, b.last_seen_at) > now) || b.last_seen_at - a.last_seen_at)[0]!;
     const latestQuotaAt = latest.last_seen_at;
     const origins = [...new Set(rows.map((row) => row.origin))];
     const reason = telemetryReason(latestQuotaAt, latestUsageAt, origins, now);
     return {
       window_kind: windowKind,
-      freshness: freshnessFor(latestQuotaAt, now, latest.resets_at),
+      freshness: freshnessFor(Math.max(latestQuotaAt, latest.observed_at), now, latest.resets_at),
       latest_quota_at: latestQuotaAt,
       latest_source_fetched_at: latest.source_fetched_at,
       latest_usage_at: latestUsageAt,
@@ -894,9 +906,9 @@ export const subscriptionStatus = (
   observed: AccountStatus[] = accountStatus(db),
 ): SubscriptionStatus[] => {
   const byKey = new Map(observed.map((entry) => [entry.account_key, entry]));
-  const limits = latestLimits(db);
-  const usageBySubscription = latestUsageBySubscription(db);
   const now = Date.now();
+  const limits = latestLimits(db, now);
+  const usageBySubscription = latestUsageBySubscription(db);
   const linkedBySubscription = new Map<string, string[]>();
 
   for (const definition of HARNESS_CATALOG) {
@@ -1097,16 +1109,17 @@ export interface BurnRate {
  */
 export const RESET_TOLERANCE_MS = 2_000;
 
-export function burnRate(db: DB, sourceId: number, windowKind: string, origin: string): BurnRate | null {
+export function burnRate(db: DB, sourceId: number, windowKind: string, origin: string, now = Date.now()): BurnRate | null {
   // Both endpoints use observed_at (when the VALUE appeared). Using last_seen_at would
   // compress the measured span whenever a source keeps confirming an unchanged reading.
   const latest = db
     .prepare(
       `SELECT used_percent, resets_at, observed_at FROM limit_sample
         WHERE source_id = ? AND window_kind = ? AND origin = ? AND used_percent IS NOT NULL
+          AND observed_at <= ? AND last_seen_at <= ?
         ORDER BY observed_at DESC LIMIT 1`,
     )
-    .get(sourceId, windowKind, origin) as
+    .get(sourceId, windowKind, origin, now, now) as
     | { used_percent: number; resets_at: number | null; observed_at: number }
     | undefined;
   if (!latest) return null;
@@ -1115,11 +1128,11 @@ export function burnRate(db: DB, sourceId: number, windowKind: string, origin: s
     .prepare(
       `SELECT used_percent, observed_at, COUNT(*) OVER () AS n FROM limit_sample
         WHERE source_id = ? AND window_kind = ? AND origin = ? AND used_percent IS NOT NULL
-          AND observed_at < ?
+          AND observed_at < ? AND last_seen_at <= ?
           AND ((resets_at IS NULL AND ? IS NULL) OR ABS(resets_at - ?) <= ${RESET_TOLERANCE_MS})
         ORDER BY observed_at ASC LIMIT 1`,
     )
-    .get(sourceId, windowKind, origin, latest.observed_at, latest.resets_at, latest.resets_at) as
+    .get(sourceId, windowKind, origin, latest.observed_at, now, latest.resets_at, latest.resets_at) as
     | { used_percent: number; observed_at: number; n: number }
     | undefined;
   if (!earlier) return null;
@@ -1130,7 +1143,7 @@ export function burnRate(db: DB, sourceId: number, windowKind: string, origin: s
   const percentPerHour = (latest.used_percent - earlier.used_percent) / hours;
   const remaining = 100 - latest.used_percent;
   const projectedFullAt =
-    percentPerHour > 0.01 ? Date.now() + (remaining / percentPerHour) * 3_600_000 : null;
+    percentPerHour > 0.01 ? now + (remaining / percentPerHour) * 3_600_000 : null;
 
   return {
     percentPerHour,
@@ -1553,8 +1566,9 @@ export function quotaForecast(db: DB, sourceId: number, windowKind: string, orig
   const rows = db.prepare(
     `SELECT used_percent, resets_at, observed_at FROM limit_sample
        WHERE source_id = ? AND window_kind = ? AND origin = ? AND used_percent IS NOT NULL
+         AND observed_at <= ? AND last_seen_at <= ?
        ORDER BY observed_at DESC, id DESC LIMIT 12`,
-  ).all(sourceId, windowKind, origin) as Array<{ used_percent: number; resets_at: number | null; observed_at: number }>;
+  ).all(sourceId, windowKind, origin, now, now) as Array<{ used_percent: number; resets_at: number | null; observed_at: number }>;
   if (rows.length < 3) return { status: 'insufficient', samples: rows.length, fromAt: rows.at(-1)?.observed_at ?? null, toAt: rows[0]?.observed_at ?? null, percentPerHour: null, projectedFullAt: null };
   const latest = rows[0]!;
   if (latest.resets_at != null && latest.resets_at <= now) return { status: 'reset', samples: 0, fromAt: null, toAt: latest.observed_at, percentPerHour: null, projectedFullAt: null };

@@ -41,3 +41,23 @@ test('threshold history uses a new reset period and does not backfill the baseli
   assert.equal(recordQuotaAlerts(db, 1_800_002_000_000).length, 0, 'no 50% event because the new period baseline is already above it');
   db.close();
 });
+
+test('threshold notifications wait for observations and confirmations to become current', () => {
+  const db = openDb(':memory:');
+  const sourceId = upsertSource(db, { harness: 'codex', profile: 'default', rootPath: '/tmp/fixture', displayName: 'Fixture' });
+  const add = db.prepare(`INSERT INTO limit_sample
+    (source_id, window_kind, used_percent, resets_at, observed_at, last_seen_at, origin)
+    VALUES (?, 'weekly', ?, ?, ?, ?, 'reader')`);
+  const now = 1_800_000_000_000;
+  const reset = now + 3_600_000;
+  try {
+    add.run(sourceId, 40, reset, now - 2_000, now - 2_000);
+    add.run(sourceId, 55, reset, now - 1_000, now - 1_000);
+    add.run(sourceId, 82, reset, now, now + 1_000);
+    add.run(sourceId, 99, reset, now + 2_000, now + 2_000);
+    assert.deepEqual(recordQuotaAlerts(db, now).map(event => event.threshold), [50]);
+    assert.deepEqual(recordQuotaAlerts(db, now + 1_000).map(event => event.threshold), [80]);
+    assert.deepEqual(recordQuotaAlerts(db, now + 2_000).map(event => event.threshold), [95]);
+    assert.deepEqual(recordQuotaAlerts(db, now + 3_000), []);
+  } finally { db.close(); }
+});

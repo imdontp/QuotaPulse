@@ -161,7 +161,7 @@ export function buildServer(db: DB, scheduler: Scheduler, opts: ServerOptions): 
 
   app.get('/api/overview', async () => {
     const now = Date.now();
-    const limits = q.latestLimits(db);
+    const limits = q.latestLimits(db, now);
     /*
      * Computed once and shared. `sourceStatus` is the costliest query in this handler (eight
      * correlated subqueries per source row) and `harnessStatus` used to run it internally
@@ -181,7 +181,7 @@ export function buildServer(db: DB, scheduler: Scheduler, opts: ServerOptions): 
       allTime: q.totalsSince(db, 0),
       bySourceToday: q.totalsBySource(db, startOfToday(now)),
       bySourceAll: q.totalsBySource(db, 0),
-      limits: withBurn(db, limits),
+      limits: withBurn(db, limits, now),
       subscriptions: q.subscriptionStatus(db, observed),
       harnesses: q.harnessStatus(db, sourceRows),
       settings: q.appSettings(db),
@@ -313,13 +313,16 @@ export function buildServer(db: DB, scheduler: Scheduler, opts: ServerOptions): 
     }
   });
 
-  app.get('/api/limits', async () => ({
-    now: Date.now(),
-    limits: withBurn(db, q.latestLimits(db)),
-    subscriptions: q.subscriptionStatus(db),
-    harnesses: q.harnessStatus(db),
-    accounts: q.accountStatus(db),
-  }));
+  app.get('/api/limits', async () => {
+    const now = Date.now();
+    return {
+      now,
+      limits: withBurn(db, q.latestLimits(db, now), now),
+      subscriptions: q.subscriptionStatus(db),
+      harnesses: q.harnessStatus(db),
+      accounts: q.accountStatus(db),
+    };
+  });
 
   app.get('/api/quota-history', async (req, reply) => {
     const now = Date.now();
@@ -749,10 +752,10 @@ function injectToken(html: string, token: string): string {
   return html.replace('</head>', `<script>window.__QUOTAPULSE_TOKEN__=${JSON.stringify(token)};</script></head>`);
 }
 
-function withBurn(db: DB, limits: q.LimitRow[]) {
-  const now = Date.now();
+function withBurn(db: DB, limits: q.LimitRow[], now: number) {
   return limits.map((l) => ({
     ...l,
+    used_percent: l.observed_at > now || l.last_seen_at > now ? null : l.used_percent,
     // Expose the new domain vocabulary without breaking persisted/account readers.
     subscription_key: l.account_key,
     subscription_provider: l.account_provider,
@@ -761,7 +764,7 @@ function withBurn(db: DB, limits: q.LimitRow[]) {
     // value changed. A steady 12% that the harness republishes every 5s is live data.
     ageSeconds: Math.round((now - Math.max(l.last_seen_at, l.source_fetched_at ?? 0)) / 1000),
     valueAgeSeconds: Math.round((now - l.observed_at) / 1000),
-    burn: q.burnRate(db, l.source_id, l.window_kind, l.origin),
+    burn: q.burnRate(db, l.source_id, l.window_kind, l.origin, now),
     forecast: q.quotaForecast(db, l.source_id, l.window_kind, l.origin, now),
   }));
 }

@@ -124,6 +124,8 @@ interface Readingish {
   origin: string;
   used_percent?: number | null;
   resets_at: number | null;
+  last_seen_at?: number;
+  observed_at?: number;
   ageSeconds: number | null;
   burn?: { projectedFullAt: number | null } | null;
 }
@@ -133,6 +135,10 @@ export interface WindowReadings<T> {
   primary: T;
   /** Other origins reporting the same window, ranked behind the primary. */
   superseded: T[];
+}
+
+function futureReading(reading: { last_seen_at?: number; observed_at?: number }, now: number): boolean {
+  return Math.max(reading.last_seen_at ?? now, reading.observed_at ?? now) > now;
 }
 
 /**
@@ -165,6 +171,8 @@ export function primaryLimits<T extends Readingish>(
   const out: Array<WindowReadings<T>> = [];
   for (const group of byWindow.values()) {
     const sorted = [...group].sort((a, b) => {
+      const future = Number(futureReading(a, now)) - Number(futureReading(b, now));
+      if (future !== 0) return future;
       const ea = isExpired(a, now) ? 1 : 0;
       const eb = isExpired(b, now) ? 1 : 0;
       if (ea !== eb) return ea - eb;
@@ -222,6 +230,8 @@ export function credibleProjection(
     used_percent?: number | null;
     window_kind: string;
     ageSeconds: number | null;
+    last_seen_at?: number;
+    observed_at?: number;
   },
   now = Date.now(),
 ): number | null {
@@ -230,7 +240,7 @@ export function credibleProjection(
   if (!l.burn || (l.burn.samples ?? 0) < MIN_BURN_SAMPLES) return null;
   const at = l.burn.projectedFullAt;
   if (at == null || l.resets_at == null) return null;
-  if (isExpired(l, now)) return null;
+  if (futureReading(l, now) || isExpired(l, now)) return null;
   const rate = l.burn.percentPerHour;
   if (at > now && rate != null && rate > 0) {
     const hoursLeft = (at - now) / 3_600_000;
@@ -265,6 +275,7 @@ export function thresholdLimits<T extends Readingish>(
     .map((window) => window.primary)
     .filter(
       (limit) =>
+        !futureReading(limit, now) &&
         !isExpired(limit, now) &&
         (limit.ageSeconds == null || limit.ageSeconds < 3_600) &&
         (limit.used_percent ?? -1) >= threshold &&

@@ -52,21 +52,25 @@ function expired(row: LimitRow, now: number) {
 /** Select the same owner/window and freshness-first reader as the current limits view. */
 export function quotaHistory(db: DB, scope: QuotaHistoryScope, now: number) {
   return db.transaction(() => {
-    const candidates = latestLimits(db).filter(row =>
+    const candidates = latestLimits(db, now).filter(row =>
       (row.subscription_key ?? row.account_key ?? `source:${row.source_id}`) === scope.subscriptionKey &&
       row.window_kind === scope.windowKind);
     // Array.sort is stable: equal-ranked readers preserve the order in latestLimits.
-    const selected = candidates.sort((a, b) => Number(expired(a, now)) - Number(expired(b, now)) ||
+    const selected = candidates.sort((a, b) =>
+      Number(Math.max(a.observed_at, a.last_seen_at) > now) - Number(Math.max(b.observed_at, b.last_seen_at) > now) ||
+      Number(expired(a, now)) - Number(expired(b, now)) ||
       ageSeconds(a, now) - ageSeconds(b, now))[0];
     const base = { now, from: scope.from, to: scope.to, subscriptionKey: scope.subscriptionKey, windowKind: scope.windowKind };
     if (!selected) return { ...base, available: false, reader: null, segments: [] };
     const staleBySpan = expired(selected, now);
-    const freshness = selected.last_seen_at > now ? 'unknown' : staleBySpan ? 'expired' : freshnessFor(selected.last_seen_at, now, selected.resets_at);
+    const freshness = Math.max(selected.observed_at, selected.last_seen_at) > now ? 'unknown'
+      : staleBySpan ? 'expired' : freshnessFor(selected.last_seen_at, now, selected.resets_at);
     const forecast = quotaForecast(db, selected.source_id, selected.window_kind, selected.origin, now);
     const samples = db.prepare(`SELECT observed_at AS observedAt, last_seen_at AS lastSeenAt,
       used_percent AS usedPercent, resets_at AS resetAt FROM limit_sample
       WHERE source_id=? AND window_kind=? AND origin=? AND observed_at>=? AND observed_at<?
-      ORDER BY observed_at ASC, id ASC`).all(selected.source_id, selected.window_kind, selected.origin, scope.from, scope.to) as
+        AND observed_at<=? AND last_seen_at<=?
+      ORDER BY observed_at ASC, id ASC`).all(selected.source_id, selected.window_kind, selected.origin, scope.from, scope.to, now, now) as
       Array<{ observedAt: number; lastSeenAt: number; usedPercent: number | null; resetAt: number | null }>;
     const segments: Array<{ resetAt: number | null; samples: typeof samples }> = [];
     for (const sample of samples) {
