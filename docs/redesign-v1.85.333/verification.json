@@ -1,0 +1,520 @@
+{
+  "candidateIndexSha256": "18226f6fbf12fbf59e420b661e28e4d8785024dd96cade3a98dbfbc2a1cdc994",
+  "syntheticFixtureCapture": {
+    "route": "live",
+    "viewport": {
+      "width": 1672,
+      "height": 941
+    },
+    "referenceSha256": "35f1e735c0d020824f666285038475a6be4af6413c02b3a20f9af75a54e46db6",
+    "sha256": "5504ef2bda83640c710d239ff1f8dab2dd02fa881f18fa680611806aeebf4af5",
+    "repeatSha256": "5504ef2bda83640c710d239ff1f8dab2dd02fa881f18fa680611806aeebf4af5",
+    "repeatIdentical": true,
+    "geometry": {
+      "viewport": {
+        "width": 1672,
+        "height": 941
+      },
+      "pageOverflow": false,
+      "main": {
+        "x": 226,
+        "y": 60,
+        "width": 1446,
+        "height": 884,
+        "top": 60,
+        "right": 1672,
+        "bottom": 944,
+        "left": 226
+      },
+      "sidebar": {
+        "x": 0,
+        "y": 60,
+        "width": 226,
+        "height": 881,
+        "top": 60,
+        "right": 226,
+        "bottom": 941,
+        "left": 0
+      },
+      "quickStats": {
+        "x": 12,
+        "y": 514,
+        "width": 201,
+        "height": 291,
+        "top": 514,
+        "right": 213,
+        "bottom": 805,
+        "left": 12
+      },
+      "moreOpen": false,
+      "visibleNavigation": [
+        "#overview",
+        "#live",
+        "#projects",
+        "#models",
+        "#cost?range=month",
+        "#history",
+        "#alerts",
+        "#providers",
+        "#settings"
+      ],
+      "mainRegions": [
+        {
+          "tag": "SECTION",
+          "className": "qp-panel qp-live-top",
+          "x": 238,
+          "y": 72,
+          "width": 1040.40625,
+          "height": 144,
+          "top": 72,
+          "right": 1278.40625,
+          "bottom": 216,
+          "left": 238
+        },
+        {
+          "tag": "DIV",
+          "className": "qp-live-layout",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        {
+          "tag": "DIALOG",
+          "className": "qp-live-dialog",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      ],
+      "navigationOrder": [
+        "Overview",
+        "Live",
+        "Projects",
+        "Models",
+        "Cost Analysis",
+        "History",
+        "Alerts",
+        "Providers",
+        "Settings"
+      ],
+      "headings": [
+        {
+          "text": "Live Monitoring",
+          "x": 292,
+          "y": 84.59375,
+          "width": 157.140625,
+          "height": 28.796875,
+          "top": 84.59375,
+          "right": 449.140625,
+          "bottom": 113.390625,
+          "left": 292,
+          "fontSize": "24px",
+          "fontWeight": "350"
+        },
+        {
+          "text": "Observed sessions",
+          "x": 249,
+          "y": 233,
+          "width": 178.75,
+          "height": 24,
+          "top": 233,
+          "right": 427.75,
+          "bottom": 257,
+          "left": 249,
+          "fontSize": "16px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "Recorded tokens per minute",
+          "x": 249,
+          "y": 573.75,
+          "width": 253.40625,
+          "height": 24,
+          "top": 573.75,
+          "right": 502.40625,
+          "bottom": 597.75,
+          "left": 249,
+          "fontSize": "16px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "Usage record feed",
+          "x": 249,
+          "y": 779,
+          "width": 174.0625,
+          "height": 24,
+          "top": 779,
+          "right": 423.0625,
+          "bottom": 803,
+          "left": 249,
+          "fontSize": "16px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "Source advisories",
+          "x": 1301.40625,
+          "y": 85,
+          "width": 345.578125,
+          "height": 20,
+          "top": 85,
+          "right": 1646.984375,
+          "bottom": 105,
+          "left": 1301.40625,
+          "fontSize": "15px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "Observed provider and model activity",
+          "x": 1299.40625,
+          "y": 438,
+          "width": 318.578125,
+          "height": 20,
+          "top": 438,
+          "right": 1617.984375,
+          "bottom": 458,
+          "left": 1299.40625,
+          "fontSize": "15px",
+          "fontWeight": "600"
+        }
+      ]
+    },
+    "errors": [],
+    "forbidden": [],
+    "totalStreamRequests": 2
+  },
+  "referencePlotTarget": {
+    "left": 278,
+    "right": 1057,
+    "divider": 1083,
+    "top": 622,
+    "bottom": 726
+  },
+  "toleranceCssPx": 2,
+  "review332FailingBounds": {
+    "left": 283.07425,
+    "right": 1057.11325,
+    "divider": 1082.40625,
+    "top": 621.75,
+    "bottom": 725.75
+  },
+  "recordedPlotBounds": [
+    {
+      "language": "en",
+      "theme": "dark",
+      "bounds": {
+        "left": 277.33925,
+        "top": 621.750000000208,
+        "right": 1057.067,
+        "bottom": 725.750000003536,
+        "divider": 1082.40625,
+        "scrollX": 0,
+        "scrollY": 3
+      }
+    },
+    {
+      "language": "en",
+      "theme": "light",
+      "bounds": {
+        "left": 277.33925,
+        "top": 621.750000000208,
+        "right": 1057.067,
+        "bottom": 725.750000003536,
+        "divider": 1082.40625,
+        "scrollX": 0,
+        "scrollY": 3
+      }
+    }
+  ],
+  "highVolume": {
+    "dark": [
+      {
+        "width": 1672,
+        "ticks": [
+          {
+            "value": 1450000000000000,
+            "label": "1500T",
+            "title": "1,450,000,000,000,000",
+            "inside": true
+          },
+          {
+            "value": 966666666666667,
+            "label": "970T",
+            "title": "966,666,666,666,667",
+            "inside": true
+          },
+          {
+            "value": 483333333333333,
+            "label": "480T",
+            "title": "483,333,333,333,333",
+            "inside": true
+          },
+          {
+            "value": 0,
+            "label": "0",
+            "title": "0",
+            "inside": true
+          }
+        ]
+      },
+      {
+        "width": 1280,
+        "ticks": [
+          {
+            "value": 1450000000000000,
+            "label": "1500T",
+            "title": "1,450,000,000,000,000",
+            "inside": true
+          },
+          {
+            "value": 966666666666667,
+            "label": "970T",
+            "title": "966,666,666,666,667",
+            "inside": true
+          },
+          {
+            "value": 483333333333333,
+            "label": "480T",
+            "title": "483,333,333,333,333",
+            "inside": true
+          },
+          {
+            "value": 0,
+            "label": "0",
+            "title": "0",
+            "inside": true
+          }
+        ]
+      },
+      {
+        "width": 768,
+        "ticks": [
+          {
+            "value": 1450000000000000,
+            "label": "1500T",
+            "title": "1,450,000,000,000,000",
+            "inside": true
+          },
+          {
+            "value": 966666666666667,
+            "label": "970T",
+            "title": "966,666,666,666,667",
+            "inside": true
+          },
+          {
+            "value": 483333333333333,
+            "label": "480T",
+            "title": "483,333,333,333,333",
+            "inside": true
+          },
+          {
+            "value": 0,
+            "label": "0",
+            "title": "0",
+            "inside": true
+          }
+        ]
+      },
+      {
+        "width": 390,
+        "ticks": [
+          {
+            "value": 1450000000000000,
+            "label": "1500T",
+            "title": "1,450,000,000,000,000",
+            "inside": true
+          },
+          {
+            "value": 966666666666667,
+            "label": "970T",
+            "title": "966,666,666,666,667",
+            "inside": true
+          },
+          {
+            "value": 483333333333333,
+            "label": "480T",
+            "title": "483,333,333,333,333",
+            "inside": true
+          },
+          {
+            "value": 0,
+            "label": "0",
+            "title": "0",
+            "inside": true
+          }
+        ]
+      }
+    ],
+    "light": [
+      {
+        "width": 1672,
+        "ticks": [
+          {
+            "value": 1450000000000000,
+            "label": "1500T",
+            "title": "1,450,000,000,000,000",
+            "inside": true
+          },
+          {
+            "value": 966666666666667,
+            "label": "970T",
+            "title": "966,666,666,666,667",
+            "inside": true
+          },
+          {
+            "value": 483333333333333,
+            "label": "480T",
+            "title": "483,333,333,333,333",
+            "inside": true
+          },
+          {
+            "value": 0,
+            "label": "0",
+            "title": "0",
+            "inside": true
+          }
+        ]
+      },
+      {
+        "width": 1280,
+        "ticks": [
+          {
+            "value": 1450000000000000,
+            "label": "1500T",
+            "title": "1,450,000,000,000,000",
+            "inside": true
+          },
+          {
+            "value": 966666666666667,
+            "label": "970T",
+            "title": "966,666,666,666,667",
+            "inside": true
+          },
+          {
+            "value": 483333333333333,
+            "label": "480T",
+            "title": "483,333,333,333,333",
+            "inside": true
+          },
+          {
+            "value": 0,
+            "label": "0",
+            "title": "0",
+            "inside": true
+          }
+        ]
+      },
+      {
+        "width": 768,
+        "ticks": [
+          {
+            "value": 1450000000000000,
+            "label": "1500T",
+            "title": "1,450,000,000,000,000",
+            "inside": true
+          },
+          {
+            "value": 966666666666667,
+            "label": "970T",
+            "title": "966,666,666,666,667",
+            "inside": true
+          },
+          {
+            "value": 483333333333333,
+            "label": "480T",
+            "title": "483,333,333,333,333",
+            "inside": true
+          },
+          {
+            "value": 0,
+            "label": "0",
+            "title": "0",
+            "inside": true
+          }
+        ]
+      },
+      {
+        "width": 390,
+        "ticks": [
+          {
+            "value": 1450000000000000,
+            "label": "1500T",
+            "title": "1,450,000,000,000,000",
+            "inside": true
+          },
+          {
+            "value": 966666666666667,
+            "label": "970T",
+            "title": "966,666,666,666,667",
+            "inside": true
+          },
+          {
+            "value": 483333333333333,
+            "label": "480T",
+            "title": "483,333,333,333,333",
+            "inside": true
+          },
+          {
+            "value": 0,
+            "label": "0",
+            "title": "0",
+            "inside": true
+          }
+        ]
+      }
+    ]
+  },
+  "repeatability": [
+    {
+      "language": "en",
+      "theme": "dark",
+      "sha256": "9036a20fb188d18293025ec411806bc3b3fe039b3c27d62b8c7d86230372fe11",
+      "repeatSha256": "92e4b98ddbbd77613ab0ae61fd8a3122a46e6cceb43f108eeb1a7b827467388b",
+      "changedPixels": 29,
+      "maxChannelDelta": 3
+    },
+    {
+      "language": "en",
+      "theme": "light",
+      "sha256": "73b221f1923ed8fbbec7d51cfd68af7eae3d179c0366c9ae4cd30d302aa37059",
+      "repeatSha256": "73b221f1923ed8fbbec7d51cfd68af7eae3d179c0366c9ae4cd30d302aa37059",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "language": "th",
+      "theme": "dark",
+      "sha256": "d6800d686cea7f7bc1143f41d9de94f848ded96d382fffdc1f214e6fc36ba21f",
+      "repeatSha256": "690f68e32f3a97b7e0c592a98a80753bac18c8432bdb78fb9b5daec6298e87ff",
+      "changedPixels": 26,
+      "maxChannelDelta": 3
+    },
+    {
+      "language": "th",
+      "theme": "light",
+      "sha256": "ee92895ecbf6c538f35b1fdb85c75a6d0a1b91692e1fe59e61651882a8d83054",
+      "repeatSha256": "ee92895ecbf6c538f35b1fdb85c75a6d0a1b91692e1fe59e61651882a8d83054",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    }
+  ],
+  "fullUnmaskedRgbMeanDifferenceFromConcept": {
+    "review332": 16.39545251158037,
+    "candidate": 16.399450981090055
+  },
+  "changedBoundsFromReview332": [
+    249,
+    617,
+    1064,
+    741
+  ]
+}

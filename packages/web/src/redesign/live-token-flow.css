@@ -148,6 +148,9 @@
     margin-top:3px;
   }
   [data-testid=production-live] .qp-live-trend:has(.qp-live-token-flow[data-panel-summary]) .qp-live-flow-plot {
+    /* Use the first gutter for wider tick text before moving the plot edge. */
+    grid-template-columns:minmax(22px,max-content) minmax(0,1fr) 204px;
+    column-gap:0;
     grid-column:1/-1;
     grid-row:3;
     margin-top:8px;
