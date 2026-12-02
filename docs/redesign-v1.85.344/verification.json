@@ -1,0 +1,859 @@
+{
+  "sourceCommit": "3a9e41549474924901bf242ed0b3f91fbff13329",
+  "blueprintSha256": "28bc63571ddf7ecda1e12e8821c6184378ccfe6c3a599d6ccec29bf17fedb054",
+  "productionIndexSha256": "9a2a6fdc01ffed67a3b79758c13a6859d0b28278370171fe739ed3f3b788b900",
+  "browser": "158.0.8127.37",
+  "language": "en",
+  "theme": "dark",
+  "deviceScaleFactor": 1,
+  "reducedMotion": "reduce",
+  "fixture": "isolated synthetic fixture with sixteen additional historical cost records",
+  "clock": "2025-05-17T13:42:00.000Z",
+  "timezone": "Asia/Bangkok",
+  "platform": "Windows x64",
+  "method": "No masks. RGB mean absolute channel difference on 0-255. SSIM on Pillow luma, 11x11 Gaussian at sigma 1.5, K1=0.01/K2=0.03 and valid window centers only. Compare concepts and an earlier unapproved implementation separately. Do not treat either metric as percent parity.",
+  "captures": [
+    {
+      "route": "overview",
+      "viewport": {
+        "width": 1586,
+        "height": 992
+      },
+      "sha256": "f559e7909608fc5e496239cbaa45e8484807f28e8962f1b179c061b8e7002ec2",
+      "referenceSha256": "924849d96af48d5f0aae3ab330e01df929485020ef91e9c0516f1fd7cc0d96ce",
+      "repeatIdentical": true,
+      "priorSha256": "f559e7909608fc5e496239cbaa45e8484807f28e8962f1b179c061b8e7002ec2",
+      "concept": {
+        "rgbMeanAbsoluteDelta": 14.46123,
+        "lumaSsim": 0.642975,
+        "changedPixels": 1552333,
+        "changedBounds": [
+          0,
+          0,
+          1586,
+          992
+        ],
+        "regions": {
+          "topBar": {
+            "bounds": [
+              0,
+              0,
+              1586,
+              64
+            ],
+            "rgbMeanAbsoluteDelta": 10.85964
+          },
+          "sidebar": {
+            "bounds": [
+              0,
+              64,
+              232,
+              992
+            ],
+            "rgbMeanAbsoluteDelta": 7.70558
+          },
+          "mainUpper": {
+            "bounds": [
+              232,
+              64,
+              1586,
+              528
+            ],
+            "rgbMeanAbsoluteDelta": 14.84228
+          },
+          "mainLower": {
+            "bounds": [
+              232,
+              528,
+              1586,
+              992
+            ],
+            "rgbMeanAbsoluteDelta": 16.97714
+          }
+        }
+      },
+      "review341": {
+        "rgbMeanAbsoluteDelta": 0.0,
+        "lumaSsim": 1.0,
+        "changedPixels": 0,
+        "changedBounds": null,
+        "regions": {
+          "topBar": {
+            "bounds": [
+              0,
+              0,
+              1586,
+              64
+            ],
+            "rgbMeanAbsoluteDelta": 0.0
+          },
+          "sidebar": {
+            "bounds": [
+              0,
+              64,
+              232,
+              992
+            ],
+            "rgbMeanAbsoluteDelta": 0.0
+          },
+          "mainUpper": {
+            "bounds": [
+              232,
+              64,
+              1586,
+              528
+            ],
+            "rgbMeanAbsoluteDelta": 0.0
+          },
+          "mainLower": {
+            "bounds": [
+              232,
+              528,
+              1586,
+              992
+            ],
+            "rgbMeanAbsoluteDelta": 0.0
+          }
+        }
+      }
+    },
+    {
+      "route": "live",
+      "viewport": {
+        "width": 1672,
+        "height": 941
+      },
+      "sha256": "2323ffc6682bae22a12104b0887b434673a49ca251277490e3627d5fc4c2ebd7",
+      "referenceSha256": "35f1e735c0d020824f666285038475a6be4af6413c02b3a20f9af75a54e46db6",
+      "repeatIdentical": true,
+      "priorSha256": "5504ef2bda83640c710d239ff1f8dab2dd02fa881f18fa680611806aeebf4af5",
+      "concept": {
+        "rgbMeanAbsoluteDelta": 16.42378,
+        "lumaSsim": 0.599429,
+        "changedPixels": 1560361,
+        "changedBounds": [
+          0,
+          0,
+          1672,
+          941
+        ],
+        "regions": {
+          "topBar": {
+            "bounds": [
+              0,
+              0,
+              1672,
+              64
+            ],
+            "rgbMeanAbsoluteDelta": 12.00514
+          },
+          "sidebar": {
+            "bounds": [
+              0,
+              64,
+              232,
+              941
+            ],
+            "rgbMeanAbsoluteDelta": 8.67843
+          },
+          "mainUpper": {
+            "bounds": [
+              232,
+              64,
+              1672,
+              502
+            ],
+            "rgbMeanAbsoluteDelta": 14.17516
+          },
+          "mainLower": {
+            "bounds": [
+              232,
+              502,
+              1672,
+              941
+            ],
+            "rgbMeanAbsoluteDelta": 21.90812
+          }
+        }
+      },
+      "review341": {
+        "rgbMeanAbsoluteDelta": 0.78993,
+        "lumaSsim": 0.974948,
+        "changedPixels": 25729,
+        "changedBounds": [
+          1225,
+          73,
+          1647,
+          468
+        ],
+        "regions": {
+          "topBar": {
+            "bounds": [
+              0,
+              0,
+              1672,
+              64
+            ],
+            "rgbMeanAbsoluteDelta": 0.0
+          },
+          "sidebar": {
+            "bounds": [
+              0,
+              64,
+              232,
+              941
+            ],
+            "rgbMeanAbsoluteDelta": 0.0
+          },
+          "mainUpper": {
+            "bounds": [
+              232,
+              64,
+              1672,
+              502
+            ],
+            "rgbMeanAbsoluteDelta": 1.9705
+          },
+          "mainLower": {
+            "bounds": [
+              232,
+              502,
+              1672,
+              941
+            ],
+            "rgbMeanAbsoluteDelta": 0.0
+          }
+        }
+      }
+    },
+    {
+      "route": "projects",
+      "viewport": {
+        "width": 1672,
+        "height": 941
+      },
+      "sha256": "3de8ce814fce5179fc06450be14cb1819e55e1d4e01305d9dd64e55a7f1928c8",
+      "referenceSha256": "279a3d044139bac6d8bf2f0abc0d4ddbc7dfcf82a67d3378992cca19bff74e75",
+      "repeatIdentical": true,
+      "priorSha256": "3de8ce814fce5179fc06450be14cb1819e55e1d4e01305d9dd64e55a7f1928c8",
+      "concept": {
+        "rgbMeanAbsoluteDelta": 15.26444,
+        "lumaSsim": 0.647997,
+        "changedPixels": 1570868,
+        "changedBounds": [
+          0,
+          0,
+          1672,
+          941
+        ],
+        "regions": {
+          "topBar": {
+            "bounds": [
+              0,
+              0,
+              1672,
+              64
+            ],
+            "rgbMeanAbsoluteDelta": 12.20174
+          },
+          "sidebar": {
+            "bounds": [
+              0,
+              64,
+              232,
+              941
+            ],
+            "rgbMeanAbsoluteDelta": 7.63911
+          },
+          "mainUpper": {
+            "bounds": [
+              232,
+              64,
+              1672,
+              502
+            ],
+            "rgbMeanAbsoluteDelta": 15.08003
+          },
+          "mainLower": {
+            "bounds": [
+              232,
+              502,
+              1672,
+              941
+            ],
+            "rgbMeanAbsoluteDelta": 18.4211
+          }
+        }
+      },
+      "review341": {
+        "rgbMeanAbsoluteDelta": 0.0,
+        "lumaSsim": 1.0,
+        "changedPixels": 0,
+        "changedBounds": null,
+        "regions": {
+          "topBar": {
+            "bounds": [
+              0,
+              0,
+              1672,
+              64
+            ],
+            "rgbMeanAbsoluteDelta": 0.0
+          },
+          "sidebar": {
+            "bounds": [
+              0,
+              64,
+              232,
+              941
+            ],
+            "rgbMeanAbsoluteDelta": 0.0
+          },
+          "mainUpper": {
+            "bounds": [
+              232,
+              64,
+              1672,
+              502
+            ],
+            "rgbMeanAbsoluteDelta": 0.0
+          },
+          "mainLower": {
+            "bounds": [
+              232,
+              502,
+              1672,
+              941
+            ],
+            "rgbMeanAbsoluteDelta": 0.0
+          }
+        }
+      }
+    },
+    {
+      "route": "models",
+      "viewport": {
+        "width": 1672,
+        "height": 941
+      },
+      "sha256": "8841684034abe8347b634691b76bac61c43150306b06cbb9111cf716327e11a4",
+      "referenceSha256": "b055379b1469f65bcf85819a1b1e32ff431e72f4f0c7d4b23192d53212f83d2c",
+      "repeatIdentical": true,
+      "priorSha256": "8841684034abe8347b634691b76bac61c43150306b06cbb9111cf716327e11a4",
+      "concept": {
+        "rgbMeanAbsoluteDelta": 13.95659,
+        "lumaSsim": 0.668557,
+        "changedPixels": 1556508,
+        "changedBounds": [
+          0,
+          0,
+          1672,
+          941
+        ],
+        "regions": {
+          "topBar": {
+            "bounds": [
+              0,
+              0,
+              1672,
+              64
+            ],
+            "rgbMeanAbsoluteDelta": 13.41622
+          },
+          "sidebar": {
+            "bounds": [
+              0,
+              64,
+              232,
+              941
+            ],
+            "rgbMeanAbsoluteDelta": 8.56075
+          },
+          "mainUpper": {
+            "bounds": [
+              232,
+              64,
+              1672,
+              502
+            ],
+            "rgbMeanAbsoluteDelta": 14.69507
+          },
+          "mainLower": {
+            "bounds": [
+              232,
+              502,
+              1672,
+              941
+            ],
+            "rgbMeanAbsoluteDelta": 15.04793
+          }
+        }
+      },
+      "review341": {
+        "rgbMeanAbsoluteDelta": 0.0,
+        "lumaSsim": 1.0,
+        "changedPixels": 0,
+        "changedBounds": null,
+        "regions": {
+          "topBar": {
+            "bounds": [
+              0,
+              0,
+              1672,
+              64
+            ],
+            "rgbMeanAbsoluteDelta": 0.0
+          },
+          "sidebar": {
+            "bounds": [
+              0,
+              64,
+              232,
+              941
+            ],
+            "rgbMeanAbsoluteDelta": 0.0
+          },
+          "mainUpper": {
+            "bounds": [
+              232,
+              64,
+              1672,
+              502
+            ],
+            "rgbMeanAbsoluteDelta": 0.0
+          },
+          "mainLower": {
+            "bounds": [
+              232,
+              502,
+              1672,
+              941
+            ],
+            "rgbMeanAbsoluteDelta": 0.0
+          }
+        }
+      }
+    },
+    {
+      "route": "history",
+      "viewport": {
+        "width": 1672,
+        "height": 941
+      },
+      "sha256": "03c06ba26323d974d78cfdb4b5c0c3ed9dcfa4d19da8f2be7fd187cade3134a0",
+      "referenceSha256": "c1955ddc3343731812a4995223f0134cdba9dfa5932a7d25b6fa2e7f7eab5edf",
+      "repeatIdentical": true,
+      "priorSha256": "03c06ba26323d974d78cfdb4b5c0c3ed9dcfa4d19da8f2be7fd187cade3134a0",
+      "concept": {
+        "rgbMeanAbsoluteDelta": 15.96054,
+        "lumaSsim": 0.596546,
+        "changedPixels": 1543108,
+        "changedBounds": [
+          0,
+          0,
+          1672,
+          941
+        ],
+        "regions": {
+          "topBar": {
+            "bounds": [
+              0,
+              0,
+              1672,
+              64
+            ],
+            "rgbMeanAbsoluteDelta": 12.81678
+          },
+          "sidebar": {
+            "bounds": [
+              0,
+              64,
+              232,
+              941
+            ],
+            "rgbMeanAbsoluteDelta": 9.04649
+          },
+          "mainUpper": {
+            "bounds": [
+              232,
+              64,
+              1672,
+              502
+            ],
+            "rgbMeanAbsoluteDelta": 14.14637
+          },
+          "mainLower": {
+            "bounds": [
+              232,
+              502,
+              1672,
+              941
+            ],
+            "rgbMeanAbsoluteDelta": 20.52806
+          }
+        }
+      },
+      "review341": {
+        "rgbMeanAbsoluteDelta": 0.0,
+        "lumaSsim": 1.0,
+        "changedPixels": 0,
+        "changedBounds": null,
+        "regions": {
+          "topBar": {
+            "bounds": [
+              0,
+              0,
+              1672,
+              64
+            ],
+            "rgbMeanAbsoluteDelta": 0.0
+          },
+          "sidebar": {
+            "bounds": [
+              0,
+              64,
+              232,
+              941
+            ],
+            "rgbMeanAbsoluteDelta": 0.0
+          },
+          "mainUpper": {
+            "bounds": [
+              232,
+              64,
+              1672,
+              502
+            ],
+            "rgbMeanAbsoluteDelta": 0.0
+          },
+          "mainLower": {
+            "bounds": [
+              232,
+              502,
+              1672,
+              941
+            ],
+            "rgbMeanAbsoluteDelta": 0.0
+          }
+        }
+      }
+    },
+    {
+      "route": "alerts",
+      "viewport": {
+        "width": 1672,
+        "height": 941
+      },
+      "sha256": "64ba737b47f789b4b23290d8faa08e7996c0d1a179457f69fe8cf96e6e4eb98e",
+      "referenceSha256": "f2d05a17e7613035e2a41302baf6a8792ed519de66af0ab159dd56842062f104",
+      "repeatIdentical": true,
+      "priorSha256": "28788276274e31e3020578636766be0bc8aba9c9139662ad9619b53935902e25",
+      "concept": {
+        "rgbMeanAbsoluteDelta": 15.41788,
+        "lumaSsim": 0.603387,
+        "changedPixels": 1532273,
+        "changedBounds": [
+          0,
+          0,
+          1672,
+          941
+        ],
+        "regions": {
+          "topBar": {
+            "bounds": [
+              0,
+              0,
+              1672,
+              64
+            ],
+            "rgbMeanAbsoluteDelta": 11.68423
+          },
+          "sidebar": {
+            "bounds": [
+              0,
+              64,
+              232,
+              941
+            ],
+            "rgbMeanAbsoluteDelta": 9.06861
+          },
+          "mainUpper": {
+            "bounds": [
+              232,
+              64,
+              1672,
+              502
+            ],
+            "rgbMeanAbsoluteDelta": 15.53419
+          },
+          "mainLower": {
+            "bounds": [
+              232,
+              502,
+              1672,
+              941
+            ],
+            "rgbMeanAbsoluteDelta": 17.9774
+          }
+        }
+      },
+      "review341": {
+        "rgbMeanAbsoluteDelta": 0.01306,
+        "lumaSsim": 0.999762,
+        "changedPixels": 252,
+        "changedBounds": [
+          1094,
+          480,
+          1132,
+          491
+        ],
+        "regions": {
+          "topBar": {
+            "bounds": [
+              0,
+              0,
+              1672,
+              64
+            ],
+            "rgbMeanAbsoluteDelta": 0.0
+          },
+          "sidebar": {
+            "bounds": [
+              0,
+              64,
+              232,
+              941
+            ],
+            "rgbMeanAbsoluteDelta": 0.0
+          },
+          "mainUpper": {
+            "bounds": [
+              232,
+              64,
+              1672,
+              502
+            ],
+            "rgbMeanAbsoluteDelta": 0.03257
+          },
+          "mainLower": {
+            "bounds": [
+              232,
+              502,
+              1672,
+              941
+            ],
+            "rgbMeanAbsoluteDelta": 0.0
+          }
+        }
+      }
+    },
+    {
+      "route": "providers",
+      "viewport": {
+        "width": 1672,
+        "height": 941
+      },
+      "sha256": "f84aec5c2026f76ad6b99c3ee768f9f9437ac12312137653e6e92a9486af25d8",
+      "referenceSha256": "12b01fc5549c79cb3043619401b993d8ae265e3bcbde9ef8cf4efe0f3d2210a6",
+      "repeatIdentical": true,
+      "priorSha256": "f84aec5c2026f76ad6b99c3ee768f9f9437ac12312137653e6e92a9486af25d8",
+      "concept": {
+        "rgbMeanAbsoluteDelta": 16.06536,
+        "lumaSsim": 0.620995,
+        "changedPixels": 1568918,
+        "changedBounds": [
+          0,
+          0,
+          1672,
+          941
+        ],
+        "regions": {
+          "topBar": {
+            "bounds": [
+              0,
+              0,
+              1672,
+              64
+            ],
+            "rgbMeanAbsoluteDelta": 13.03256
+          },
+          "sidebar": {
+            "bounds": [
+              0,
+              64,
+              232,
+              941
+            ],
+            "rgbMeanAbsoluteDelta": 10.43443
+          },
+          "mainUpper": {
+            "bounds": [
+              232,
+              64,
+              1672,
+              502
+            ],
+            "rgbMeanAbsoluteDelta": 15.95461
+          },
+          "mainLower": {
+            "bounds": [
+              232,
+              502,
+              1672,
+              941
+            ],
+            "rgbMeanAbsoluteDelta": 18.50156
+          }
+        }
+      },
+      "review341": {
+        "rgbMeanAbsoluteDelta": 0.0,
+        "lumaSsim": 1.0,
+        "changedPixels": 0,
+        "changedBounds": null,
+        "regions": {
+          "topBar": {
+            "bounds": [
+              0,
+              0,
+              1672,
+              64
+            ],
+            "rgbMeanAbsoluteDelta": 0.0
+          },
+          "sidebar": {
+            "bounds": [
+              0,
+              64,
+              232,
+              941
+            ],
+            "rgbMeanAbsoluteDelta": 0.0
+          },
+          "mainUpper": {
+            "bounds": [
+              232,
+              64,
+              1672,
+              502
+            ],
+            "rgbMeanAbsoluteDelta": 0.0
+          },
+          "mainLower": {
+            "bounds": [
+              232,
+              502,
+              1672,
+              941
+            ],
+            "rgbMeanAbsoluteDelta": 0.0
+          }
+        }
+      }
+    },
+    {
+      "route": "cost",
+      "viewport": {
+        "width": 1672,
+        "height": 941
+      },
+      "sha256": "76e90781e0e00e118d10282a0695548a2c5cc3c54a3ab27719d6564198548978",
+      "referenceSha256": "f90cf0c904c8dcc7872032207ba4aebf849d9f891809e66884c4c7bf5689f88a",
+      "repeatIdentical": true,
+      "priorSha256": "76e90781e0e00e118d10282a0695548a2c5cc3c54a3ab27719d6564198548978",
+      "concept": {
+        "rgbMeanAbsoluteDelta": 16.02208,
+        "lumaSsim": 0.628612,
+        "changedPixels": 1542095,
+        "changedBounds": [
+          0,
+          0,
+          1672,
+          941
+        ],
+        "regions": {
+          "topBar": {
+            "bounds": [
+              0,
+              0,
+              1672,
+              64
+            ],
+            "rgbMeanAbsoluteDelta": 11.63918
+          },
+          "sidebar": {
+            "bounds": [
+              0,
+              64,
+              232,
+              941
+            ],
+            "rgbMeanAbsoluteDelta": 7.74092
+          },
+          "mainUpper": {
+            "bounds": [
+              232,
+              64,
+              1672,
+              502
+            ],
+            "rgbMeanAbsoluteDelta": 16.24633
+          },
+          "mainLower": {
+            "bounds": [
+              232,
+              502,
+              1672,
+              941
+            ],
+            "rgbMeanAbsoluteDelta": 19.20557
+          }
+        }
+      },
+      "review341": {
+        "rgbMeanAbsoluteDelta": 0.0,
+        "lumaSsim": 1.0,
+        "changedPixels": 0,
+        "changedBounds": null,
+        "regions": {
+          "topBar": {
+            "bounds": [
+              0,
+              0,
+              1672,
+              64
+            ],
+            "rgbMeanAbsoluteDelta": 0.0
+          },
+          "sidebar": {
+            "bounds": [
+              0,
+              64,
+              232,
+              941
+            ],
+            "rgbMeanAbsoluteDelta": 0.0
+          },
+          "mainUpper": {
+            "bounds": [
+              232,
+              64,
+              1672,
+              502
+            ],
+            "rgbMeanAbsoluteDelta": 0.0
+          },
+          "mainLower": {
+            "bounds": [
+              232,
+              502,
+              1672,
+              941
+            ],
+            "rgbMeanAbsoluteDelta": 0.0
+          }
+        }
+      }
+    }
+  ]
+}
