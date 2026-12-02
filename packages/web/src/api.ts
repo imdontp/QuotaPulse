@@ -201,7 +201,11 @@ export interface DetailedProjectResponse {
   now: number;
   scope: UsageEventScope;
   totals: DetailedFacts;
-  trends?: { bucketMs: number; points: Array<{ project: string | null; start: number; tokens: number }> };
+  trends?: {
+    bucketMs: number;
+    points: Array<{ project: string | null; start: number; tokens: number }>;
+    previous?: { from: number; to: number; totals: Array<{ project: string | null; tokens: number }> };
+  };
   groups: Array<DetailedFacts & { key: string | null }>;
   rows: Array<DetailedFacts & { project: string | null; sourceId: number; harness: string; sourceName: string; provider: string | null; model: string | null; vendor: string }>;
 }

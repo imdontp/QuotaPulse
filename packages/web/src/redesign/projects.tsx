@@ -24,6 +24,7 @@ import './project-reference-summary.css';
 import { CostValue } from './cost-value';
 import { projectObservedIdentities } from './project-observed-identities';
 import { projectTone } from './project-appearance';
+import { relativeChangePercent } from './insight-model';
 
 type Range = ScopeRange;
 type Tab = 'all' | 'recent' | 'unassigned';
@@ -124,6 +125,8 @@ export function ProductionProjects() {
   const error = failure?.key === requestKey && failure.epoch === scopeEpoch.current ? failure.message : null;
   const groups = currentSnapshot?.data.groups ?? [];
   const data = currentSnapshot?.data;
+  const comparison = data?.trends?.previous;
+  const previousTokens = new Map(comparison?.totals.map(row => [row.project, row.tokens]));
   const trendLookup = new Map<string | null, Map<number, number>>();
   for (const point of data?.trends?.points ?? []) {
     const values = trendLookup.get(point.project) ?? new Map<number, number>();
@@ -212,6 +215,7 @@ export function ProductionProjects() {
   const number = (value: number) => new Intl.NumberFormat(lang === 'th' ? 'th-TH' : 'en-US', { maximumFractionDigits: 0 }).format(value);
   const compactTokens = (value: number) => new Intl.NumberFormat(lang === 'th' ? 'th-TH' : 'en-US', { notation: 'compact', maximumFractionDigits: 1 }).format(value);
   const percent = (value: number) => new Intl.NumberFormat(lang === 'th' ? 'th-TH' : 'en-US', { style: 'percent', maximumFractionDigits: 1 }).format(value);
+  const changePercent = new Intl.NumberFormat(lang === 'th' ? 'th-TH' : 'en-US', { style: 'percent', maximumFractionDigits: 1, signDisplay: 'exceptZero' });
   const money = (usd: number) => new Intl.NumberFormat(lang === 'th' ? 'th-TH' : 'en-US', { style: 'currency', currency }).format(currency === 'THB' ? usd * rate : usd);
   const date = (ms: number | null) => ms == null ? '—' : new Intl.DateTimeFormat(lang === 'th' ? 'th-TH' : 'en-US', { dateStyle: 'short', timeStyle: 'short' }).format(ms);
   const providerCount = (count: number, missing: boolean) => <>{number(count)}{missing && <abbr title={t('redesign.projectUnknownProviders')}> + ?</abbr>}</>;
@@ -244,13 +248,22 @@ export function ProductionProjects() {
         {visible.length === 0 && <p className="qp-panel">{t('redesign.noProjects')}</p>}
         {visible.map(group => {
           const share = data?.totals.tokens ? group.tokens / data.totals.tokens * 100 : 0;
+          const change = relativeChangePercent(group.tokens, previousTokens.get(group.key));
+          const comparisonLabel = change === null || !comparison ? t('redesign.noComparisonBaseline')
+            : `${t('redesign.comparedWithPrevious')} · ${date(comparison.from)} – ${date(comparison.to)}`;
           const rows = data?.rows.filter(row => row.project === group.key) ?? [];
           const identities = projectObservedIdentities(rows);
           return <button key={JSON.stringify(group.key)} className="qp-project-card qp-panel" data-project-selection-opener={projectMotionKey(group.key)} data-project-selection-role="card" data-tone={projectTone(group.key)} aria-pressed={selected?.key === group.key} onClick={event => selectProject(group.key, event.currentTarget)}>
             <span className="qp-project-card-heading"><span className="qp-project-icon" aria-hidden="true"><ProjectMark project={group.key} size={21}/></span><span className="qp-project-card-identity"><strong>{projectName(group.key)}</strong><span className="qp-project-card-meta">{t('redesign.sortRecent')} · {date(group.lastObservedAt)}<span className="qp-project-card-calls">{number(group.calls)} {t('redesign.modelsCalls')}</span></span></span></span>
             <span className="qp-project-card-summary"><span className="qp-project-card-usage"><span className="qp-project-card-tokens"><strong title={number(group.tokens)} aria-label={`${t('redesign.tokens')}: ${number(group.tokens)}`} data-value={group.tokens}>{compactTokens(group.tokens)}</strong><small title={t('redesign.projectShare')} aria-label={`${number(share)}% ${t('redesign.projectShare')}`}>{number(share)}%</small></span><span className="qp-bar"><span style={{ width: `${share}%` }}/></span><small>{t('redesign.tokens')}</small><span className="qp-project-card-share-label">{t('redesign.projectShare')}</span></span>
             <span className="qp-project-card-money"><span><strong><CostValue amount={group.reported_native_usd} priced={group.native_calls} total={group.calls} money={money} t={t}/></strong><small>{t('redesign.reported')}</small></span><span><strong><CostValue amount={group.api_value_usd} priced={group.computed_calls + group.estimated_calls} total={group.calls} money={money} t={t}/></strong><small>{t('redesign.value')}</small></span></span></span>
-            {data?.trends && <ObservedTrend className="qp-project-spark" language={lang} label={`${t('redesign.projectTrend')}: ${projectName(group.key)}`} points={Array.from({ length: Math.ceil((data.scope.to - data.scope.from) / data.trends.bucketMs) }, (_, index) => { const at = data.scope.from + index * data.trends!.bucketMs; return { at, value: trendLookup.get(group.key)?.get(at) ?? 0 }; })}/>}
+            {data?.trends && <span className="qp-project-card-trend">
+              <ObservedTrend className="qp-project-spark" language={lang} label={`${t('redesign.projectTrend')}: ${projectName(group.key)}`} points={Array.from({ length: Math.ceil((data.scope.to - data.scope.from) / data.trends.bucketMs) }, (_, index) => { const at = data.scope.from + index * data.trends!.bucketMs; return { at, value: trendLookup.get(group.key)?.get(at) ?? 0 }; })}/>
+              <span className="qp-project-comparison" title={comparisonLabel} data-delta={change ?? undefined} data-direction={change === null ? undefined : change > 0 ? 'up' : change < 0 ? 'down' : 'steady'}>
+                <strong>{change === null ? '—' : changePercent.format(change / 100)}</strong>
+                <small>{change === null ? t('redesign.noComparisonBaseline') : t('redesign.comparedWithPrevious')}</small>
+              </span>
+            </span>}
             <span className="qp-project-card-facts">
               <span data-project-fact="sessions"><span className="qp-project-fact-icon" aria-hidden="true"><Box size={16}/></span><strong>{number(group.sessions)}</strong>{' '}<small title={t('redesign.sessions')}>{t('redesign.projectCardSessions')}</small></span>
               <span data-project-fact="harnesses"><span className="qp-project-fact-icon" aria-hidden="true"><SquareCheckBig size={16}/></span><strong>{number(identities.harnesses.length)}</strong>{' '}<small title={t('redesign.harnessesUsed')}>{t('redesign.projectCardHarnesses')}</small></span>

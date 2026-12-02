@@ -4,14 +4,23 @@ import { usageWhere, type UsageScope } from './usage-scope.js';
 /** All project mini charts in one scoped query; null and empty identities stay distinct. */
 export function projectTrends(db: DB, scope: UsageScope) {
   const where = usageWhere(scope);
-  const bucketMs = Math.max(60_000, Math.ceil((scope.to - scope.from) / 30 / 60_000) * 60_000);
+  const span = scope.to - scope.from;
+  const bucketMs = Math.max(60_000, Math.ceil(span / 30 / 60_000) * 60_000);
+  const from = 'FROM usage_event u JOIN source s ON s.id=u.source_id LEFT JOIN session sess ON sess.id=u.session_id';
   const rows = db.prepare(`SELECT sess.project AS project,
     CAST((u.ts - @from) / @bucketMs AS INTEGER) AS bin,
     COALESCE(SUM(u.total_tokens),0) AS tokens
-    FROM usage_event u JOIN source s ON s.id=u.source_id
-    LEFT JOIN session sess ON sess.id=u.session_id WHERE ${where.sql}
+    ${from} WHERE ${where.sql}
     GROUP BY sess.project, bin ORDER BY sess.project, bin`).all({ ...where.params, bucketMs }) as Array<{ project: string | null; bin: number; tokens: number }>;
-  return { bucketMs, points: rows.map(row => ({ project: row.project, start: scope.from + row.bin * bucketMs, tokens: row.tokens })) };
+  const points = rows.map(row => ({ project: row.project, start: scope.from + row.bin * bucketMs, tokens: row.tokens }));
+  const previousFrom = scope.from - span;
+  if (previousFrom < 0 || !rows.length) return { bucketMs, points };
+  const previousWhere = usageWhere({ ...scope, from: previousFrom, to: scope.from });
+  const currentProjects = new Set(rows.map(row => row.project));
+  const previousTotals = db.prepare(`SELECT sess.project AS project, COALESCE(SUM(u.total_tokens),0) AS tokens
+    ${from} WHERE ${previousWhere.sql} GROUP BY sess.project ORDER BY sess.project`)
+    .all(previousWhere.params) as Array<{ project: string | null; tokens: number }>;
+  return { bucketMs, points, previous: { from: previousFrom, to: scope.from, totals: previousTotals.filter(row => currentProjects.has(row.project)) } };
 }
 
 /** One exact project scope. Bins are elapsed time, capped at 30 without fabricating gaps. */

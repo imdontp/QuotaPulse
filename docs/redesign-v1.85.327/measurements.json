@@ -1,0 +1,55 @@
+{
+  "base": "Review326 web distribution",
+  "fixture": "Same synthetic profile on both builds, including three prior-period project records for the comparison pair. Canonical has no additional prior-period records.",
+  "metric": "Unmasked mean absolute RGB channel difference, 0 to 255, lower is closer.",
+  "referenceSha256": "279a3d044139bac6d8bf2f0abc0d4ddbc7dfcf82a67d3378992cca19bff74e75",
+  "productionIndexSha256": "7738554b1ff41a4e86f63b55f1ccfefb449af0d7b312b6422c47e4f4156e16f5",
+  "captures": {
+    "before": {
+      "sha256": "2d648ecf1ecbae61ad1e2addf5573cb33ef94a4b094d87938ffadf5fa072f4db",
+      "viewport": {
+        "width": 1672,
+        "height": 941
+      },
+      "repeatIdentical": true
+    },
+    "after": {
+      "sha256": "135f63847220699a94ae90aee4df4e338cb8a4940a613ba1087874dc3bca89c2",
+      "viewport": {
+        "width": 1672,
+        "height": 941
+      },
+      "repeatIdentical": true
+    },
+    "canonical": {
+      "sha256": "6a1ca00118407ac70a59a86f96693535e1d7ce0fd8cc3b6acf529ef18994330d",
+      "viewport": {
+        "width": 1672,
+        "height": 941
+      },
+      "repeatIdentical": true
+    }
+  },
+  "regions": {
+    "full_frame": {
+      "box": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "before": 15.1814,
+      "after": 15.3609
+    },
+    "top_card_trend_rows": {
+      "box": [
+        249,
+        356,
+        1106,
+        408
+      ],
+      "before": 18.7991,
+      "after": 22.1597
+    }
+  }
+}

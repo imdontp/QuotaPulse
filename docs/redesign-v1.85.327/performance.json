@@ -1,0 +1,34 @@
+{
+  "fixture": "In-memory synthetic DB, 100,000 events per adjacent equal-length period, 300 distinct projects",
+  "measurement": "SQLite project trend computation plus JS result materialization only",
+  "baseline": {
+    "sha256": "fff0be9197d2c0812f0386a632efaf2f09a43d64451b22663a8c0f1aa4b58072",
+    "jsonBytes": 509151,
+    "ms": [
+      67.03980000000001,
+      64.84789999999998,
+      60.2041999999999,
+      64.36439999999993,
+      75.1594,
+      73.13380000000006,
+      76.33559999999989
+    ]
+  },
+  "candidate": {
+    "sha256": "e80b9e69c2c3d40bc8bf6948f720a45208636fa75b7b958d3aca4ebd1542cfd4",
+    "jsonBytes": 521105,
+    "ms": [
+      114.62610000000018,
+      106.6255000000001,
+      109.10890000000018,
+      107.51839999999993,
+      131.53520000000003,
+      135.91930000000002,
+      168.0844000000002
+    ]
+  },
+  "mediansMs": {
+    "before": 67.03980000000001,
+    "after": 114.62610000000018
+  }
+}

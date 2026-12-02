@@ -20,6 +20,7 @@ test('project mini trends preserve scope, half-open range, identities and aggreg
   try {
     const legacy = (await get('')).json(); assert.equal(legacy.trends, undefined);
     const enriched = (await get('&trends=1')).json();
+    assert.equal(enriched.trends.previous, undefined, 'epoch-start ranges have no preceding interval');
     for (const field of ['scope', 'totals', 'groups', 'rows']) assert.deepEqual(enriched[field], legacy[field]);
     assert.equal(enriched.trends.bucketMs, 60_000);
     assert.equal(enriched.trends.points.reduce((sum: number, point: { tokens: number }) => sum + point.tokens, 0), 15);
@@ -44,5 +45,21 @@ test('project mini trends preserve scope, half-open range, identities and aggreg
     const noRecords = (await app.inject({ url: '/api/projects?detailed=1&trends=1&from=121000&to=122000', headers })).json();
     assert.deepEqual(noRecords.trends.points, []); assert.equal(noRecords.totals.tokens, 0);
     assert.equal((await get('&trends=invalid')).statusCode, 400);
+
+    insert.run(1,1,'current-null',125_000,1);
+    insert.run(2,4,'current-other',135_000,15);
+    insert.run(1,3,'outside-current',240_000,200);
+    const compare = (extra = '') => app.inject({ url: `/api/projects?detailed=1&trends=1&from=120000&to=240000${extra}`, headers });
+    const result = (await compare()).json();
+    assert.deepEqual(result.trends.previous, {
+      from: 0, to: 120_000, totals: [{ project: null, tokens: 3 }, { project: '', tokens: 8 }],
+    }, 'same duration and half-open ranges, excluding previous-only identities');
+    assert.equal(result.totals.tokens, 116, 'the boundary event is current and never counted twice');
+    const codex = (await compare('&source_id=1&harness=codex')).json();
+    assert.deepEqual(codex.trends.previous.totals, [{ project: null, tokens: 3 }, { project: '', tokens: 3 }]);
+    const hermes = (await compare('&source_id=2&harness=hermes&project=')).json();
+    assert.deepEqual(hermes.trends.previous.totals, [{ project: '', tokens: 5 }]);
+    const unassigned = (await compare('&project_missing=1')).json();
+    assert.deepEqual(unassigned.trends.previous.totals, [{ project: null, tokens: 3 }]);
   } finally { await app.close(); db.close(); }
 });
