@@ -1,7 +1,7 @@
 import type { UsageEventRow } from '@/lib/usage-events';
 import { useI18n, useT } from '@/i18n';
 import { useFormat } from '@/i18n/format';
-import { BarChart3, Database, Folder, ArrowDown, ArrowUp, Zap } from 'lucide-react';
+import { BarChart3, Database, Folder, ArrowDown, ArrowUp, Zap, ChevronRight, CircleDollarSign, ListTree } from 'lucide-react';
 import { DashboardHarnessIcon as HarnessIcon } from './dashboard-marks';
 import { VendorIcon } from '@/components/vendor-icon';
 import { ProviderMark } from './provider-mark';
@@ -24,6 +24,7 @@ export function HistoryRecordDetails({ row, harnessVendor, basis, date, asOf }: 
   const age = recordAge(row.timestamp_ms, asOf, lang);
   const unknown = t('redesign.unknownValue');
   const count = (value: number) => value.toLocaleString(lang, { maximumFractionDigits: 20 });
+  const pricedValue = row.cost_usd !== null && ['native', 'computed', 'estimated'].includes(row.cost_source) ? f.money(row.cost_usd) : unknown;
   const groups = [
     { title: 'history.eventSummary', fields: [] },
     { title: 'history.tokenBreakdown', fields: [
@@ -33,7 +34,7 @@ export function HistoryRecordDetails({ row, harnessVendor, basis, date, asOf }: 
     ] },
     { title: 'history.pricingSource', fields: [
       [t('history.basis'), basis],
-      [t('col.value'), row.cost_usd !== null && ['native', 'computed', 'estimated'].includes(row.cost_source) ? f.money(row.cost_usd) : unknown],
+      [t('col.value'), pricedValue],
       [t('history.priceProvider'), row.price_provider ?? unknown],
     ] },
     { title: 'history.runtimeMetadata', fields: [
@@ -44,7 +45,7 @@ export function HistoryRecordDetails({ row, harnessVendor, basis, date, asOf }: 
     ] },
   ] satisfies Array<{ title: Parameters<typeof t>[0]; fields: Array<Array<string | number>> }>;
   const renderGroup = (group: typeof groups[number]) => <section key={group.title} data-group={group.title} aria-label={t(group.title)}>
-    <h3 className={group.title === 'history.eventSummary' || group.title === 'history.tokenBreakdown' ? 'qp-history-detail-accessible-heading' : undefined}>{t(group.title)}</h3>
+    {group.title === 'history.eventSummary' || group.title === 'history.tokenBreakdown' ? <h3 className="qp-history-detail-accessible-heading">{t(group.title)}</h3> : null}
     {group.title === 'history.eventSummary' ? <>
       <dl className="qp-history-detail-record-meta">
         <div data-field="1"><dt>{t('history.kind')}</dt><dd className="qp-history-record-kind">{t(`history.${row.grain}`)}</dd></div>
@@ -70,6 +71,17 @@ export function HistoryRecordDetails({ row, harnessVendor, basis, date, asOf }: 
   </section>;
   return <div className="qp-history-detail-groups">
     <div className="qp-history-detail-summary">{groups.slice(0, 2).map(renderGroup)}</div>
-    {groups.slice(2).map(renderGroup)}
+    {groups.slice(2).map(group => {
+      const pricing = group.title === 'history.pricingSource';
+      return <details className="qp-history-detail-fold" key={group.title}>
+        <summary>
+          {pricing ? <CircleDollarSign size={16} aria-hidden="true"/> : <ListTree size={16} aria-hidden="true"/>}
+          <span>{t(group.title)}</span>
+          {pricing && <small title={basis}>{pricedValue}</small>}
+          <ChevronRight size={15} className="qp-history-detail-chevron" aria-hidden="true"/>
+        </summary>
+        {renderGroup(group)}
+      </details>;
+    })}
   </div>;
 }

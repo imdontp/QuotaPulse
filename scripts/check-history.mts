@@ -90,10 +90,16 @@ try {
   await history.getByRole('button', { name: 'Record details 53', exact: true }).click();
   await historyRail.waitFor();
   assert.match(await historyRail.innerText(), /Session aggregate|session_aggregate/);
-  for (const name of ['Event summary', 'Token breakdown', 'Pricing source', 'Runtime metadata', 'Related records and metadata']) {
+  for (const name of ['Event summary', 'Token breakdown', 'Related records and metadata']) {
     await historyRail.getByRole('heading', { name, exact: true }).waitFor();
   }
   await historyRail.getByText('Cache write', { exact: true }).waitFor();
+  const pricing = historyRail.locator('.qp-history-detail-fold>summary').filter({ hasText: 'Pricing source' });
+  const metadata = historyRail.locator('.qp-history-detail-fold>summary').filter({ hasText: 'Runtime metadata' });
+  assert.equal(await historyRail.locator('.qp-history-detail-fold[open]').count(), 0);
+  await pricing.press('Enter');
+  await historyRail.getByRole('region', { name: 'Pricing source' }).waitFor();
+  await metadata.press('Space');
   await historyRail.getByText('Subagent', { exact: true }).waitFor();
   assert.match(await historyRail.getByRole('region', { name: 'Token breakdown' }).innerText(), /Cache write\s+7/);
   assert.match(await historyRail.getByRole('region', { name: 'Runtime metadata' }).innerText(), /Subagent\s+Yes/);

@@ -974,10 +974,21 @@ async function checkHistoryDetails(page: Page, lang: string, theme: string, pass
       assert.equal(await dialog.evaluate(element => element.scrollWidth <= element.clientWidth), true);
       const box = await dialog.boundingBox(); assert.ok(box && box.x >= 0 && box.x + box.width <= width);
       assert.equal(await dialog.evaluate(element => getComputedStyle(element).position), width >= 1280 ? 'fixed' : 'static', 'Detail rail follows its existing 1280px docking breakpoint');
-      await dialog.getByRole('button').first().focus();
+      const disclosures = dialog.locator('.qp-history-detail-fold>summary');
+      assert.equal(await dialog.locator('.qp-history-detail-fold[open]').count(), 0);
+      await dialog.locator('.qp-history-detail-close').focus();
+      for (const disclosure of await disclosures.all()) {
+        await page.keyboard.press('Tab');
+        assert.ok(await disclosure.evaluate(element => element === document.activeElement));
+        await page.keyboard.press('Enter');
+        assert.ok(await disclosure.evaluate(element => (element.parentElement as HTMLDetailsElement).open));
+        await page.keyboard.press('Space');
+        assert.equal(await disclosure.evaluate(element => (element.parentElement as HTMLDetailsElement).open), false);
+      }
       await page.keyboard.press('Tab');
-      assert.equal(await dialog.getByRole('button').last().evaluate(element => element === document.activeElement), true, 'Keyboard reaches rail metadata action');
-      const action = await dialog.getByRole('button').last().boundingBox(); assert.ok(action && action.y >= 0 && action.y + action.height <= 941, 'Narrow rail actions remain reachable');
+      const copy = dialog.locator('.qp-history-detail-actions button');
+      assert.ok(await copy.evaluate(element => element === document.activeElement), 'Keyboard reaches rail metadata action');
+      const action = await copy.boundingBox(); assert.ok(action && action.y >= 0 && action.y + action.height <= 941, 'Narrow rail actions remain reachable');
     }
     // Stress only the compact text layout after canonical screenshots; this is
     // not an API fixture or a substituted value in production/reference captures.
