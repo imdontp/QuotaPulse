@@ -1,0 +1,95 @@
+{
+  "schema": "7",
+  "archives": {
+    "previous": {
+      "sha256": "18a0d5bb2217ebc7199150e8e7f038e3b711387992d35c0cdb72727a04e8b4a7",
+      "path": "C:\\Users\\TH12367283\\Projects\\QuotaPulse\\tmp\\releases\\QuotaPulse-v1.85.328-review329.zip"
+    },
+    "current": {
+      "sha256": "4c9dae8a3154dfd56d0be43e93dd4e967c01397de6e16608850ebcce161f6b07",
+      "path": "C:\\Users\\TH12367283\\Projects\\QuotaPulse\\tmp\\releases\\QuotaPulse-v1.85.331-review332.zip"
+    }
+  },
+  "stages": [
+    {
+      "stage": "previous-seeded",
+      "sourceCommit": "5350b9528c3e4565a3690eab52d00e08d4832287",
+      "release": "release-18a0d5bb2217ebc7199150e8e7f038e3b711387992d35c0cdb72727a04e8b4a7",
+      "nativeState": {
+        "lang": "th",
+        "currency": "THB",
+        "rate": 37.25,
+        "theme": "light",
+        "windowSize": {
+          "width": 1371,
+          "height": 887
+        },
+        "documentLanguage": "th",
+        "renderedTheme": "light"
+      },
+      "snapshotSha256": "abfc3a89b1349b2c3fb0a20e065b67195be5c990a5f1ad6333b1aaa21cec0200"
+    },
+    {
+      "stage": "current-upgrade",
+      "sourceCommit": "3ad0a8d7424bbc10aa5a11140c888d62a9186df8",
+      "release": "release-4c9dae8a3154dfd56d0be43e93dd4e967c01397de6e16608850ebcce161f6b07",
+      "nativeState": {
+        "lang": "th",
+        "currency": "THB",
+        "rate": 37.25,
+        "theme": "light",
+        "windowSize": {
+          "width": 1371,
+          "height": 887
+        },
+        "documentLanguage": "th",
+        "renderedTheme": "light"
+      },
+      "snapshotSha256": "abfc3a89b1349b2c3fb0a20e065b67195be5c990a5f1ad6333b1aaa21cec0200"
+    },
+    {
+      "stage": "previous-rollback",
+      "sourceCommit": "5350b9528c3e4565a3690eab52d00e08d4832287",
+      "release": "release-18a0d5bb2217ebc7199150e8e7f038e3b711387992d35c0cdb72727a04e8b4a7",
+      "nativeState": {
+        "lang": "th",
+        "currency": "THB",
+        "rate": 37.25,
+        "theme": "light",
+        "windowSize": {
+          "width": 1371,
+          "height": 887
+        },
+        "documentLanguage": "th",
+        "renderedTheme": "light"
+      },
+      "snapshotSha256": "abfc3a89b1349b2c3fb0a20e065b67195be5c990a5f1ad6333b1aaa21cec0200"
+    },
+    {
+      "stage": "current-recovery",
+      "sourceCommit": "3ad0a8d7424bbc10aa5a11140c888d62a9186df8",
+      "release": "release-4c9dae8a3154dfd56d0be43e93dd4e967c01397de6e16608850ebcce161f6b07",
+      "nativeState": {
+        "lang": "th",
+        "currency": "THB",
+        "rate": 37.25,
+        "theme": "light",
+        "windowSize": {
+          "width": 1371,
+          "height": 887
+        },
+        "documentLanguage": "th",
+        "renderedTheme": "light"
+      },
+      "snapshotSha256": "abfc3a89b1349b2c3fb0a20e065b67195be5c990a5f1ad6333b1aaa21cec0200"
+    }
+  ],
+  "limitations": [
+    "unsigned review bundle with host Node prerequisite; no production install or tasks",
+    "actual installed daemon and tray processes checked; native dashboard separately launched from the active release after wrapper processes stop",
+    "DB app/notification/window settings and native Electron language/theme/currency/rate covered in one isolated shared profile",
+    "pet/tray animation disabled by existing review start helper; no pet appearance preference preservation claim",
+    "stored schema and usage/pricing invariants; no supported migration to a different schema is claimed",
+    "no signed artifact, user visual acceptance, CPU budget or whole RC claim"
+  ]
+}

@@ -1,4 +1,10 @@
-## Current checkpoint: v1.85.95
+## Windows Review332
+
+[Download path, checksum, and launch instructions](redesign-v1.85.332/README.md) · [Eight-screen concept comparison](redesign-v1.85.332/comparison.html) · [Capture measurements](redesign-v1.85.332/verification.json)
+
+This review build includes the enabled reader health summary and same-snapshot quota selection. All eight reference-size captures use the same isolated synthetic fixture from the delivered ZIP. The open gates include reference fidelity acceptance, the integrated validation matrix, real-account validation, and production performance.
+
+## Previous checkpoint: v1.85.95
 
 [Implementation and validation](redesign-v1.85.95/VALIDATION-STATE.md) | [Fresh original/current eight-page review](redesign-v1.85.95/review.html) | [Rendering diagnostics](redesign-v1.85.95/RENDERING-DIAGNOSTICS.md) | [Required remaining work](redesign-v1.85.95/NEXT-REQUIRED-WORK.md). Models rows now37px/12px; History cards67px/tabletop522 with accessible X; Models/Projects decorative art matches measured original silhouettes. Exact new aggregate groups receive finite emphasis; metric/rank changes remain static. Final328web tests,21aggregate stages, existing16/27selection gates, History lifecycle/25rail and24Models/Projects layout checks pass. Earlier RAF stress/startup-cutoff reds remain documented, with no performance-cure claim. Overall Source acceptance, remaining motion/state/native/compatibility and actual package/rollback remain open.
 
