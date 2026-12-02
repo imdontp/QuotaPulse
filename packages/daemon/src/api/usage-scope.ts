@@ -16,9 +16,9 @@ export interface UsageScope {
   project?: string;
   projectMissing?: boolean;
   harness?: string;
-  provider?: string;
+  provider?: string | null;
   vendor?: string;
-  model?: string;
+  model?: string | null;
   q?: string;
   grain?: UsageGrain | 'all';
   costCoverage?: CostCoverage;
@@ -29,7 +29,7 @@ export const USAGE_GRAIN_SQL = `CASE WHEN s.harness = 'hermes' THEN 'session_agg
   WHEN s.harness IN ('codex', 'claude-code', 'opencode') THEN 'call' ELSE 'unknown' END`;
 
 export function parseUsageScope(query: Record<string, unknown>, now: number, options: { requireRange?: boolean; extraKeys?: string[] } = {}): UsageScope {
-  const allowed = new Set(['from', 'to', 'source_id', 'session_id', 'project', 'project_missing', 'harness', 'provider', 'vendor', 'model', 'q', 'grain', 'cost_coverage', ...(options.extraKeys ?? [])]);
+  const allowed = new Set(['from', 'to', 'source_id', 'session_id', 'project', 'project_missing', 'harness', 'provider', 'vendor', 'model', 'q', 'grain', 'cost_coverage', 'model_missing', 'model_empty', 'provider_missing', 'provider_empty', ...(options.extraKeys ?? [])]);
   for (const [key, value] of Object.entries(query)) {
     if (!allowed.has(key) || typeof value !== 'string') throw new Error(`Invalid query parameter: ${key}`);
   }
@@ -67,6 +67,16 @@ export function parseUsageScope(query: Record<string, unknown>, now: number, opt
       scope[key] = value;
     }
   }
+  for (const key of ['model', 'provider'] as const) {
+    const missing = query[`${key}_missing`];
+    const empty = query[`${key}_empty`];
+    if (missing === undefined && empty === undefined) continue;
+    if (scope[key] !== undefined || (missing !== undefined && empty !== undefined) ||
+        (missing !== undefined && missing !== '1') || (empty !== undefined && empty !== '1')) {
+      throw new Error(`Invalid ${key} identity`);
+    }
+    scope[key] = missing === '1' ? null : '';
+  }
   if (query.grain !== undefined) {
     if (!['all', 'call', 'session_aggregate', 'unknown'].includes(query.grain as string)) throw new Error('Invalid grain');
     scope.grain = query.grain as UsageScope['grain'];
@@ -89,7 +99,12 @@ export function usageWhere(scope: UsageScope) {
     ['project', 'sess.project'], ['harness', 's.harness'], ['provider', 'u.provider'],
     ['vendor', vendorSqlCase('u.model', 'u.provider')], ['model', 'u.model'],
   ] as const) {
-    if (scope[key] !== undefined) { clauses.push(`${column} = @${key}`); params[key] = scope[key]!; }
+    const value = scope[key];
+    if (value === null) clauses.push(`${column} IS NULL`);
+    else if (value !== undefined) {
+      clauses.push(`${column} = @${key}`);
+      params[key] = value;
+    }
   }
   if (scope.grain && scope.grain !== 'all') { clauses.push(`(${USAGE_GRAIN_SQL}) = @grain`); params.grain = scope.grain; }
   if (scope.costCoverage) clauses.push(`(${COST_COVERAGE_SQL[scope.costCoverage]})`);

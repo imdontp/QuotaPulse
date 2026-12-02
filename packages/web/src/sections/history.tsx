@@ -14,7 +14,7 @@ import { refreshedHistorySelection, historyRelatedSessionHref, historySelectionO
 import { useI18n, useT } from '@/i18n';
 import { useFormat } from '@/i18n/format';
 import { useLiveRefresh } from '@/lib/use-live';
-import { COST_COVERAGE_OPTIONS, type UsageEventRow, type UsageEventScope, type UsageEventsResponse, type UsageGrain } from '@/lib/usage-events';
+import { COST_COVERAGE_OPTIONS, readUsageIdentity, setUsageIdentity, type UsageEventRow, type UsageEventScope, type UsageEventsResponse, type UsageGrain } from '@/lib/usage-events';
 import { UsageRangeBar, useUsageRoute, type UsageSelection } from '@/components/usage-range';
 import { Card, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -28,11 +28,15 @@ import { DashboardHarnessIcon as HarnessIcon } from '@/redesign/dashboard-marks'
 
 type Filters = Pick<UsageEventScope, 'q' | 'project' | 'projectMissing' | 'provider' | 'vendor' | 'model' | 'harness' | 'grain' | 'costCoverage'>;
 const FILTER_FIELDS = ['q', 'project', 'provider', 'vendor', 'model', 'harness'] as const;
+const IDENTITY_FIELDS = ['provider', 'model'] as const;
 function routeFilters(hash = location.hash): Filters {
   const params = new URLSearchParams(hash.split('?')[1] ?? '');
   const filters: Filters = { grain: 'all' };
   for (const field of FILTER_FIELDS) {
-    if (params.has(field)) filters[field] = params.get(field)!;
+    if (field === 'model' || field === 'provider') {
+      const identity = readUsageIdentity(params, field);
+      if (identity !== undefined) filters[field] = identity;
+    } else if (params.has(field)) filters[field] = params.get(field)!;
   }
   if (params.get('project_missing') === '1') { filters.projectMissing = true; delete filters.project; }
   if (['call', 'session_aggregate', 'unknown'].includes(params.get('grain') ?? '')) filters.grain = params.get('grain') as UsageGrain;
@@ -103,8 +107,11 @@ export function HistorySection({ sources, harnesses = [], redesign = false, onSc
     if (location.hash.slice(1).split('?')[0] !== 'history') return;
     const params = new URLSearchParams(location.hash.split('?')[1] ?? '');
     for (const field of FILTER_FIELDS) {
-      params.delete(field);
-      if (filters[field] !== undefined) params.set(field, filters[field]!);
+      if (field === 'model' || field === 'provider') setUsageIdentity(params, field, filters[field]);
+      else {
+        params.delete(field);
+        if (filters[field] !== undefined) params.set(field, filters[field]!);
+      }
     }
     params.delete('project_missing');
     if (filters.projectMissing) { params.delete('project'); params.set('project_missing', '1'); }
@@ -154,7 +161,14 @@ export function HistorySection({ sources, harnesses = [], redesign = false, onSc
   // replacement query loads the old table remains visible, but its counts must
   // not be presented as belonging to the newly applied scope.
   const displayedScope = paused || snapshotKey === queryKey ? snapshot?.scope ?? null : null;
-  const displayedCoverage = snapshot ? snapshot.scope.costCoverage : filters.costCoverage;
+  const displayedFilters = snapshot?.scope ?? filters;
+  const displayedCoverage = displayedFilters.costCoverage;
+  const explicitIdentityLabels = IDENTITY_FIELDS.flatMap(field => {
+    const identity = displayedFilters[field];
+    if (identity === null) return [`${t(`history.${field}`)} · ${t('redesign.modelsUnspecified')}`];
+    if (identity === '') return [t(field === 'model' ? 'redesign.costEmptyModel' : 'redesign.costEmptyProvider')];
+    return [];
+  });
   useLayoutEffect(() => { onScopeChange?.(displayedScope); }, [onScopeChange, displayedScope]);
   useLayoutEffect(() => { onPauseChange?.(paused); }, [onPauseChange, paused]);
 
@@ -238,6 +252,7 @@ export function HistorySection({ sources, harnesses = [], redesign = false, onSc
     {sessionId !== undefined && <div className="flex items-center gap-3 text-xs" role="status"><span>{t('history.session')} #{sessionId}</span><a className="underline" href="#history?range=all">{t('history.clearSession')}</a></div>}
     <div className={redesign ? 'qp-history-heading' : undefined}>{redesign && <><div className="qp-history-heading-identity"><i aria-hidden="true"><History size={27}/></i><div><h1>{t('history.redesignTitle')}</h1><p>{t('history.redesignSubtitle')}</p></div></div>{viewActions}</>}<fieldset disabled={paused} className="min-w-0 border-0 p-0">{redesign ? <HistoryRangePicker selection={paused ? snapshotSelection ?? route.selection : route.selection} scope={displayedScope} sources={sources} disabled={paused}><UsageRangeBar route={route} sources={sources} showBucket={false} showHeading={false} onChange={next => { setOffset(0); updateRoute(next); }}/></HistoryRangePicker> : <UsageRangeBar route={route} sources={sources} showBucket={false} showHeading onChange={next => { setOffset(0); updateRoute(next); }}/>}</fieldset></div>
     {displayedCoverage && <p className="qp-footnote" data-testid="history-cost-coverage" role="status">{t('history.costCoverage')} · {t(`history.costCoverage.${displayedCoverage}`)}</p>}
+    {explicitIdentityLabels.length > 0 && <p className="qp-footnote" data-testid="history-exact-identity" role="status">{explicitIdentityLabels.join(' · ')}</p>}
     {summary ? <HistoryTimeline data={summary}/> : redesign && <section className="qp-panel qp-history-timeline qp-history-initial-timeline" aria-label={t('history.timeline')}>
       <h2><i aria-hidden="true"><History size={19}/></i>{t('history.timeline')}</h2>
       <p className="qp-footnote">{t('history.timelineNote')}</p>
@@ -271,8 +286,8 @@ export function HistorySection({ sources, harnesses = [], redesign = false, onSc
           return <TableRow key={row.event_id} data-history-record={redesign ? historyRecordMotionKey(row) : undefined} data-selected={redesign && selected?.event_id === row.event_id ? 'true' : undefined}>
             <TableCell className="whitespace-nowrap">{date(row.timestamp_ms)}</TableCell>
             {redesign ? <>{projectCell}{harnessCell}</> : <>{kindCell}{harnessCell}{projectCell}</>}
-            <TableCell>{redesign ? <span className="qp-history-provider"><ProviderMark vendor={row.provider ?? 'unknown'}/>{row.provider ?? '—'}</span> : row.provider ?? '—'}</TableCell>
-            <TableCell className={redesign ? 'qp-history-model' : undefined} title={row.model ?? undefined}>{redesign ? <span className="qp-history-model-identity"><i className="qp-history-model-maker" data-vendor={row.vendor} aria-hidden="true"><VendorIcon vendor={row.vendor}/></i><span className="qp-history-model-name">{row.model ?? '—'}</span></span> : row.model ?? '—'}</TableCell>
+            <TableCell>{redesign ? <span className="qp-history-provider"><ProviderMark vendor={row.provider ?? 'unknown'}/>{row.provider === '' ? t('history.emptyIdentity') : row.provider ?? '—'}</span> : row.provider ?? '—'}</TableCell>
+            <TableCell className={redesign ? 'qp-history-model' : undefined} title={row.model ?? undefined}>{redesign ? <span className="qp-history-model-identity"><i className="qp-history-model-maker" data-vendor={row.vendor} aria-hidden="true"><VendorIcon vendor={row.vendor}/></i><span className="qp-history-model-name">{row.model === '' ? t('history.emptyIdentity') : row.model ?? '—'}</span></span> : row.model ?? '—'}</TableCell>
             <TableCell>{redesign ? <span className="qp-history-token-comparison" data-token-count={row.total_tokens} data-page-token-max={pageTokenMax} title={pageTokenMax > 0 ? t('history.tokenComparison', { value: tokenPercent.format(tokenRatio(row.total_tokens)) }) : undefined}>
               <span className="qp-history-token-value" title={String(row.total_tokens)} aria-label={String(row.total_tokens)}>{f.tokens(row.total_tokens)}</span>
               <span className="qp-history-token-bar" aria-hidden="true"><i data-token-ratio={tokenRatio(row.total_tokens)} style={{ width: `${tokenRatio(row.total_tokens) * 100}%` }}/></span>

@@ -1,6 +1,6 @@
 import { modelRowTrendRequest } from '@/lib/model-row-trend-request';
 import { createModelSummaryLoader } from '@/lib/model-summary-request';
-import { usageEventParams, type UsageEventScope, type UsageEventsResponse } from '@/lib/usage-events';
+import { setUsageIdentity, usageEventParams, type UsageEventScope, type UsageEventsResponse } from '@/lib/usage-events';
 import type { RuntimeGraph } from '@/redesign/model';
 
 export interface MinuteTrendResponse {
@@ -713,8 +713,8 @@ export const api = {
   },
   modelDetail: (scope: UsageEventScope, identity: { model: string | null; provider: string | null }) => {
     const params = usageEventParams(scope);
-    if (identity.model === null) params.set('model_missing', '1'); else if (identity.model === '') params.set('model_empty', '1'); else params.set('model', identity.model);
-    if (identity.provider === null) params.set('provider_missing', '1'); else if (identity.provider === '') params.set('provider_empty', '1'); else params.set('provider', identity.provider);
+    setUsageIdentity(params, 'model', identity.model);
+    setUsageIdentity(params, 'provider', identity.provider);
     return get<ModelDetailResponse>(`/api/model-detail?${params}`);
   },
   costAnalysis: (scope: UsageEventScope, basis: 'api' | 'native', bucket: CostAnalysisResponse['bucket'] = 'auto', maxBuckets?: number) => get<CostAnalysisResponse>(`/api/cost-analysis?basis=${basis}&bucket=${bucket}${maxBuckets === undefined ? '' : `&max_buckets=${maxBuckets}`}&${usageEventParams(scope)}`),

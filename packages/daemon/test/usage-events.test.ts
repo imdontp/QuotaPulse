@@ -401,3 +401,52 @@ test('Cost coverage drill-down agrees with scoped History totals, rows, and CSV'
     }
   } finally { await app.close(); db.close(); }
 });
+
+
+test('exact missing and empty model/provider filters agree across History and preserve model-detail scope shape', async () => {
+  const db = openDb(':memory:');
+  db.exec("INSERT INTO source(id,harness,profile,root_path,display_name,detected_at) VALUES (1,'codex','test','/fixture','Fixture',0)");
+  const insert = db.prepare(`INSERT INTO usage_event(source_id,dedup_key,ts,model,provider,call_count,cost_source,cost_usd)
+    VALUES (1,?,100,?,?,?,'computed',?)`);
+  insert.run('missing-model', null, '', 2, 2);
+  insert.run('missing-provider', '', null, 3, 3);
+  insert.run('literal-null', 'null', 'null', 4, 4);
+  insert.run('exact-empty', '', '', 5, 5);
+  insert.run('both-missing', null, null, 6, 6);
+  const app = buildServer(db, new Scheduler(db, [], { pollMs: 1_000_000, detectMs: 1_000_000 }), { port: 0, token: 'test-events', webRoot: '.' });
+  const headers = { 'x-quotapulse-token': 'test-events' };
+  const get = (route: string, filters: string) =>
+    app.inject({ url: `${route}?from=90&to=110&${filters}`, headers });
+  try {
+    for (const [query, id, model, provider, calls] of [
+      ['model_missing=1&provider_empty=1', 1, null, '', 2],
+      ['model_empty=1&provider_missing=1', 2, '', null, 3],
+      ['model=null&provider=null', 3, 'null', 'null', 4],
+      ['model_empty=1&provider_empty=1', 4, '', '', 5],
+      ['model_missing=1&provider_missing=1', 5, null, null, 6],
+    ] as const) {
+      const [events, summary, csv, detail] = await Promise.all([
+        get('/api/usage-events', 'cost_coverage=api&' + query),
+        get('/api/history-summary', query),
+        get('/api/export/usage', query),
+        get('/api/model-detail', query),
+      ]);
+      for (const response of [events, summary, csv, detail]) assert.equal(response.statusCode, 200, response.body);
+      assert.deepEqual(events.json().rows.map((row: { event_id: number }) => row.event_id), [id]);
+      assert.equal(events.json().scope.model, model);
+      assert.equal(events.json().scope.provider, provider);
+      assert.equal(summary.json().totals.calls, calls);
+      assert.deepEqual(csv.body.trimEnd().split('\r\n').slice(1).map(line => Number(line.split(',')[0])), [id]);
+      const body = detail.json();
+      assert.equal(body.points[0].calls, calls);
+      assert.equal(body.modelMissing, model === null);
+      assert.equal(body.providerMissing, provider === null);
+      assert.equal(body.modelEmpty, model === '');
+      assert.equal(body.providerEmpty, provider === '');
+      assert.deepEqual(body.scope, { from: 90, to: 110, ...(model ? { model } : {}), ...(provider ? { provider } : {}) });
+    }
+    for (const flags of ['model_missing=1&model_empty=1', 'provider=a&provider_empty=1', 'model_missing=0', 'provider_empty=1&provider_empty=1', 'model=']) {
+      assert.equal((await get('/api/usage-events', flags)).statusCode, 400, flags);
+    }
+  } finally { await app.close(); db.close(); }
+});

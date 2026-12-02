@@ -2,11 +2,10 @@ import type { DB } from '../db/index.js';
 import { usageWhere, type UsageScope } from './usage-scope.js';
 
 /** Sparse elapsed-time bins for one exact recorded model and provider identity. */
-export function modelDetail(db: DB, scope: UsageScope, identity: { modelMissing: boolean; providerMissing: boolean; modelEmpty: boolean; providerEmpty: boolean }) {
+export function modelDetail(db: DB, scope: UsageScope) {
   const where = usageWhere(scope);
-  const predicate = `${where.sql}${identity.modelMissing ? ' AND u.model IS NULL' : ''}${identity.providerMissing ? ' AND u.provider IS NULL' : ''}${identity.modelEmpty ? " AND u.model = ''" : ''}${identity.providerEmpty ? " AND u.provider = ''" : ''}`;
   const from = `FROM usage_event u JOIN source s ON s.id=u.source_id
-    LEFT JOIN session sess ON sess.id=u.session_id WHERE ${predicate}`;
+    LEFT JOIN session sess ON sess.id=u.session_id WHERE ${where.sql}`;
   const span = scope.to - scope.from;
   const bucketMs = Math.max(60_000, Math.ceil(span / 30 / 60_000) * 60_000);
   return db.transaction(() => {
@@ -23,8 +22,7 @@ export function modelDetail(db: DB, scope: UsageScope, identity: { modelMissing:
       .get(where.params) as { observedWindow: number; observedAt: number } | undefined;
     // Capacity is catalog metadata for the exact recorded route, independent of pricing basis.
     // Never use PriceResolver: its aliases and cross-provider fallback are monetary estimates.
-    const catalog = !identity.modelMissing && !identity.modelEmpty && !identity.providerMissing && !identity.providerEmpty
-      && scope.model !== undefined && scope.provider !== undefined
+    const catalog = scope.model && scope.provider
       ? db.prepare(`SELECT context_window AS window, origin, updated_at AS loadedAt
           FROM price WHERE provider = ? AND model = ?`).get(scope.provider, scope.model) as { window: number | null; origin: string; loadedAt: number } | undefined
       : undefined;

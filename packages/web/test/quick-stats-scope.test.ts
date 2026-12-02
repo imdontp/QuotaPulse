@@ -32,7 +32,7 @@ test('harness Projects and provider/vendor Models keep exact raw filter identiti
 });
 
 test('unsupported table filters never create apparently scoped actions', () => {
-  for (const restriction of [{ project: 'a' }, { projectMissing: true }, { model: 'm' }, { sessionId: 4 }, { q: 'search' }, { grain: 'call' as const }]) {
+  for (const restriction of [{ project: 'a' }, { projectMissing: true }, { model: 'm' }, { provider: null }, { provider: '' }, { sessionId: 4 }, { q: 'search' }, { grain: 'call' as const }]) {
     const links = quickStatsLinks({ from: 0, to: 456, ...restriction });
     assert.equal(links.projects, undefined);
     assert.equal(links.models, undefined);

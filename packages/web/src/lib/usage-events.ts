@@ -10,12 +10,30 @@ export interface UsageEventScope {
   project?: string;
   projectMissing?: boolean;
   harness?: string;
-  provider?: string;
+  provider?: string | null;
   vendor?: string;
-  model?: string;
+  model?: string | null;
   q?: string;
   grain?: UsageGrain;
   costCoverage?: CostCoverage;
+}
+
+type UsageIdentity = 'model' | 'provider';
+
+export function setUsageIdentity(params: URLSearchParams, key: UsageIdentity, value: string | null | undefined) {
+  params.delete(key);
+  params.delete(`${key}_missing`);
+  params.delete(`${key}_empty`);
+  if (value === null) params.set(`${key}_missing`, '1');
+  else if (value === '') params.set(`${key}_empty`, '1');
+  else if (value !== undefined) params.set(key, value);
+}
+
+export function readUsageIdentity(params: URLSearchParams, key: UsageIdentity): string | null | undefined {
+  if (params.has(key)) return params.get(key);
+  if (params.get(`${key}_missing`) === '1') return null;
+  if (params.get(`${key}_empty`) === '1') return '';
+  return undefined;
 }
 
 /** One encoder for display and whole-range export; pagination is deliberately separate. */
@@ -25,7 +43,9 @@ export function usageEventParams(scope: UsageEventScope): URLSearchParams {
   if (scope.sessionId !== undefined) params.set('session_id', String(scope.sessionId));
   if (scope.projectMissing) params.set('project_missing', '1');
   if (scope.costCoverage) params.set('cost_coverage', scope.costCoverage);
-  for (const key of ['project', 'harness', 'provider', 'vendor', 'model', 'q', 'grain'] as const) {
+  setUsageIdentity(params, 'provider', scope.provider);
+  setUsageIdentity(params, 'model', scope.model);
+  for (const key of ['project', 'harness', 'vendor', 'q', 'grain'] as const) {
     if (scope[key] !== undefined) params.set(key, scope[key]!);
   }
   return params;

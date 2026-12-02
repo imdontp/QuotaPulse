@@ -594,18 +594,14 @@ export function buildServer(db: DB, scheduler: Scheduler, opts: ServerOptions): 
     const now = Date.now();
     const query = req.query as Record<string, unknown>;
     try {
-      const scope = parseUsageScope(query, now, { requireRange: true, extraKeys: ['model_missing', 'provider_missing', 'model_empty', 'provider_empty'] });
-      const modelMissing = query.model_missing === '1';
-      const providerMissing = query.provider_missing === '1';
-      const modelEmpty = query.model_empty === '1';
-      const providerEmpty = query.provider_empty === '1';
-      if ([query.model_missing, query.provider_missing, query.model_empty, query.provider_empty].some(flag => flag !== undefined && flag !== '1') ||
-          Number(scope.model !== undefined) + Number(modelMissing) + Number(modelEmpty) !== 1 ||
-          Number(scope.provider !== undefined) + Number(providerMissing) + Number(providerEmpty) !== 1) {
-        throw new Error('Expected exact model and provider or their missing flags');
-      }
-      return { now, scope, modelMissing, providerMissing, modelEmpty, providerEmpty,
-        ...modelDetail(db, scope, { modelMissing, providerMissing, modelEmpty, providerEmpty }) };
+      const resolved = parseUsageScope(query, now, { requireRange: true });
+      const { model, provider } = resolved;
+      if (model === undefined || provider === undefined) throw new Error('Expected exact model and provider or their missing flags');
+      // Preserve the existing model-detail response shape for older clients.
+      const { model: _model, provider: _provider, ...base } = resolved;
+      const scope = { ...base, ...(model ? { model } : {}), ...(provider ? { provider } : {}) };
+      return { now, scope, modelMissing: model === null, providerMissing: provider === null,
+        modelEmpty: model === '', providerEmpty: provider === '', ...modelDetail(db, resolved) };
     } catch (error) { return reply.code(400).send({ error: (error as Error).message }); }
   });
 

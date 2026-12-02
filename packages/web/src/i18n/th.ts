@@ -71,6 +71,7 @@ export const th: Record<MessageKey, string> = {
   'history.vendor': "ผู้พัฒนาโมเดล",
   'history.model': "ชื่อโมเดลตรงตัว",
   'history.harness': "เครื่องมือ",
+  'history.emptyIdentity': 'ค่าว่าง',
   'history.missing': "เฉพาะรายการไม่ระบุโปรเจกต์",
   'history.all': "รายการทุกชนิด",
   'history.call': "การเรียกใช้",

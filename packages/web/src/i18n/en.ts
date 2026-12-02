@@ -65,6 +65,7 @@ export const en = {
   'history.vendor': "Model vendor",
   'history.model': "Exact model",
   'history.harness': "Harness",
+  'history.emptyIdentity': 'Empty',
   'history.missing': "Unassigned projects only",
   'history.all': "All record kinds",
   'history.call': "Call",

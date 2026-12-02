@@ -9,13 +9,13 @@ export function quickStatsLinks(scope?: UsageEventScope | null): Record<'project
   const projects = params();
   if (scope.harness !== undefined) projects.set('harness', scope.harness);
   const models = params();
-  if (scope.provider !== undefined) models.set('provider', scope.provider);
+  if (scope.provider) models.set('provider', scope.provider);
   if (scope.vendor !== undefined) models.set('vendor', scope.vendor);
   const restricted = Object.keys(scope).filter(key => scope[key as keyof UsageEventScope] !== undefined && !(key === 'grain' && scope.grain === 'all') && !(key === 'projectMissing' && !scope.projectMissing));
   const supports = (keys: string[]) => restricted.every(key => keys.includes(key));
   return {
     projects: supports(['from', 'to', 'sourceId', 'harness']) ? `#projects?${projects}` : undefined,
-    models: supports(['from', 'to', 'sourceId', 'provider', 'vendor']) ? `#models?${models}` : undefined,
+    models: scope.provider !== null && scope.provider !== '' && supports(['from', 'to', 'sourceId', 'provider', 'vendor']) ? `#models?${models}` : undefined,
     // Providers displays current quotas; Live has a rolling window rather than
     // a custom time range. Neither represents an arbitrary recorded usage scope.
     providers: undefined,

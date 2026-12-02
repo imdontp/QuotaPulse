@@ -1,0 +1,54 @@
+{
+    "scope":  "models",
+    "indexSha256":  "2c6e6e94460b426637e9fcbde42dcfd398e3626387e89f88083ef3ef64d02c5f",
+    "captureMatrix":  {
+                          "languages":  [
+                                            "en",
+                                            "th"
+                                        ],
+                          "themes":  [
+                                         "dark",
+                                         "light"
+                                     ],
+                          "complete":  true
+                      },
+    "rasterTolerance":  {
+                            "maxChannelDelta":  10,
+                            "maxChangedPixelFraction":  0.00005,
+                            "masks":  false
+                        },
+    "captures":  [
+                     {
+                         "lang":  "en",
+                         "theme":  "dark",
+                         "sha256":  "b3d91498e38b6692fe1fac628cb63ed08c7238238bf6b7528b6a56c9c0e50499",
+                         "repeatSha256":  "8722a3716adb486c3563e6b1397b0ee4fabe0fbd17352d785e86bf1114d62045",
+                         "changedPixels":  24,
+                         "maxChannelDelta":  1
+                     },
+                     {
+                         "lang":  "en",
+                         "theme":  "light",
+                         "sha256":  "c8bfdfbffa5cbb3cdc287fa4a8b620d7c3f07d9e0f3abd4ef81061b4b247d1ae",
+                         "repeatSha256":  "6b1f777ee51cf22b6bc64f6be3cfddc5809610120dca0e56b3909f0a71979bf1",
+                         "changedPixels":  33,
+                         "maxChannelDelta":  2
+                     },
+                     {
+                         "lang":  "th",
+                         "theme":  "dark",
+                         "sha256":  "80e430f58ffd943935731c02b5ce0ebb0ab896de730d70a4511c14d781075928",
+                         "repeatSha256":  "0cb01107a30612a5dbf50828a227ae54000792c074d9412847d43c22b09ee67f",
+                         "changedPixels":  4,
+                         "maxChannelDelta":  3
+                     },
+                     {
+                         "lang":  "th",
+                         "theme":  "light",
+                         "sha256":  "7b768a29d73d45665d6ed99d2a9724f2177e34590d887ca41a4d45a77ea9dd2c",
+                         "repeatSha256":  "7b768a29d73d45665d6ed99d2a9724f2177e34590d887ca41a4d45a77ea9dd2c",
+                         "changedPixels":  0,
+                         "maxChannelDelta":  0
+                     }
+                 ]
+}
