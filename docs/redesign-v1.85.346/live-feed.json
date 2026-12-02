@@ -1,0 +1,46 @@
+{
+  "productionIndexSha256": "18cad1d4fa860c666dc79f4e558b5e997275f784773142d5b5a6fc151d42473e",
+  "fixture": "in-memory synthetic SQLite with compiled daemon and web",
+  "checks": [
+    {
+      "lang": "en",
+      "theme": "dark",
+      "width": 1672,
+      "href": "#history?range=custom&from=1747487540000&to=1747489340001&provider=openai&model=gpt-5.4&q=gpt&session_id=7",
+      "records": 2,
+      "totalCalls": 3,
+      "missingSessionHasNoLink": true,
+      "duplicateNativeNameExcluded": true
+    },
+    {
+      "lang": "en",
+      "theme": "light",
+      "width": 390,
+      "href": "#history?range=custom&from=1747487540000&to=1747489340001&provider=openai&model=gpt-5.4&q=gpt&session_id=7",
+      "records": 2,
+      "totalCalls": 3,
+      "missingSessionHasNoLink": true,
+      "duplicateNativeNameExcluded": true
+    },
+    {
+      "lang": "th",
+      "theme": "dark",
+      "width": 390,
+      "href": "#history?range=custom&from=1747487540000&to=1747489340001&provider=openai&model=gpt-5.4&q=gpt&session_id=7",
+      "records": 2,
+      "totalCalls": 3,
+      "missingSessionHasNoLink": true,
+      "duplicateNativeNameExcluded": true
+    },
+    {
+      "lang": "th",
+      "theme": "light",
+      "width": 1672,
+      "href": "#history?range=custom&from=1747487540000&to=1747489340001&provider=openai&model=gpt-5.4&q=gpt&session_id=7",
+      "records": 2,
+      "totalCalls": 3,
+      "missingSessionHasNoLink": true,
+      "duplicateNativeNameExcluded": true
+    }
+  ]
+}

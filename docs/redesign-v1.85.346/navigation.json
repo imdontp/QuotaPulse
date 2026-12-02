@@ -1,0 +1,214 @@
+{
+  "source": "Windows Review346 extracted daemon and web",
+  "productionIndexSha256": "18cad1d4fa860c666dc79f4e558b5e997275f784773142d5b5a6fc151d42473e",
+  "fixture": "isolated synthetic source, session and call",
+  "routes": [
+    {
+      "cycle": 1,
+      "route": "live",
+      "selectorReadyMs": 1573.5395999999992,
+      "stream": {
+        "created": 4,
+        "closed": 3,
+        "active": 1,
+        "peak": 1
+      }
+    },
+    {
+      "cycle": 1,
+      "route": "projects",
+      "selectorReadyMs": 525.2854000000007,
+      "stream": {
+        "created": 6,
+        "closed": 5,
+        "active": 1,
+        "peak": 1
+      }
+    },
+    {
+      "cycle": 1,
+      "route": "models",
+      "selectorReadyMs": 740.7530999999999,
+      "stream": {
+        "created": 8,
+        "closed": 7,
+        "active": 1,
+        "peak": 1
+      }
+    },
+    {
+      "cycle": 1,
+      "route": "cost",
+      "selectorReadyMs": 656.5851999999995,
+      "stream": {
+        "created": 10,
+        "closed": 9,
+        "active": 1,
+        "peak": 1
+      }
+    },
+    {
+      "cycle": 1,
+      "route": "history",
+      "selectorReadyMs": 701.8433000000005,
+      "stream": {
+        "created": 12,
+        "closed": 11,
+        "active": 1,
+        "peak": 1
+      }
+    },
+    {
+      "cycle": 1,
+      "route": "alerts",
+      "selectorReadyMs": 423.4827000000005,
+      "stream": {
+        "created": 14,
+        "closed": 13,
+        "active": 1,
+        "peak": 1
+      }
+    },
+    {
+      "cycle": 1,
+      "route": "providers",
+      "selectorReadyMs": 368.71340000000055,
+      "stream": {
+        "created": 16,
+        "closed": 15,
+        "active": 1,
+        "peak": 1
+      }
+    },
+    {
+      "cycle": 1,
+      "route": "settings",
+      "selectorReadyMs": 291.5534000000007,
+      "stream": {
+        "created": 17,
+        "closed": 16,
+        "active": 1,
+        "peak": 1
+      }
+    },
+    {
+      "cycle": 1,
+      "route": "overview",
+      "selectorReadyMs": 401.3773999999994,
+      "stream": {
+        "created": 18,
+        "closed": 17,
+        "active": 1,
+        "peak": 1
+      }
+    },
+    {
+      "cycle": 2,
+      "route": "live",
+      "selectorReadyMs": 365.65309999999954,
+      "stream": {
+        "created": 19,
+        "closed": 18,
+        "active": 1,
+        "peak": 1
+      }
+    },
+    {
+      "cycle": 2,
+      "route": "projects",
+      "selectorReadyMs": 222.637999999999,
+      "stream": {
+        "created": 20,
+        "closed": 19,
+        "active": 1,
+        "peak": 1
+      }
+    },
+    {
+      "cycle": 2,
+      "route": "models",
+      "selectorReadyMs": 413.6652000000013,
+      "stream": {
+        "created": 21,
+        "closed": 20,
+        "active": 1,
+        "peak": 1
+      }
+    },
+    {
+      "cycle": 2,
+      "route": "cost",
+      "selectorReadyMs": 224.5637000000006,
+      "stream": {
+        "created": 22,
+        "closed": 21,
+        "active": 1,
+        "peak": 1
+      }
+    },
+    {
+      "cycle": 2,
+      "route": "history",
+      "selectorReadyMs": 342.3209999999999,
+      "stream": {
+        "created": 23,
+        "closed": 22,
+        "active": 1,
+        "peak": 1
+      }
+    },
+    {
+      "cycle": 2,
+      "route": "alerts",
+      "selectorReadyMs": 175.40529999999853,
+      "stream": {
+        "created": 24,
+        "closed": 23,
+        "active": 1,
+        "peak": 1
+      }
+    },
+    {
+      "cycle": 2,
+      "route": "providers",
+      "selectorReadyMs": 176.6813000000002,
+      "stream": {
+        "created": 25,
+        "closed": 24,
+        "active": 1,
+        "peak": 1
+      }
+    },
+    {
+      "cycle": 2,
+      "route": "settings",
+      "selectorReadyMs": 168.97200000000157,
+      "stream": {
+        "created": 26,
+        "closed": 25,
+        "active": 1,
+        "peak": 1
+      }
+    },
+    {
+      "cycle": 2,
+      "route": "overview",
+      "selectorReadyMs": 372.8899999999994,
+      "stream": {
+        "created": 27,
+        "closed": 26,
+        "active": 1,
+        "peak": 1
+      }
+    }
+  ],
+  "initial": {
+    "data": 0,
+    "settings": 0
+  },
+  "afterClose": {
+    "data": 0,
+    "settings": 0
+  },
+  "limits": "Browser-only navigation and SSE listener lifetime. Desktop visibility is tested separately."
+}
