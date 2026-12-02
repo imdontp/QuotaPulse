@@ -1,0 +1,268 @@
+{
+  "productionIndexSha256": "cdf969f592118c3ca64eb76fe6686961a63035dbea4f14b9b69694785876fe86",
+  "browser": "158.0.8127.37",
+  "viewport": {
+    "width": 1672,
+    "height": 941
+  },
+  "fixture": "isolated synthetic fixture with sixteen additional historical cost records",
+  "beforeSha256": "5504ef2bda83640c710d239ff1f8dab2dd02fa881f18fa680611806aeebf4af5",
+  "afterSha256": "203951e60f8007da330ad4b03bc4141f7bdce1a8d6923a3cb0d95874dd34d536",
+  "referenceSha256": "35f1e735c0d020824f666285038475a6be4af6413c02b3a20f9af75a54e46db6",
+  "repeatIdentical": true,
+  "changedBounds": [
+    1225,
+    305,
+    1261,
+    468
+  ],
+  "changedPixels": 250,
+  "unmaskedMeanAbsoluteRgbDeltaAgainstConcept": {
+    "before": 16.3995,
+    "after": 16.4111
+  },
+  "syntheticQueryBenchmark": {
+    "fixture": "in-memory synthetic SQLite",
+    "totalRows": 100000,
+    "recentRows": 10000,
+    "sessions": 100,
+    "pageLimit": 10,
+    "trials": 12,
+    "medianMs": {
+      "before": 23.72,
+      "after": 25.88
+    }
+  },
+  "stableCases": [
+    {
+      "page": "live",
+      "lang": "en",
+      "theme": "dark",
+      "filename": "live-en-dark.png",
+      "sha256": "dcf065f24382ef789500bf892eab14ca77732d6bbc4ec1bbdd26c10abd9d6ac1",
+      "semanticContrasts": [
+        {
+          "role": "danger",
+          "color": "#ff6b75",
+          "minimumRatio": 6.908033471113596
+        },
+        {
+          "role": "warning",
+          "color": "#f3b25c",
+          "minimumRatio": 10.285557832200997
+        },
+        {
+          "role": "series",
+          "color": "#a873f9",
+          "minimumRatio": 5.885453812610461
+        },
+        {
+          "role": "success",
+          "color": "#38d4b3",
+          "minimumRatio": 10.197384625219907
+        },
+        {
+          "role": "muted",
+          "color": "#a6b9dc",
+          "minimumRatio": 9.61472249279132
+        }
+      ],
+      "checkedElements": [
+        ".qp-daemon-badge[data-state=live]"
+      ],
+      "repeatSha256": "67d742176a3ae2d8ff8c4c63ab82a0ba4d30c36d4187b9da26977b38ece02cb9",
+      "changedPixels": 27,
+      "maxChannelDelta": 3
+    },
+    {
+      "page": "live",
+      "lang": "en",
+      "theme": "light",
+      "filename": "live-en-light.png",
+      "sha256": "74ae3f255065928cd86cf0f33df195ee394506beacf0b5407f8aa4915df18718",
+      "semanticContrasts": [
+        {
+          "role": "danger",
+          "color": "#b42335",
+          "minimumRatio": 5.303262686629763
+        },
+        {
+          "role": "warning",
+          "color": "#875000",
+          "minimumRatio": 5.394781813745665
+        },
+        {
+          "role": "series",
+          "color": "#7040bb",
+          "minimumRatio": 5.459668018288356
+        },
+        {
+          "role": "success",
+          "color": "#006b57",
+          "minimumRatio": 5.289808851177433
+        },
+        {
+          "role": "muted",
+          "color": "#52657c",
+          "minimumRatio": 4.882168252171452
+        }
+      ],
+      "checkedElements": [
+        ".qp-daemon-badge[data-state=live]"
+      ],
+      "repeatSha256": "74ae3f255065928cd86cf0f33df195ee394506beacf0b5407f8aa4915df18718",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "page": "live",
+      "lang": "th",
+      "theme": "dark",
+      "filename": "live-th-dark.png",
+      "sha256": "9917e77c2b15f73dba85e94a2fc9528f878530c0a22fe6b687dbae8644b62e6b",
+      "semanticContrasts": [
+        {
+          "role": "danger",
+          "color": "#ff6b75",
+          "minimumRatio": 6.908033471113596
+        },
+        {
+          "role": "warning",
+          "color": "#f3b25c",
+          "minimumRatio": 10.285557832200997
+        },
+        {
+          "role": "series",
+          "color": "#a873f9",
+          "minimumRatio": 5.885453812610461
+        },
+        {
+          "role": "success",
+          "color": "#38d4b3",
+          "minimumRatio": 10.197384625219907
+        },
+        {
+          "role": "muted",
+          "color": "#a6b9dc",
+          "minimumRatio": 9.61472249279132
+        }
+      ],
+      "checkedElements": [
+        ".qp-daemon-badge[data-state=live]"
+      ],
+      "repeatSha256": "09a0bc40899c5b1de517258df2fffd3dce14dfc3957cff4cfd4439f1870d8035",
+      "changedPixels": 26,
+      "maxChannelDelta": 3
+    },
+    {
+      "page": "live",
+      "lang": "th",
+      "theme": "light",
+      "filename": "live-th-light.png",
+      "sha256": "d5176bc44ae96555f4eea5246e2ed0206d5e1f9403ee8e4e6e5b7096d2f5af3c",
+      "semanticContrasts": [
+        {
+          "role": "danger",
+          "color": "#b42335",
+          "minimumRatio": 5.303262686629763
+        },
+        {
+          "role": "warning",
+          "color": "#875000",
+          "minimumRatio": 5.394781813745665
+        },
+        {
+          "role": "series",
+          "color": "#7040bb",
+          "minimumRatio": 5.459668018288356
+        },
+        {
+          "role": "success",
+          "color": "#006b57",
+          "minimumRatio": 5.289808851177433
+        },
+        {
+          "role": "muted",
+          "color": "#52657c",
+          "minimumRatio": 4.882168252171452
+        }
+      ],
+      "checkedElements": [
+        ".qp-daemon-badge[data-state=live]"
+      ],
+      "repeatSha256": "d5176bc44ae96555f4eea5246e2ed0206d5e1f9403ee8e4e6e5b7096d2f5af3c",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    }
+  ],
+  "captureMatrix": {
+    "languages": [
+      "en",
+      "th"
+    ],
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "complete": true
+  },
+  "stableTolerance": {
+    "maxChannelDelta": 10,
+    "maxChangedPixelFraction": 5e-05,
+    "masks": false
+  },
+  "liveRefreshChecks": [
+    {
+      "lang": "en",
+      "theme": "dark",
+      "sameKeyPauseSuccessDiscarded": true,
+      "routeABASuccessDiscarded": true,
+      "obsoleteFailureDiscarded": true,
+      "completeSnapshotRetainedOnFailure": true,
+      "pausedExternalRouteFrozen": true,
+      "resumedExactScope": true,
+      "staleSuccessCommits": 0,
+      "groupedRequests": 10,
+      "writeRequests": 0
+    },
+    {
+      "lang": "en",
+      "theme": "light",
+      "sameKeyPauseSuccessDiscarded": true,
+      "routeABASuccessDiscarded": true,
+      "obsoleteFailureDiscarded": true,
+      "completeSnapshotRetainedOnFailure": true,
+      "pausedExternalRouteFrozen": true,
+      "resumedExactScope": true,
+      "staleSuccessCommits": 0,
+      "groupedRequests": 10,
+      "writeRequests": 0
+    },
+    {
+      "lang": "th",
+      "theme": "dark",
+      "sameKeyPauseSuccessDiscarded": true,
+      "routeABASuccessDiscarded": true,
+      "obsoleteFailureDiscarded": true,
+      "completeSnapshotRetainedOnFailure": true,
+      "pausedExternalRouteFrozen": true,
+      "resumedExactScope": true,
+      "staleSuccessCommits": 0,
+      "groupedRequests": 10,
+      "writeRequests": 0
+    },
+    {
+      "lang": "th",
+      "theme": "light",
+      "sameKeyPauseSuccessDiscarded": true,
+      "routeABASuccessDiscarded": true,
+      "obsoleteFailureDiscarded": true,
+      "completeSnapshotRetainedOnFailure": true,
+      "pausedExternalRouteFrozen": true,
+      "resumedExactScope": true,
+      "staleSuccessCommits": 0,
+      "groupedRequests": 10,
+      "writeRequests": 0
+    }
+  ]
+}

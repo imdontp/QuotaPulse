@@ -110,3 +110,37 @@ test('live session model maker follows scoped classifications and never guesses 
     assert.equal(liveSessions(db, scope, 1000, 'all', {limit:2,offset:1}).rows.length, 2);
   } finally { db.close(); }
 });
+
+test('session sparklines use a bounded call-grain window, preserving recorded zeros and filter scope', () => {
+  const db = openDb(':memory:');
+  const now = 60 * 60_000 + 23;
+  const minute = (n: number) => n * 60_000;
+  try {
+    db.exec(`INSERT INTO source(id,harness,profile,root_path,display_name,detected_at) VALUES
+      (1,'codex','test','/fixture','Calls',0),(2,'hermes','test','/aggregate','Aggregates',0),
+      (3,'other','test','/unknown','Unknown',0);
+      INSERT INTO session(id,source_id,native_session_id,last_seen_at) VALUES
+        (1,1,'calls',0),(2,2,'aggregate',0),(3,3,'unknown',0);`);
+    const add = db.prepare(`INSERT INTO usage_event(source_id,session_id,dedup_key,ts,model,call_count)
+      VALUES (?,?,?,?,?,?)`);
+    add.run(1,1,'old',minute(30)+22,'match',9);
+    add.run(1,1,'lower-bound',minute(30)+23,'match',2);
+    add.run(1,1,'same-minute',minute(30)+24,'match',3);
+    add.run(1,1,'other-model',minute(30)+25,'other',11);
+    add.run(1,1,'zero',minute(32),'match',0);
+    add.run(1,1,'now',now,'match',7);
+    add.run(1,1,'future',now+1,'match',99);
+    add.run(2,2,'aggregate',minute(32),'match',12);
+    add.run(3,3,'unknown',minute(32),'match',13);
+    const scope = { from: 0, to: now + minute(1), model: 'match' };
+    const rows = liveSessions(db, scope, now, 'all', { limit: 10, offset: 0 }).rows;
+    assert.deepEqual(rows.map(row => [row.sessionKey,row.callMinutes]), [
+      [1,[{at:minute(30),calls:5},{at:minute(32),calls:0},{at:minute(60),calls:7}]],
+      [3,[]],
+      [2,[]],
+    ]);
+    const historical = liveSessions(db, { ...scope, to:minute(32) }, now, 'all', {limit:1,offset:0}).rows[0];
+    assert.deepEqual(historical!.callMinutes,[{at:minute(30),calls:14}]);
+    assert.deepEqual(liveSessions(db, scope, now, 'all', {limit:1,offset:1}).rows.map(row => row.callMinutes), [[]]);
+  } finally { db.close(); }
+});

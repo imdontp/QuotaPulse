@@ -301,6 +301,8 @@ export interface LiveSessionsResponse {
     sessionKey: number; nativeSessionId: string; project: string | null; cwd: string | null;
     gitBranch: string | null; lastSeenAt: number | null; harness: string; sourceName: string;
     records: number; calls: number; tokens: number; lastObservedAt: number;
+    // Sparse observed call-grain minutes. Older daemons may omit this field.
+    callMinutes?: Array<{ at: number; calls: number }>;
     inputTokens: number; outputTokens: number;
     provider: string | null; providerCount: number; unknownProviderRecords: number;
     model: string | null; modelCount: number; unknownModelRecords: number; modelVendor?: string;

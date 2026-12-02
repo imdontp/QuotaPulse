@@ -342,6 +342,7 @@ export const th: Record<MessageKey, string> = {
   'redesign.liveColumnCalls': 'Calls',
   'redesign.liveTokenSplit': 'โทเคน (เข้า / ออก)',
   'redesign.liveInputIncludesCache': 'โทเคนเข้ารวมส่วนใหม่ ส่วนที่อ่านแคช และส่วนที่เขียนแคช โดยแสดงโทเคนออกแยกต่างหาก',
+  'redesign.liveSessionCallTrend': 'จำนวนคำขอที่บันทึกต่อนาที',
   'redesign.liveRecordedCalls': 'Calls ที่บันทึก',
   'redesign.liveMultipleProviders': 'ผู้ให้บริการ',
   'redesign.liveMultipleModels': 'โมเดล',

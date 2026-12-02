@@ -380,7 +380,10 @@ async function checkLiveDensity(page: Page, lang: string, theme: string, pending
     assert.equal(await cells.nth(0).locator('button').getAttribute('title'), row.nativeSessionId + ' · ' + row.sourceName);
     assert.deepEqual(await cells.nth(5).locator('abbr').evaluateAll(nodes => nodes.map(node => node.getAttribute('aria-label'))), [sessionNumber.format(row.inputTokens), sessionNumber.format(row.outputTokens)]);
     assert.equal(await cells.nth(6).locator('abbr').getAttribute('aria-label'), sessionNumber.format(row.tokens));
-    assert.equal(await cells.nth(8).textContent(), sessionNumber.format(row.calls));
+    assert.equal(await cells.nth(8).locator('.qp-live-session-call-count').textContent(), sessionNumber.format(row.calls));
+    const points = await cells.nth(8).locator('.qp-live-session-sparkline circle').evaluateAll(nodes =>
+      nodes.map(node => ({ at: Number(node.getAttribute('data-at')), calls: Number(node.getAttribute('data-value')) })));
+    assert.deepEqual(points, row.callMinutes, 'Session sparkline must show exact scoped call minutes and omit aggregates');
   }
   const feedResponse = await daemon.inject({ method: 'GET', url: `/api/usage-events?from=${fixedNow - 30 * 60_000}&to=${fixedNow + 1}&limit=8&offset=0`, headers: { 'x-quotapulse-token': 'stable-capture-test' } });
   assert.equal(feedResponse.statusCode, 200);

@@ -465,6 +465,9 @@
 .qp-live-col-total { width:8%; }
 .qp-live-col-time { width:13%; }
 .qp-live-col-calls { width:8%; }
+.qp-live-session-calls { display:flex; align-items:center; justify-content:space-between; gap:4px; }
+.qp-live-session-calls .qp-live-session-sparkline { flex:0 0 55%; min-width:0; width:55%; height:17px; --qp-accent:var(--qp-series); }
+.qp-live-session-sparkline .qp-observed-line { stroke-width:1.2px; }
 .qp-live-table td button { display:block; width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .qp-live-table td .qp-live-session-source { position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
 .qp-live-session-project { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }

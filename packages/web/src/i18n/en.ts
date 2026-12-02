@@ -336,6 +336,7 @@ export const en = {
   'redesign.liveColumnCalls': 'Calls',
   'redesign.liveTokenSplit': 'Tokens (in / out)',
   'redesign.liveInputIncludesCache': 'Input includes fresh, cached and cache-write tokens; output is recorded separately.',
+  'redesign.liveSessionCallTrend': 'Recorded calls by minute',
   'redesign.liveRecordedCalls': 'Recorded calls',
   'redesign.liveMultipleProviders': 'providers',
   'redesign.liveMultipleModels': 'models',

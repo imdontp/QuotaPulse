@@ -1,9 +1,11 @@
 import type { DB } from '../db/index.js';
 import { vendorSqlCase } from '../util/vendor.js';
-import { usageWhere, type UsageScope } from './usage-scope.js';
+import { usageWhere, USAGE_GRAIN_SQL, type UsageScope } from './usage-scope.js';
 
 export type LiveSessionMode = 'recent' | 'all';
 const RECENT_MS = 5 * 60_000;
+const CALL_TREND_MS = 30 * 60_000;
+interface CallMinute { at: number; calls: number }
 
 /** Session metadata and counts over recorded usage; last_seen_at is the source timestamp. */
 export function liveSessions(db: DB, scope: UsageScope, now: number, mode: LiveSessionMode, pagination: { limit: number; offset: number }) {
@@ -40,12 +42,25 @@ export function liveSessions(db: DB, scope: UsageScope, now: number, mode: LiveS
     const vendorSets = new Map<number, Set<string>>();
     const sessionParams: Record<string, number> = {};
     rows.forEach((row, index) => { sessionParams[`session${index}`] = row.sessionKey; });
+    const callMinutes = new Map<number, CallMinute[]>();
     if (rows.length) {
       const placeholders = rows.map((_, index) => `@session${index}`).join(',');
       const pairs = db.prepare(`SELECT u.session_id AS sessionKey, ${vendorSqlCase('u.model', 'u.provider')} AS vendor
         FROM usage_event u JOIN source s ON s.id=u.source_id JOIN session sess ON sess.id=u.session_id
         WHERE ${where.sql} AND u.session_id IN (${placeholders}) AND u.model IS NOT NULL AND TRIM(u.model) <> ''
         GROUP BY u.session_id, u.model, u.provider`).all({ ...where.params, ...sessionParams }) as Array<{ sessionKey: number; vendor: string }>;
+      const to = Math.min(scope.to, now + 1);
+      const from = Math.max(scope.from, to - CALL_TREND_MS - 1);
+      const minutes = db.prepare(`SELECT u.session_id AS sessionKey, CAST(u.ts / 60000 AS INTEGER) * 60000 AS at,
+        SUM(u.call_count) AS calls
+        FROM usage_event u JOIN source s ON s.id=u.source_id JOIN session sess ON sess.id=u.session_id
+        WHERE ${where.sql} AND u.session_id IN (${placeholders}) AND (${USAGE_GRAIN_SQL})='call'
+        GROUP BY u.session_id, at ORDER BY at ASC`).all({ ...where.params, from, to, ...sessionParams }) as Array<CallMinute & { sessionKey: number }>;
+      for (const { sessionKey, at, calls } of minutes) {
+        const series = callMinutes.get(sessionKey) ?? [];
+        series.push({ at, calls });
+        callMinutes.set(sessionKey, series);
+      }
       for (const pair of pairs) {
         const vendors = vendorSets.get(pair.sessionKey) ?? new Set<string>();
         vendors.add(pair.vendor); vendorSets.set(pair.sessionKey, vendors);
@@ -53,7 +68,7 @@ export function liveSessions(db: DB, scope: UsageScope, now: number, mode: LiveS
     }
     const decorated = rows.map(row => {
       const vendors = vendorSets.get(row.sessionKey);
-      return { ...row, modelVendor: row.model && row.modelCount === 1 && vendors?.size === 1 ? [...vendors][0] : 'unknown' };
+      return { ...row, callMinutes: callMinutes.get(row.sessionKey) ?? [], modelVendor: row.model && row.modelCount === 1 && vendors?.size === 1 ? [...vendors][0] : 'unknown' };
     });
     return { mode, rows: decorated, ...counts, total: mode === 'recent' ? counts.recentCount : counts.allCount, ...pagination };
   })();

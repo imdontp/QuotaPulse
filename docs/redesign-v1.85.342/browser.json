@@ -1,0 +1,114 @@
+{
+  "productionIndexSha256": "cdf969f592118c3ca64eb76fe6686961a63035dbea4f14b9b69694785876fe86",
+  "fixture": "in-memory synthetic SQLite with compiled daemon and web",
+  "checks": [
+    {
+      "lang": "en",
+      "theme": "dark",
+      "width": 1672,
+      "points": [
+        {
+          "at": 1747489080000,
+          "calls": 2
+        },
+        {
+          "at": 1747489140000,
+          "calls": 3
+        },
+        {
+          "at": 1747489260000,
+          "calls": 0
+        },
+        {
+          "at": 1747489320000,
+          "calls": 7
+        }
+      ],
+      "filteredPoints": 3,
+      "legacyCount": 12,
+      "aggregateCount": 11,
+      "oneSessionRequestPerInitialPage": true
+    },
+    {
+      "lang": "en",
+      "theme": "light",
+      "width": 390,
+      "points": [
+        {
+          "at": 1747489080000,
+          "calls": 2
+        },
+        {
+          "at": 1747489140000,
+          "calls": 3
+        },
+        {
+          "at": 1747489260000,
+          "calls": 0
+        },
+        {
+          "at": 1747489320000,
+          "calls": 7
+        }
+      ],
+      "filteredPoints": 3,
+      "legacyCount": 12,
+      "aggregateCount": 11,
+      "oneSessionRequestPerInitialPage": true
+    },
+    {
+      "lang": "th",
+      "theme": "dark",
+      "width": 390,
+      "points": [
+        {
+          "at": 1747489080000,
+          "calls": 2
+        },
+        {
+          "at": 1747489140000,
+          "calls": 3
+        },
+        {
+          "at": 1747489260000,
+          "calls": 0
+        },
+        {
+          "at": 1747489320000,
+          "calls": 7
+        }
+      ],
+      "filteredPoints": 3,
+      "legacyCount": 12,
+      "aggregateCount": 11,
+      "oneSessionRequestPerInitialPage": true
+    },
+    {
+      "lang": "th",
+      "theme": "light",
+      "width": 1672,
+      "points": [
+        {
+          "at": 1747489080000,
+          "calls": 2
+        },
+        {
+          "at": 1747489140000,
+          "calls": 3
+        },
+        {
+          "at": 1747489260000,
+          "calls": 0
+        },
+        {
+          "at": 1747489320000,
+          "calls": 7
+        }
+      ],
+      "filteredPoints": 3,
+      "legacyCount": 12,
+      "aggregateCount": 11,
+      "oneSessionRequestPerInitialPage": true
+    }
+  ]
+}

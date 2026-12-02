@@ -10,6 +10,7 @@ import { DashboardHarnessIcon as HarnessIcon } from './dashboard-marks';
 import { ProviderMark as VendorIcon } from './provider-mark';
 import { VendorIcon as ModelVendorIcon } from '@/components/vendor-icon';
 import { LiveTokenFlow, LiveTokenFlowLegend } from './live-token-flow';
+import { ObservedTrend } from './observed-trend';
 import { PageHeading } from './page-heading';
 import { HeadingReferenceIcon } from './heading-reference-icon';
 import { SectionMark } from './section-mark';
@@ -40,6 +41,18 @@ function routeHash(route: LiveRoute) {
   return `#live${p.size ? `?${p}` : ''}`;
 }
 const METRIC_WINDOW_MS = 300_000;
+const LIVE_WINDOW_MS = 30 * 60_000;
+
+function sessionCallPoints({ scope, now }: LiveSessionsResponse, minutes: NonNullable<LiveSessionsResponse['rows'][number]['callMinutes']>) {
+  const minuteMs = 60_000;
+  const to = Math.min(scope.to, now + 1);
+  const start = Math.floor(Math.max(scope.from, to - LIVE_WINDOW_MS - 1) / minuteMs) * minuteMs;
+  const calls = new Map(minutes.map(point => [point.at, point.calls]));
+  return Array.from({ length: Math.ceil((to - start) / minuteMs) }, (_, index) => {
+    const at = start + index * minuteMs;
+    return { at, value: calls.get(at) ?? null };
+  });
+}
 interface MetricObservation { at: number; counts: readonly number[]; startsSegment: boolean }
 
 function isRecentObservation(at: number | null, now: number) {
@@ -138,7 +151,7 @@ export function ProductionLive() {
     try {
       const overview = await api.overview();
       if (!isCurrent()) return;
-      const scope: UsageEventScope = { from: Math.max(0, overview.now - 30 * 60_000), to: overview.now + 1,
+      const scope: UsageEventScope = { from: Math.max(0, overview.now - LIVE_WINDOW_MS), to: overview.now + 1,
         ...(route.q ? { q: route.q } : {}), ...(route.provider ? { provider: route.provider } : {}),
         ...(route.model ? { model: route.model } : {}) };
       const base = { from: scope.from, to: scope.to };
@@ -244,7 +257,10 @@ export function ProductionLive() {
               <td className="qp-live-session-number">{compactTokens(session.inputTokens)} / {compactTokens(session.outputTokens)}</td>
               <td className="qp-live-session-number">{compactTokens(session.tokens)}</td>
               <td><time title={sourceDate(session.lastSeenAt, display.sessions.now)} dateTime={session.lastSeenAt !== null && session.lastSeenAt <= display.sessions.now ? new Date(session.lastSeenAt).toISOString() : undefined}>{session.lastSeenAt !== null && session.lastSeenAt <= display.sessions.now ? recordTime.format(session.lastSeenAt) : t('redesign.unknownValue')}</time></td>
-              <td className="qp-live-session-number">{number(session.calls)}</td>
+              <td className="qp-live-session-number"><div className="qp-live-session-calls"><span className="qp-live-session-call-count">{number(session.calls)}</span>{session.callMinutes?.length ? <ObservedTrend
+                points={sessionCallPoints(display.sessions, session.callMinutes)}
+                className="qp-live-session-sparkline" language={lang} label={t('redesign.liveSessionCallTrend')}
+                area={false} grid={false} pointTitle={({ at, value }) => `${recordTime.format(at)} · ${number(value)}`}/> : null}</div></td>
             </tr>)}</tbody></table></div>}
           </section>
           {display ? <>
