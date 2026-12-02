@@ -138,6 +138,16 @@ export function ProductionProviders() {
   const comparable = cards.map(card => ({ card, reading: card.readings.find(({ primary }) => primary.window_kind === kind)?.primary })).filter(({ reading }) =>
     reading && reading.used_percent !== null && !isExpired(reading, now) && reading.last_seen_at <= now) as Array<{ card: OwnerCard; reading: Limit }>;
   const excluded = cards.length - comparable.length;
+  const formatCount = new Intl.NumberFormat(lang === 'th' ? 'th-TH' : 'en-US');
+  const readerCounts = { fresh: 0, review: 0, error: 0 };
+  for (const source of overview?.sourceStatus ?? []) {
+    if (!source.enabled) continue;
+    if (source.telemetry.reason === 'reader_error') readerCounts.error++;
+    else if (source.telemetry.latest_quota_at !== null && source.telemetry.latest_quota_at <= now
+      && source.telemetry.reason !== 'cached_only'
+      && (source.telemetry.freshness === 'live' || source.telemetry.freshness === 'recent')) readerCounts.fresh++;
+    else readerCounts.review++;
+  }
   const stateLabel = (state: AccountState) => t(state === 'active' ? 'redesign.providerActive' : state === 'stale' ? 'redesign.providerStale' : state === 'inactive' ? 'redesign.providerInactive' : state === 'waiting' ? 'redesign.providerWaiting' : 'redesign.providerUnavailable');
   const freshnessLabel = (freshness: QuotaFreshness) => t(({ live: 'redesign.providerFreshLive', recent: 'redesign.providerFreshRecent', stale: 'redesign.providerFreshStale', expired: 'redesign.providerFreshExpired', mixed: 'redesign.providerFreshMixed', unknown: 'redesign.providerFreshUnknown' } as const)[freshness]);
   const age = (at: number | null) => at === null || at > now ? t('redesign.unknownValue') : f.age((now - at) / 1000);
@@ -178,7 +188,29 @@ export function ProductionProviders() {
         <section id="provider-quotas" className="qp-panel qp-provider-comparison"><div className="qp-provider-section-head"><h2><SectionMark icon={<Activity/>}/>{t('redesign.providerComparison')}</h2>{kinds.length > 0 && <label>{t('redesign.projectRange')}<select value={kind} onChange={event => update({ window: event.target.value })}>{kinds.map(value => <option key={value} value={value}>{f.window(value)}</option>)}</select></label>}</div><p className="qp-footnote">{t('redesign.providerComparisonNote')} · {excluded} {t('redesign.providerExcluded')}</p>
           {comparable.length === 0 ? <p>{t('redesign.providerNoComparison')}</p> : <div className="qp-provider-comparison-chart"><div className="qp-provider-axis" aria-hidden="true">{[100, 75, 50, 25, 0].map(value => <span key={value} style={{ top: `${100 - value}%` }}>{f.pct(value)}</span>)}</div><ol>{comparable.map(({ card, reading }) => <li key={card.key} data-provider-motion-owner={card.key} data-vendor={card.subscription?.provider ?? card.sources[0]?.vendor ?? 'unknown'}><button aria-pressed={selected?.key === card.key} onClick={event => chooseOwner(card, event)}><span aria-hidden="true"><SubscriptionMark vendor={card.subscription?.provider ?? card.sources[0]?.vendor ?? 'unknown'}/></span><span className="qp-provider-comparison-name">{card.title}</span></button><span className="qp-bar" aria-hidden="true" data-empty={(reading.used_percent ?? 0) <= 0} style={{ '--qp-quota-used': `${Math.max(0, Math.min(100, reading.used_percent ?? 0))}%` } as CSSProperties}><span/></span><strong style={{ '--qp-value-top': `calc(var(--qp-provider-plot-height, 144px) * ${1 - Math.max(0, Math.min(100, reading.used_percent ?? 0)) / 100})` } as CSSProperties}>{f.pct(reading.used_percent)}</strong></li>)}</ol></div>}
         </section>
-        <section className="qp-panel qp-provider-health"><h2><SectionMark icon={<ShieldCheck/>}/>{t('redesign.providerReaderHealth')}</h2><p className="qp-footnote">{t('redesign.providerReaderNote')}</p><div className="qp-provider-table" tabIndex={0} role="region" aria-label={t('redesign.providerReaderHealth')}><table><thead><tr><th>{t('redesign.providerReader')}</th><th>{t('redesign.providerOwner')}</th><th>{t('redesign.providerState')}</th><th>{t('redesign.providerFreshness')}</th><th>{t('redesign.providerAge')}</th><th>{t('redesign.providerSamples')}</th></tr></thead><tbody>{overview.sourceStatus.map(source => <tr key={source.source_id}><td><span className="qp-provider-reader-identity"><HarnessIcon harness={source.harness} vendor={overview.harnesses.find(harness => harness.harness === source.harness)?.vendor}/>{source.display_name}</span><small>{source.harness}/{source.profile}</small></td><td>{cards.find(card => card.sources.some(item => item.source_id === source.source_id))?.title ?? t('redesign.unknownValue')}</td><td>{source.enabled ? stateLabel(source.account_state) : t('redesign.providerInactive')}</td><td><span className="qp-provider-freshness" data-freshness={source.telemetry.freshness}>{freshnessLabel(source.telemetry.freshness)}</span></td><td>{age(source.last_limit_at)}</td><td>{source.limit_samples}</td></tr>)}</tbody></table></div></section>
+        <section className="qp-panel qp-provider-health">
+          <div className="qp-provider-health-heading">
+            <h2><SectionMark icon={<ShieldCheck/>}/>{t('redesign.providerReaderHealth')}</h2>
+            {overview.sourceStatus.some(source => source.enabled) && <ul className="qp-provider-health-summary" aria-label={t('redesign.providerEnabledReaders')}>
+              <li data-status="fresh">{t('redesign.providerReaderFresh')} <strong>{formatCount.format(readerCounts.fresh)}</strong></li>
+              <li data-status="review">{t('redesign.providerReaderNeedsReview')} <strong>{formatCount.format(readerCounts.review)}</strong></li>
+              <li data-status="error" title={t('redesign.liveReaderErrors')}>{t('redesign.providerReaderErrors')} <strong>{formatCount.format(readerCounts.error)}</strong></li>
+            </ul>}
+          </div>
+          <p className="qp-footnote">{t('redesign.providerReaderNote')}</p>
+          <div className="qp-provider-table" tabIndex={0} role="region" aria-label={t('redesign.providerReaderHealth')}>
+            <table><thead><tr><th>{t('redesign.providerReader')}</th><th>{t('redesign.providerOwner')}</th><th>{t('redesign.providerState')}</th><th>{t('redesign.providerFreshness')}</th><th>{t('redesign.providerAge')}</th><th>{t('redesign.providerSamples')}</th></tr></thead>
+            <tbody>{overview.sourceStatus.map(source => <tr key={source.source_id}>
+              <td><span className="qp-provider-reader-identity"><HarnessIcon harness={source.harness} vendor={overview.harnesses.find(harness => harness.harness === source.harness)?.vendor}/>{source.display_name}</span><small>{source.harness}/{source.profile}</small></td>
+              <td>{cards.find(card => card.sources.some(item => item.source_id === source.source_id))?.title ?? t('redesign.unknownValue')}</td>
+              <td>{source.enabled ? stateLabel(source.account_state) : t('redesign.providerInactive')}
+                {source.enabled && source.telemetry.reason === 'reader_error' && <small className="qp-provider-reader-error">{t('redesign.providerReaderError')}</small>}
+              </td>
+              <td><span className="qp-provider-freshness" data-freshness={source.telemetry.freshness}>{freshnessLabel(source.telemetry.freshness)}</span></td>
+              <td>{age(source.last_limit_at)}</td><td>{source.limit_samples}</td>
+            </tr>)}</tbody></table>
+          </div>
+        </section>
       </div>
     </>}
   </RedesignShell>;

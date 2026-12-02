@@ -1,0 +1,221 @@
+﻿{
+    "scope":  "providers",
+    "productionIndexSha256":  "2576bca28f7882db59faeac450b40e594df6e3c3164ece2a612004423c5acece",
+    "browser":  "158.0.8127.37",
+    "captureMatrix":  {
+                          "languages":  [
+                                            "en",
+                                            "th"
+                                        ],
+                          "themes":  [
+                                         "dark",
+                                         "light"
+                                     ],
+                          "complete":  true
+                      },
+    "tolerance":  {
+                      "maxChannelDelta":  10,
+                      "maxChangedPixelFraction":  0.00005,
+                      "masks":  false
+                  },
+    "providerChecks":  [
+                           {
+                               "lang":  "en",
+                               "theme":  "dark",
+                               "bottom":  806.5,
+                               "compared":  2,
+                               "unavailable":  true,
+                               "expired":  true,
+                               "proportional":  true
+                           },
+                           {
+                               "lang":  "en",
+                               "theme":  "light",
+                               "bottom":  806.5,
+                               "compared":  2,
+                               "unavailable":  true,
+                               "expired":  true,
+                               "proportional":  true
+                           },
+                           {
+                               "lang":  "th",
+                               "theme":  "dark",
+                               "bottom":  806.5,
+                               "compared":  2,
+                               "unavailable":  true,
+                               "expired":  true,
+                               "proportional":  true
+                           },
+                           {
+                               "lang":  "th",
+                               "theme":  "light",
+                               "bottom":  806.5,
+                               "compared":  2,
+                               "unavailable":  true,
+                               "expired":  true,
+                               "proportional":  true
+                           }
+                       ],
+    "cases":  [
+                  {
+                      "page":  "providers",
+                      "lang":  "en",
+                      "theme":  "dark",
+                      "filename":  "providers-en-dark.png",
+                      "sha256":  "76050d17cda353d1bc7ffc8c13718f4d7d0f04155c1cb55620038ad690d48df2",
+                      "semanticContrasts":  [
+                                                {
+                                                    "role":  "danger",
+                                                    "color":  "#ff6b75",
+                                                    "minimumRatio":  6.908033471113596
+                                                },
+                                                {
+                                                    "role":  "warning",
+                                                    "color":  "#f3b25c",
+                                                    "minimumRatio":  10.285557832200997
+                                                },
+                                                {
+                                                    "role":  "series",
+                                                    "color":  "#a873f9",
+                                                    "minimumRatio":  5.885453812610461
+                                                },
+                                                {
+                                                    "role":  "success",
+                                                    "color":  "#38d4b3",
+                                                    "minimumRatio":  10.197384625219907
+                                                },
+                                                {
+                                                    "role":  "muted",
+                                                    "color":  "#a6b9dc",
+                                                    "minimumRatio":  9.61472249279132
+                                                }
+                                            ],
+                      "checkedElements":  [
+                                              ".qp-daemon-badge[data-state=live]"
+                                          ],
+                      "repeatSha256":  "726dcae5c040e0cdbec8174fb845cf65a470c6726f0a5e9ffb87348670e5bacf",
+                      "changedPixels":  53,
+                      "maxChannelDelta":  7
+                  },
+                  {
+                      "page":  "providers",
+                      "lang":  "en",
+                      "theme":  "light",
+                      "filename":  "providers-en-light.png",
+                      "sha256":  "b275aebe762ccbeb82fe788205b40c2190db52baebbae13add8601635d57ff7e",
+                      "semanticContrasts":  [
+                                                {
+                                                    "role":  "danger",
+                                                    "color":  "#b42335",
+                                                    "minimumRatio":  5.303262686629763
+                                                },
+                                                {
+                                                    "role":  "warning",
+                                                    "color":  "#875000",
+                                                    "minimumRatio":  5.394781813745665
+                                                },
+                                                {
+                                                    "role":  "series",
+                                                    "color":  "#7040bb",
+                                                    "minimumRatio":  5.459668018288356
+                                                },
+                                                {
+                                                    "role":  "success",
+                                                    "color":  "#006b57",
+                                                    "minimumRatio":  5.289808851177433
+                                                },
+                                                {
+                                                    "role":  "muted",
+                                                    "color":  "#52657c",
+                                                    "minimumRatio":  4.882168252171452
+                                                }
+                                            ],
+                      "checkedElements":  [
+                                              ".qp-daemon-badge[data-state=live]"
+                                          ],
+                      "repeatSha256":  "b275aebe762ccbeb82fe788205b40c2190db52baebbae13add8601635d57ff7e",
+                      "changedPixels":  0,
+                      "maxChannelDelta":  0
+                  },
+                  {
+                      "page":  "providers",
+                      "lang":  "th",
+                      "theme":  "dark",
+                      "filename":  "providers-th-dark.png",
+                      "sha256":  "865782357e7bfb99c079b2d3c6cd7ff994342ea743e58f39361dca997a606127",
+                      "semanticContrasts":  [
+                                                {
+                                                    "role":  "danger",
+                                                    "color":  "#ff6b75",
+                                                    "minimumRatio":  6.908033471113596
+                                                },
+                                                {
+                                                    "role":  "warning",
+                                                    "color":  "#f3b25c",
+                                                    "minimumRatio":  10.285557832200997
+                                                },
+                                                {
+                                                    "role":  "series",
+                                                    "color":  "#a873f9",
+                                                    "minimumRatio":  5.885453812610461
+                                                },
+                                                {
+                                                    "role":  "success",
+                                                    "color":  "#38d4b3",
+                                                    "minimumRatio":  10.197384625219907
+                                                },
+                                                {
+                                                    "role":  "muted",
+                                                    "color":  "#a6b9dc",
+                                                    "minimumRatio":  9.61472249279132
+                                                }
+                                            ],
+                      "checkedElements":  [
+                                              ".qp-daemon-badge[data-state=live]"
+                                          ],
+                      "repeatSha256":  "d1eec35fd284564f07ae9aa3d933f4ef83b6ba61a05038248bb9a793297fe51c",
+                      "changedPixels":  2,
+                      "maxChannelDelta":  1
+                  },
+                  {
+                      "page":  "providers",
+                      "lang":  "th",
+                      "theme":  "light",
+                      "filename":  "providers-th-light.png",
+                      "sha256":  "85011ea584e89d8d219025beb3b03b69d17e4ed9879ccbba2704256758ba1c81",
+                      "semanticContrasts":  [
+                                                {
+                                                    "role":  "danger",
+                                                    "color":  "#b42335",
+                                                    "minimumRatio":  5.303262686629763
+                                                },
+                                                {
+                                                    "role":  "warning",
+                                                    "color":  "#875000",
+                                                    "minimumRatio":  5.394781813745665
+                                                },
+                                                {
+                                                    "role":  "series",
+                                                    "color":  "#7040bb",
+                                                    "minimumRatio":  5.459668018288356
+                                                },
+                                                {
+                                                    "role":  "success",
+                                                    "color":  "#006b57",
+                                                    "minimumRatio":  5.289808851177433
+                                                },
+                                                {
+                                                    "role":  "muted",
+                                                    "color":  "#52657c",
+                                                    "minimumRatio":  4.882168252171452
+                                                }
+                                            ],
+                      "checkedElements":  [
+                                              ".qp-daemon-badge[data-state=live]"
+                                          ],
+                      "repeatSha256":  "85011ea584e89d8d219025beb3b03b69d17e4ed9879ccbba2704256758ba1c81",
+                      "changedPixels":  0,
+                      "maxChannelDelta":  0
+                  }
+              ]
+}

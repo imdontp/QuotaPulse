@@ -1,0 +1,41 @@
+{
+  "baseline": "Review329",
+  "productionIndexSha256": "2576bca28f7882db59faeac450b40e594df6e3c3164ece2a612004423c5acece",
+  "fixture": "isolated synthetic fixture with sixteen additional historical cost records",
+  "viewport": {
+    "width": 1672,
+    "height": 941
+  },
+  "beforeSha256": "defca5890e4bb227826e8d62e0030e03a9e938ceab689c1f83d0906d7279707d",
+  "afterSha256": "f9d6032ed91ca5f5c59c8cca5a31b2bfcc89e9195d08f14ff07c0049bc6447c3",
+  "referenceSha256": "12b01fc5549c79cb3043619401b993d8ae265e3bcbde9ef8cf4efe0f3d2210a6",
+  "repeatIdentical": true,
+  "changedBounds": [
+    1358,
+    588,
+    1647,
+    614
+  ],
+  "metric": "Mean absolute RGB channel difference on a 0\u2013255 scale.",
+  "fullUnmaskedFrame": {
+    "before": 16.1584,
+    "after": 16.2561
+  },
+  "alignedBadgeArea": {
+    "note": "Local diagnostic with the panel origins aligned. Concept and app reader counts differ.",
+    "referenceBox": [
+      1350,
+      701,
+      1644,
+      746
+    ],
+    "applicationBox": [
+      1347,
+      577,
+      1641,
+      622
+    ],
+    "before": 10.6347,
+    "after": 16.2115
+  }
+}
