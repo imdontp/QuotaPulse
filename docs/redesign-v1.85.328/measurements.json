@@ -1,0 +1,53 @@
+{
+  "baseline": "56aaec3 Projects comparison build",
+  "fixture": "isolated synthetic fixture with three additional prior-period project records",
+  "viewport": {
+    "width": 1672,
+    "height": 941
+  },
+  "productionIndexSha256": "2bf52ceac338c0cd9219f83de7cee2bd8a7e3a851aec361dcdf16007107944d9",
+  "referenceSha256": "279a3d044139bac6d8bf2f0abc0d4ddbc7dfcf82a67d3378992cca19bff74e75",
+  "beforeSha256": "135f63847220699a94ae90aee4df4e338cb8a4940a613ba1087874dc3bca89c2",
+  "afterSha256": "868970283d3c12c0c9f63d303c4a00e7c6bdb4137cbabe159a56d4773e42a895",
+  "canonicalSha256": "3de8ce814fce5179fc06450be14cb1819e55e1d4e01305d9dd64e55a7f1928c8",
+  "repeatIdentical": true,
+  "changedBounds": [
+    1321,
+    762,
+    1596,
+    913
+  ],
+  "metric": "Unmasked mean absolute RGB channel difference from the reference, 0 to 255.",
+  "regions": {
+    "full_frame": {
+      "box": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "before": 15.3609,
+      "after": 15.2895
+    },
+    "ranking": {
+      "box": [
+        1125,
+        707,
+        1655,
+        934
+      ],
+      "before": 21.0,
+      "after": 20.0657
+    },
+    "ranking_tracks": {
+      "box": [
+        1316,
+        754,
+        1600,
+        922
+      ],
+      "before": 21.7871,
+      "after": 19.4311
+    }
+  }
+}
