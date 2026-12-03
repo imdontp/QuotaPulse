@@ -1162,7 +1162,20 @@ async function checkProviders(page: Page, lang: string, theme: string, pending: 
   const actualVendors = await page.locator('.qp-provider-card').evaluateAll(elements => elements.map(element => element.getAttribute('data-vendor') ?? 'unknown').sort());
   assert.deepEqual(actualVendors, expectedVendors, 'Provider card tint selector must use the card\'s actual vendor metadata');
   const latest = [1, 2].map(source => data.limits.filter(reading => reading.source_id === source && reading.window_kind === 'monthly').sort((a, b) => b.last_seen_at - a.last_seen_at)[0]);
-  const rows = page.locator('.qp-provider-comparison li'); assert.equal(await rows.count(), 2);
+  const rows = page.locator('.qp-provider-comparison-chart li'); assert.equal(await rows.count(), 2);
+  const exclusions = page.locator('.qp-provider-exclusions');
+  const exclusionSummary = exclusions.locator('summary');
+  assert.equal(await exclusionSummary.innerText(), `2 ${providerMessages['redesign.providerExcluded']}`);
+  await exclusionSummary.focus(); await page.keyboard.press('Enter');
+  assert.equal(await exclusions.getAttribute('open'), '');
+  assert.deepEqual(await exclusions.locator('li>span').allTextContents(), Array(2).fill(providerMessages['redesign.providerComparisonMissing']));
+  const unavailableOwner = exclusions.locator('li>button').first();
+  const unavailableTitle = await unavailableOwner.textContent();
+  await unavailableOwner.focus(); await page.keyboard.press('Enter');
+  assert.equal(await unavailableOwner.getAttribute('aria-pressed'), 'true');
+  assert.ok((await page.locator('.qp-provider-detail h2').textContent())!.includes(unavailableTitle!));
+  await exclusionSummary.focus(); await page.keyboard.press('Enter');
+  assert.equal(await exclusions.getAttribute('open'), null);
   const visibleWindows = page.locator('.qp-provider-card .qp-provider-windows>div');
   assert.equal(await visibleWindows.count(), 5, 'Provider cards show every published quota window');
   assert.deepEqual(await visibleWindows.evaluateAll(elements => elements.map(element => element.getAttribute('data-window-kind')).sort()), ['5h', 'daily', 'monthly', 'monthly', 'weekly']);
@@ -1203,12 +1216,14 @@ async function checkProviders(page: Page, lang: string, theme: string, pending: 
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `Provider horizontal overflow at ${lang}/${theme}/${width}px`);
   }
   const pattern = '**/api/overview';
-  for (const state of ['unknown', 'expired', 'tiny', 'no-readings'] as const) {
+  for (const state of ['unknown', 'expired', 'future', 'negative', 'tiny', 'no-readings'] as const) {
     const fixture = structuredClone(data);
     if (state === 'no-readings') fixture.limits = [];
     for (const reading of fixture.limits) {
       if (state === 'unknown') reading.used_percent = null;
       else if (state === 'expired') reading.resets_at = fixedNow - 1;
+      else if (state === 'future') reading.observed_at = fixedNow + 1;
+      else if (state === 'negative') reading.used_percent = -1;
       else reading.used_percent = reading.source_id === 1 ? 0.5 : 0;
     }
     await page.route(pattern, route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(fixture) }));
@@ -1222,13 +1237,42 @@ async function checkProviders(page: Page, lang: string, theme: string, pending: 
         assert.ok(grid && grid.height < 360, 'An entirely empty quota grid must not reserve the tall-card height');
         assert.equal(await page.locator('.qp-provider-card footer a').count(), await page.locator('.qp-provider-card').count());
       }
-      if (state !== 'tiny') { assert.equal(await page.locator('.qp-provider-comparison li').count(), 0); assert.equal(await page.locator('.qp-provider-comparison-chart').count(), 0); }
+      if (state !== 'tiny') { assert.equal(await page.locator('.qp-provider-comparison-chart li').count(), 0); assert.equal(await page.locator('.qp-provider-comparison-chart').count(), 0); }
       else {
-        const heights = await page.locator('.qp-provider-comparison li .qp-bar').evaluateAll(elements => elements.map(element => element.firstElementChild!.getBoundingClientRect().height));
+        const heights = await page.locator('.qp-provider-comparison-chart li .qp-bar').evaluateAll(elements => elements.map(element => element.firstElementChild!.getBoundingClientRect().height));
         assert.equal(heights.length, 2); assert.ok(heights[0] > 0 && heights[0] < 1); assert.equal(heights[1], 0);
+      }
+      if (state === 'expired' || state === 'future') {
+        await exclusionSummary.focus(); await page.keyboard.press('Enter');
+        const reason = providerMessages[state === 'expired' ? 'redesign.providerComparisonExpired' : 'redesign.providerComparisonInvalidTime'];
+        assert.equal(await exclusions.locator('li>span').filter({ hasText: reason }).count(), 2);
+        const cardNotes = await page.locator('.qp-provider-windows [data-window-kind] small').allTextContents();
+        assert.ok(cardNotes.length > 0 && cardNotes.every(note => note === reason));
       }
     } finally { await page.unroute(pattern); }
   }
+  const dense = structuredClone(data);
+  for (const [index, value] of [40, 56, 83, 0].entries()) {
+    const key = `test:additional-provider:${index}`;
+    const title = `Additional synthetic subscription ${index + 1}`;
+    dense.subscriptions.push({ ...dense.subscriptions[0]!, account_key: key, subscription_key: key, display_name: title, subscription_display_name: title });
+    dense.limits.push({ ...latest[0]!, source_id: 100 + index, account_key: key, subscription_key: key, used_percent: value });
+  }
+  await page.route(pattern, route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(dense) }));
+  try {
+    await page.goto('http://127.0.0.1:7804/?provider-check=dense#providers', { waitUntil: 'domcontentloaded' });
+    await page.locator('.qp-provider-health').waitFor(); await settled(page, pending);
+    assert.equal(await page.locator('.qp-provider-card').count(), 8);
+    const compact = page.locator('.qp-provider-card[data-window-count="1"]');
+    assert.equal(await compact.count(), 4);
+    const sizes = await compact.evaluateAll(cards => cards.map(card => ({
+      height: card.getBoundingClientRect().height,
+      footerInside: card.querySelector('footer')!.getBoundingClientRect().bottom <= card.getBoundingClientRect().bottom,
+    })));
+    assert.ok(sizes.every(card => card.height < 245 && card.footerInside), `Single-window cards must stay compact with their footer visible: ${JSON.stringify(sizes)}`);
+    assert.equal(await rows.count(), 6);
+    assert.ok((await page.locator('.qp-provider-comparison-chart').boundingBox())!.y < 941, 'Dense provider cards must leave the comparison in view');
+  } finally { await page.unroute(pattern); }
   providerChecks.push({ lang, theme, bottom, compared: latest.length, unavailable: true, expired: true, proportional: true });
 }
 

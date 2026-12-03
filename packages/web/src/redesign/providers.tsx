@@ -38,6 +38,14 @@ function routeState() {
 }
 function ownerKey(limit: Limit) { return limit.subscription_key ?? limit.account_key ?? `source:${limit.source_id}`; }
 
+function unavailableReading(reading: Limit | undefined, now: number) {
+  if (!reading || reading.used_percent === null || !Number.isFinite(reading.used_percent) || reading.used_percent < 0) return 'redesign.providerComparisonMissing';
+  if (!Number.isFinite(reading.observed_at) || !Number.isFinite(reading.last_seen_at)
+    || reading.observed_at > now || reading.last_seen_at > now) return 'redesign.providerComparisonInvalidTime';
+  if (isExpired(reading, now)) return 'redesign.providerComparisonExpired';
+  return null;
+}
+
 export function ProductionProviders() {
   const t = useT();
   const f = useFormat();
@@ -109,7 +117,7 @@ export function ProductionProviders() {
   // Lead with published, usable quota facts, then historical/unknown readings.
   // Stable sorting retains the API order within each tier and every owner key.
   const readingPriority = (card: OwnerCard) => card.readings.some(({ primary }) =>
-    primary.used_percent !== null && !isExpired(primary, now) && primary.last_seen_at <= now) ? 0 : card.readings.length > 0 ? 1 : 2;
+    unavailableReading(primary, now) === null) ? 0 : card.readings.length > 0 ? 1 : 2;
   cards.sort((a, b) => readingPriority(a) - readingPriority(b));
   const selected = cards.find(card => card.key === route.owner) ?? cards.find(card => card.sources.some(source => source.source_id === route.source)) ?? cards[0];
   const motionContext = JSON.stringify([route.window, route.section, route.source]);
@@ -135,9 +143,14 @@ export function ProductionProviders() {
   }, [loaded, route.section]);
   const kinds = [...new Set(allReadings.map(({ primary }) => primary.window_kind))].sort((a, b) => windowRank(a) - windowRank(b));
   const kind = route.window && kinds.includes(route.window) ? route.window : kinds.includes('monthly') ? 'monthly' : kinds[0];
-  const comparable = cards.map(card => ({ card, reading: card.readings.find(({ primary }) => primary.window_kind === kind)?.primary })).filter(({ reading }) =>
-    reading && reading.used_percent !== null && !isExpired(reading, now) && reading.last_seen_at <= now) as Array<{ card: OwnerCard; reading: Limit }>;
-  const excluded = cards.length - comparable.length;
+  const comparable: Array<{ card: OwnerCard; reading: Limit }> = [];
+  const excluded: Array<{ card: OwnerCard; reason: NonNullable<ReturnType<typeof unavailableReading>> }> = [];
+  for (const card of cards) {
+    const reading = card.readings.find(({ primary }) => primary.window_kind === kind)?.primary;
+    const reason = unavailableReading(reading, now);
+    if (reason) excluded.push({ card, reason });
+    else if (reading) comparable.push({ card, reading });
+  }
   const formatCount = new Intl.NumberFormat(lang === 'th' ? 'th-TH' : 'en-US');
   const readerCounts = { fresh: 0, review: 0, error: 0 };
   for (const source of overview?.sourceStatus ?? []) {
@@ -152,7 +165,7 @@ export function ProductionProviders() {
   const freshnessLabel = (freshness: QuotaFreshness) => t(({ live: 'redesign.providerFreshLive', recent: 'redesign.providerFreshRecent', stale: 'redesign.providerFreshStale', expired: 'redesign.providerFreshExpired', mixed: 'redesign.providerFreshMixed', unknown: 'redesign.providerFreshUnknown' } as const)[freshness]);
   const age = (at: number | null) => at === null || at > now ? t('redesign.unknownValue') : f.age((now - at) / 1000);
   const date = (at: number | null, futureAllowed = false) => at === null || !Number.isFinite(at) || (!futureAllowed && at > now) ? t('redesign.unknownValue') : f.clock(at);
-  const used = (reading: Limit) => reading.used_percent === null || isExpired(reading, now) || reading.last_seen_at > now ? null : reading.used_percent;
+  const used = (reading: Limit) => unavailableReading(reading, now) === null ? reading.used_percent : null;
   const manageHref = (card: OwnerCard) => card.subscription ? `#settings?subscription=${encodeURIComponent(card.key)}` : `#settings?section=diagnostics&source=${card.sources[0]?.source_id ?? ''}`;
 
   const initialState: InitialRegionState = {
@@ -171,12 +184,13 @@ export function ProductionProviders() {
         <InitialRegion id="providers-health" label={t('redesign.providerReaderHealth')} state={initialState} className="qp-provider-health" slots={5}/>
       </div>
     </> : cards.length === 0 ? <p className="qp-panel">{t('redesign.providerNoAccounts')}</p> : <>
-      <section ref={presenceRegion} className="qp-provider-grid" aria-label={t('redesign.providerHeading')}>{cards.map(card => <article key={card.key} className="qp-panel qp-provider-card" data-provider-motion-owner={card.key} data-vendor={card.subscription?.provider ?? card.sources[0]?.vendor ?? 'unknown'} data-has-quota={card.readings.length > 0} data-selected={selected?.key === card.key}>
+      <section ref={presenceRegion} className="qp-provider-grid" aria-label={t('redesign.providerHeading')}>{cards.map(card => <article key={card.key} className="qp-panel qp-provider-card" data-provider-motion-owner={card.key} data-vendor={card.subscription?.provider ?? card.sources[0]?.vendor ?? 'unknown'} data-has-quota={card.readings.length > 0} data-window-count={card.readings.length} data-selected={selected?.key === card.key}>
         <div className="qp-provider-card-head"><span className="qp-provider-icon" aria-hidden="true"><SubscriptionMark framed={false} vendor={card.subscription?.provider ?? card.sources[0]?.vendor ?? 'unknown'}/></span><div className="qp-provider-card-copy"><button aria-pressed={selected?.key === card.key} onClick={event => chooseOwner(card, event)}>{card.title}</button><p className="qp-provider-linked">{t('redesign.providerLinked')}: {card.linked.join(', ') || t('redesign.unknownValue')}</p></div><span className="qp-provider-state" data-state={card.sources.length > 0 && card.sources.every(source => !source.enabled) ? 'inactive' : card.state}>{card.sources.length > 0 && card.sources.every(source => !source.enabled) ? t('redesign.providerInactive') : stateLabel(card.state)}</span></div>
         {card.hidden && <p className="qp-provider-hidden">{t('redesign.providerHidden')}</p>}
         <div className="qp-provider-windows">{card.readings.length === 0 ? <p>{t('redesign.providerNoQuota')}</p> : card.readings.map(({ primary }) => {
-          const value = used(primary);
-          return <div key={primary.window_kind} data-window-kind={primary.window_kind} title={`${primary.origin} · ${age(primary.observed_at)} · ${date(primary.resets_at, true)}`}><span>{f.window(primary.window_kind)}</span><strong>{value === null ? t('redesign.providerUnavailable') : f.pct(value)}</strong><span className="qp-bar"><span style={{ width: `${Math.max(0, Math.min(100, value ?? 0))}%` }}/></span><small>{value === null ? t(isExpired(primary, now) ? 'redesign.providerExpired' : 'redesign.providerNoQuota') : <><span>{t('redesign.providerReset')}</span><b>{f.countdown(primary.resets_at, now)}</b></>}</small></div>;
+          const reason = unavailableReading(primary, now);
+          const value = reason ? null : primary.used_percent;
+          return <div key={primary.window_kind} data-window-kind={primary.window_kind} title={`${primary.origin} · ${age(primary.observed_at)} · ${date(primary.resets_at, true)}`}><span>{f.window(primary.window_kind)}</span><strong>{value === null ? t('redesign.providerUnavailable') : f.pct(value)}</strong><span className="qp-bar"><span style={{ width: `${Math.max(0, Math.min(100, value ?? 0))}%` }}/></span><small>{value === null ? t(reason ?? 'redesign.providerComparisonMissing') : <><span>{t('redesign.providerReset')}</span><b>{f.countdown(primary.resets_at, now)}</b></>}</small></div>;
         })}</div>
         <footer>{card.readings.length > 0 && <div className="qp-provider-provenance"><small>{t('redesign.providerOrigin')}: {[...new Set(card.readings.map(({ primary }) => primary.origin))].join(', ')}</small><small className="qp-provider-confirmed"><RefreshCw size={12} aria-hidden="true"/>{t('redesign.providerLatestConfirmed')}: {age(Math.max(...card.readings.map(({ primary }) => primary.last_seen_at)))}</small></div>}<span>{card.sources.length} {t('redesign.providerReader')}</span><a href={manageHref(card)}>{card.subscription ? t('redesign.providerManage') : t('redesign.providerDiagnostics')}</a></footer>
       </article>)}</section>
@@ -185,7 +199,19 @@ export function ProductionProviders() {
         {selected.readings.length === 0 ? <p>{t('redesign.providerNoQuota')}</p> : <div className="qp-provider-detail-windows">{selected.readings.map(({ primary, superseded }) => <div key={primary.window_kind}><h3>{f.window(primary.window_kind)} · {used(primary) === null ? t('redesign.providerUnavailable') : f.pct(used(primary))}</h3><dl><dt>{t('redesign.providerOrigin')}</dt><dd>{primary.origin}</dd><dt>{t('redesign.providerObserved')}</dt><dd>{date(primary.observed_at)} · {age(primary.observed_at)}</dd><dt>{t('redesign.providerConfirmed')}</dt><dd>{date(primary.last_seen_at)} · {age(primary.last_seen_at)}</dd><dt>{t('redesign.providerReset')}</dt><dd>{date(primary.resets_at, true)}</dd></dl>{superseded.length > 0 && <details><summary>{t('redesign.providerOtherReaders')} ({superseded.length})</summary><ul>{superseded.map(reader => <li key={`${reader.source_id}-${reader.origin}`}>{reader.display_name} · {reader.origin} · {date(reader.observed_at)}</li>)}</ul></details>}</div>)}</div>}
       </section></details>}
       <div className="qp-provider-bottom">
-        <section id="provider-quotas" className="qp-panel qp-provider-comparison"><div className="qp-provider-section-head"><h2><SectionMark icon={<Activity/>}/>{t('redesign.providerComparison')}</h2>{kinds.length > 0 && <label>{t('redesign.projectRange')}<select value={kind} onChange={event => update({ window: event.target.value })}>{kinds.map(value => <option key={value} value={value}>{f.window(value)}</option>)}</select></label>}</div><p className="qp-footnote">{t('redesign.providerComparisonNote')} · {excluded} {t('redesign.providerExcluded')}</p>
+        <section id="provider-quotas" className="qp-panel qp-provider-comparison">
+          <div className="qp-provider-section-head"><h2><SectionMark icon={<Activity/>}/>{t('redesign.providerComparison')}</h2>{kinds.length > 0 && <label>{t('redesign.projectRange')}<select value={kind} onChange={event => update({ window: event.target.value })}>{kinds.map(value => <option key={value} value={value}>{f.window(value)}</option>)}</select></label>}</div>
+          <div className="qp-provider-comparison-meta">
+            <p className="qp-footnote">{t('redesign.providerComparisonNote')}</p>
+            {excluded.length === 0 ? <span className="qp-footnote">{formatCount.format(0)} {t('redesign.providerExcluded')}</span>
+              : <details className="qp-provider-exclusions">
+                <summary>{formatCount.format(excluded.length)} {t('redesign.providerExcluded')}</summary>
+                <ul>{excluded.map(({ card, reason }) => <li key={card.key}>
+                  <button type="button" aria-pressed={selected?.key === card.key} onClick={event => chooseOwner(card, event)}>{card.title}</button>
+                  <span>{t(reason)}</span>
+                </li>)}</ul>
+              </details>}
+          </div>
           {comparable.length === 0 ? <p>{t('redesign.providerNoComparison')}</p> : <div className="qp-provider-comparison-chart"><div className="qp-provider-axis" aria-hidden="true">{[100, 75, 50, 25, 0].map(value => <span key={value} style={{ top: `${100 - value}%` }}>{f.pct(value)}</span>)}</div><ol>{comparable.map(({ card, reading }) => <li key={card.key} data-provider-motion-owner={card.key} data-vendor={card.subscription?.provider ?? card.sources[0]?.vendor ?? 'unknown'}><button aria-pressed={selected?.key === card.key} onClick={event => chooseOwner(card, event)}><span aria-hidden="true"><SubscriptionMark vendor={card.subscription?.provider ?? card.sources[0]?.vendor ?? 'unknown'}/></span><span className="qp-provider-comparison-name">{card.title}</span></button><span className="qp-bar" aria-hidden="true" data-empty={(reading.used_percent ?? 0) <= 0} style={{ '--qp-quota-used': `${Math.max(0, Math.min(100, reading.used_percent ?? 0))}%` } as CSSProperties}><span/></span><strong style={{ '--qp-value-top': `calc(var(--qp-provider-plot-height, 144px) * ${1 - Math.max(0, Math.min(100, reading.used_percent ?? 0)) / 100})` } as CSSProperties}>{f.pct(reading.used_percent)}</strong></li>)}</ol></div>}
         </section>
         <section className="qp-panel qp-provider-health">
