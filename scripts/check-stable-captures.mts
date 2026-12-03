@@ -1521,6 +1521,19 @@ async function checkModelCostAccess(page: Page, destination: 'models' | 'cost', 
         : cost.totals.pricedCalls < cost.totals.allCalls ? 'redesign.costProjectionIncompleteValue'
         : 'redesign.costProjectionUnavailable';
       assert.equal(await projection.locator('small').innerText(), costMessages[projectionReason]);
+      const recordedCoverage = projection.locator('.qp-cost-projection-coverage');
+      const coverageBuckets = cost.basis === 'api' ? cost.points.filter(point => point.allCalls > 0) : [];
+      assert.equal(await recordedCoverage.count(), coverageBuckets.length > 0 ? 1 : 0);
+      if (coverageBuckets.length > 0) {
+        assert.equal(await recordedCoverage.locator('figcaption').innerText(), costMessages['redesign.costProjectionCoverage']);
+        const markers = await recordedCoverage.locator('circle').evaluateAll(nodes => nodes.map(node => ({
+          at: Number(node.getAttribute('data-at')), value: Number(node.getAttribute('data-value')), y: Number(node.getAttribute('cy')),
+        })));
+        assert.deepEqual(markers, coverageBuckets.map(point => {
+          const value = point.pricedCalls / point.allCalls;
+          return { at: point.start, value, y: 94 - 88 * value };
+        }), 'Observed pricing coverage uses the actual call-weighted bucket and a fixed 0–100% scale');
+      }
       const renderedProviders = await legend.locator('.qp-cost-provider-name').evaluateAll(nodes =>
         nodes.map(node => ({ label: node.textContent, id: node.getAttribute('title') })));
       assert.deepEqual(renderedProviders, pricedProviders.map(row => ({

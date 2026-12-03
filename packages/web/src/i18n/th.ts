@@ -533,6 +533,7 @@ export const th: Record<MessageKey, string> = {
   'redesign.costProjectionNonCall': 'ยังยืนยันข้อมูลคำขอรายครั้งไม่ได้',
   'redesign.costProjectionIncompleteValue': 'บางคำขอไม่มีมูลค่าตามราคา API',
   'redesign.costProjectionUnavailable': 'ยังยืนยันข้อมูลรายวันตั้งแต่ต้นเดือนที่ครบ สด และเป็นคำขอรายครั้งไม่ได้',
+  'redesign.costProjectionCoverage': 'สัดส่วนคำขอที่บันทึกและมีมูลค่า API',
   'redesign.costNativeProjection': 'ค่าที่ต้นทางรายงานใช้คาดการณ์ยอดเรียกเก็บไม่ได้',
   'redesign.costPerThousand': 'ต่อโทเค็นที่มีราคา 1,000 หน่วย',
   'redesign.costBucket': 'ช่วงกราฟ',

@@ -529,6 +529,7 @@ export const en = {
   'redesign.costProjectionNonCall': 'Per-call usage cannot be verified',
   'redesign.costProjectionIncompleteValue': 'Some recorded calls lack an API value',
   'redesign.costProjectionUnavailable': 'Complete fresh call-grain month-to-date series cannot be verified',
+  'redesign.costProjectionCoverage': 'Recorded API pricing coverage',
   'redesign.costNativeProjection': 'Native reports are not a billed-spend forecast',
   'redesign.costPerThousand': 'Per 1K priced tokens',
   'redesign.costBucket': 'Chart interval',

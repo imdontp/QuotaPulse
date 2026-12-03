@@ -3,7 +3,7 @@ import { observedTrendRuns, type ObservedPoint } from './observed-trend-runs';
 import './observed-trend.css';
 
 /** Straight segments retain bucket values; the complete data table is rendered by the caller. */
-export function ObservedTrend({ points, label, className, language, area = true, grid = true, edgeToEdge = false, bucketCenters = false, nativeTitles = true, pointTitle, inspection, guideIndices = [], markerIndices = [], spectrum = false }: {
+export function ObservedTrend({ points, label, className, language, area = true, grid = true, edgeToEdge = false, bucketCenters = false, nativeTitles = true, pointTitle, inspection, guideIndices = [], markerIndices = [], spectrum = false, scaleMaximum = 0 }: {
   points: readonly ObservedPoint[];
   label: string;
   className: string;
@@ -16,12 +16,13 @@ export function ObservedTrend({ points, label, className, language, area = true,
   guideIndices?: readonly number[];
   markerIndices?: readonly number[];
   spectrum?: boolean;
+  scaleMaximum?: number;
   pointTitle?: (point: { at: number; value: number; index: number }) => string;
   inspection?: { index: number | null; help: string } & Pick<SVGProps<SVGSVGElement>, 'onFocus' | 'onBlur' | 'onKeyDown' | 'onPointerMove' | 'onPointerLeave'>;
 }) {
   const id = useId().replace(/:/g, '');
   const runs = observedTrendRuns(points);
-  const maximum = Math.max(0, ...runs.flatMap(run => run.map(point => point.value)));
+  const maximum = Math.max(scaleMaximum, ...runs.flatMap(run => run.map(point => point.value)));
   const x = (index: number) => bucketCenters ? 1000 * (index + 0.5) / Math.max(1, points.length) : 8 + 984 * index / Math.max(1, points.length - 1);
   const y = (value: number) => edgeToEdge ? 100 - 100 * value / (maximum || 1) : 94 - 88 * value / (maximum || 1);
   const line = (run: (typeof runs)[number]) => run.map(point => `${x(point.index)},${y(point.value)}`).join(' ');

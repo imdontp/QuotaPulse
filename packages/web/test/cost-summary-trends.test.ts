@@ -28,6 +28,12 @@ test('weighted cumulative coverage preserves unknown and other-basis calls for t
   assert.deepEqual(rows.map(p => [p.pricedCalls, p.allCalls]), [[2, 2], [2, 7], [5, 14], [6, 15]]);
   assert.equal(costValue(rows[1]!.value!, rows[1]!.pricedCalls, rows[1]!.allCalls, String, 'Unknown'), '1+');
 });
+test('observed pricing coverage separates empty buckets, unpriced usage, and a priced zero', () => {
+  const rows = costSummaryTrends([...fixture, point(4 * day, 0, 0, 0)], { from: 0, to: 5 * day }, day).coverage;
+  assert.deepEqual(rows.map(({ at, value, pricedCalls, allCalls }) => [at, value, pricedCalls, allCalls]), [
+    [0, 1, 2, 2], [day, 0, 0, 5], [2 * day, 3 / 7, 3, 7], [3 * day, 1, 1, 1], [4 * day, null, 0, 0],
+  ]);
+});
 test('native-only basis receives no API amounts and unknown prefix buckets stay unavailable', () => {
   const native = [point(0, 0, 0, 0, 2), point(day, 0, 0, 0, 5), point(2 * day, 4, 400, 4, 7), point(3 * day, 0, 0, 0, 1)];
   const rows = costSummaryTrends(native, scope, day);

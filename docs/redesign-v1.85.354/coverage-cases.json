@@ -1,0 +1,90 @@
+{
+  "productionIndexSha256": "a81bd942f9600980fb8b7c700dc55f82cab0ca0aeb4a5bba86ab690bcb85dff9",
+  "fixture": "isolated synthetic SQLite",
+  "clock": 1747489320000,
+  "start": 1746032400000,
+  "observations": [
+    {
+      "lang": "en",
+      "theme": "dark",
+      "width": 1672,
+      "route": "range=month&basis=api",
+      "reason": "redesign.costProjectionIncompleteValue",
+      "shown": true
+    },
+    {
+      "lang": "en",
+      "theme": "dark",
+      "width": 1672,
+      "route": "range=month&basis=native",
+      "reason": "redesign.costNativeProjection",
+      "shown": false
+    },
+    {
+      "lang": "en",
+      "theme": "dark",
+      "width": 1672,
+      "route": "range=all&basis=api",
+      "reason": "redesign.costProjectionMonthRange",
+      "shown": false
+    },
+    {
+      "lang": "en",
+      "theme": "dark",
+      "width": 1672,
+      "route": "range=month&basis=api&source=2",
+      "reason": "redesign.costProjectionUnavailable",
+      "shown": false
+    },
+    {
+      "lang": "th",
+      "theme": "light",
+      "width": 390,
+      "route": "range=month&basis=api",
+      "reason": "redesign.costProjectionIncompleteValue",
+      "shown": true
+    },
+    {
+      "lang": "th",
+      "theme": "light",
+      "width": 390,
+      "route": "range=month&basis=native",
+      "reason": "redesign.costNativeProjection",
+      "shown": false
+    },
+    {
+      "lang": "th",
+      "theme": "light",
+      "width": 390,
+      "route": "range=all&basis=api",
+      "reason": "redesign.costProjectionMonthRange",
+      "shown": false
+    },
+    {
+      "lang": "th",
+      "theme": "light",
+      "width": 390,
+      "route": "range=month&basis=api&source=2",
+      "reason": "redesign.costProjectionUnavailable",
+      "shown": false
+    }
+  ],
+  "completePricingWithUnverifiedReaderCoverage": [
+    {
+      "lang": "en",
+      "theme": "dark",
+      "width": 1672,
+      "route": "range=month&basis=api&source=3",
+      "reason": "redesign.costProjectionUnavailable",
+      "shown": true
+    },
+    {
+      "lang": "th",
+      "theme": "light",
+      "width": 390,
+      "route": "range=month&basis=api&source=3",
+      "reason": "redesign.costProjectionUnavailable",
+      "shown": true
+    }
+  ]
+}

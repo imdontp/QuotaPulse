@@ -1,0 +1,312 @@
+{
+  "productionIndexSha256": "a81bd942f9600980fb8b7c700dc55f82cab0ca0aeb4a5bba86ab690bcb85dff9",
+  "browser": "158.0.8127.37",
+  "language": "en",
+  "theme": "dark",
+  "deviceScaleFactor": 1,
+  "reducedMotion": "reduce",
+  "fixture": "isolated synthetic fixture with sixteen additional historical cost records",
+  "viewport": {
+    "width": 1672,
+    "height": 941
+  },
+  "beforeProductionIndexSha256": "e6f3a4980ecb390f2b3a76ec8e09130bdac9a8f9eb5e0a05f7c19fdc066e792b",
+  "beforeSha256": "6882d8a874b00ebc8cd0da10e1a399732c17f0c8d728edf922666caa941963af",
+  "afterSha256": "7a9b976c50548a269c480c58554c73cb7c0d9623fd5d0b6f2aee1135f127d5d2",
+  "referenceSha256": "f90cf0c904c8dcc7872032207ba4aebf849d9f891809e66884c4c7bf5689f88a",
+  "repeatIdentical": true,
+  "changedBounds": [
+    737,
+    225,
+    935,
+    288
+  ],
+  "changedPixels": 7636,
+  "unmaskedMeanAbsoluteRgbDeltaAgainstConcept": {
+    "before": 15.96542,
+    "after": 16.01591,
+    "projectionTile": {
+      "bounds": [
+        720,
+        130,
+        954,
+        321
+      ],
+      "before": 19.61374,
+      "after": 21.39139
+    }
+  },
+  "webTests": {
+    "passed": 391
+  },
+  "legacyBrowserCompatibilityPassed": true,
+  "browserRasterTolerance": {
+    "maxChannelDelta": 10,
+    "maxChangedPixelFraction": 5e-05,
+    "masks": false
+  },
+  "stableCases": [
+    {
+      "page": "cost",
+      "lang": "en",
+      "theme": "dark",
+      "filename": "cost-en-dark.png",
+      "sha256": "c7c87c3ec4cb58cf8ff763bd1aeaf9bf2af8d3033d6ee7d3b7de33baa228b4fe",
+      "semanticContrasts": [
+        {
+          "role": "danger",
+          "color": "#ff6b75",
+          "minimumRatio": 6.908033471113596
+        },
+        {
+          "role": "warning",
+          "color": "#f3b25c",
+          "minimumRatio": 10.285557832200997
+        },
+        {
+          "role": "series",
+          "color": "#a873f9",
+          "minimumRatio": 5.885453812610461
+        },
+        {
+          "role": "success",
+          "color": "#38d4b3",
+          "minimumRatio": 10.197384625219907
+        },
+        {
+          "role": "muted",
+          "color": "#a6b9dc",
+          "minimumRatio": 9.61472249279132
+        }
+      ],
+      "checkedElements": [
+        ".qp-cost-chart-labels>span:nth-child(2)",
+        ".qp-daemon-badge[data-state=live]"
+      ],
+      "repeatSha256": "040eb74b9dbce30025ac7e2d20fe375d7968765a7830bd17c18f84c74bd4aab9",
+      "changedPixels": 30,
+      "maxChannelDelta": 3
+    },
+    {
+      "page": "cost",
+      "lang": "en",
+      "theme": "light",
+      "filename": "cost-en-light.png",
+      "sha256": "d69df695931319c2593ee0489e26b5ee16fe0ea8a6aeaa507b74679103d46673",
+      "semanticContrasts": [
+        {
+          "role": "danger",
+          "color": "#b42335",
+          "minimumRatio": 5.303262686629763
+        },
+        {
+          "role": "warning",
+          "color": "#875000",
+          "minimumRatio": 5.394781813745665
+        },
+        {
+          "role": "series",
+          "color": "#7040bb",
+          "minimumRatio": 5.459668018288356
+        },
+        {
+          "role": "success",
+          "color": "#006b57",
+          "minimumRatio": 5.289808851177433
+        },
+        {
+          "role": "muted",
+          "color": "#52657c",
+          "minimumRatio": 4.882168252171452
+        }
+      ],
+      "checkedElements": [
+        ".qp-cost-chart-labels>span:nth-child(2)",
+        ".qp-daemon-badge[data-state=live]"
+      ],
+      "repeatSha256": "d69df695931319c2593ee0489e26b5ee16fe0ea8a6aeaa507b74679103d46673",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "page": "cost",
+      "lang": "th",
+      "theme": "dark",
+      "filename": "cost-th-dark.png",
+      "sha256": "dff385a6980e42707abf02d8b14ee6081fde84ecdd6069769942a876159cc946",
+      "semanticContrasts": [
+        {
+          "role": "danger",
+          "color": "#ff6b75",
+          "minimumRatio": 6.908033471113596
+        },
+        {
+          "role": "warning",
+          "color": "#f3b25c",
+          "minimumRatio": 10.285557832200997
+        },
+        {
+          "role": "series",
+          "color": "#a873f9",
+          "minimumRatio": 5.885453812610461
+        },
+        {
+          "role": "success",
+          "color": "#38d4b3",
+          "minimumRatio": 10.197384625219907
+        },
+        {
+          "role": "muted",
+          "color": "#a6b9dc",
+          "minimumRatio": 9.61472249279132
+        }
+      ],
+      "checkedElements": [
+        ".qp-cost-chart-labels>span:nth-child(2)",
+        ".qp-daemon-badge[data-state=live]"
+      ],
+      "repeatSha256": "dff385a6980e42707abf02d8b14ee6081fde84ecdd6069769942a876159cc946",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "page": "cost",
+      "lang": "th",
+      "theme": "light",
+      "filename": "cost-th-light.png",
+      "sha256": "6deb2428e87509e5f367d457a8ad5d38f16d601decfd946c30487862ad34c967",
+      "semanticContrasts": [
+        {
+          "role": "danger",
+          "color": "#b42335",
+          "minimumRatio": 5.303262686629763
+        },
+        {
+          "role": "warning",
+          "color": "#875000",
+          "minimumRatio": 5.394781813745665
+        },
+        {
+          "role": "series",
+          "color": "#7040bb",
+          "minimumRatio": 5.459668018288356
+        },
+        {
+          "role": "success",
+          "color": "#006b57",
+          "minimumRatio": 5.289808851177433
+        },
+        {
+          "role": "muted",
+          "color": "#52657c",
+          "minimumRatio": 4.882168252171452
+        }
+      ],
+      "checkedElements": [
+        ".qp-cost-chart-labels>span:nth-child(2)",
+        ".qp-daemon-badge[data-state=live]"
+      ],
+      "repeatSha256": "6deb2428e87509e5f367d457a8ad5d38f16d601decfd946c30487862ad34c967",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    }
+  ],
+  "basisAndScopeChecks": [
+    {
+      "route": "cost?basis=api&range=month",
+      "lang": "en",
+      "theme": "dark",
+      "priced": true,
+      "maxAmount": 14.530169186818464,
+      "maxTokens": 584010011
+    },
+    {
+      "route": "cost?basis=native&range=month&bucket=week",
+      "lang": "en",
+      "theme": "dark",
+      "priced": true,
+      "maxAmount": 0.03,
+      "maxTokens": 136990000
+    },
+    {
+      "route": "cost?basis=native&range=month&source=2",
+      "lang": "en",
+      "theme": "dark",
+      "priced": false,
+      "maxAmount": 0,
+      "maxTokens": 0
+    },
+    {
+      "route": "cost?basis=api&range=month",
+      "lang": "en",
+      "theme": "light",
+      "priced": true,
+      "maxAmount": 14.530169186818464,
+      "maxTokens": 584010011
+    },
+    {
+      "route": "cost?basis=native&range=month&bucket=week",
+      "lang": "en",
+      "theme": "light",
+      "priced": true,
+      "maxAmount": 0.03,
+      "maxTokens": 136990000
+    },
+    {
+      "route": "cost?basis=native&range=month&source=2",
+      "lang": "en",
+      "theme": "light",
+      "priced": false,
+      "maxAmount": 0,
+      "maxTokens": 0
+    },
+    {
+      "route": "cost?basis=api&range=month",
+      "lang": "th",
+      "theme": "dark",
+      "priced": true,
+      "maxAmount": 14.530169186818464,
+      "maxTokens": 584010011
+    },
+    {
+      "route": "cost?basis=native&range=month&bucket=week",
+      "lang": "th",
+      "theme": "dark",
+      "priced": true,
+      "maxAmount": 0.03,
+      "maxTokens": 136990000
+    },
+    {
+      "route": "cost?basis=native&range=month&source=2",
+      "lang": "th",
+      "theme": "dark",
+      "priced": false,
+      "maxAmount": 0,
+      "maxTokens": 0
+    },
+    {
+      "route": "cost?basis=api&range=month",
+      "lang": "th",
+      "theme": "light",
+      "priced": true,
+      "maxAmount": 14.530169186818464,
+      "maxTokens": 584010011
+    },
+    {
+      "route": "cost?basis=native&range=month&bucket=week",
+      "lang": "th",
+      "theme": "light",
+      "priced": true,
+      "maxAmount": 0.03,
+      "maxTokens": 136990000
+    },
+    {
+      "route": "cost?basis=native&range=month&source=2",
+      "lang": "th",
+      "theme": "light",
+      "priced": false,
+      "maxAmount": 0,
+      "maxTokens": 0
+    }
+  ]
+}
