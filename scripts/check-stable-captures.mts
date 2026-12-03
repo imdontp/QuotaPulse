@@ -17,7 +17,7 @@ import { activeQuotaRiskCount, getQuotaRiskModel } from '../packages/web/src/red
 import { averageDailyTokenPace, cacheShareTrendSeries, metricTrendSeries } from '../packages/web/src/redesign/metric-series.js';
 import { cacheSharePercent, percentagePointChange, relativeChangePercent } from '../packages/web/src/redesign/insight-model.js';
 import type { UsageEventsResponse } from '../packages/web/src/lib/usage-events.js';
-import { age, countdown, tokens as formatTokens } from '../packages/web/src/format.js';
+import { age, countdown, tokens as formatTokens, vendorLabel } from '../packages/web/src/format.js';
 import { usageEventParams } from '../packages/web/src/lib/usage-events.js';
 import { activityTokensPerMinute, activityTrendScope, latestActivityByHarness } from '../packages/web/src/redesign/activity-trend.js';
 import { ACTIVITY_SPARKLINE_HEIGHT } from '../packages/web/src/redesign/activity-sparkline.js';
@@ -195,7 +195,7 @@ const liveRefreshChecks: Array<Awaited<ReturnType<typeof checkLiveMinuteRefresh>
 const projectCardChecks: Array<{ lang: string; theme: string; cards: number; bottom: number; unknownNative: number; stableIdentityTones: boolean; sourceTopCards: Array<{ x: number; width: number }> }> = [];
 const providerChecks: Array<{ lang: string; theme: string; bottom: number; compared: number; unavailable: boolean; expired: boolean; proportional: boolean }> = [];
 const referenceDetailRegions: Array<{ page: string; lang: string; theme: string; regions: unknown }> = [];
-const modelComparisonChecks: Array<{ lang: string; theme: string; bottom: number; rows: number; ratios: number; boundaryRatios: boolean }> = [];
+const modelComparisonChecks: Array<{ lang: string; theme: string; bottom: number; rows: number; ratios: number; boundaryRatios: boolean; headerSort: boolean; stickyHeader: boolean }> = [];
 const modelMakerChecks: Array<{ lang: string; theme: string; routes: string[]; maker: string; keyboard: boolean; responsive: number[]; intersection: boolean; legacyFallback: boolean; focusRestore: boolean; focusMovePreserved: boolean }> = [];
 const costAxisChecks: Array<{ route: string; lang: string; theme: string; priced: boolean; maxAmount: number; maxTokens: number }> = [];
 const costReferenceRegions: Array<{ lang: string; theme: string; pass: number; regions: Record<string, { x: number; y: number; width: number; height: number; bottom: number }> }> = [];
@@ -581,10 +581,23 @@ async function checkModelComparison(page: Page, lang: string, theme: string, pen
   await historyDisclosure.locator('summary').focus(); await page.keyboard.press('Enter');
   assert.equal(await historyDisclosure.locator('tbody tr').count(), bucketCount, 'All Models summary/provider buckets must remain available');
   await historyDisclosure.locator('summary').focus(); await page.keyboard.press('Enter');
+  const tokenSort = page.locator('.qp-model-table-wrap thead th').filter({ has: page.getByRole('button', { name: (lang === 'th' ? th : en)['redesign.modelsTokens'], exact: true }) });
+  const pairOrder = await rows.evaluateAll(elements => elements.map(row => row.getAttribute('data-model-pair-key')));
+  assert.equal(await tokenSort.getAttribute('aria-sort'), 'descending');
+  await tokenSort.getByRole('button').focus(); await page.keyboard.press('Enter');
+  assert.equal(await tokenSort.getAttribute('aria-sort'), 'ascending');
+  assert.deepEqual(await rows.evaluateAll(elements => elements.map(row => row.getAttribute('data-model-pair-key'))), [...pairOrder].reverse());
+  assert.equal(new URLSearchParams(new URL(page.url()).hash.split('?')[1]).get('order'), 'asc');
+  await page.keyboard.press('Enter'); await settled(page, pending);
+  assert.equal(await tokenSort.getAttribute('aria-sort'), 'descending');
   for (const group of data.groups) {
     const row = rows.filter({ has: page.getByRole('button', { name: group.model!, exact: true }) });
     assert.equal(await row.locator('.qp-model-maker-mark').getAttribute('data-vendor'), group.vendor, 'Maker artwork must retain the API maker independently of the routed provider');
     assert.equal(await row.locator('.qp-model-maker-mark').getAttribute('aria-hidden'), 'true', 'Decorative maker framing must not alter the model control name');
+    if (group.provider && group.provider !== 'unknown') {
+      assert.equal(await row.locator('.qp-model-brand').textContent(), vendorLabel(group.provider));
+      assert.equal(await row.locator('.qp-model-brand').getAttribute('title'), group.provider);
+    }
     if (group.provider === 'anthropic') {
       assert.equal(await row.locator('.qp-model-brand [data-provider-mark=anthropic]').count(), 1, 'Recorded provider uses the company identity');
       assert.equal(await row.locator('.qp-model-maker-mark [data-provider-mark]').count(), 0, 'Model artwork must retain its product identity');
@@ -622,8 +635,23 @@ async function checkModelComparison(page: Page, lang: string, theme: string, pen
       else { assert.equal(await bars.count(), 2); for (const bar of await bars.all()) assert.equal(await bar.evaluate(element => parseFloat(element.style.width)), expected); }
     }
     for (const width of [390, 900, 1280]) { await page.setViewportSize({ width, height: 941 }); assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true); }
+    fixture.groups.push(...Array.from({ length: 14 }, (_, index) => ({ ...fixture.groups[0], model: `synthetic-dense-model-${index}`, tokens: index + 1 })));
+    await page.setViewportSize({ width: 1672, height: 941 });
+    await page.goto('http://127.0.0.1:7804/?model-comparison=dense#models', { waitUntil: 'domcontentloaded' });
+    await rows.first().waitFor(); await settled(page, pending);
+    assert.equal(await rows.count(), 20);
+    const comparison = page.locator('.qp-model-table-wrap');
+    const stickyTop = await comparison.locator('th').first().evaluate(element => element.getBoundingClientRect().top);
+    await comparison.focus(); await page.keyboard.press('End');
+    await page.waitForFunction(() => {
+      const table = document.querySelector('.qp-model-table-wrap')!;
+      return table.scrollTop > 0 && table.scrollTop + table.clientHeight >= table.scrollHeight - 1;
+    });
+    const headerTop = await comparison.locator('th').first().evaluate(element => element.getBoundingClientRect().top);
+    assert.ok(Math.abs(headerTop - stickyTop) <= 1, 'Model headers remain in place while scrolling dense results');
+    assert.ok(await comparison.evaluate(element => element.querySelector('tbody tr:last-child')!.getBoundingClientRect().bottom <= element.getBoundingClientRect().bottom + 1));
   } finally { await page.unroute(pattern); }
-  modelComparisonChecks.push({ lang, theme, bottom, rows: data.groups.length, ratios: data.groups.length * 2, boundaryRatios: true });
+  modelComparisonChecks.push({ lang, theme, bottom, rows: data.groups.length, ratios: data.groups.length * 2, boundaryRatios: true, headerSort: true, stickyHeader: true });
 }
 
 async function checkModelMakerFooter(page: Page, lang: string, theme: string, pending: Set<Request>) {

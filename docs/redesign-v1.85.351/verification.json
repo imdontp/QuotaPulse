@@ -1,0 +1,755 @@
+{
+  "productionIndexSha256": "dd9f5280ea14ecc3a48e72b06707a8b31919b86aeb1ac1432fe7ab95a6d18081",
+  "browser": "158.0.8127.37",
+  "language": "en",
+  "theme": "dark",
+  "deviceScaleFactor": 1,
+  "reducedMotion": "reduce",
+  "beforeCommit": "0ecdaba",
+  "beforeProductionIndexSha256": "215caeb6787ac9ef34731475fb864625af007cc93277e1bc2787c40b64013cba",
+  "blueprintSha256": "28bc63571ddf7ecda1e12e8821c6184378ccfe6c3a599d6ccec29bf17fedb054",
+  "referenceSha256": "b055379b1469f65bcf85819a1b1e32ff431e72f4f0c7d4b23192d53212f83d2c",
+  "viewport": {
+    "width": 1672,
+    "height": 941
+  },
+  "fixture": {
+    "kind": "isolated synthetic SQLite",
+    "clock": "2025-05-17T13:42:00.000Z",
+    "timezone": "Asia/Bangkok",
+    "sessionsWithUsage": 12,
+    "events": 192,
+    "daysPerModel": 16,
+    "totalTokens": 721000000,
+    "recordedProviderModels": [
+      {
+        "model": "DeepSeek V4.1",
+        "provider": "deepseek",
+        "tokens": 248000000
+      },
+      {
+        "model": "GPT-5.x",
+        "provider": "openai",
+        "tokens": 142000000
+      },
+      {
+        "model": "Claude 3.7",
+        "provider": "anthropic",
+        "tokens": 96000000
+      },
+      {
+        "model": "Claude 3.5",
+        "provider": "anthropic",
+        "tokens": 71000000
+      },
+      {
+        "model": "OpenAI o1",
+        "provider": "openai",
+        "tokens": 46000000
+      },
+      {
+        "model": "Gemini 1.5 Pro",
+        "provider": "google",
+        "tokens": 34000000
+      },
+      {
+        "model": "Gemini 1.5 Flash",
+        "provider": "google",
+        "tokens": 22000000
+      },
+      {
+        "model": "Llama 3.3 70B",
+        "provider": "meta",
+        "tokens": 18000000
+      },
+      {
+        "model": "Mistral Large",
+        "provider": "mistral",
+        "tokens": 15000000
+      },
+      {
+        "model": "Qwen2.5 72B",
+        "provider": "alibaba",
+        "tokens": 12000000
+      },
+      {
+        "model": "Phi 3 Medium",
+        "provider": "microsoft",
+        "tokens": 10000000
+      },
+      {
+        "model": "Command R+",
+        "provider": "cohere",
+        "tokens": 7000000
+      }
+    ],
+    "recipe": "Zero-based row index i and day index d. One session per identity and day record. Time is clock minus d+1 days plus i-6 minutes. Split each model total evenly over 16 records with remainder in the last record. Calls are d+1. Cached input is floor(tokens * (d + i % 7)/36), output is floor(tokens * .24), and fresh input is the remainder. Computed USD is .06 per million tokens except for unpriced rows with i % 5 equal to 4."
+  },
+  "beforeSha256": "290eea8b6152f863a47754334b0f7c4a2f6258ba4e50f267bd9120bab7f73eca",
+  "afterSha256": "ba3155ad4c5aa033e78a39750a0269fa25bc585a2378e20b999c15f82d6b3579",
+  "headerCheckCaptureSha256": "d13ef1f8a1448cc3bf3878827be465768b3b644efd64786599cc9ababbd3079e",
+  "repeatIdentical": true,
+  "unmaskedMeanAbsoluteRgbDeltaAgainstConcept": {
+    "before": 16.06064,
+    "after": 16.05287,
+    "table": {
+      "bounds": [
+        245,
+        348,
+        1258,
+        829
+      ],
+      "before": 20.31513,
+      "after": 20.26917
+    }
+  },
+  "denseLayout": {
+    "before": {
+      "frame": {
+        "x": 247,
+        "y": 347.5,
+        "width": 1010.90625,
+        "height": 481.5,
+        "top": 347.5,
+        "right": 1257.90625,
+        "bottom": 829,
+        "left": 247
+      },
+      "scrollHeight": 482,
+      "header": {
+        "x": 247,
+        "y": 347.5,
+        "width": 149.171875,
+        "height": 36.5,
+        "top": 347.5,
+        "right": 396.171875,
+        "bottom": 384,
+        "left": 247
+      },
+      "rows": [
+        {
+          "identity": "[\"DeepSeek V4.1\",\"deepseek\"]",
+          "bounds": {
+            "x": 247,
+            "y": 384,
+            "width": 1010.90625,
+            "height": 37,
+            "top": 384,
+            "right": 1257.90625,
+            "bottom": 421,
+            "left": 247
+          }
+        },
+        {
+          "identity": "[\"GPT-5.x\",\"openai\"]",
+          "bounds": {
+            "x": 247,
+            "y": 421,
+            "width": 1010.90625,
+            "height": 37,
+            "top": 421,
+            "right": 1257.90625,
+            "bottom": 458,
+            "left": 247
+          }
+        },
+        {
+          "identity": "[\"Claude 3.7\",\"anthropic\"]",
+          "bounds": {
+            "x": 247,
+            "y": 458,
+            "width": 1010.90625,
+            "height": 37,
+            "top": 458,
+            "right": 1257.90625,
+            "bottom": 495,
+            "left": 247
+          }
+        },
+        {
+          "identity": "[\"Claude 3.5\",\"anthropic\"]",
+          "bounds": {
+            "x": 247,
+            "y": 495,
+            "width": 1010.90625,
+            "height": 37,
+            "top": 495,
+            "right": 1257.90625,
+            "bottom": 532,
+            "left": 247
+          }
+        },
+        {
+          "identity": "[\"OpenAI o1\",\"openai\"]",
+          "bounds": {
+            "x": 247,
+            "y": 532,
+            "width": 1010.90625,
+            "height": 37,
+            "top": 532,
+            "right": 1257.90625,
+            "bottom": 569,
+            "left": 247
+          }
+        },
+        {
+          "identity": "[\"Gemini 1.5 Pro\",\"google\"]",
+          "bounds": {
+            "x": 247,
+            "y": 569,
+            "width": 1010.90625,
+            "height": 37,
+            "top": 569,
+            "right": 1257.90625,
+            "bottom": 606,
+            "left": 247
+          }
+        },
+        {
+          "identity": "[\"Gemini 1.5 Flash\",\"google\"]",
+          "bounds": {
+            "x": 247,
+            "y": 606,
+            "width": 1010.90625,
+            "height": 37,
+            "top": 606,
+            "right": 1257.90625,
+            "bottom": 643,
+            "left": 247
+          }
+        },
+        {
+          "identity": "[\"Llama 3.3 70B\",\"meta\"]",
+          "bounds": {
+            "x": 247,
+            "y": 643,
+            "width": 1010.90625,
+            "height": 37,
+            "top": 643,
+            "right": 1257.90625,
+            "bottom": 680,
+            "left": 247
+          }
+        },
+        {
+          "identity": "[\"Mistral Large\",\"mistral\"]",
+          "bounds": {
+            "x": 247,
+            "y": 680,
+            "width": 1010.90625,
+            "height": 37,
+            "top": 680,
+            "right": 1257.90625,
+            "bottom": 717,
+            "left": 247
+          }
+        },
+        {
+          "identity": "[\"Qwen2.5 72B\",\"alibaba\"]",
+          "bounds": {
+            "x": 247,
+            "y": 717,
+            "width": 1010.90625,
+            "height": 37,
+            "top": 717,
+            "right": 1257.90625,
+            "bottom": 754,
+            "left": 247
+          }
+        },
+        {
+          "identity": "[\"Phi 3 Medium\",\"microsoft\"]",
+          "bounds": {
+            "x": 247,
+            "y": 754,
+            "width": 1010.90625,
+            "height": 37,
+            "top": 754,
+            "right": 1257.90625,
+            "bottom": 791,
+            "left": 247
+          }
+        },
+        {
+          "identity": "[\"Command R+\",\"cohere\"]",
+          "bounds": {
+            "x": 247,
+            "y": 791,
+            "width": 1010.90625,
+            "height": 37,
+            "top": 791,
+            "right": 1257.90625,
+            "bottom": 828,
+            "left": 247
+          }
+        }
+      ],
+      "visibleRows": 12
+    },
+    "after": {
+      "frame": {
+        "x": 247,
+        "y": 347.5,
+        "width": 1010.90625,
+        "height": 481.5,
+        "top": 347.5,
+        "right": 1257.90625,
+        "bottom": 829,
+        "left": 247
+      },
+      "scrollHeight": 482,
+      "header": {
+        "x": 247,
+        "y": 347.5,
+        "width": 144.953125,
+        "height": 36.5,
+        "top": 347.5,
+        "right": 391.953125,
+        "bottom": 384,
+        "left": 247
+      },
+      "rows": [
+        {
+          "identity": "[\"DeepSeek V4.1\",\"deepseek\"]",
+          "bounds": {
+            "x": 247,
+            "y": 384,
+            "width": 1010.90625,
+            "height": 37,
+            "top": 384,
+            "right": 1257.90625,
+            "bottom": 421,
+            "left": 247
+          }
+        },
+        {
+          "identity": "[\"GPT-5.x\",\"openai\"]",
+          "bounds": {
+            "x": 247,
+            "y": 421,
+            "width": 1010.90625,
+            "height": 37,
+            "top": 421,
+            "right": 1257.90625,
+            "bottom": 458,
+            "left": 247
+          }
+        },
+        {
+          "identity": "[\"Claude 3.7\",\"anthropic\"]",
+          "bounds": {
+            "x": 247,
+            "y": 458,
+            "width": 1010.90625,
+            "height": 37,
+            "top": 458,
+            "right": 1257.90625,
+            "bottom": 495,
+            "left": 247
+          }
+        },
+        {
+          "identity": "[\"Claude 3.5\",\"anthropic\"]",
+          "bounds": {
+            "x": 247,
+            "y": 495,
+            "width": 1010.90625,
+            "height": 37,
+            "top": 495,
+            "right": 1257.90625,
+            "bottom": 532,
+            "left": 247
+          }
+        },
+        {
+          "identity": "[\"OpenAI o1\",\"openai\"]",
+          "bounds": {
+            "x": 247,
+            "y": 532,
+            "width": 1010.90625,
+            "height": 37,
+            "top": 532,
+            "right": 1257.90625,
+            "bottom": 569,
+            "left": 247
+          }
+        },
+        {
+          "identity": "[\"Gemini 1.5 Pro\",\"google\"]",
+          "bounds": {
+            "x": 247,
+            "y": 569,
+            "width": 1010.90625,
+            "height": 37,
+            "top": 569,
+            "right": 1257.90625,
+            "bottom": 606,
+            "left": 247
+          }
+        },
+        {
+          "identity": "[\"Gemini 1.5 Flash\",\"google\"]",
+          "bounds": {
+            "x": 247,
+            "y": 606,
+            "width": 1010.90625,
+            "height": 37,
+            "top": 606,
+            "right": 1257.90625,
+            "bottom": 643,
+            "left": 247
+          }
+        },
+        {
+          "identity": "[\"Llama 3.3 70B\",\"meta\"]",
+          "bounds": {
+            "x": 247,
+            "y": 643,
+            "width": 1010.90625,
+            "height": 37,
+            "top": 643,
+            "right": 1257.90625,
+            "bottom": 680,
+            "left": 247
+          }
+        },
+        {
+          "identity": "[\"Mistral Large\",\"mistral\"]",
+          "bounds": {
+            "x": 247,
+            "y": 680,
+            "width": 1010.90625,
+            "height": 37,
+            "top": 680,
+            "right": 1257.90625,
+            "bottom": 717,
+            "left": 247
+          }
+        },
+        {
+          "identity": "[\"Qwen2.5 72B\",\"alibaba\"]",
+          "bounds": {
+            "x": 247,
+            "y": 717,
+            "width": 1010.90625,
+            "height": 37,
+            "top": 717,
+            "right": 1257.90625,
+            "bottom": 754,
+            "left": 247
+          }
+        },
+        {
+          "identity": "[\"Phi 3 Medium\",\"microsoft\"]",
+          "bounds": {
+            "x": 247,
+            "y": 754,
+            "width": 1010.90625,
+            "height": 37,
+            "top": 754,
+            "right": 1257.90625,
+            "bottom": 791,
+            "left": 247
+          }
+        },
+        {
+          "identity": "[\"Command R+\",\"cohere\"]",
+          "bounds": {
+            "x": 247,
+            "y": 791,
+            "width": 1010.90625,
+            "height": 37,
+            "top": 791,
+            "right": 1257.90625,
+            "bottom": 828,
+            "left": 247
+          }
+        }
+      ],
+      "visibleRows": 12
+    }
+  },
+  "headerChecks": {
+    "checks": [
+      {
+        "metric": "calls",
+        "order": "descending",
+        "rows": 12,
+        "focusRetained": true
+      },
+      {
+        "metric": "calls",
+        "order": "ascending",
+        "rows": 12,
+        "focusRetained": true
+      },
+      {
+        "metric": "api_value_usd",
+        "order": "descending",
+        "rows": 12,
+        "focusRetained": true
+      },
+      {
+        "metric": "api_value_usd",
+        "order": "ascending",
+        "rows": 12,
+        "focusRetained": true
+      },
+      {
+        "metric": "tokens",
+        "order": "descending",
+        "rows": 12,
+        "focusRetained": true
+      },
+      {
+        "metric": "tokens",
+        "order": "ascending",
+        "rows": 12,
+        "focusRetained": true
+      }
+    ],
+    "responsive": [
+      {
+        "width": 390,
+        "documentWidth": 390
+      },
+      {
+        "width": 900,
+        "documentWidth": 900
+      },
+      {
+        "width": 1280,
+        "documentWidth": 1280
+      },
+      {
+        "width": 1440,
+        "documentWidth": 1440
+      },
+      {
+        "width": 1672,
+        "documentWidth": 1672
+      }
+    ]
+  },
+  "webTests": {
+    "total": 390,
+    "passed": 390
+  },
+  "legacyBrowserGate": {
+    "command": "npm run test:ui",
+    "passed": true
+  },
+  "browserRasterTolerance": {
+    "maxChannelDelta": 10,
+    "maxChangedPixelFraction": 5e-05,
+    "masks": false
+  },
+  "stableCases": [
+    {
+      "page": "models",
+      "lang": "en",
+      "theme": "dark",
+      "filename": "models-en-dark.png",
+      "sha256": "1f608537fa9d7a3e99b41a79d808ed26a8a59c54f50ba8755fa89cedf47b5db6",
+      "semanticContrasts": [
+        {
+          "role": "danger",
+          "color": "#ff6b75",
+          "minimumRatio": 6.908033471113596
+        },
+        {
+          "role": "warning",
+          "color": "#f3b25c",
+          "minimumRatio": 10.285557832200997
+        },
+        {
+          "role": "series",
+          "color": "#a873f9",
+          "minimumRatio": 5.885453812610461
+        },
+        {
+          "role": "success",
+          "color": "#38d4b3",
+          "minimumRatio": 10.197384625219907
+        },
+        {
+          "role": "muted",
+          "color": "#a6b9dc",
+          "minimumRatio": 9.61472249279132
+        }
+      ],
+      "checkedElements": [
+        ".qp-daemon-badge[data-state=live]",
+        ".qp-chart-scale>span"
+      ],
+      "repeatSha256": "6210701fa0959cbc62fc653ef1142564745d3db535467eedb4d288fa2a71b3b8",
+      "changedPixels": 7,
+      "maxChannelDelta": 3
+    },
+    {
+      "page": "models",
+      "lang": "en",
+      "theme": "light",
+      "filename": "models-en-light.png",
+      "sha256": "f06930f83d48a7269056e571e1e136b305ad9be05fc8a4eea65fda153c9ed742",
+      "semanticContrasts": [
+        {
+          "role": "danger",
+          "color": "#b42335",
+          "minimumRatio": 5.303262686629763
+        },
+        {
+          "role": "warning",
+          "color": "#875000",
+          "minimumRatio": 5.394781813745665
+        },
+        {
+          "role": "series",
+          "color": "#7040bb",
+          "minimumRatio": 5.459668018288356
+        },
+        {
+          "role": "success",
+          "color": "#006b57",
+          "minimumRatio": 5.289808851177433
+        },
+        {
+          "role": "muted",
+          "color": "#52657c",
+          "minimumRatio": 4.882168252171452
+        }
+      ],
+      "checkedElements": [
+        ".qp-daemon-badge[data-state=live]",
+        ".qp-chart-scale>span"
+      ],
+      "repeatSha256": "f06930f83d48a7269056e571e1e136b305ad9be05fc8a4eea65fda153c9ed742",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "page": "models",
+      "lang": "th",
+      "theme": "dark",
+      "filename": "models-th-dark.png",
+      "sha256": "1848af1e5d0b179d574ac7034da4470e4c34d9e6995477623b114086d1c09b3d",
+      "semanticContrasts": [
+        {
+          "role": "danger",
+          "color": "#ff6b75",
+          "minimumRatio": 6.908033471113596
+        },
+        {
+          "role": "warning",
+          "color": "#f3b25c",
+          "minimumRatio": 10.285557832200997
+        },
+        {
+          "role": "series",
+          "color": "#a873f9",
+          "minimumRatio": 5.885453812610461
+        },
+        {
+          "role": "success",
+          "color": "#38d4b3",
+          "minimumRatio": 10.197384625219907
+        },
+        {
+          "role": "muted",
+          "color": "#a6b9dc",
+          "minimumRatio": 9.61472249279132
+        }
+      ],
+      "checkedElements": [
+        ".qp-daemon-badge[data-state=live]",
+        ".qp-chart-scale>span"
+      ],
+      "repeatSha256": "1848af1e5d0b179d574ac7034da4470e4c34d9e6995477623b114086d1c09b3d",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "page": "models",
+      "lang": "th",
+      "theme": "light",
+      "filename": "models-th-light.png",
+      "sha256": "4fc295469213b6feb8baf67a53715140042ce006ae01f197bce1954c825b3946",
+      "semanticContrasts": [
+        {
+          "role": "danger",
+          "color": "#b42335",
+          "minimumRatio": 5.303262686629763
+        },
+        {
+          "role": "warning",
+          "color": "#875000",
+          "minimumRatio": 5.394781813745665
+        },
+        {
+          "role": "series",
+          "color": "#7040bb",
+          "minimumRatio": 5.459668018288356
+        },
+        {
+          "role": "success",
+          "color": "#006b57",
+          "minimumRatio": 5.289808851177433
+        },
+        {
+          "role": "muted",
+          "color": "#52657c",
+          "minimumRatio": 4.882168252171452
+        }
+      ],
+      "checkedElements": [
+        ".qp-daemon-badge[data-state=live]",
+        ".qp-chart-scale>span"
+      ],
+      "repeatSha256": "4fc295469213b6feb8baf67a53715140042ce006ae01f197bce1954c825b3946",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    }
+  ],
+  "modelComparisonChecks": [
+    {
+      "lang": "en",
+      "theme": "dark",
+      "bottom": 940,
+      "rows": 6,
+      "ratios": 12,
+      "boundaryRatios": true,
+      "headerSort": true,
+      "stickyHeader": true
+    },
+    {
+      "lang": "en",
+      "theme": "light",
+      "bottom": 940,
+      "rows": 6,
+      "ratios": 12,
+      "boundaryRatios": true,
+      "headerSort": true,
+      "stickyHeader": true
+    },
+    {
+      "lang": "th",
+      "theme": "dark",
+      "bottom": 940,
+      "rows": 6,
+      "ratios": 12,
+      "boundaryRatios": true,
+      "headerSort": true,
+      "stickyHeader": true
+    },
+    {
+      "lang": "th",
+      "theme": "light",
+      "bottom": 940,
+      "rows": 6,
+      "ratios": 12,
+      "boundaryRatios": true,
+      "headerSort": true,
+      "stickyHeader": true
+    }
+  ]
+}
