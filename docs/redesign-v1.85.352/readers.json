@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "fixture": "C:\\Users\\TH12367283\\AppData\\Local\\Temp\\qp-readers-b9hnKc",
+  "bundle": "C:\\Users\\TH12367283\\AppData\\Local\\Temp\\QuotaPulse-review-0e2d37f7",
+  "sourceLogHash": "c16e319061a83144e97091aa7273e05d42e4fb8a344c9e5c7ff438672d2e48ad",
+  "originalSentinelHash": "e336aa23b64836300567ad7f2e85bccea6e5717b5db0fcc8e9325fbadc0e58e7",
+  "productionIndexSha256": "dd9f5280ea14ecc3a48e72b06707a8b31919b86aeb1ac1432fe7ab95a6d18081",
+  "checks": [
+    "both launch modes WhatIf create no profile/process state",
+    "default launch disables readers despite inherited on and leaves harness/original sentinels unchanged",
+    "explicit opt-in overrides inherited off and actual Codex adapter ingests150 tokens from owned home",
+    "incremental append and repeated manual refresh retain exactly190 tokens and one session; real Models page matches API and excludes prompt content",
+    "reader-enabled restart preserves cursor and does not duplicate events",
+    "default restart disables collection and retains already collected review data"
+  ],
+  "limitations": [
+    "owned synthetic log and fake home; no customer data or credentials accessed",
+    "account quota probes disabled for this check",
+    "portable launcher only; installed wrapper opt-in is not exercised"
+  ]
+}

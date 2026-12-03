@@ -1,0 +1,72 @@
+{
+  "productionIndexSha256": "dd9f5280ea14ecc3a48e72b06707a8b31919b86aeb1ac1432fe7ab95a6d18081",
+  "fixture": "in-memory synthetic SQLite with compiled daemon and web",
+  "checks": [
+    {
+      "lang": "en",
+      "theme": "dark",
+      "currency": "USD",
+      "width": 1672,
+      "priceCases": [
+        {
+          "basis": "native",
+          "billedSourceUsd": 0.2,
+          "display": "$0.2000"
+        },
+        {
+          "basis": "computed",
+          "billedSourceUsd": 0.5,
+          "display": "$0.5000"
+        },
+        {
+          "basis": "estimated",
+          "billedSourceUsd": 0.25,
+          "display": "$0.2500"
+        },
+        {
+          "basis": "computed",
+          "billedSourceUsd": 0,
+          "display": "$0.0000"
+        },
+        {
+          "basis": "unknownCost",
+          "billedSourceUsd": null,
+          "display": "—"
+        }
+      ]
+    },
+    {
+      "lang": "th",
+      "theme": "light",
+      "currency": "THB",
+      "width": 390,
+      "priceCases": [
+        {
+          "basis": "native",
+          "billedSourceUsd": 0.2,
+          "display": "฿8.0"
+        },
+        {
+          "basis": "computed",
+          "billedSourceUsd": 0.5,
+          "display": "฿20.0"
+        },
+        {
+          "basis": "estimated",
+          "billedSourceUsd": 0.25,
+          "display": "฿10.0"
+        },
+        {
+          "basis": "computed",
+          "billedSourceUsd": 0,
+          "display": "฿0.00"
+        },
+        {
+          "basis": "unknownCost",
+          "billedSourceUsd": null,
+          "display": "—"
+        }
+      ]
+    }
+  ]
+}
