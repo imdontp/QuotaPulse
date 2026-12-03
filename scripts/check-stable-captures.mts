@@ -910,6 +910,13 @@ async function checkHistoryDetails(page: Page, lang: string, theme: string, pass
     assert.equal(badge.grain, record.grain, 'History badge must use the recorded grain');
     assert.equal(badge.text, labels[`history.${record.grain}`], 'History badge text must describe the actual record type');
     assert.ok(badge.contained, 'History badge must fit in its cell');
+    const basis = record.cost_usd !== null && ['native','computed','estimated'].includes(record.cost_source)
+      ? record.cost_source as 'native' | 'computed' | 'estimated' : 'unknownCost';
+    const cost = history.locator('tbody tr').filter({ has: page.getByRole('button', { name: `${labels['history.detail']} ${badge.id}`, exact: true }) }).locator('.qp-history-row-cost');
+    assert.equal(await cost.getAttribute('data-cost-basis'), basis);
+    assert.equal(await cost.locator('small').getAttribute('title'), labels[`history.${basis}`]);
+    assert.equal(await cost.locator('small>span[aria-hidden]').innerText(), labels[`history.costShort.${basis}`]);
+    assert.equal(await cost.locator('.qp-history-row-cost-amount').innerText() === '—', basis === 'unknownCost');
   }
   const row = records.find(item => item.event_id === eventId);
   assert.ok(row);

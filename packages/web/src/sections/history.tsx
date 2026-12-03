@@ -195,7 +195,10 @@ export function HistorySection({ sources, harnesses = [], redesign = false, onSc
     finally { if (mounted.current) setExporting(false); }
   };
   const date = (ms: number) => new Intl.DateTimeFormat(lang === 'th' ? 'th-TH' : 'en-US', { dateStyle: 'short', timeStyle: 'medium' }).format(ms);
-  const basis = (row: UsageEventRow) => t(row.cost_usd === null || !['native', 'computed', 'estimated'].includes(row.cost_source) ? 'history.unknownCost' : `history.${row.cost_source as 'native' | 'computed' | 'estimated'}`);
+  const costBasis = ({ cost_usd, cost_source }: UsageEventRow) =>
+    cost_usd !== null && (cost_source === 'native' || cost_source === 'computed' || cost_source === 'estimated')
+      ? cost_source : 'unknownCost';
+  const basis = (row: UsageEventRow) => t(`history.${costBasis(row)}`);
   // Harness ownership comes from source/profile metadata, independently of the routed model.
   const harnessVendor = (row: UsageEventRow) => (harnesses.find(harness => harness.harness === row.harness && harness.source_ids.includes(row.source_id))
     ?? harnesses.find(harness => harness.harness === row.harness && harness.profile === row.profile))?.vendor;
@@ -276,10 +279,13 @@ export function HistorySection({ sources, harnesses = [], redesign = false, onSc
         <TableHeader><TableRow>
           <TableHead aria-sort={redesign ? 'descending' : undefined}>{redesign ? <span className="qp-history-time-heading">{t('history.recordedAt')}<ArrowDown size={11} aria-hidden="true"/></span> : t('history.recordedAt')}</TableHead>
           {redesign ? <><TableHead>{t('col.project')}</TableHead><TableHead>{t('col.harness')}</TableHead></> : <><TableHead>{t('history.kind')}</TableHead><TableHead>{t('col.harness')}</TableHead><TableHead>{t('col.project')}</TableHead></>}
-          <TableHead>{t('history.provider')}</TableHead><TableHead>{t('col.model')}</TableHead><TableHead>{t('col.total')}</TableHead><TableHead>{t('history.basis')}</TableHead>
+          <TableHead>{t('history.provider')}</TableHead><TableHead>{t('col.model')}</TableHead><TableHead>{t('col.total')}</TableHead><TableHead>{t(redesign ? 'history.costColumn' : 'history.basis')}</TableHead>
           {redesign && <TableHead>{t('history.kind')}</TableHead>}<TableHead>{t('history.detail')}</TableHead>
         </TableRow></TableHeader>
         <TableBody>{snapshot.rows.map(row => {
+          const rowBasis = costBasis(row);
+          const price = rowBasis === 'unknownCost' ? null : row.cost_usd;
+          const amount = price === null ? '—' : f.money(price);
           const projectCell = <TableCell key="project" className="max-w-48 break-all">{redesign ? <span className="qp-history-project" data-tone={projectTone(row.project)} title={row.project ?? t('redesign.unassigned')}><Folder size={16} aria-hidden="true"/><span className="qp-history-identity-label">{row.project ?? t('redesign.unassigned')}</span></span> : row.project ?? t('redesign.unassigned')}</TableCell>;
           const harnessCell = <TableCell key="harness">{redesign ? <span className="qp-history-harness" data-harness={row.harness} title={row.source_name}><HarnessIcon harness={row.harness} vendor={harnessVendor(row)} label={row.harness}/><span className="qp-history-identity-label">{row.source_name}</span></span> : row.source_name}</TableCell>;
           const kindCell = <TableCell key="kind">{redesign ? <span className="qp-history-kind-badge" data-grain={row.grain}>{t(`history.${row.grain}`)}</span> : t(`history.${row.grain}`)}</TableCell>;
@@ -292,7 +298,10 @@ export function HistorySection({ sources, harnesses = [], redesign = false, onSc
               <span className="qp-history-token-value" title={String(row.total_tokens)} aria-label={String(row.total_tokens)}>{f.tokens(row.total_tokens)}</span>
               <span className="qp-history-token-bar" aria-hidden="true"><i data-token-ratio={tokenRatio(row.total_tokens)} style={{ width: `${tokenRatio(row.total_tokens) * 100}%` }}/></span>
             </span> : <span title={String(row.total_tokens)} aria-label={String(row.total_tokens)}>{row.total_tokens.toLocaleString(lang)}</span>}</TableCell>
-            <TableCell><span>{basis(row)}</span><br/><span title={f.explain(row.cost_usd) ?? undefined}>{row.cost_usd !== null && ['native', 'computed', 'estimated'].includes(row.cost_source) ? f.money(row.cost_usd) : '—'}</span></TableCell>
+            <TableCell>{redesign ? <span className="qp-history-row-cost" data-cost-basis={rowBasis}>
+              <strong className="qp-history-row-cost-amount" title={f.explain(price) ?? undefined}>{amount}</strong>
+              <small title={basis(row)}><span aria-hidden="true">{t(`history.costShort.${rowBasis}`)}</span><span className="sr-only">{basis(row)}</span></small>
+            </span> : <><span>{basis(row)}</span><br/><span title={f.explain(row.cost_usd) ?? undefined}>{amount}</span></>}</TableCell>
             {redesign && kindCell}
             <TableCell><Button onClick={event => { returnFocus.current = event.currentTarget; setCopyState('idle'); setSelectionSerial(serial => serial + 1); setSelection({ row, scope: snapshot!.scope }); }} aria-label={`${t('history.detail')} ${row.event_id}`}>#{row.event_id}</Button></TableCell>
           </TableRow>;
