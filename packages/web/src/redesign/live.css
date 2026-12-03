@@ -517,6 +517,14 @@ a.qp-live-feed-session:focus-visible { outline:2px solid var(--qp-accent); outli
     min-height:18px; padding:0; line-height:17px;
   }
 }
+@media(min-width:1536px) {
+  .qp-live-feed li {
+    grid-template-columns:84px minmax(130px,19%) minmax(80px,9%) minmax(80px,8%) minmax(95px,10%) minmax(112px,12%) minmax(90px,max-content);
+    justify-content:start;
+    padding-inline:5px;
+  }
+  .qp-live-feed li strong { text-align:left; }
+}
 
 /* Native English dark section roles use their independently measured type scale. */
 @media(min-width:1536px) {

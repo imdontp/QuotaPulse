@@ -1,0 +1,467 @@
+{
+  "productionIndexSha256": "215caeb6787ac9ef34731475fb864625af007cc93277e1bc2787c40b64013cba",
+  "browser": "158.0.8127.37",
+  "language": "en",
+  "theme": "dark",
+  "deviceScaleFactor": 1,
+  "reducedMotion": "reduce",
+  "fixture": "isolated synthetic fixture with sixteen additional historical cost records",
+  "beforeCommit": "83c2464c9230ffd06aab9a911e857134f8c97210",
+  "beforeProductionIndexSha256": "4db02aeb742145716a6033c0eeff8c625e81fb64493881943d37426041606e85",
+  "blueprintSha256": "28bc63571ddf7ecda1e12e8821c6184378ccfe6c3a599d6ccec29bf17fedb054",
+  "method": "Unmasked mean absolute RGB channel delta from the original concept on a 0\u2013255 scale; both builds captured twice at the original viewport.",
+  "captures": [
+    {
+      "route": "overview",
+      "viewport": {
+        "width": 1586,
+        "height": 992
+      },
+      "referenceSha256": "924849d96af48d5f0aae3ab330e01df929485020ef91e9c0516f1fd7cc0d96ce",
+      "beforeSha256": "f559e7909608fc5e496239cbaa45e8484807f28e8962f1b179c061b8e7002ec2",
+      "afterSha256": "f559e7909608fc5e496239cbaa45e8484807f28e8962f1b179c061b8e7002ec2",
+      "repeatIdentical": true,
+      "unchanged": true,
+      "unmaskedMeanAbsoluteRgbDeltaAgainstConcept": {
+        "before": 14.46123,
+        "after": 14.46123
+      }
+    },
+    {
+      "route": "live",
+      "viewport": {
+        "width": 1672,
+        "height": 941
+      },
+      "referenceSha256": "35f1e735c0d020824f666285038475a6be4af6413c02b3a20f9af75a54e46db6",
+      "beforeSha256": "259b563af88714cfbb7c7d4eb629400b84bd2491ca61457e123deb9d6bc266ab",
+      "afterSha256": "c6d8d82e05a4f7be6dcc62f6cb25293b802b85a3e0837e4e6a9f773086bb0a58",
+      "repeatIdentical": true,
+      "unchanged": false,
+      "unmaskedMeanAbsoluteRgbDeltaAgainstConcept": {
+        "before": 16.50633,
+        "after": 16.4747,
+        "feed": {
+          "bounds": [
+            242,
+            811,
+            1288,
+            941
+          ],
+          "before": 22.81778,
+          "after": 22.45183
+        }
+      },
+      "changedBounds": [
+        249,
+        810,
+        1267,
+        923
+      ],
+      "changedPixels": 20585,
+      "maxChannelDelta": 239,
+      "feedFirstRowColumnStarts": {
+        "before": [
+          249,
+          325,
+          546.86,
+          646.52,
+          735.98,
+          845.81,
+          1177.41
+        ],
+        "after": [
+          254,
+          346,
+          545.59,
+          644.34,
+          733.02,
+          841.84,
+          970.84
+        ]
+      }
+    },
+    {
+      "route": "projects",
+      "viewport": {
+        "width": 1672,
+        "height": 941
+      },
+      "referenceSha256": "279a3d044139bac6d8bf2f0abc0d4ddbc7dfcf82a67d3378992cca19bff74e75",
+      "beforeSha256": "3de8ce814fce5179fc06450be14cb1819e55e1d4e01305d9dd64e55a7f1928c8",
+      "afterSha256": "3de8ce814fce5179fc06450be14cb1819e55e1d4e01305d9dd64e55a7f1928c8",
+      "repeatIdentical": true,
+      "unchanged": true,
+      "unmaskedMeanAbsoluteRgbDeltaAgainstConcept": {
+        "before": 15.26444,
+        "after": 15.26444
+      }
+    },
+    {
+      "route": "models",
+      "viewport": {
+        "width": 1672,
+        "height": 941
+      },
+      "referenceSha256": "b055379b1469f65bcf85819a1b1e32ff431e72f4f0c7d4b23192d53212f83d2c",
+      "beforeSha256": "da522d5828274c47119c25e2b4eef4de2eb3a730c84479c5e1cf7207ad430faf",
+      "afterSha256": "8841684034abe8347b634691b76bac61c43150306b06cbb9111cf716327e11a4",
+      "repeatIdentical": true,
+      "unchanged": false,
+      "unmaskedMeanAbsoluteRgbDeltaAgainstConcept": {
+        "before": 13.95659,
+        "after": 13.95659
+      },
+      "changedBounds": [
+        1077,
+        533,
+        1078,
+        534
+      ],
+      "changedPixels": 1,
+      "maxChannelDelta": 1
+    },
+    {
+      "route": "history",
+      "viewport": {
+        "width": 1672,
+        "height": 941
+      },
+      "referenceSha256": "c1955ddc3343731812a4995223f0134cdba9dfa5932a7d25b6fa2e7f7eab5edf",
+      "beforeSha256": "d4ca18d5c39a4d25703d08dc4fdcfd02810d942e83f1f7b39cfc0e2ff224ce8b",
+      "afterSha256": "04bed20c11358045ba857b7b3d257271fe08fc8bb7c018f1587af5ff2fbdc294",
+      "repeatIdentical": true,
+      "unchanged": false,
+      "unmaskedMeanAbsoluteRgbDeltaAgainstConcept": {
+        "before": 15.22973,
+        "after": 15.22915
+      },
+      "changedBounds": [
+        1108,
+        485,
+        1186,
+        495
+      ],
+      "changedPixels": 418,
+      "maxChannelDelta": 231
+    },
+    {
+      "route": "alerts",
+      "viewport": {
+        "width": 1672,
+        "height": 941
+      },
+      "referenceSha256": "f2d05a17e7613035e2a41302baf6a8792ed519de66af0ab159dd56842062f104",
+      "beforeSha256": "64ba737b47f789b4b23290d8faa08e7996c0d1a179457f69fe8cf96e6e4eb98e",
+      "afterSha256": "64ba737b47f789b4b23290d8faa08e7996c0d1a179457f69fe8cf96e6e4eb98e",
+      "repeatIdentical": true,
+      "unchanged": true,
+      "unmaskedMeanAbsoluteRgbDeltaAgainstConcept": {
+        "before": 15.41788,
+        "after": 15.41788
+      }
+    },
+    {
+      "route": "providers",
+      "viewport": {
+        "width": 1672,
+        "height": 941
+      },
+      "referenceSha256": "12b01fc5549c79cb3043619401b993d8ae265e3bcbde9ef8cf4efe0f3d2210a6",
+      "beforeSha256": "f84aec5c2026f76ad6b99c3ee768f9f9437ac12312137653e6e92a9486af25d8",
+      "afterSha256": "f84aec5c2026f76ad6b99c3ee768f9f9437ac12312137653e6e92a9486af25d8",
+      "repeatIdentical": true,
+      "unchanged": true,
+      "unmaskedMeanAbsoluteRgbDeltaAgainstConcept": {
+        "before": 16.06536,
+        "after": 16.06536
+      }
+    },
+    {
+      "route": "cost",
+      "viewport": {
+        "width": 1672,
+        "height": 941
+      },
+      "referenceSha256": "f90cf0c904c8dcc7872032207ba4aebf849d9f891809e66884c4c7bf5689f88a",
+      "beforeSha256": "76e90781e0e00e118d10282a0695548a2c5cc3c54a3ab27719d6564198548978",
+      "afterSha256": "76e90781e0e00e118d10282a0695548a2c5cc3c54a3ab27719d6564198548978",
+      "repeatIdentical": true,
+      "unchanged": true,
+      "unmaskedMeanAbsoluteRgbDeltaAgainstConcept": {
+        "before": 16.02208,
+        "after": 16.02208
+      }
+    }
+  ],
+  "browserRasterTolerance": {
+    "maxChannelDelta": 10,
+    "maxChangedPixelFraction": 5e-05,
+    "masks": false
+  },
+  "stableCases": [
+    {
+      "page": "live",
+      "lang": "en",
+      "theme": "dark",
+      "filename": "live-en-dark.png",
+      "sha256": "1d45b98e566a79d3d7c098199896e476d94e0dfd91a08804941f03b74c9e2bab",
+      "semanticContrasts": [
+        {
+          "role": "danger",
+          "color": "#ff6b75",
+          "minimumRatio": 6.908033471113596
+        },
+        {
+          "role": "warning",
+          "color": "#f3b25c",
+          "minimumRatio": 10.285557832200997
+        },
+        {
+          "role": "series",
+          "color": "#a873f9",
+          "minimumRatio": 5.885453812610461
+        },
+        {
+          "role": "success",
+          "color": "#38d4b3",
+          "minimumRatio": 10.197384625219907
+        },
+        {
+          "role": "muted",
+          "color": "#a6b9dc",
+          "minimumRatio": 9.61472249279132
+        }
+      ],
+      "checkedElements": [
+        ".qp-daemon-badge[data-state=live]"
+      ],
+      "repeatSha256": "9af5715609cafd3f633907f23279fa2eb78f02e5d9f17e4fc528b3a191edce8d",
+      "changedPixels": 24,
+      "maxChannelDelta": 1
+    },
+    {
+      "page": "live",
+      "lang": "en",
+      "theme": "light",
+      "filename": "live-en-light.png",
+      "sha256": "ec5b831ca63a40b9b1ba96e455799b0505d868e5812221c16a70d49ff8389630",
+      "semanticContrasts": [
+        {
+          "role": "danger",
+          "color": "#b42335",
+          "minimumRatio": 5.303262686629763
+        },
+        {
+          "role": "warning",
+          "color": "#875000",
+          "minimumRatio": 5.394781813745665
+        },
+        {
+          "role": "series",
+          "color": "#7040bb",
+          "minimumRatio": 5.459668018288356
+        },
+        {
+          "role": "success",
+          "color": "#006b57",
+          "minimumRatio": 5.289808851177433
+        },
+        {
+          "role": "muted",
+          "color": "#52657c",
+          "minimumRatio": 4.882168252171452
+        }
+      ],
+      "checkedElements": [
+        ".qp-daemon-badge[data-state=live]"
+      ],
+      "repeatSha256": "ec5b831ca63a40b9b1ba96e455799b0505d868e5812221c16a70d49ff8389630",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "page": "live",
+      "lang": "th",
+      "theme": "dark",
+      "filename": "live-th-dark.png",
+      "sha256": "383d093a771e5622cbcafae5447d6e0b69b2f7020d1934a5b382c671f410d464",
+      "semanticContrasts": [
+        {
+          "role": "danger",
+          "color": "#ff6b75",
+          "minimumRatio": 6.908033471113596
+        },
+        {
+          "role": "warning",
+          "color": "#f3b25c",
+          "minimumRatio": 10.285557832200997
+        },
+        {
+          "role": "series",
+          "color": "#a873f9",
+          "minimumRatio": 5.885453812610461
+        },
+        {
+          "role": "success",
+          "color": "#38d4b3",
+          "minimumRatio": 10.197384625219907
+        },
+        {
+          "role": "muted",
+          "color": "#a6b9dc",
+          "minimumRatio": 9.61472249279132
+        }
+      ],
+      "checkedElements": [
+        ".qp-daemon-badge[data-state=live]"
+      ],
+      "repeatSha256": "daa62cc9cb3d7a44a6e23438e777276f8173a49f4e4ff546414f85c932ca8ff6",
+      "changedPixels": 24,
+      "maxChannelDelta": 1
+    },
+    {
+      "page": "live",
+      "lang": "th",
+      "theme": "light",
+      "filename": "live-th-light.png",
+      "sha256": "78af22acb29bdefd876671ed15b34b75aa3372c29fd117447e58c49ed9fd2172",
+      "semanticContrasts": [
+        {
+          "role": "danger",
+          "color": "#b42335",
+          "minimumRatio": 5.303262686629763
+        },
+        {
+          "role": "warning",
+          "color": "#875000",
+          "minimumRatio": 5.394781813745665
+        },
+        {
+          "role": "series",
+          "color": "#7040bb",
+          "minimumRatio": 5.459668018288356
+        },
+        {
+          "role": "success",
+          "color": "#006b57",
+          "minimumRatio": 5.289808851177433
+        },
+        {
+          "role": "muted",
+          "color": "#52657c",
+          "minimumRatio": 4.882168252171452
+        }
+      ],
+      "checkedElements": [
+        ".qp-daemon-badge[data-state=live]"
+      ],
+      "repeatSha256": "78af22acb29bdefd876671ed15b34b75aa3372c29fd117447e58c49ed9fd2172",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    }
+  ],
+  "liveDensityChecks": [
+    {
+      "lang": "en",
+      "theme": "dark",
+      "bottom": 931.25,
+      "sessions": 10,
+      "records": 8
+    },
+    {
+      "lang": "en",
+      "theme": "light",
+      "bottom": 931.25,
+      "sessions": 10,
+      "records": 8
+    },
+    {
+      "lang": "th",
+      "theme": "dark",
+      "bottom": 931.25,
+      "sessions": 10,
+      "records": 8
+    },
+    {
+      "lang": "th",
+      "theme": "light",
+      "bottom": 931.25,
+      "sessions": 10,
+      "records": 8
+    }
+  ],
+  "liveRefreshChecks": [
+    {
+      "lang": "en",
+      "theme": "dark",
+      "sameKeyPauseSuccessDiscarded": true,
+      "routeABASuccessDiscarded": true,
+      "obsoleteFailureDiscarded": true,
+      "completeSnapshotRetainedOnFailure": true,
+      "pausedExternalRouteFrozen": true,
+      "resumedExactScope": true,
+      "staleSuccessCommits": 0,
+      "groupedRequests": 10,
+      "writeRequests": 0
+    },
+    {
+      "lang": "en",
+      "theme": "light",
+      "sameKeyPauseSuccessDiscarded": true,
+      "routeABASuccessDiscarded": true,
+      "obsoleteFailureDiscarded": true,
+      "completeSnapshotRetainedOnFailure": true,
+      "pausedExternalRouteFrozen": true,
+      "resumedExactScope": true,
+      "staleSuccessCommits": 0,
+      "groupedRequests": 10,
+      "writeRequests": 0
+    },
+    {
+      "lang": "th",
+      "theme": "dark",
+      "sameKeyPauseSuccessDiscarded": true,
+      "routeABASuccessDiscarded": true,
+      "obsoleteFailureDiscarded": true,
+      "completeSnapshotRetainedOnFailure": true,
+      "pausedExternalRouteFrozen": true,
+      "resumedExactScope": true,
+      "staleSuccessCommits": 0,
+      "groupedRequests": 10,
+      "writeRequests": 0
+    },
+    {
+      "lang": "th",
+      "theme": "light",
+      "sameKeyPauseSuccessDiscarded": true,
+      "routeABASuccessDiscarded": true,
+      "obsoleteFailureDiscarded": true,
+      "completeSnapshotRetainedOnFailure": true,
+      "pausedExternalRouteFrozen": true,
+      "resumedExactScope": true,
+      "staleSuccessCommits": 0,
+      "groupedRequests": 10,
+      "writeRequests": 0
+    }
+  ],
+  "historyStandaloneReplay": {
+    "route": "history",
+    "viewport": {
+      "width": 1672,
+      "height": 941
+    },
+    "sha256": "04bed20c11358045ba857b7b3d257271fe08fc8bb7c018f1587af5ff2fbdc294",
+    "repeatSha256": "04bed20c11358045ba857b7b3d257271fe08fc8bb7c018f1587af5ff2fbdc294",
+    "repeatIdentical": true
+  },
+  "compiledStyleSheets": {
+    "identical": 17,
+    "beforeOnly": {
+      "live-GnHRZ-gc.css": "1ab1925264516153a555522cef7cb1007b2eb66b6eb09700aecd3422b781b483"
+    },
+    "afterOnly": {
+      "live-BN-tWmPH.css": "647b9751366a1ecdf3311f21fa0cf7e242187c53ac2f830f77ac00c8d88ebf98"
+    }
+  }
+}

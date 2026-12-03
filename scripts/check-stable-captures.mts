@@ -415,6 +415,19 @@ async function checkLiveDensity(page: Page, lang: string, theme: string, pending
   }
   const feedFrame = await page.locator('.qp-live-feed').boundingBox();
   assert.ok(feedFrame);
+  const feedColumns = await records.evaluateAll(rows => rows.map(row => {
+    const amount = row.querySelector('strong')!;
+    const model = row.querySelector('.qp-live-feed-model')!;
+    const text = document.createRange();
+    text.selectNodeContents(amount);
+    return { modelRight: model.getBoundingClientRect().right, amountLeft: text.getBoundingClientRect().left,
+      amountRight: text.getBoundingClientRect().right, amountLines: text.getClientRects().length };
+  }));
+  for (const row of feedColumns) {
+    assert.ok(Math.abs(row.amountLeft - row.modelRight - 8) <= 1, 'Live feed total sits beside the model column');
+    assert.ok(row.amountLeft < feedFrame.x + feedFrame.width * 0.8, 'Live feed retains its trailing space');
+    assert.ok(row.amountLines === 1 && row.amountRight <= feedFrame.x + feedFrame.width, 'Live feed total fits on one line');
+  }
   assert.ok(await records.nth(5).evaluate((element, bottom) => element.getBoundingClientRect().bottom <= bottom + 1, feedFrame.y + feedFrame.height), 'Six complete feed rows must fit the source viewport');
   const firstFeedPage = await records.allTextContents();
   const feedButtons = page.locator('.qp-live-feed-pagination button');
