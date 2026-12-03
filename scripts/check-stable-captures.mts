@@ -1196,17 +1196,24 @@ async function checkProviders(page: Page, lang: string, theme: string, pending: 
   assert.ok((await page.locator('.qp-provider-detail h2').textContent())!.includes(emptyTitle!));
   assert.ok((await page.locator('.qp-provider-detail').textContent())!.includes(providerMessages['redesign.providerNoQuota']));
   const last = rows.last().locator('button'); const owner = await last.locator('.qp-provider-comparison-name').textContent();
+  const chartTop = await page.locator('.qp-provider-comparison-chart').evaluate(element => element.getBoundingClientRect().top + scrollY);
   await last.focus(); await page.keyboard.press('Enter');
   assert.equal(await last.getAttribute('aria-pressed'), 'true');
   assert.ok((await page.locator('.qp-provider-detail h2').textContent())!.includes(owner!));
   assert.equal(await page.locator('.qp-provider-inspector').getAttribute('open'), '');
   assert.equal(await page.locator('.qp-provider-detail').isVisible(), true);
+  const inspectorToggle = page.locator('.qp-provider-inspector>summary');
+  assert.ok(await inspectorToggle.evaluate(element => document.activeElement === element));
+  assert.equal(await page.locator('.qp-provider-comparison-chart').evaluate(element => element.getBoundingClientRect().top + scrollY), chartTop);
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('.qp-provider-inspector').getAttribute('open'), null);
+  assert.ok(await last.evaluate(element => document.activeElement === element));
+  await page.keyboard.press('Enter');
   assert.equal(await page.locator('.qp-provider-detail-windows>div').count(), 2, 'The owner inspector retains every quota window');
   await page.locator('.qp-provider-comparison select').selectOption('weekly');
   assert.equal(await visibleWindows.count(), 5, 'Changing the comparison window does not hide card quota rows');
   assert.equal(await page.locator('.qp-provider-detail-windows>div').count(), 2, 'Changing the comparison window does not hide owner detail');
   await page.locator('.qp-provider-comparison select').selectOption('monthly');
-  const inspectorToggle = page.locator('.qp-provider-inspector>summary');
   await inspectorToggle.focus(); await page.keyboard.press('Enter');
   assert.equal(await page.locator('.qp-provider-detail').isVisible(), false);
   await inspectorToggle.focus(); await page.keyboard.press('Enter');
@@ -1271,7 +1278,10 @@ async function checkProviders(page: Page, lang: string, theme: string, pending: 
     })));
     assert.ok(sizes.every(card => card.height < 245 && card.footerInside), `Single-window cards must stay compact with their footer visible: ${JSON.stringify(sizes)}`);
     assert.equal(await rows.count(), 6);
-    assert.ok((await page.locator('.qp-provider-comparison-chart').boundingBox())!.y < 941, 'Dense provider cards must leave the comparison in view');
+    const chart = await page.locator('.qp-provider-comparison-chart').boundingBox();
+    assert.ok(chart && chart.y >= 0 && chart.y + chart.height <= 941, `Dense provider cards must leave the complete comparison in view: ${JSON.stringify(chart)}`);
+    const fullOwnerNames = await rows.locator('.qp-provider-comparison-name').evaluateAll(elements => elements.every(element => element.getAttribute('title') === element.textContent));
+    assert.ok(fullOwnerNames, 'Compact chart labels must retain the full owner name');
   } finally { await page.unroute(pattern); }
   providerChecks.push({ lang, theme, bottom, compared: latest.length, unavailable: true, expired: true, proportional: true });
 }

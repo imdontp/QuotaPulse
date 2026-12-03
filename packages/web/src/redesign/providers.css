@@ -46,7 +46,7 @@
 .qp-provider-heading-icon { width:46px; height:46px; display:grid; place-items:center; border-radius:11px; background:linear-gradient(135deg,var(--qp-glow),var(--qp-panel)); border:1px solid var(--qp-border); }
 .qp-provider-card { background:radial-gradient(ellipse at 20% 0,color-mix(in srgb,var(--qp-accent) 6%,transparent),transparent 65%),var(--qp-panel); }
 .qp-provider-inspector { min-width:0; }
-.qp-provider-inspector>summary { cursor:pointer; color:var(--qp-muted); font-size:11px; padding:8px 12px; border:1px solid var(--qp-border); border-radius:8px; }
+.qp-provider-inspector>summary { cursor:pointer; color:var(--qp-muted); font-size:11px; padding:8px 12px; border:1px solid var(--qp-border); border-radius:8px; scroll-margin-top:70px; }
 .qp-provider-inspector[open]>summary { color:var(--qp-accent); margin-bottom:10px; }
 .qp-provider-reader-identity { display:flex; align-items:center; gap:6px; }
 .qp-provider-reader-identity svg { width:16px; height:16px; flex:none; }
@@ -164,13 +164,16 @@
   .qp-provider-comparison-chart { --qp-provider-plot-height:96px; display:grid; grid-template-columns:32px minmax(0,1fr); gap:8px; padding-top:16px; }
   .qp-provider-axis { display:block; position:relative; color:var(--qp-muted); font-size:10px; height:var(--qp-provider-plot-height); }
   .qp-provider-axis>span { position:absolute; right:0; transform:translateY(-50%); }
-  .qp-provider-comparison-chart ol { display:flex; align-items:start; gap:12px; min-width:0; background:repeating-linear-gradient(to top,transparent 0,transparent 23px,var(--qp-border) 23px,var(--qp-border) 24px); background-size:100% var(--qp-provider-plot-height); background-repeat:no-repeat; }
+  .qp-provider-comparison-chart ol { display:flex; align-items:start; gap:12px; min-width:0; background:repeating-linear-gradient(to top,transparent 0,transparent calc(var(--qp-provider-plot-height) / 4 - 1px),var(--qp-border) calc(var(--qp-provider-plot-height) / 4 - 1px),var(--qp-border) calc(var(--qp-provider-plot-height) / 4)); background-size:100% var(--qp-provider-plot-height); background-repeat:no-repeat; }
   .qp-provider-comparison-chart li { position:relative; display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:var(--qp-provider-plot-height) auto; gap:5px; flex:1; min-width:0; text-align:center; }
   .qp-provider-comparison-chart li>strong { position:absolute; top:var(--qp-value-top); left:50%; transform:translate(-50%,calc(-100% - 4px)); }
   .qp-provider-comparison-chart li>.qp-bar { grid-row:1; width:min(100%,48px); height:var(--qp-provider-plot-height); justify-self:center; background:transparent; display:flex; align-items:end; border-radius:0; }
   .qp-provider-comparison-chart li>.qp-bar>span { width:100%; height:var(--qp-quota-used); border-radius:5px 5px 0 0; background:linear-gradient(to top,var(--qp-series),var(--qp-accent)); }
   .qp-provider-comparison-chart li>button { grid-row:2; text-align:center; line-height:1.4; }
+  .qp-provider-comparison-chart li>button>span:first-child { flex:none; }
+  .qp-provider-comparison-name { min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
   .qp-provider-grid { grid-template-columns:repeat(4,minmax(0,1fr)); column-gap:10px; padding:0 4px; align-content:start; align-items:start; }
+  .qp-provider-grid:has(>.qp-provider-card:nth-child(5)) + .qp-provider-bottom .qp-provider-comparison-chart { --qp-provider-plot-height:76px; }
   .qp-provider-card { padding:14px; gap:12px; align-content:start; }
   .qp-provider-card[data-window-count="1"] { gap:6px; }
   .qp-provider-card footer { gap:4px 8px; }
@@ -315,7 +318,7 @@
     position:absolute;
     top:0; left:0; right:0;
     height:calc(var(--qp-provider-plot-height) + 1px);
-    background:radial-gradient(circle at 1px 1px,#0f203a 1px,transparent 1.2px) 0 0/4px 24px repeat;
+    background:radial-gradient(circle at 1px 1px,#0f203a 1px,transparent 1.2px) 0 0/4px calc(var(--qp-provider-plot-height) / 4) repeat;
     pointer-events:none;
   }
   .qp-redesign[data-testid=production-providers][data-theme=dark] .qp-provider-comparison-chart li>.qp-bar>span {

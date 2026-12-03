@@ -1,0 +1,760 @@
+{
+  "productionIndexSha256": "1b746049dc6ba54e5f6874e0d1aaed89fdc997d46eb7c4bcc41cda6d328ef4bd",
+  "browser": "158.0.8127.37",
+  "language": "en",
+  "theme": "dark",
+  "deviceScaleFactor": 1,
+  "reducedMotion": "reduce",
+  "referenceSha256": "12b01fc5549c79cb3043619401b993d8ae265e3bcbde9ef8cf4efe0f3d2210a6",
+  "viewport": {
+    "width": 1672,
+    "height": 941
+  },
+  "standard": {
+    "beforeProductionIndexSha256": "e37dce4894f35dbaf5aa508f99bcc8d537b8f30f35afdc115496d98b4dbd5d3c",
+    "beforeSha256": "c4761135c6bc9a60710a66123ae7cfb00674326f253a97daf99e261ca5ef8688",
+    "afterSha256": "555fa8c6429888a1d8c6018607e6a5984119fc7771cb470650ae82750bc6779c",
+    "repeatIdentical": true,
+    "changedBounds": [
+      236,
+      524,
+      1660,
+      817
+    ],
+    "unmaskedMeanAbsoluteRgbDeltaAgainstConcept": {
+      "before": 16.07363,
+      "after": 15.95966
+    }
+  },
+  "dense": {
+    "beforeProductionIndexSha256": "e37dce4894f35dbaf5aa508f99bcc8d537b8f30f35afdc115496d98b4dbd5d3c",
+    "beforeSha256": "574c44a8b4c08c500fca3adac9021d9fa6019a6ee581bffcf0a545db98b1bd89",
+    "afterSha256": "1b6c5437b736962335fc2f0a3c8d6487f61fd5b7e3378afe4c02b5c54303613b",
+    "repeatIdentical": true,
+    "changedBounds": [
+      0,
+      3,
+      1672,
+      941
+    ],
+    "unmaskedMeanAbsoluteRgbDeltaAgainstConcept": {
+      "before": 17.40571,
+      "after": 17.47535
+    }
+  },
+  "denseFixture": "isolated synthetic provider fixture with four additional supported profile owners and one monthly observation each",
+  "denseLayout": {
+    "before": {
+      "cards": [
+        {
+          "title": "OpenAI Subscription",
+          "height": 360,
+          "windowCount": 3,
+          "top": 152,
+          "footerInside": true
+        },
+        {
+          "title": "OpenCode Go Subscription",
+          "height": 360,
+          "windowCount": 2,
+          "top": 152,
+          "footerInside": true
+        },
+        {
+          "title": "Claude review workspace",
+          "height": 187,
+          "windowCount": 1,
+          "top": 152,
+          "footerInside": true
+        },
+        {
+          "title": "Claude review lab workspace",
+          "height": 187,
+          "windowCount": 1,
+          "top": 152,
+          "footerInside": true
+        },
+        {
+          "title": "OpenAI review workspace",
+          "height": 187,
+          "windowCount": 1,
+          "top": 524,
+          "footerInside": true
+        },
+        {
+          "title": "OpenCode review workspace",
+          "height": 187,
+          "windowCount": 1,
+          "top": 524,
+          "footerInside": true
+        },
+        {
+          "title": "Claude Company Subscription",
+          "height": 156,
+          "windowCount": 0,
+          "top": 524,
+          "footerInside": true
+        },
+        {
+          "title": "Claude Personal Subscription",
+          "height": 156,
+          "windowCount": 0,
+          "top": 524,
+          "footerInside": true
+        }
+      ],
+      "chart": {
+        "x": 251,
+        "y": 838,
+        "width": 678,
+        "height": 163.171875,
+        "top": 838,
+        "right": 929,
+        "bottom": 1001.171875,
+        "left": 251
+      },
+      "bars": [
+        "72%",
+        "58%",
+        "83%",
+        "0%",
+        "40%",
+        "56%"
+      ]
+    },
+    "after": {
+      "cards": [
+        {
+          "title": "OpenAI Subscription",
+          "height": 360,
+          "windowCount": 3,
+          "top": 152,
+          "footerInside": true
+        },
+        {
+          "title": "OpenCode Go Subscription",
+          "height": 360,
+          "windowCount": 2,
+          "top": 152,
+          "footerInside": true
+        },
+        {
+          "title": "Claude review workspace",
+          "height": 187,
+          "windowCount": 1,
+          "top": 152,
+          "footerInside": true
+        },
+        {
+          "title": "Claude review lab workspace",
+          "height": 187,
+          "windowCount": 1,
+          "top": 152,
+          "footerInside": true
+        },
+        {
+          "title": "OpenAI review workspace",
+          "height": 187,
+          "windowCount": 1,
+          "top": 524,
+          "footerInside": true
+        },
+        {
+          "title": "OpenCode review workspace",
+          "height": 187,
+          "windowCount": 1,
+          "top": 524,
+          "footerInside": true
+        },
+        {
+          "title": "Claude Company Subscription",
+          "height": 156,
+          "windowCount": 0,
+          "top": 524,
+          "footerInside": true
+        },
+        {
+          "title": "Claude Personal Subscription",
+          "height": 156,
+          "windowCount": 0,
+          "top": 524,
+          "footerInside": true
+        }
+      ],
+      "chart": {
+        "x": 251,
+        "y": 791.5,
+        "width": 678,
+        "height": 121,
+        "top": 791.5,
+        "right": 929,
+        "bottom": 912.5,
+        "left": 251
+      },
+      "bars": [
+        "72%",
+        "58%",
+        "83%",
+        "0%",
+        "40%",
+        "56%"
+      ]
+    }
+  },
+  "stableBrowserRegression": {
+    "captureMatrix": {
+      "languages": [
+        "en",
+        "th"
+      ],
+      "themes": [
+        "dark",
+        "light"
+      ],
+      "complete": true
+    },
+    "tolerance": {
+      "maxChannelDelta": 10,
+      "maxChangedPixelFraction": 5e-05,
+      "masks": false
+    },
+    "providerChecks": [
+      {
+        "lang": "en",
+        "theme": "dark",
+        "bottom": 760,
+        "compared": 2,
+        "unavailable": true,
+        "expired": true,
+        "proportional": true
+      },
+      {
+        "lang": "en",
+        "theme": "light",
+        "bottom": 760,
+        "compared": 2,
+        "unavailable": true,
+        "expired": true,
+        "proportional": true
+      },
+      {
+        "lang": "th",
+        "theme": "dark",
+        "bottom": 760,
+        "compared": 2,
+        "unavailable": true,
+        "expired": true,
+        "proportional": true
+      },
+      {
+        "lang": "th",
+        "theme": "light",
+        "bottom": 760,
+        "compared": 2,
+        "unavailable": true,
+        "expired": true,
+        "proportional": true
+      }
+    ],
+    "cases": [
+      {
+        "page": "providers",
+        "lang": "en",
+        "theme": "dark",
+        "filename": "providers-en-dark.png",
+        "sha256": "d404e01d46be4b5fe8a0944fa0dcbd7ab2b0a1feb49663eb18f9eb1da1e5f190",
+        "semanticContrasts": [
+          {
+            "role": "danger",
+            "color": "#ff6b75",
+            "minimumRatio": 6.908033471113596
+          },
+          {
+            "role": "warning",
+            "color": "#f3b25c",
+            "minimumRatio": 10.285557832200997
+          },
+          {
+            "role": "series",
+            "color": "#a873f9",
+            "minimumRatio": 5.885453812610461
+          },
+          {
+            "role": "success",
+            "color": "#38d4b3",
+            "minimumRatio": 10.197384625219907
+          },
+          {
+            "role": "muted",
+            "color": "#a6b9dc",
+            "minimumRatio": 9.61472249279132
+          }
+        ],
+        "checkedElements": [
+          ".qp-daemon-badge[data-state=live]"
+        ],
+        "repeatSha256": "516509519aa7c6dbb3b116cd9b3a6022b64f373ad6c2eda326127f1c55357f4c",
+        "changedPixels": 7,
+        "maxChannelDelta": 7
+      },
+      {
+        "page": "providers",
+        "lang": "en",
+        "theme": "light",
+        "filename": "providers-en-light.png",
+        "sha256": "d105564dbb46f3bdbe47fd7dce47ca6dc5b9b8c1c19cbb6899f17b3451ca2b1d",
+        "semanticContrasts": [
+          {
+            "role": "danger",
+            "color": "#b42335",
+            "minimumRatio": 5.303262686629763
+          },
+          {
+            "role": "warning",
+            "color": "#875000",
+            "minimumRatio": 5.394781813745665
+          },
+          {
+            "role": "series",
+            "color": "#7040bb",
+            "minimumRatio": 5.459668018288356
+          },
+          {
+            "role": "success",
+            "color": "#006b57",
+            "minimumRatio": 5.289808851177433
+          },
+          {
+            "role": "muted",
+            "color": "#52657c",
+            "minimumRatio": 4.882168252171452
+          }
+        ],
+        "checkedElements": [
+          ".qp-daemon-badge[data-state=live]"
+        ],
+        "repeatSha256": "d105564dbb46f3bdbe47fd7dce47ca6dc5b9b8c1c19cbb6899f17b3451ca2b1d",
+        "changedPixels": 0,
+        "maxChannelDelta": 0
+      },
+      {
+        "page": "providers",
+        "lang": "th",
+        "theme": "dark",
+        "filename": "providers-th-dark.png",
+        "sha256": "6b9a634ed338b93d9a5707799462faaf5d51febcdb7f21be15ef2feef6fce8fc",
+        "semanticContrasts": [
+          {
+            "role": "danger",
+            "color": "#ff6b75",
+            "minimumRatio": 6.908033471113596
+          },
+          {
+            "role": "warning",
+            "color": "#f3b25c",
+            "minimumRatio": 10.285557832200997
+          },
+          {
+            "role": "series",
+            "color": "#a873f9",
+            "minimumRatio": 5.885453812610461
+          },
+          {
+            "role": "success",
+            "color": "#38d4b3",
+            "minimumRatio": 10.197384625219907
+          },
+          {
+            "role": "muted",
+            "color": "#a6b9dc",
+            "minimumRatio": 9.61472249279132
+          }
+        ],
+        "checkedElements": [
+          ".qp-daemon-badge[data-state=live]"
+        ],
+        "repeatSha256": "1e55f9dddda17ab52a4df2c9b84f2607a852bb24e21a94e31a562b706b4d3f7f",
+        "changedPixels": 3,
+        "maxChannelDelta": 1
+      },
+      {
+        "page": "providers",
+        "lang": "th",
+        "theme": "light",
+        "filename": "providers-th-light.png",
+        "sha256": "93571b25817ceb89d67a5ecb5543248ab0fb26f1a78eb06c49496d895c6c1cf2",
+        "semanticContrasts": [
+          {
+            "role": "danger",
+            "color": "#b42335",
+            "minimumRatio": 5.303262686629763
+          },
+          {
+            "role": "warning",
+            "color": "#875000",
+            "minimumRatio": 5.394781813745665
+          },
+          {
+            "role": "series",
+            "color": "#7040bb",
+            "minimumRatio": 5.459668018288356
+          },
+          {
+            "role": "success",
+            "color": "#006b57",
+            "minimumRatio": 5.289808851177433
+          },
+          {
+            "role": "muted",
+            "color": "#52657c",
+            "minimumRatio": 4.882168252171452
+          }
+        ],
+        "checkedElements": [
+          ".qp-daemon-badge[data-state=live]"
+        ],
+        "repeatSha256": "93571b25817ceb89d67a5ecb5543248ab0fb26f1a78eb06c49496d895c6c1cf2",
+        "changedPixels": 0,
+        "maxChannelDelta": 0
+      }
+    ]
+  },
+  "nativeBrowserMotion": {
+    "renderer": "software",
+    "playbackRate": 1,
+    "providersStages": [
+      {
+        "label": "providers-initial-static",
+        "effects": []
+      },
+      {
+        "label": "providers-keyboard-owner-opens-real-inspector",
+        "effects": [
+          {
+            "key": "opencode:go",
+            "duration": 180,
+            "frames": [
+              {
+                "opacity": 0.78
+              },
+              {
+                "opacity": 1
+              }
+            ],
+            "state": "idle",
+            "iterations": 1,
+            "fill": "none",
+            "finishedTime": 180
+          },
+          {
+            "key": "opencode:go",
+            "duration": 700,
+            "frames": [
+              {
+                "outlineColor": "color-mix(in srgb,var(--qp-accent) 85%,transparent)",
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineOffset": "-2px"
+              },
+              {
+                "outlineColor": "transparent",
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineOffset": "-2px"
+              }
+            ],
+            "state": "idle",
+            "iterations": 1,
+            "fill": "none",
+            "finishedTime": 700
+          },
+          {
+            "key": "opencode:go",
+            "duration": 180,
+            "frames": [
+              {
+                "opacity": 0.78
+              },
+              {
+                "opacity": 1
+              }
+            ],
+            "state": "idle",
+            "iterations": 1,
+            "fill": "none",
+            "finishedTime": 180
+          },
+          {
+            "key": "opencode:go",
+            "duration": 700,
+            "frames": [
+              {
+                "outlineColor": "color-mix(in srgb,var(--qp-accent) 85%,transparent)",
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineOffset": "-2px"
+              },
+              {
+                "outlineColor": "transparent",
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineOffset": "-2px"
+              }
+            ],
+            "state": "idle",
+            "iterations": 1,
+            "fill": "none",
+            "finishedTime": 700
+          }
+        ]
+      },
+      {
+        "label": "providers-same-open-owner-noop-static",
+        "effects": []
+      },
+      {
+        "label": "providers-native-summary-reopen-no-selection-replay",
+        "effects": []
+      },
+      {
+        "label": "providers-default-owner-closed-to-explicit-open",
+        "effects": [
+          {
+            "key": "opencode:go",
+            "duration": 180,
+            "frames": [
+              {
+                "opacity": 0.78
+              },
+              {
+                "opacity": 1
+              }
+            ],
+            "state": "idle",
+            "iterations": 1,
+            "fill": "none",
+            "finishedTime": 180
+          },
+          {
+            "key": "opencode:go",
+            "duration": 700,
+            "frames": [
+              {
+                "outlineColor": "color-mix(in srgb,var(--qp-accent) 85%,transparent)",
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineOffset": "-2px"
+              },
+              {
+                "outlineColor": "transparent",
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineOffset": "-2px"
+              }
+            ],
+            "state": "idle",
+            "iterations": 1,
+            "fill": "none",
+            "finishedTime": 700
+          },
+          {
+            "key": "opencode:go",
+            "duration": 180,
+            "frames": [
+              {
+                "opacity": 0.78
+              },
+              {
+                "opacity": 1
+              }
+            ],
+            "state": "idle",
+            "iterations": 1,
+            "fill": "none",
+            "finishedTime": 180
+          },
+          {
+            "key": "opencode:go",
+            "duration": 700,
+            "frames": [
+              {
+                "outlineColor": "color-mix(in srgb,var(--qp-accent) 85%,transparent)",
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineOffset": "-2px"
+              },
+              {
+                "outlineColor": "transparent",
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineOffset": "-2px"
+              }
+            ],
+            "state": "idle",
+            "iterations": 1,
+            "fill": "none",
+            "finishedTime": 700
+          }
+        ]
+      },
+      {
+        "label": "providers-comparison-selects-exact-owner",
+        "effects": [
+          {
+            "key": "openai:subscription",
+            "duration": 180,
+            "frames": [
+              {
+                "opacity": 0.78
+              },
+              {
+                "opacity": 1
+              }
+            ],
+            "state": "idle",
+            "iterations": 1,
+            "fill": "none",
+            "finishedTime": 180
+          },
+          {
+            "key": "openai:subscription",
+            "duration": 700,
+            "frames": [
+              {
+                "outlineColor": "color-mix(in srgb,var(--qp-accent) 85%,transparent)",
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineOffset": "-2px"
+              },
+              {
+                "outlineColor": "transparent",
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineOffset": "-2px"
+              }
+            ],
+            "state": "idle",
+            "iterations": 1,
+            "fill": "none",
+            "finishedTime": 700
+          },
+          {
+            "key": "openai:subscription",
+            "duration": 180,
+            "frames": [
+              {
+                "opacity": 0.78
+              },
+              {
+                "opacity": 1
+              }
+            ],
+            "state": "idle",
+            "iterations": 1,
+            "fill": "none",
+            "finishedTime": 180
+          },
+          {
+            "key": "openai:subscription",
+            "duration": 700,
+            "frames": [
+              {
+                "outlineColor": "color-mix(in srgb,var(--qp-accent) 85%,transparent)",
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineOffset": "-2px"
+              },
+              {
+                "outlineColor": "transparent",
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineOffset": "-2px"
+              }
+            ],
+            "state": "idle",
+            "iterations": 1,
+            "fill": "none",
+            "finishedTime": 700
+          }
+        ]
+      },
+      {
+        "label": "providers-duplicate-overview-static",
+        "effects": []
+      },
+      {
+        "label": "providers-reduced-owner-static",
+        "effects": []
+      },
+      {
+        "label": "providers-visible-card-offscreen-detail-not-queued",
+        "effects": [
+          {
+            "key": "openai:subscription",
+            "duration": 180,
+            "frames": [
+              {
+                "opacity": 0.78
+              },
+              {
+                "opacity": 1
+              }
+            ],
+            "state": "idle",
+            "iterations": 1,
+            "fill": "none",
+            "finishedTime": 180
+          },
+          {
+            "key": "openai:subscription",
+            "duration": 700,
+            "frames": [
+              {
+                "outlineColor": "color-mix(in srgb,var(--qp-accent) 85%,transparent)",
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineOffset": "-2px"
+              },
+              {
+                "outlineColor": "transparent",
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineOffset": "-2px"
+              }
+            ],
+            "state": "idle",
+            "iterations": 1,
+            "fill": "none",
+            "finishedTime": 700
+          }
+        ]
+      },
+      {
+        "label": "providers-offscreen-return-no-replay",
+        "effects": []
+      },
+      {
+        "label": "providers-active-unmount-cancels",
+        "effects": [
+          {
+            "state": "idle",
+            "connected": false
+          },
+          {
+            "state": "idle",
+            "connected": false
+          },
+          {
+            "state": "idle",
+            "connected": false
+          },
+          {
+            "state": "idle",
+            "connected": false
+          }
+        ]
+      }
+    ],
+    "suiteResult": "All Providers stages passed. The subsequent Runtime 180 ms timeline sampling assertion failed."
+  }
+}

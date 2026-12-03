@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
 import { Activity, MoreHorizontal, RefreshCw, ShieldCheck } from 'lucide-react';
 import { DashboardHarnessIcon as HarnessIcon } from './dashboard-marks';
 import { SubscriptionMark } from './dashboard-marks';
@@ -63,6 +63,9 @@ export function ProductionProviders() {
   const [queryBusy, setQueryBusy] = useState(false);
   const refresh = useRefreshStatus();
   const motionOpener = useRef<HTMLElement | null>(null);
+  const inspectorOpener = useRef<HTMLButtonElement | null>(null);
+  const inspectorSummary = useRef<HTMLElement | null>(null);
+  const pendingInspectorFocus = useRef(false);
   const presenceRegion = useRef<HTMLElement>(null);
   const motionDetail = useRef<HTMLElement>(null);
   const [motionIntent, setMotionIntent] = useState<ModelSelectionIntent | null>(null);
@@ -127,14 +130,21 @@ export function ProductionProviders() {
     selectionSerial: motionIntent?.serial ?? 0, selectionKey: selected?.key ?? null,
     attribute: 'data-provider-motion-owner', selector: '[data-provider-motion-owner]',
   });
+  useLayoutEffect(() => {
+    if (!inspectorOpen || !pendingInspectorFocus.current || !inspectorSummary.current) return;
+    pendingInspectorFocus.current = false;
+    inspectorSummary.current.focus();
+  }, [inspectorOpen, motionIntent]);
   useProviderSelectionMotion(motionOpener, motionDetail, selected?.key, inspectorOpen, motionContext, motionIntent, !!overview && !error);
   const chooseOwner = (card: OwnerCard, event: MouseEvent<HTMLButtonElement>) => {
     const intent = selected?.key !== card.key || !inspectorOpen;
+    inspectorOpener.current = event.currentTarget;
     if (intent) {
+      pendingInspectorFocus.current = true;
       cancelPresence(card.key);
       motionOpener.current = event.currentTarget.closest<HTMLElement>('[data-provider-motion-owner]');
       setMotionIntent(prior => ({ serial: (prior?.serial ?? 0) + 1, key: providerSelectionMotionKey(card.key, true)!, contextKey: motionContext }));
-    }
+    } else inspectorSummary.current?.focus();
     update({ owner: card.key });
   };
   const loaded = overview !== null;
@@ -178,11 +188,11 @@ export function ProductionProviders() {
     {overview && error && <p className="qp-provider-error" role="status">{t('redesign.staleSnapshot')} · {error}</p>}
     {!overview ? <>
       <section ref={presenceRegion} className="qp-provider-grid" aria-label={t('redesign.providerHeading')}>{Array.from({ length: 4 }, (_, index) => <InitialRegion key={index} id={`providers-card-${index}`} label={t('redesign.providerHeading')} state={initialState} status={index === 0} className="qp-provider-card qp-provider-card-pending"/>)}</section>
-      <InitialRegion id="providers-inspector" label={t('redesign.providerDetails')} state={initialState} className={`qp-provider-inspector-pending${inspectorOpen ? ' qp-provider-inspector-pending-open' : ''}`}/>
       <div className="qp-provider-bottom">
         <div id="provider-quotas"><InitialRegion id="providers-comparison" label={t('redesign.providerComparison')} state={initialState} className="qp-provider-comparison"/></div>
         <InitialRegion id="providers-health" label={t('redesign.providerReaderHealth')} state={initialState} className="qp-provider-health" slots={5}/>
       </div>
+      <InitialRegion id="providers-inspector" label={t('redesign.providerDetails')} state={initialState} className={`qp-provider-inspector-pending${inspectorOpen ? ' qp-provider-inspector-pending-open' : ''}`}/>
     </> : cards.length === 0 ? <p className="qp-panel">{t('redesign.providerNoAccounts')}</p> : <>
       <section ref={presenceRegion} className="qp-provider-grid" aria-label={t('redesign.providerHeading')}>{cards.map(card => <article key={card.key} className="qp-panel qp-provider-card" data-provider-motion-owner={card.key} data-vendor={card.subscription?.provider ?? card.sources[0]?.vendor ?? 'unknown'} data-has-quota={card.readings.length > 0} data-window-count={card.readings.length} data-selected={selected?.key === card.key}>
         <div className="qp-provider-card-head"><span className="qp-provider-icon" aria-hidden="true"><SubscriptionMark framed={false} vendor={card.subscription?.provider ?? card.sources[0]?.vendor ?? 'unknown'}/></span><div className="qp-provider-card-copy"><button aria-pressed={selected?.key === card.key} onClick={event => chooseOwner(card, event)}>{card.title}</button><p className="qp-provider-linked">{t('redesign.providerLinked')}: {card.linked.join(', ') || t('redesign.unknownValue')}</p></div><span className="qp-provider-state" data-state={card.sources.length > 0 && card.sources.every(source => !source.enabled) ? 'inactive' : card.state}>{card.sources.length > 0 && card.sources.every(source => !source.enabled) ? t('redesign.providerInactive') : stateLabel(card.state)}</span></div>
@@ -194,10 +204,6 @@ export function ProductionProviders() {
         })}</div>
         <footer>{card.readings.length > 0 && <div className="qp-provider-provenance"><small>{t('redesign.providerOrigin')}: {[...new Set(card.readings.map(({ primary }) => primary.origin))].join(', ')}</small><small className="qp-provider-confirmed"><RefreshCw size={12} aria-hidden="true"/>{t('redesign.providerLatestConfirmed')}: {age(Math.max(...card.readings.map(({ primary }) => primary.last_seen_at)))}</small></div>}<span>{card.sources.length} {t('redesign.providerReader')}</span><a href={manageHref(card)}>{card.subscription ? t('redesign.providerManage') : t('redesign.providerDiagnostics')}</a></footer>
       </article>)}</section>
-      {selected && <details className="qp-provider-inspector" open={inspectorOpen} onToggle={event => setInspectorOpen(event.currentTarget.open)}><summary>{t('redesign.providerDetails')}: {selected.title}</summary><section ref={motionDetail} data-provider-selection-detail={selected.key} className="qp-panel qp-provider-detail" aria-label={t('redesign.providerDetails')}><div className="qp-provider-section-head"><h2>{t('redesign.providerDetails')}: {selected.title}</h2><a href={manageHref(selected)}>{selected.subscription ? t('redesign.providerManage') : t('redesign.providerDiagnostics')}</a></div>
-        <p>{t('redesign.providerLinked')}: {selected.linked.join(', ') || t('redesign.unknownValue')}</p>
-        {selected.readings.length === 0 ? <p>{t('redesign.providerNoQuota')}</p> : <div className="qp-provider-detail-windows">{selected.readings.map(({ primary, superseded }) => <div key={primary.window_kind}><h3>{f.window(primary.window_kind)} · {used(primary) === null ? t('redesign.providerUnavailable') : f.pct(used(primary))}</h3><dl><dt>{t('redesign.providerOrigin')}</dt><dd>{primary.origin}</dd><dt>{t('redesign.providerObserved')}</dt><dd>{date(primary.observed_at)} · {age(primary.observed_at)}</dd><dt>{t('redesign.providerConfirmed')}</dt><dd>{date(primary.last_seen_at)} · {age(primary.last_seen_at)}</dd><dt>{t('redesign.providerReset')}</dt><dd>{date(primary.resets_at, true)}</dd></dl>{superseded.length > 0 && <details><summary>{t('redesign.providerOtherReaders')} ({superseded.length})</summary><ul>{superseded.map(reader => <li key={`${reader.source_id}-${reader.origin}`}>{reader.display_name} · {reader.origin} · {date(reader.observed_at)}</li>)}</ul></details>}</div>)}</div>}
-      </section></details>}
       <div className="qp-provider-bottom">
         <section id="provider-quotas" className="qp-panel qp-provider-comparison">
           <div className="qp-provider-section-head"><h2><SectionMark icon={<Activity/>}/>{t('redesign.providerComparison')}</h2>{kinds.length > 0 && <label>{t('redesign.projectRange')}<select value={kind} onChange={event => update({ window: event.target.value })}>{kinds.map(value => <option key={value} value={value}>{f.window(value)}</option>)}</select></label>}</div>
@@ -212,7 +218,7 @@ export function ProductionProviders() {
                 </li>)}</ul>
               </details>}
           </div>
-          {comparable.length === 0 ? <p>{t('redesign.providerNoComparison')}</p> : <div className="qp-provider-comparison-chart"><div className="qp-provider-axis" aria-hidden="true">{[100, 75, 50, 25, 0].map(value => <span key={value} style={{ top: `${100 - value}%` }}>{f.pct(value)}</span>)}</div><ol>{comparable.map(({ card, reading }) => <li key={card.key} data-provider-motion-owner={card.key} data-vendor={card.subscription?.provider ?? card.sources[0]?.vendor ?? 'unknown'}><button aria-pressed={selected?.key === card.key} onClick={event => chooseOwner(card, event)}><span aria-hidden="true"><SubscriptionMark vendor={card.subscription?.provider ?? card.sources[0]?.vendor ?? 'unknown'}/></span><span className="qp-provider-comparison-name">{card.title}</span></button><span className="qp-bar" aria-hidden="true" data-empty={(reading.used_percent ?? 0) <= 0} style={{ '--qp-quota-used': `${Math.max(0, Math.min(100, reading.used_percent ?? 0))}%` } as CSSProperties}><span/></span><strong style={{ '--qp-value-top': `calc(var(--qp-provider-plot-height, 144px) * ${1 - Math.max(0, Math.min(100, reading.used_percent ?? 0)) / 100})` } as CSSProperties}>{f.pct(reading.used_percent)}</strong></li>)}</ol></div>}
+          {comparable.length === 0 ? <p>{t('redesign.providerNoComparison')}</p> : <div className="qp-provider-comparison-chart"><div className="qp-provider-axis" aria-hidden="true">{[100, 75, 50, 25, 0].map(value => <span key={value} style={{ top: `${100 - value}%` }}>{f.pct(value)}</span>)}</div><ol>{comparable.map(({ card, reading }) => <li key={card.key} data-provider-motion-owner={card.key} data-vendor={card.subscription?.provider ?? card.sources[0]?.vendor ?? 'unknown'}><button aria-pressed={selected?.key === card.key} onClick={event => chooseOwner(card, event)}><span aria-hidden="true"><SubscriptionMark vendor={card.subscription?.provider ?? card.sources[0]?.vendor ?? 'unknown'}/></span><span className="qp-provider-comparison-name" title={card.title}>{card.title}</span></button><span className="qp-bar" aria-hidden="true" data-empty={(reading.used_percent ?? 0) <= 0} style={{ '--qp-quota-used': `${Math.max(0, Math.min(100, reading.used_percent ?? 0))}%` } as CSSProperties}><span/></span><strong style={{ '--qp-value-top': `calc(var(--qp-provider-plot-height, 144px) * ${1 - Math.max(0, Math.min(100, reading.used_percent ?? 0)) / 100})` } as CSSProperties}>{f.pct(reading.used_percent)}</strong></li>)}</ol></div>}
         </section>
         <section className="qp-panel qp-provider-health">
           <div className="qp-provider-health-heading">
@@ -238,6 +244,17 @@ export function ProductionProviders() {
           </div>
         </section>
       </div>
+      {selected && <details className="qp-provider-inspector" open={inspectorOpen} onToggle={event => setInspectorOpen(event.currentTarget.open)}
+        onKeyDown={event => {
+          if (event.key !== 'Escape' || !inspectorOpen) return;
+          event.preventDefault();
+          setInspectorOpen(false);
+          const opener = inspectorOpener.current;
+          (opener?.isConnected ? opener : inspectorSummary.current)?.focus();
+        }}><summary ref={inspectorSummary}>{t('redesign.providerDetails')}: {selected.title}</summary><section ref={motionDetail} data-provider-selection-detail={selected.key} className="qp-panel qp-provider-detail" aria-label={t('redesign.providerDetails')}><div className="qp-provider-section-head"><h2>{t('redesign.providerDetails')}: {selected.title}</h2><a href={manageHref(selected)}>{selected.subscription ? t('redesign.providerManage') : t('redesign.providerDiagnostics')}</a></div>
+        <p>{t('redesign.providerLinked')}: {selected.linked.join(', ') || t('redesign.unknownValue')}</p>
+        {selected.readings.length === 0 ? <p>{t('redesign.providerNoQuota')}</p> : <div className="qp-provider-detail-windows">{selected.readings.map(({ primary, superseded }) => <div key={primary.window_kind}><h3>{f.window(primary.window_kind)} · {used(primary) === null ? t('redesign.providerUnavailable') : f.pct(used(primary))}</h3><dl><dt>{t('redesign.providerOrigin')}</dt><dd>{primary.origin}</dd><dt>{t('redesign.providerObserved')}</dt><dd>{date(primary.observed_at)} · {age(primary.observed_at)}</dd><dt>{t('redesign.providerConfirmed')}</dt><dd>{date(primary.last_seen_at)} · {age(primary.last_seen_at)}</dd><dt>{t('redesign.providerReset')}</dt><dd>{date(primary.resets_at, true)}</dd></dl>{superseded.length > 0 && <details><summary>{t('redesign.providerOtherReaders')} ({superseded.length})</summary><ul>{superseded.map(reader => <li key={`${reader.source_id}-${reader.origin}`}>{reader.display_name} · {reader.origin} · {date(reader.observed_at)}</li>)}</ul></details>}</div>)}</div>}
+      </section></details>}
     </>}
   </RedesignShell>;
 }
