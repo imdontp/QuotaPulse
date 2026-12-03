@@ -561,6 +561,8 @@ export const th: Record<MessageKey, string> = {
   'redesign.costNoData': 'ไม่มีการใช้งานในขอบเขตนี้',
   'redesign.costNoPriced': 'ไม่มีมูลค่าตามฐานที่เลือก',
   'redesign.costSession': 'เซสชัน',
+  'redesign.costSessionModelNote': 'โมเดลที่บันทึกในรายการที่มีราคาตามฐานที่เลือก',
+  'redesign.costSessionMixedModels': 'หลายโมเดล',
   'redesign.costProject': 'โปรเจกต์',
   'redesign.costShare': 'สัดส่วน',
   'redesign.costOpenHistory': 'เปิดประวัติในขอบเขตนี้',

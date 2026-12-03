@@ -1,0 +1,47 @@
+{
+  "productionIndexSha256": "e6f3a4980ecb390f2b3a76ec8e09130bdac9a8f9eb5e0a05f7c19fdc066e792b",
+  "fixture": "synthetic SQLite using the compiled API and web",
+  "observations": [
+    {
+      "locale": "en",
+      "theme": "dark",
+      "width": 1672,
+      "basis": "api",
+      "models": [
+        "governed-api-model",
+        "Multiple models",
+        "Unknown"
+      ]
+    },
+    {
+      "locale": "en",
+      "theme": "dark",
+      "width": 1672,
+      "basis": "native",
+      "models": [
+        "governed-native-model"
+      ]
+    },
+    {
+      "locale": "th",
+      "theme": "light",
+      "width": 390,
+      "basis": "api",
+      "models": [
+        "governed-api-model",
+        "หลายโมเดล",
+        "ไม่ทราบ"
+      ]
+    },
+    {
+      "locale": "th",
+      "theme": "light",
+      "width": 390,
+      "basis": "native",
+      "models": [
+        "governed-native-model"
+      ]
+    }
+  ],
+  "legacyApiFallback": true
+}

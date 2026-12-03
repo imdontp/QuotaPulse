@@ -1616,6 +1616,25 @@ async function checkModelCostAccess(page: Page, destination: 'models' | 'cost', 
       if (cost.sessions.length > 0) {
         const table = page.locator('.qp-cost-sessions .qp-cost-table');
         assert.equal(await table.locator('tbody tr').count(), cost.sessions.length);
+        const messages = lang === 'th' ? th : en;
+        const models = table.locator('tbody .qp-cost-session-model');
+        assert.equal(await models.count(), cost.sessions.length);
+        assert.equal(await table.getByRole('columnheader', { name: messages['redesign.modelsModel'], exact: true }).getAttribute('title'), messages['redesign.costSessionModelNote']);
+        for (const [index, session] of cost.sessions.entries()) {
+          const identity = session.pricedModel;
+          assert.ok(identity, 'The packaged API must include priced model identity');
+          const cell = models.nth(index);
+          assert.equal(await cell.getAttribute('data-kind'), identity.kind);
+          assert.equal(await cell.locator('span').last().textContent(), identity.kind === 'single' ? identity.model : messages[identity.kind === 'mixed' ? 'redesign.costSessionMixedModels' : 'redesign.unknownValue']);
+          const link = table.locator('tbody tr').nth(index).getByRole('link');
+          const href = new URL(await link.getAttribute('href') ?? '', page.url());
+          assert.equal(new URLSearchParams(href.hash.split('?')[1]).get('session_id'), String(session.sessionKey));
+        }
+        const visibleRows = await table.evaluate(frame => {
+          const bottom = frame.getBoundingClientRect().bottom;
+          return [...frame.querySelectorAll('tbody tr')].filter(row => row.getBoundingClientRect().bottom <= bottom + 1).length;
+        });
+        assert.ok(visibleRows >= Math.min(7, cost.sessions.length), 'The session table should display the reference row density');
         await table.focus(); await page.keyboard.press('End');
         const last = table.locator('tbody tr:last-child a');
         await last.focus(); await page.keyboard.press('Tab'); await page.keyboard.press('Shift+Tab');

@@ -5,6 +5,13 @@ import { COST_COVERAGE_SQL, USAGE_GRAIN_SQL, usageWhere, type UsageScope } from 
 export type CostBasis = 'api' | 'native';
 export type CostBucket = 'auto' | 'hour' | 'day' | 'week';
 
+type SessionCostRow = {
+  sessionKey: number; nativeSessionId: string; project: string | null; harness: string; sourceName: string; lastObservedAt: number;
+  amount: number; pricedCalls: number; pricedTokens: number; allCalls: number; allTokens: number; sessions: number;
+  firstModel: string | null; lastModel: string | null; missingModel: number;
+  firstProvider: string | null; lastProvider: string | null; missingProvider: number;
+};
+
 /** Read one monetary basis across the entire scope, including server-ranked sessions. */
 export function costAnalysis(db: DB, scope: UsageScope, basis: CostBasis, bucket: CostBucket = 'auto', maxBuckets?: number) {
   if (maxBuckets !== undefined && (!Number.isSafeInteger(maxBuckets) || maxBuckets < 1 || maxBuckets > 1000)) throw new Error('Expected max_buckets between 1 and 1000');
@@ -47,11 +54,23 @@ export function costAnalysis(db: DB, scope: UsageScope, basis: CostBasis, bucket
       GROUP BY u.model, u.provider, vendor ORDER BY amount DESC, u.model ASC, u.provider ASC`).all(where.params);
     const projects = db.prepare(`SELECT sess.project AS project, ${facts} ${from}
       GROUP BY sess.project ORDER BY amount DESC, project ASC`).all(where.params);
-    const sessions = db.prepare(`SELECT sess.id AS sessionKey, sess.native_session_id AS nativeSessionId,
+    const sessionModel = `CASE WHEN ${qualifies} THEN NULLIF(u.model, '') END`;
+    const sessionProvider = `CASE WHEN ${qualifies} THEN NULLIF(u.provider, '') END`;
+    const sessionRows = db.prepare(`SELECT sess.id AS sessionKey, sess.native_session_id AS nativeSessionId,
       sess.project, s.harness, s.display_name AS sourceName, MAX(u.ts) AS lastObservedAt,
+      MIN(${sessionModel}) AS firstModel, MAX(${sessionModel}) AS lastModel,
+      MAX(CASE WHEN ${qualifies} AND NULLIF(u.model, '') IS NULL THEN 1 ELSE 0 END) AS missingModel,
+      MIN(${sessionProvider}) AS firstProvider, MAX(${sessionProvider}) AS lastProvider,
+      MAX(CASE WHEN ${qualifies} AND NULLIF(u.provider, '') IS NULL THEN 1 ELSE 0 END) AS missingProvider,
       ${facts} ${from} AND sess.id IS NOT NULL
       GROUP BY sess.id HAVING pricedCalls > 0
-      ORDER BY amount DESC, lastObservedAt DESC, sess.id DESC LIMIT 10`).all(where.params);
+      ORDER BY amount DESC, lastObservedAt DESC, sess.id DESC LIMIT 10`).all(where.params) as SessionCostRow[];
+    const sessions = sessionRows.map(({ firstModel, lastModel, missingModel, firstProvider, lastProvider, missingProvider, ...row }) => ({
+      ...row,
+      pricedModel: firstModel !== lastModel ? { kind: 'mixed' as const }
+        : firstModel && !missingModel ? { kind: 'single' as const, model: firstModel, provider: !missingProvider && firstProvider === lastProvider ? firstProvider : null }
+        : { kind: 'unknown' as const },
+    }));
     return {
       totals, providers, models, projects, sessions, bucket, bucketMs,
       ...(maxBuckets === undefined ? {} : { resolution: { requestedBucketMs, maxBuckets } }),

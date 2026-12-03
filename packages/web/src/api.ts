@@ -273,7 +273,8 @@ export interface CostAnalysisResponse {
   models: Array<{ model: string | null; provider: string | null; vendor: string; amount: number; pricedCalls: number; pricedTokens: number; allCalls: number; allTokens: number; sessions: number }>;
   projects: Array<{ project: string | null; amount: number; pricedCalls: number; pricedTokens: number; allCalls: number; allTokens: number; sessions: number }>;
   sessions: Array<{ sessionKey: number; nativeSessionId: string; project: string | null; harness: string; sourceName: string; lastObservedAt: number;
-    amount: number; pricedCalls: number; pricedTokens: number; allCalls: number; allTokens: number; sessions: number }>;
+    amount: number; pricedCalls: number; pricedTokens: number; allCalls: number; allTokens: number; sessions: number;
+    pricedModel?: { kind: 'single'; model: string; provider: string | null } | { kind: 'mixed' } | { kind: 'unknown' } }>;
 }
 export interface ProjectDetailResponse {
   now: number;

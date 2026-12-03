@@ -557,6 +557,8 @@ export const en = {
   'redesign.costNoData': 'No usage in this scope',
   'redesign.costNoPriced': 'No value on the selected basis',
   'redesign.costSession': 'Session',
+  'redesign.costSessionModelNote': 'Model recorded on entries priced in this basis',
+  'redesign.costSessionMixedModels': 'Multiple models',
   'redesign.costProject': 'Project',
   'redesign.costShare': 'Share',
   'redesign.costOpenHistory': 'Open scoped History',
