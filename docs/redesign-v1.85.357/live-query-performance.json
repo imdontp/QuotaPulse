@@ -1,0 +1,25 @@
+{
+  "syntheticEvents": 50000,
+  "syntheticSessions": 500,
+  "requestedPage": 10,
+  "repetitions": 20,
+  "plan": [
+    "SEARCH sess USING INTEGER PRIMARY KEY (rowid=?)",
+    "SEARCH u USING INDEX idx_usage_session (session_id=?)",
+    "SEARCH s USING INTEGER PRIMARY KEY (rowid=?)",
+    "USE TEMP B-TREE FOR GROUP BY"
+  ],
+  "addedMakerQuery": {
+    "p50Ms": 1.1381000000001222,
+    "p95Ms": 2.9346999999997934,
+    "maxMs": 2.9346999999997934
+  },
+  "fullLiveSessions": {
+    "p50Ms": 293.01790000000074,
+    "p95Ms": 346.02649999999994,
+    "maxMs": 346.02649999999994
+  },
+  "limitation": "local in-memory synthetic benchmark; not production CPU or disk performance",
+  "archiveSha256": "349f3ba67ee50ba888a1897310a495014dde81230b8fa813b3c99e69dbf2cce0",
+  "sourceCommit": "8826fdacdae1c12f7fa2e72519ccfc32a20f659b"
+}
