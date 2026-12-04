@@ -1,0 +1,53 @@
+{
+  "beforeDaemonSha256": "8af7c810b5f8fd3129f8a518c2fd7962c11963e7aebcc3bc34fe90942c26ff04",
+  "afterDaemonSha256": "00a66ca7576608e8ca2fe517e899c19424004bf4b0444723920589d6647a347e",
+  "productionIndexSha256": "1b746049dc6ba54e5f6874e0d1aaed89fdc997d46eb7c4bcc41cda6d328ef4bd",
+  "liveCapture": {
+    "sha256": "c6d8d82e05a4f7be6dcc62f6cb25293b802b85a3e0837e4e6a9f773086bb0a58",
+    "viewport": {
+      "width": 1672,
+      "height": 941
+    },
+    "identicalToReview357": true,
+    "repeatIdentical": true
+  },
+  "fixture": "Isolated in-memory SQLite; null and future source timestamps, scoped and unassigned projects, unknown providers/models, equal observed timestamps.",
+  "equivalence": "Complete response equality for 8 scopes \u00d7 2 modes \u00d7 3 offsets plus the full 500-row page.",
+  "timings": "Twenty alternating measurements per version and mode after five warm-ups. Nearest-rank p95. Host was also running release checks.",
+  "runs": [
+    {
+      "mode": "all",
+      "syntheticEvents": 50000,
+      "syntheticSessions": 500,
+      "matchedQueries": 49,
+      "measuredRepetitions": 20,
+      "before": {
+        "medianMs": 307.0117000000009,
+        "p95Ms": 536.7935999999972,
+        "maxMs": 734.4004999999997
+      },
+      "after": {
+        "medianMs": 117.16669999999976,
+        "p95Ms": 162.14610000000175,
+        "maxMs": 328.78009999999995
+      }
+    },
+    {
+      "mode": "recent",
+      "syntheticEvents": 50000,
+      "syntheticSessions": 500,
+      "matchedQueries": 49,
+      "measuredRepetitions": 20,
+      "before": {
+        "medianMs": 278.07185000000027,
+        "p95Ms": 303.51350000000093,
+        "maxMs": 333.33699999999953
+      },
+      "after": {
+        "medianMs": 114.75680000000284,
+        "p95Ms": 138.61760000000504,
+        "maxMs": 142.2682999999961
+      }
+    }
+  ]
+}

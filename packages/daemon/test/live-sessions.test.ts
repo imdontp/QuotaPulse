@@ -65,7 +65,12 @@ test('live sessions count valid source timestamps and page exact scoped metadata
     assert.equal(recent.json().rows[0].tokens, 100);
     const all = await app.inject({ url: `${url}&mode=all&limit=2&offset=2`, headers });
     assert.equal(all.json().total, 4);
-    assert.equal(all.json().rows.length, 2);
+    assert.deepEqual(all.json().rows.map((row: {sessionKey: number}) => row.sessionKey), [2, 1]);
+    const pastEnd = await app.inject({ url: `${url}&mode=all&limit=2&offset=4`, headers });
+    assert.equal(pastEnd.json().allCount, 4);
+    assert.equal(pastEnd.json().recentCount, 1);
+    assert.equal(pastEnd.json().total, 4);
+    assert.deepEqual(pastEnd.json().rows, []);
     const literal = await app.inject({ url: `${url}&mode=all&q=%25`, headers });
     assert.equal(literal.json().total, 2);
     const missing = await app.inject({ url: `${url}&mode=all&project_missing=1`, headers });
