@@ -182,6 +182,9 @@
   .qp-live-main { gap:10px; }
   .qp-live-rail { gap:10px; }
   .qp-live-rail>section:first-child { min-height:343px; align-content:start; }
+  .qp-live-rail .qp-live-advisories { gap:8px; }
+  .qp-live-advisories li>a { min-height:67px; }
+  .qp-live-advisory-mark { box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--qp-live-advisory-tone) 10%,transparent); }
   .qp-live-rail .qp-live-matrix-section { min-height:507px; padding:10px; gap:8px; align-content:start; }
   .qp-live-matrix-heading { min-height:36px; flex-wrap:nowrap; }
   .qp-live-matrix-note { flex:none; }

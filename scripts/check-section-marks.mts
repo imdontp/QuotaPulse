@@ -15,7 +15,7 @@ const targets: Record<string, Target[]> = {
     { selector: '.qp-live-sessions h2', size: 28, names: { en: 'Observed sessions', th: 'เซสชันที่ตรวจพบ' } },
     { selector: '.qp-live-trend h2', size: 28, names: { en: 'Recorded tokens per minute', th: 'โทเคนที่บันทึกต่อนาที' } },
     { selector: '.qp-live-records h2', size: 28, names: { en: 'Usage record feed', th: 'รายการใช้งานที่บันทึก' } },
-    { selector: '.qp-live-advisory-heading>h2', size: 28, names: { en: 'Source advisories', th: 'คำเตือนของแหล่งข้อมูล' } },
+    { selector: '.qp-live-advisory-heading>h2', size: 28, warm: true, names: { en: 'Source advisories', th: 'คำเตือนของแหล่งข้อมูล' } },
     { selector: '.qp-live-matrix-heading>h2', size: 28, names: { en: 'Observed provider and model activity', th: 'กิจกรรมผู้ให้บริการและโมเดลที่ตรวจพบ' } },
   ],
   cost: [
@@ -151,7 +151,7 @@ async function measure(page: Page, definitions: Target[], lang: 'en' | 'th', the
         `${label}: dark frame must retain the sampled blue palette (${mark.gradient})`);
     }
     if (expected.warm) {
-      assert.equal(mark.frameColor, theme === 'dark' ? 'rgb(255, 107, 117)' : 'rgb(180, 35, 53)', `${label}: warm sessions identity color`);
+      assert.equal(mark.frameColor, theme === 'dark' ? 'rgb(255, 107, 117)' : 'rgb(180, 35, 53)', `${label}: warm mark identity color`);
       if (theme === 'dark') assert.ok(mark.gradient.includes('rgb(27, 24, 35)') && mark.gradient.includes('rgb(25, 20, 27)'), `${label}: warm tile background`);
     }
   }

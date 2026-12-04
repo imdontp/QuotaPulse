@@ -310,7 +310,7 @@ export function ProductionLive() {
         <aside className="qp-live-rail">
           {display ? <><section className="qp-panel qp-live-section qp-live-advisories">
             <div className="qp-live-advisory-heading">
-              <h2><SectionMark icon={<AlertTriangle/>} size={28}/><span className="qp-section-heading-title">{t('redesign.liveAdvisory')}</span></h2>
+              <h2><SectionMark icon={<AlertTriangle/>} size={28} tone="warm"/><span className="qp-section-heading-title">{t('redesign.liveAdvisory')}</span></h2>
               <a href="#settings?section=diagnostics">{t('redesign.liveDiagnostics')}</a>
             </div>
             {advisories.length === 0 ? <p>{t('redesign.liveNoAdvisory')}</p> : <ol>{advisories.map(source => {
