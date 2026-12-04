@@ -33,6 +33,7 @@ export const VENDORS: Record<string, Vendor> = {
   xai: { id: 'xai', label: 'xAI' },
   zai: { id: 'zai', label: 'Z.ai' },
   nous: { id: 'nous', label: 'Nous Research' },
+  cognition: { id: 'cognition', label: 'Cognition' },
   opencode: { id: 'opencode', label: 'OpenCode' },
   openrouter: { id: 'openrouter', label: 'OpenRouter' },
   ollama: { id: 'ollama', label: 'Ollama' },
@@ -110,8 +111,11 @@ const MODEL_RULES: Array<[RegExp, string]> = [
   [/^yi-/, 'zeroone'],
 ];
 
+// Devin serves several makers. These published SWE-2 Flash variants are Cognition's.
+const COGNITION_MODELS = ['swe-2-flash', 'swe-2-flash-medium', 'swe-2-flash-high', 'swe-2-flash-max'];
+
 /**
- * Routes that make no models of their own.
+ * Routes whose names alone do not identify a model's maker.
  *
  * A gateway must never become a model's vendor. `muse-spark-1.2-contributor-free` arrives
  * tagged `opencode` and `openrouter/free` carries the router in its own name, and
@@ -132,7 +136,7 @@ const MODEL_RULES: Array<[RegExp, string]> = [
  * day impossible.
  */
 export const GATEWAYS = new Set([
-  'opencode', 'opencode-free', 'opencode-go', 'openrouter', 'ollama', 'kilo', 'custom',
+  'opencode', 'opencode-free', 'opencode-go', 'openrouter', 'ollama', 'kilo', 'custom', 'devin',
 ]);
 
 /** A routing provider only decides the vendor when the model name itself said nothing. */
@@ -165,6 +169,7 @@ function fromPathPrefix(model: string): string | null {
 
 function matchModelName(model: string): string | null {
   const m = model.toLowerCase().trim();
+  if (COGNITION_MODELS.includes(m)) return 'cognition';
   for (const [re, vendor] of MODEL_RULES) if (re.test(m)) return vendor;
   return null;
 }
@@ -231,6 +236,8 @@ export function vendorSqlCase(modelCol: string, providerCol: string): string {
   for (const [prefix, vendor] of Object.entries(PROVIDER_FALLBACK)) {
     parts.push(`WHEN LOWER(${modelCol}) LIKE ${sqlLiteral(prefix + '/%')} THEN ${sqlLiteral(vendor)}`);
   }
+  const cognitionModels = COGNITION_MODELS.map(sqlLiteral).join(', ');
+  parts.push(`WHEN LOWER(TRIM(SUBSTR(${modelCol}, INSTR(${modelCol}, '/') + 1))) IN (${cognitionModels}) THEN 'cognition'`);
 
   // 2. Model-name families. LIKE patterns mirror the anchored regexes above.
   const likeFamilies: Array<[string[], string]> = [

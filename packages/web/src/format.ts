@@ -416,6 +416,7 @@ export const VENDOR_LABELS: Record<string, string> = {
   xai: 'xAI',
   zai: 'Z.ai',
   nous: 'Nous Research',
+  cognition: 'Cognition',
   opencode: 'OpenCode',
   openrouter: 'OpenRouter',
   ollama: 'Ollama',

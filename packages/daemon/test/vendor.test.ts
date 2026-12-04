@@ -123,6 +123,26 @@ test('space-separated Claude display names resolve identically in TypeScript and
   } finally { db.close(); }
 });
 
+test('Cognition SWE-2 Flash attribution respects the model identity across routes', () => {
+  const db = openDb(':memory:');
+  try {
+    const query = db.prepare(`SELECT ${vendorSqlCase('m', 'p')} AS vendor FROM (SELECT ? AS m, ? AS p)`);
+    const cases = [
+      ['swe-2-flash-medium', 'devin', 'cognition'],
+      ['devin/SWE-2-FLASH-HIGH', 'devin', 'cognition'],
+      ['swe-2-flash-max', 'openrouter', 'cognition'],
+      ['claude-3.7', 'devin', 'anthropic'],
+      ['opaque', 'devin', 'unknown'],
+      ['swe-2-flash-experimental', 'devin', 'unknown'],
+      ['openai/swe-2-flash', 'devin', 'openai'],
+    ];
+    for (const [model, provider, expected] of cases) {
+      assert.equal(vendorOf(model, provider), expected, model);
+      assert.equal((query.get(model, provider) as { vendor: string }).vendor, expected, model);
+    }
+  } finally { db.close(); }
+});
+
 /*
  * Makers wired up ahead of ever seeing one locally. The live-database tests cannot reach
  * these -- there is no Granite or Command row to walk -- so without this the sixteen new
