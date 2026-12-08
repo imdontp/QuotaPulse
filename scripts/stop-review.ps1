@@ -8,19 +8,26 @@ $statePath=Join-Path $data 'review-processes.json'
 if (-not (Test-Path -LiteralPath $statePath)) { return }
 $state=Get-Content -LiteralPath $statePath -Raw | ConvertFrom-Json
 $entry=Join-Path $PSScriptRoot 'task-entry.cjs'
-$stopped=$false
+$stopping=@{}
 foreach ($role in @('tray','daemon')) {
   $record=$state.$role
   if (-not $record) { continue }
   $process=Get-CimInstance Win32_Process -Filter "ProcessId=$($record.pid)" -ErrorAction SilentlyContinue
   if (-not $process) { continue }
   if (-not $process.CommandLine -or -not $process.CommandLine.Contains($entry) -or -not $process.CommandLine.Contains($data) -or -not $process.CommandLine.Contains("--role $role") -or $process.CreationDate.ToUniversalTime().ToString('O') -ne $record.created) { throw "Review $role process identity changed; refusing to stop it." }
-  if ($PSCmdlet.ShouldProcess("Review $role PID $($record.pid)",'Stop only the recorded review process')) { Stop-Process -Id $record.pid -Force; $stopped=$true }
+  if ($PSCmdlet.ShouldProcess("Review $role PID $($record.pid)",'Stop only the recorded review process')) {
+    Stop-Process -Id $record.pid -Force
+    $stopping[[int]$record.pid]=$record.created
+  }
 }
-if ($stopped) {
+if ($stopping.Count) {
   $deadline=[DateTime]::UtcNow.AddSeconds(15)
   do {
-    $remaining=@(Get-CimInstance Win32_Process | Where-Object { $_.Name -in @('node.exe','electron.exe') -and $_.CommandLine -and $_.CommandLine.Contains($data) })
+    $remaining=@(Get-CimInstance Win32_Process | Where-Object {
+      $started=$stopping[[int]$_.ProcessId]
+      ($started -and (-not $_.CreationDate -or $_.CreationDate.ToUniversalTime().ToString('O') -eq $started)) -or
+        ($_.Name -in @('node.exe','electron.exe') -and $_.CommandLine -and $_.CommandLine.Contains($data))
+    })
     if (-not $remaining.Count) { break }
     Start-Sleep -Milliseconds 200
   } while ([DateTime]::UtcNow -lt $deadline)
