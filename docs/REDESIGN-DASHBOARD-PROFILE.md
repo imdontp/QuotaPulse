@@ -13,3 +13,9 @@ All-time Cost was the slowest observed route in the baseline run. Its `/api/cost
 ## Cost breakdown query
 
 The model breakdown grouped by model, provider and the vendor derived from those same fields. Grouping by the exact model/provider pair lets SQLite compute the vendor once per result group. The full Cost result was exactly equal to Review365 across eight cases on the same read-only fixture, including both price bases, multiple intervals, source/provider filters, a null model, and legacy bucket cardinality. In the all-time daily case, the model-breakdown statement took 1,678 ms in Review365 and 310 ms in the updated daemon. The timing describes that SQL statement on this host. The 19 focused Cost and usage-event tests passed. [Full-result comparison and SQL timings](cost-model-query-profile.json)
+
+## Cost interval changes
+
+The Cost view keeps its last accepted chart, summary, and rankings visible during interval changes for the same date selection, source, and price basis. Its status identifies the displayed interval while loading and after a request failure. A successful request swaps the whole snapshot together. Changes to the date selection, source, or basis load their own snapshots.
+
+The compiled browser suite passed all 20 date, interval, keyboard, and daylight-saving cases. In the held-request cases, the previous chart and summary stayed visible with focus on the interval selector. The English dark desktop case forced a failed weekly request, retained the hourly chart, and recovered after Retry. An all-time run on the read-only 162,000-record fixture kept the chart visible and the totals identical when moving from the capped daily to weekly interval. [Large-fixture result](cost-interval-transition.json)

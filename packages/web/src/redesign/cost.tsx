@@ -95,7 +95,7 @@ export function ProductionCost() {
   const { lang, setLang, currency, rate } = useI18n();
   const [theme, toggleTheme] = useTheme();
   const [route, setRoute] = useState(readRoute);
-  const [snapshot, setSnapshot] = useState<{ key: string; data: CostAnalysisResponse; requestedAt: number; motion: LiveRecordBatch } | null>(null);
+  const [snapshot, setSnapshot] = useState<{ scopeKey: string; key: string; data: CostAnalysisResponse; requestedAt: number; motion: LiveRecordBatch } | null>(null);
   const [error, setError] = useState<{ key: string; epoch: number; message: string } | null>(null);
   const [retryAttempt, setRetryAttempt] = useState(0);
   const refresh = useRefreshStatus();
@@ -104,7 +104,8 @@ export function ProductionCost() {
   const acceptedSerial = useRef(0);
   const mounted = useRef(true);
   const bucket: Bucket = route.bucket ?? (route.range === 'month' ? 'day' : 'auto');
-  const key = JSON.stringify([route.range, route.from, route.to, route.sourceId, route.basis, bucket]);
+  const scopeKey = JSON.stringify([route.range, route.from, route.to, route.sourceId, route.basis]);
+  const key = JSON.stringify([scopeKey, bucket]);
   const currentKey = useRef(key);
   const scopeEpoch = useRef(0);
   if (currentKey.current !== key) scopeEpoch.current++;
@@ -130,10 +131,13 @@ export function ProductionCost() {
     try {
       const requestedAt = Date.now();
       const data = await api.costAnalysis(selectedScope(route, requestedAt), route.basis, bucket, COST_DISPLAY_BUCKET_LIMIT);
-      if (isCurrent()) { setSnapshot({ key: requestKey, data, requestedAt, motion: { serial: ++acceptedSerial.current, reason: context.reason, requestEligibility } }); setError(null); }
+      if (isCurrent()) { setSnapshot({ scopeKey, key: requestKey, data, requestedAt, motion: { serial: ++acceptedSerial.current, reason: context.reason, requestEligibility } }); setError(null); }
     } catch (cause) { if (!isCurrent()) return; setError({ key: requestKey, epoch: requestedEpoch, message: String(cause) }); throw cause; }
   }, [key, retryAttempt]);
-  const data = snapshot?.key === key ? snapshot.data : null;
+  // An interval change re-buckets the selected scope. Keep its accepted facts
+  // together until the complete replacement arrives.
+  const data = snapshot?.scopeKey === scopeKey ? snapshot.data : null;
+  const intervalChanging = !!data && snapshot?.key !== key;
   const total = data?.totals;
   const currentError = error?.key === key && error.epoch === scopeEpoch.current ? error.message : null;
   const initialState: InitialRegionState = {
@@ -158,6 +162,9 @@ export function ProductionCost() {
   const elapsedDays = data ? (data.scope.to - data.scope.from) / 86_400_000 : 0;
   const fullDays = Math.floor(elapsedDays);
   const timeline = data ? costDisplayTimeline(data) : null;
+  const intervalStatus = intervalChanging && timeline
+    ? t(currentError ? 'redesign.costIntervalPrevious' : 'redesign.costIntervalUpdating', { interval: costIntervalLabel(timeline.bucketMs, lang) })
+    : null;
   const trend = timeline?.points ?? [];
   const summaryTrends = data ? costSummaryTrends(trend, data.scope, timeline!.bucketMs, data.now) : null;
   const averageValue = summaryTrends?.average.at(-1)?.value ?? null;
@@ -213,10 +220,10 @@ export function ProductionCost() {
   const projectPresenceKey = (row: NonNullable<typeof data>['projects'][number]) => JSON.stringify(['project', projectMotionKey(row.project)]);
   const cancelPresence = useAggregatePresenceMotion(presenceRegion, presenceLedger, {
     batch: data ? snapshot?.motion : undefined,
-    context: JSON.stringify([key, lang, currency, rate, theme]),
+    context: JSON.stringify([snapshot?.key ?? key, lang, currency, rate, theme]),
     universe: [...(data?.models.map(modelPresenceKey) ?? []), ...(data?.projects.map(projectPresenceKey) ?? [])],
     page: [...topModels.map(modelPresenceKey), ...topProjects.map(projectPresenceKey)],
-    enabled: !!data && !currentError, hasSnapshot: !!snapshot, mounted: !!data,
+    enabled: !!data && !intervalChanging && !currentError, hasSnapshot: !!snapshot, mounted: !!data,
     selectionSerial: 0, selectionKey: null, attribute: 'data-cost-presence-key', selector: '[data-cost-presence-key]',
   });
   const providerRows = data?.providers.filter(row => row.pricedCalls > 0) ?? [];
@@ -249,11 +256,12 @@ export function ProductionCost() {
     {currentError && data && <p className="qp-cost-error" role="status">{t('redesign.staleSnapshot')} · {currentError} <button onClick={initialState.onRetry}>{t('app.retry')}</button></p>}
     {!data ? <section className="qp-cost-summary qp-cost-initial-summary-grid" aria-label={t('redesign.costHeading')}>{(['redesign.costTotal', 'redesign.costDaily', 'redesign.costProjection', 'redesign.costPerThousand'] as const).map((label, index) => pending(index === 0 ? 'summary' : `summary-${index}`, t(label), 'qp-cost-initial-summary'))}</section> : <section className="qp-cost-summary" aria-label={t('redesign.costHeading')}><article className="qp-panel"><i className="qp-cost-metric-icon" aria-hidden="true"><span className="qp-cost-currency-mark">{currency === 'THB' ? '฿' : '$'}</span></i><span>{t('redesign.costTotal')}</span><strong><CostValue amount={total!.amount} priced={total!.pricedCalls} total={total!.allCalls} money={money} t={t}/></strong><small>{route.basis === 'api' ? t('redesign.costApiBasis') : t('redesign.costNativeBasis')}</small>{total!.pricedCalls > 0 && summaryChart('amount', t('redesign.costAmountTrend'))}</article><article className="qp-panel"><i className="qp-cost-metric-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 22 22" fill="currentColor"><rect x="2" y="11" width="4" height="10" rx="1.5"/><rect x="9" y="1" width="4" height="20" rx="1.5"/><rect x="16" y="7" width="4" height="14" rx="1.5"/></svg></i><span>{t('redesign.costDaily')}</span><strong>{averageValue !== null ? <CostValue amount={averageValue} priced={total!.pricedCalls} total={total!.allCalls} money={money} t={t}/> : t('redesign.unknownValue')}</strong><small>{futureRange ? t('redesign.costFutureAverage') : <>{fullDays} {t('redesign.costDays')}</>}</small>{averageValue !== null && summaryChart('average', t('redesign.costDailyTrend'))}</article><article className="qp-panel"><i className="qp-cost-metric-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M1.5 16 8 9.5l4.5 3.5 8-10M16.5 3h4v4M1.5 20h19V9"/></svg></i><span>{t('redesign.costProjection')}</span><strong>{t('redesign.unknownValue')}</strong><small>{t(projectionReason!)}</small>{projectionCoverage}</article><article className="qp-panel"><i className="qp-cost-metric-icon" aria-hidden="true"><Database size={21}/></i><span>{t('redesign.costPerThousand')}</span><strong>{total!.pricedTokens > 0 ? unitMoney(total!.amount / total!.pricedTokens * 1000) : t('redesign.unknownValue')}</strong><small>{t('redesign.costAllTokens')}: {f.tokens(total!.allTokens)}</small>{total!.pricedTokens > 0 && summaryChart('perThousand', t('redesign.costUnitTrend'))}</article></section>}</section>{!data ? pending('providers', t('redesign.costProviders'), 'qp-cost-providers', true) : <section className="qp-panel qp-cost-providers"><h2><SectionMark icon={<PieChart/>}/><span className="qp-section-heading-title">{t('redesign.costProviders')}</span></h2>{providerRows.length === 0 ? <p>{t('redesign.costNoPriced')}</p> : <><div className="qp-cost-donut" data-zero={total!.amount === 0} style={{ background: `conic-gradient(${providerRows.map((row, index) => `${providerDonutColor(row.provider, 'body')} ${providerRows.slice(0, index).reduce((sum, prior) => sum + prior.amount, 0) / (total!.amount || 1) * 100}% ${providerRows.slice(0, index + 1).reduce((sum, prior) => sum + prior.amount, 0) / (total!.amount || 1) * 100}%`).join(',')})` }}><CostDonutEdges rows={providerRows} total={total!.amount}/><span className="qp-cost-donut-hole"><span className="qp-cost-donut-content"><strong className="qp-cost-donut-amount" data-size={centerAmountSize}><CostValue amount={total!.amount} priced={total!.pricedCalls} total={total!.allCalls} money={money} t={t}/></strong><small className="qp-cost-donut-basis">{centerBasis}</small><span className="qp-cost-donut-range" title={centerRangeTitle} aria-label={centerRangeTitle} data-from={data.scope.from} data-to={data.scope.to}>{centerRange}</span></span></span></div><ol>{providerRows.map(row => <li key={JSON.stringify(row.provider)}><i style={{ background: providerColor(row.provider) }}/><span className="qp-cost-provider-name" title={row.provider || undefined}>{providerName(row.provider)}</span><span className="qp-cost-provider-value"><strong className="qp-cost-provider-amount"><CostValue amount={row.amount} priced={row.pricedCalls} total={row.allCalls} money={money} t={t}/></strong><span className="qp-visually-hidden"> · </span><span className="qp-cost-provider-share">{share(row.amount)}</span></span></li>)}</ol></>}</section>}</div>
       <div className="qp-cost-upper">
-        <section className="qp-panel qp-cost-trend">
+        <section className="qp-panel qp-cost-trend" data-shown-interval-ms={timeline?.bucketMs}>
           <div className="qp-cost-section-head">
             <div className="qp-cost-section-title"><h2><SectionMark icon={<TrendingUp><path className="qp-cost-reference-axis" d="M3 3v18h18"/></TrendingUp>}/><span className="qp-section-heading-title">{t('redesign.costTrend')}</span></h2><div className="qp-cost-chart-labels">{!!total?.pricedCalls && <><span title={`${t('redesign.costTotal')}: ${axisMoney.format(0)} – ${axisMoney.format(maxCost)}`}>{t('redesign.costTotal')}</span><span title={`${t('redesign.costPricedTokens')}: 0 – ${f.tokens(maxTokens)}`}>{t('redesign.costPricedTokens')}</span></>}</div></div>
             <label className="qp-cost-bucket"><span className="qp-visually-hidden">{t('redesign.costBucket')}</span><select value={bucket} onChange={event => update({ bucket: event.target.value as Bucket })}><option value="auto">{t('redesign.costBucketAuto')}</option><option value="hour">{t('redesign.costBucketHour')}</option><option value="day">{t('redesign.costBucketDay')}</option><option value="week">{t('redesign.costBucketWeek')}</option></select></label>
           </div>
+          {intervalStatus && <p className="qp-footnote qp-cost-interval-status" role="status">{intervalStatus}</p>}
           {!data ? <InitialRegion id="cost-trend" label={t('redesign.costTrend')} state={initialState} heading={<></>}/>
             : total!.allCalls === 0 ? <p>{t('redesign.costNoData')}</p> : <>
             <div className="qp-cost-chart-footer"><p className="qp-footnote qp-cost-coverage">{t('redesign.costCoverage')}: {number(total!.pricedCalls)} / {number(total!.allCalls)} · {t('redesign.costOtherBasis')}: {number(total!.allCalls - total!.pricedCalls)}{route.basis === 'api' ? ` · ${t('redesign.costEstimated')}: ${number(total!.estimatedCalls)}` : ''}</p><a href={historyHref()}>{t('redesign.costOpenHistory')}</a><CostChartData points={trend} basis={route.basis} language={lang} money={money} t={t} intervalLabel={resolutionLabel ?? undefined}/>{resolutionLabel && <p className="qp-footnote qp-cost-resolution" role="status" data-interval-ms={timeline!.bucketMs} data-requested-ms={timeline!.requestedBucketMs}>{resolutionLabel}</p>}</div>

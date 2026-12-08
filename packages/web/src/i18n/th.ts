@@ -541,6 +541,8 @@ export const th: Record<MessageKey, string> = {
   'redesign.costPerThousand': 'ต่อโทเค็นที่มีราคา 1,000 หน่วย',
   'redesign.costBucket': 'ช่วงกราฟ',
   'redesign.costResolutionAdjusted': 'แสดงช่วงละ {interval} เลือกช่วงวันที่สั้นลงเพื่อดูละเอียดขึ้น',
+  'redesign.costIntervalUpdating': 'กำลังอัปเดตกราฟ ขณะนี้ยังแสดงช่วงละ {interval}',
+  'redesign.costIntervalPrevious': 'ขณะนี้ยังแสดงช่วงละ {interval}',
   'redesign.costBucketAuto': 'อัตโนมัติ',
   'redesign.costBucketHour': 'รายชั่วโมง',
   'redesign.costBucketDay': 'รายวัน',

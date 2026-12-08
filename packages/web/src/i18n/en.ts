@@ -537,6 +537,8 @@ export const en = {
   'redesign.costPerThousand': 'Per 1K priced tokens',
   'redesign.costBucket': 'Chart interval',
   'redesign.costResolutionAdjusted': 'Showing {interval} intervals; narrow the date range for finer detail.',
+  'redesign.costIntervalUpdating': 'Updating the chart. The displayed interval is still {interval}.',
+  'redesign.costIntervalPrevious': 'The displayed interval is still {interval}.',
   'redesign.costBucketAuto': 'Automatic',
   'redesign.costBucketHour': 'Hourly',
   'redesign.costBucketDay': 'Daily',

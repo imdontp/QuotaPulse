@@ -45,18 +45,44 @@ try{
   pending=response(page,url=>url.searchParams.get('basis')==='api');await basis.selectOption('api');data=await(await pending).json();assert.equal(data.totals.amount,0);assert.equal(data.totals.pricedCalls,0);assert.equal(data.totals.allTokens,151);assert.equal(data.scope.sourceId,1);
   pending=response(page,url=>url.searchParams.get('basis')==='native');await basis.selectOption('native');data=await(await pending).json();assert.equal(data.totals.amount,.25);
   await page.keyboard.press('Escape');assert.equal(await picker.getAttribute('open'),null);
+  const trend=page.locator('.qp-cost-trend');
+  await trend.locator('.qp-cost-chart').waitFor();
+  const acceptedInterval=await trend.getAttribute('data-shown-interval-ms');
+  const acceptedTotal=await page.locator('.qp-cost-summary .qp-cost-value').first().innerText();
   await bucket.focus();
   const bucketRelease=deferred();
   const holdHour=async(route:any)=>{if(new URL(route.request().url()).searchParams.get('bucket')==='hour')await bucketRelease.promise;await route.continue();};
   await page.route('**/api/cost-analysis?**',holdHour);
   try {
     pending=response(page,url=>url.searchParams.get('bucket')==='hour');await bucket.selectOption('hour');
-    await page.locator('[data-initial-region=cost-trend]').waitFor();
+    await trend.locator('.qp-cost-interval-status').waitFor();
+    assert.equal(await trend.locator('[data-initial-region=cost-trend]').count(),0);
+    assert.ok(await trend.locator('.qp-cost-chart').isVisible());
+    assert.equal(await trend.getAttribute('data-shown-interval-ms'),acceptedInterval);
+    assert.equal(await page.locator('.qp-cost-summary .qp-cost-value').first().innerText(),acceptedTotal);
     assert.ok(await bucket.evaluate(node=>node===document.activeElement));
     bucketRelease.resolve();
     data=await(await pending).json();assert.equal(data.bucketMs,3600000);assert.equal(data.scope.from,editedFrom);assert.equal(data.scope.to,editedTo);assert.equal(data.scope.sourceId,1);assert.equal(data.basis,'native');
   } finally {bucketRelease.resolve();await page.unroute('**/api/cost-analysis?**',holdHour);}
-  await page.locator('.qp-cost-chart').waitFor();assert.ok(await bucket.evaluate(node=>node===document.activeElement));
+  await page.locator('.qp-cost-trend[data-shown-interval-ms="3600000"]').waitFor();
+  assert.ok(await bucket.evaluate(node=>node===document.activeElement));
+  assert.equal(await trend.locator('.qp-cost-interval-status').count(),0);
+  if(name==='en-dark-1672'){
+    const failWeek=async(route:any)=>{if(new URL(route.request().url()).searchParams.get('bucket')==='week')await route.fulfill({status:503,json:{error:'fixture timeout'}});else await route.continue();};
+    await page.route('**/api/cost-analysis?**',failWeek);
+    await bucket.selectOption('week');
+    const banner=page.locator('.qp-cost-error');
+    await banner.waitFor();
+    assert.equal(await trend.getAttribute('data-shown-interval-ms'),'3600000');
+    assert.ok(await trend.locator('.qp-cost-chart').isVisible());
+    assert.equal(await trend.locator('.qp-cost-interval-status').count(),1);
+    await page.unroute('**/api/cost-analysis?**',failWeek);
+    const retried=response(page,url=>url.searchParams.get('bucket')==='week');
+    await banner.getByRole('button',{name:messages['app.retry']}).click();
+    await retried;
+    await page.locator('.qp-cost-trend[data-shown-interval-ms="604800000"]').waitFor();
+    assert.equal(await banner.count(),0);
+  }
   pending=response(page,url=>url.searchParams.get('bucket')==='auto');await bucket.selectOption('auto');await pending;
   await summary.click();
   pending=response(page,url=>url.searchParams.get('from')==='0');await period.selectOption('all');await pending;assert.equal((await summary.innerText()).trim(),messages['usage.allTime']);
@@ -69,7 +95,7 @@ try{
   await page.waitForFunction(label=>document.querySelector('.qp-cost-toolbar summary')?.textContent?.trim()!==label,messages['usage.today']);
   await period.selectOption('custom');await fields.first().waitFor();assert.equal(new URLSearchParams(new URL(page.url()).hash.split('?')[1]).get('from'),String(today),'Custom must seed the current preset bounds, not stale epoch bounds');
   await basis.focus();await page.keyboard.press('Tab');assert.equal(await picker.getAttribute('open'),null);await summary.click();await page.locator('.qp-cost-heading h1').click();assert.equal(await picker.getAttribute('open'),null);
-  cases.push({name,initialScope:first.scope,exactNativeAmount:.25,sourcePreserved:true,clearedEndIgnored:true,inclusiveDateEdits:true,basesSeparated:true,bucketPreserved:true,bucketFocusRetainedDuringLoading:true,pendingCaptionTruthful:true,customSeedsCurrentScope:true,keyboard:true,outsideAndTabDismiss:true,popoverContained:true});await context.close();current=undefined;
+  cases.push({name,initialScope:first.scope,exactNativeAmount:.25,sourcePreserved:true,clearedEndIgnored:true,inclusiveDateEdits:true,basesSeparated:true,bucketPreserved:true,bucketFocusRetainedDuringLoading:true,intervalSnapshotRetained:true,intervalFailureRetryChecked:name==='en-dark-1672',pendingCaptionTruthful:true,customSeedsCurrentScope:true,keyboard:true,outsideAndTabDismiss:true,popoverContained:true});await context.close();current=undefined;
  }
  for(const [kind,fromIso,initialToIso,endIso,date,hours]of [['spring','2025-03-09T00:00:00-05:00','2025-03-11T00:00:00-04:00','2025-03-10T00:00:00-04:00','2025-03-09',23],['fall','2025-11-02T00:00:00-04:00','2025-11-04T00:00:00-05:00','2025-11-03T00:00:00-05:00','2025-11-02',25]] as const)for(const [lang,theme]of [['en','dark'],['th','light']] as const){
   const {context,page}=await contextPage(lang,theme,'America/New_York'),from=Date.parse(fromIso),initialTo=Date.parse(initialToIso),expectedTo=Date.parse(endIso),ready=response(page,url=>url.searchParams.get('to')===String(initialTo));await page.goto(base+`/#cost?range=custom&from=${from}&to=${initialTo}&source=1&basis=native&bucket=hour`);await ready;
