@@ -1,0 +1,232 @@
+{
+  "sourceCommit": "e39b46d7d88aea5c875cbd38da0376442b2b1371",
+  "archiveSha256": "ca5bbbdf02b308aefe060dde72a654b724423fe65746954d87e18a83564910a8",
+  "productionIndexSha256": "0f6b7876aa9635ae939da866b319fc21c93697025edc1dabd94bea97a927386b",
+  "tolerance": {
+    "maxChannelDelta": 10,
+    "maxChangedPixelFraction": 5e-05,
+    "masks": false
+  },
+  "mode": "Full dashboard replay of extracted daemon and web with isolated synthetic fixture; tests stop at the first threshold failure.",
+  "fullRuns": [
+    {
+      "language": "en",
+      "completedFirstPassThemes": [
+        "dark",
+        "light"
+      ],
+      "failedCase": "history-selected-en-dark.png",
+      "changedPixels": 83,
+      "maxChannelDelta": 2,
+      "pixelCount": 1573352,
+      "changedBounds": [
+        17,
+        135,
+        1401,
+        750
+      ],
+      "meanAbsoluteRgbDelta": 2.775e-05,
+      "sha256": "94a49598b28d4c5b8a0e8a3dfdf5ac2517b29e6a38d6b5665e67144c999c7980",
+      "repeatSha256": "14c271d85d22388f1417de0d33183de5eb854e0701506387fb7e3391308d5493"
+    },
+    {
+      "language": "th",
+      "completedFirstPassThemes": [
+        "dark",
+        "light"
+      ],
+      "failedCase": "history-selected-th-dark.png",
+      "changedPixels": 88,
+      "maxChannelDelta": 7,
+      "pixelCount": 1573352,
+      "changedBounds": [
+        17,
+        21,
+        1401,
+        762
+      ],
+      "meanAbsoluteRgbDelta": 3.814e-05,
+      "sha256": "ee7edc5c2382ce3072e936cac853bcc18393aa71cb538d806777aa5c263042ca",
+      "repeatSha256": "3407955d793efaff42990833f172ab2f4cb7c2424751beab5ad8edf737441634"
+    }
+  ],
+  "historyDiagnostics": {
+    "originalFocusedReplay": {
+      "changedPixels": 83,
+      "maxChannelDelta": 2,
+      "pixelCount": 1573352,
+      "sha256": "94a49598b28d4c5b8a0e8a3dfdf5ac2517b29e6a38d6b5665e67144c999c7980",
+      "repeatSha256": "14c271d85d22388f1417de0d33183de5eb854e0701506387fb7e3391308d5493"
+    },
+    "deferredMainImageComparison": {
+      "changedPixels": 155,
+      "maxChannelDelta": 7,
+      "pixelCount": 1573352,
+      "sha256": "5366db1577b03255ea451b12f28ded69e8fc9c6c7567fc594fc4e8920a689e8e",
+      "repeatSha256": "14c271d85d22388f1417de0d33183de5eb854e0701506387fb7e3391308d5493"
+    },
+    "sameLayoutReadsBeforeBothScreenshots": {
+      "cases": [
+        {
+          "page": "history",
+          "lang": "en",
+          "theme": "dark",
+          "filename": "history-en-dark.png",
+          "sha256": "94a49598b28d4c5b8a0e8a3dfdf5ac2517b29e6a38d6b5665e67144c999c7980",
+          "semanticContrasts": [
+            {
+              "role": "danger",
+              "color": "#ff6b75",
+              "minimumRatio": 6.908033471113596
+            },
+            {
+              "role": "warning",
+              "color": "#f3b25c",
+              "minimumRatio": 10.285557832200997
+            },
+            {
+              "role": "series",
+              "color": "#a873f9",
+              "minimumRatio": 5.885453812610461
+            },
+            {
+              "role": "success",
+              "color": "#38d4b3",
+              "minimumRatio": 10.197384625219907
+            },
+            {
+              "role": "muted",
+              "color": "#a6b9dc",
+              "minimumRatio": 9.61472249279132
+            }
+          ],
+          "checkedElements": [
+            ".qp-daemon-badge[data-state=live]"
+          ],
+          "repeatSha256": "029850df3c0c848cdf7c1d6392da211233122d83f5ca35e9044eb384c7b8e15a",
+          "changedPixels": 36,
+          "maxChannelDelta": 2
+        },
+        {
+          "page": "history-selected",
+          "lang": "en",
+          "theme": "dark",
+          "filename": "history-selected-en-dark.png",
+          "sha256": "350ecb9d1bb6430fa6671b0ebfd2bc9edc65fe4a38363843d6bb564351777039",
+          "semanticContrasts": [],
+          "checkedElements": [
+            "API-matched recorded metadata",
+            "nonmodal detail rail",
+            "selected record"
+          ],
+          "repeatSha256": "791325038d2cd4bf83f97dc34bb2e6c365ee43ec467bf1bfb07b1fd2468b2519",
+          "changedPixels": 40,
+          "maxChannelDelta": 3
+        },
+        {
+          "page": "history",
+          "lang": "th",
+          "theme": "dark",
+          "filename": "history-th-dark.png",
+          "sha256": "c951851360fb4e1dd338898878c2bbd4537eb8678a6e35c551100eb63f7a328e",
+          "semanticContrasts": [
+            {
+              "role": "danger",
+              "color": "#ff6b75",
+              "minimumRatio": 6.908033471113596
+            },
+            {
+              "role": "warning",
+              "color": "#f3b25c",
+              "minimumRatio": 10.285557832200997
+            },
+            {
+              "role": "series",
+              "color": "#a873f9",
+              "minimumRatio": 5.885453812610461
+            },
+            {
+              "role": "success",
+              "color": "#38d4b3",
+              "minimumRatio": 10.197384625219907
+            },
+            {
+              "role": "muted",
+              "color": "#a6b9dc",
+              "minimumRatio": 9.61472249279132
+            }
+          ],
+          "checkedElements": [
+            ".qp-daemon-badge[data-state=live]"
+          ],
+          "repeatSha256": "8f3ae9061dfdb13fa9eb26d9f8783654ee2669d5b40a94882737d4bf6a796238",
+          "changedPixels": 2,
+          "maxChannelDelta": 2
+        },
+        {
+          "page": "history-selected",
+          "lang": "th",
+          "theme": "dark",
+          "filename": "history-selected-th-dark.png",
+          "sha256": "3407955d793efaff42990833f172ab2f4cb7c2424751beab5ad8edf737441634",
+          "semanticContrasts": [],
+          "checkedElements": [
+            "API-matched recorded metadata",
+            "nonmodal detail rail",
+            "selected record"
+          ],
+          "repeatSha256": "a819260d7049c0288ac22bbfe33208f4b38a521de051baad7185eff5d44feafa",
+          "changedPixels": 4,
+          "maxChannelDelta": 3
+        }
+      ],
+      "scope": {
+        "languages": [
+          "en",
+          "th"
+        ],
+        "themes": [
+          "dark"
+        ],
+        "complete": false
+      }
+    },
+    "sameLayoutReadsWithGeometryEquality": {
+      "passedBeforeStop": [
+        {
+          "case": "history-en-dark.png",
+          "changedPixels": 0,
+          "maxChannelDelta": 0,
+          "pixelCount": 1573352,
+          "changedBounds": null,
+          "sha256": "94a49598b28d4c5b8a0e8a3dfdf5ac2517b29e6a38d6b5665e67144c999c7980",
+          "repeatSha256": "94a49598b28d4c5b8a0e8a3dfdf5ac2517b29e6a38d6b5665e67144c999c7980"
+        },
+        {
+          "case": "history-selected-en-dark.png",
+          "changedPixels": 0,
+          "maxChannelDelta": 0,
+          "pixelCount": 1573352,
+          "changedBounds": null,
+          "sha256": "14c271d85d22388f1417de0d33183de5eb854e0701506387fb7e3391308d5493",
+          "repeatSha256": "14c271d85d22388f1417de0d33183de5eb854e0701506387fb7e3391308d5493"
+        }
+      ],
+      "failedPair": {
+        "case": "history-en-light.png",
+        "changedPixels": 159,
+        "maxChannelDelta": 2,
+        "pixelCount": 1573352,
+        "changedBounds": [
+          1086,
+          87,
+          1649,
+          758
+        ],
+        "sha256": "9c89e78182f1d4eaaaf56f1d35fed80b8fe5d0992417280bf46545f9b6d6fa9a",
+        "repeatSha256": "618d16720d5f5c388b82c78a8ab9a8db58087806a50d1894f10937b1d199c682"
+      },
+      "checkedBeforeSelectedScreenshot": "Captured detail regions are compared across the two passes."
+    }
+  }
+}

@@ -986,20 +986,25 @@ async function checkHistoryDetails(page: Page, lang: string, theme: string, pass
     assert.notEqual(await harnessMark.innerHTML(), await modelMark.innerHTML(), 'Harness owner mark was replaced with the routed model maker');
   }
   await page.evaluate(() => window.scrollTo(0, 0)); await settled(page, pending);
+  // Exercise the same layout reads before both selected History screenshots.
+  const rail = (await dialog.boundingBox())!;
+  const content = (await history.boundingBox())!;
+  const backdrop = await page.locator(':modal').count();
+  assert.ok(Math.abs(rail.x - 1374) <= 8, 'History detail rail differs from source desktop position estimate');
+  assert.equal(rail.width, 288); assert.equal(rail.y, 60); assert.equal(rail.height, 867);
+  const contentGap = rail.x - content.x - content.width;
+  assert.ok(contentGap >= 8 && contentGap <= 16, `History content/detail gap: ${contentGap}`);
+  assert.equal(backdrop, 0, 'History must not add a modal backdrop');
+  const regions = await dialog.evaluate(element => Object.fromEntries(['.qp-history-detail-record-meta', '.qp-history-detail-identities', '.qp-history-detail-identity[data-field="2"]', '[data-group="history.tokenBreakdown"]', '[data-group="history.pricingSource"]'].map(selector => {
+    const { x, y, width, height, bottom } = element.querySelector(selector)!.getBoundingClientRect();
+    return [selector, { x, y, width, height, bottom }];
+  })));
   if (pass === 0) {
-    const rail = (await dialog.boundingBox())!;
-    const content = (await history.boundingBox())!;
-    const backdrop = await page.locator(':modal').count();
-    assert.ok(Math.abs(rail.x - 1374) <= 8, 'History detail rail differs from source desktop position estimate');
-    assert.equal(rail.width, 288); assert.equal(rail.y, 60); assert.equal(rail.height, 867);
-    const contentGap = rail.x - content.x - content.width;
-    assert.ok(contentGap >= 8 && contentGap <= 16, `History content/detail gap: ${contentGap}`);
-    assert.equal(backdrop, 0, 'History must not add a modal backdrop');
     historyRailChecks.push({ lang, theme, ...rail, contentGap, transparentBackdrop: true });
-    referenceDetailRegions.push({ page: 'history', lang, theme, regions: await dialog.evaluate(element => Object.fromEntries(['.qp-history-detail-record-meta', '.qp-history-detail-identities', '.qp-history-detail-identity[data-field="2"]', '[data-group="history.tokenBreakdown"]', '[data-group="history.pricingSource"]'].map(selector => {
-      const { x, y, width, height, bottom } = element.querySelector(selector)!.getBoundingClientRect();
-      return [selector, { x, y, width, height, bottom }];
-    }))) });
+    referenceDetailRegions.push({ page: 'history', lang, theme, regions });
+  } else {
+    const first = referenceDetailRegions.find(item => item.page === 'history' && item.lang === lang && item.theme === theme);
+    assert.deepEqual(regions, first?.regions, 'Selected History detail regions changed between captures');
   }
   const filename = `history-selected-${lang}-${theme}.png`;
   await page.evaluate(() => { const focused = document.activeElement; if (focused instanceof HTMLElement) focused.blur(); });
