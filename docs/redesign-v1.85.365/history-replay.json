@@ -1,0 +1,102 @@
+{
+  "scope": "history",
+  "captureMatrix": {
+    "languages": [
+      "en",
+      "th"
+    ],
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "complete": true
+  },
+  "productionIndexSha256": "a2060a2107eaada8647375bf0240d5b0c7ad65bf80a0b69638d5eaad069927a7",
+  "archiveSha256": "4c51b545f5aad6ba1b997cb407c393f40a22396d7c50d1cb1667fdfc6fa64192",
+  "browser": "158.0.8127.107",
+  "rendererArgs": [
+    "--disable-gpu",
+    "--deterministic-mode",
+    "--disable-skia-runtime-opts",
+    "--force-color-profile=srgb"
+  ],
+  "tolerance": {
+    "maxChannelDelta": 10,
+    "maxChangedPixelFraction": 5E-05,
+    "masks": false
+  },
+  "checks": [
+    "frozen daemon and browser Date",
+    "source-matched date on the screenshot clock",
+    "reference-matched synthetic project/model names, model shares, quota owners/windows and monthly runway selection",
+    "16 screenshots / 8 pairs within raster tolerance",
+    "independent browser process per language/theme set",
+    "fresh document per route",
+    "production web without Vite",
+    "fonts ready and API settled",
+    "no page overflow",
+    "no external or write requests",
+    "no browser errors",
+    "History recorded metadata matches API, nonmodal detail rail, background focus, selected row, Escape restoration and 390/900/1280 overflow"
+  ],
+  "regionProofCount": 4,
+  "densityChecks": 4,
+  "cases": [
+    {
+      "filename": "history-en-dark.png",
+      "sha256": "21c1c97d5229bbc5a35bc163310da95b5db96c192ab11a170cf289d8f7f76f19",
+      "repeatSha256": "21c1c97d5229bbc5a35bc163310da95b5db96c192ab11a170cf289d8f7f76f19",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "filename": "history-selected-en-dark.png",
+      "sha256": "5d97914a3a4d37426c3d92e2eb70dec2886b686c96cc0eed1703d81024786000",
+      "repeatSha256": "5e95087b143d87b1170a98c08c21b3896993fe88b85d363947a8741c85b54829",
+      "changedPixels": 4,
+      "maxChannelDelta": 3
+    },
+    {
+      "filename": "history-en-light.png",
+      "sha256": "89683d42c3d6e67263e766b9c4f35beca9b05e52cc7ea29900f60a340e4e88df",
+      "repeatSha256": "89683d42c3d6e67263e766b9c4f35beca9b05e52cc7ea29900f60a340e4e88df",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "filename": "history-selected-en-light.png",
+      "sha256": "89683d42c3d6e67263e766b9c4f35beca9b05e52cc7ea29900f60a340e4e88df",
+      "repeatSha256": "9495e64c08ec055166fa0eca2191e8a893afa854ff72e7336f9fe55903f05fc2",
+      "changedPixels": 57,
+      "maxChannelDelta": 3
+    },
+    {
+      "filename": "history-th-dark.png",
+      "sha256": "44c572b9bbf9f9d0c982542b3fb264bb6ddde5dbb68c3164d5966b183d15d981",
+      "repeatSha256": "eed2a6f47a51967a31f5dfbfe429bb8d7ae162809b15a02be4aced9bb917c486",
+      "changedPixels": 58,
+      "maxChannelDelta": 7
+    },
+    {
+      "filename": "history-selected-th-dark.png",
+      "sha256": "22bd9f2b8c93e224277bf061fd2d0c12d5f3c70d882c5c85777721ff2658fe88",
+      "repeatSha256": "ca8c2eb1ca36bc7459e8bfdf94ab4d2eb5fb560a3954d58290aeec3d8b97b6bb",
+      "changedPixels": 33,
+      "maxChannelDelta": 7
+    },
+    {
+      "filename": "history-th-light.png",
+      "sha256": "056266bd6303fc0d5bb2cc13d9f8bd48265913d77685f27444665c79754ac767",
+      "repeatSha256": "056266bd6303fc0d5bb2cc13d9f8bd48265913d77685f27444665c79754ac767",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "filename": "history-selected-th-light.png",
+      "sha256": "5499c09473654fb43aff376f3d52b5fbd8ac8e7bed838465bdfead7936b41fa2",
+      "repeatSha256": "1147a666db6b4c12a745f542b1441334f7913bbd8b89b15ab32ef99d52cef0ce",
+      "changedPixels": 78,
+      "maxChannelDelta": 3
+    }
+  ]
+}

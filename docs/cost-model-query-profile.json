@@ -1,0 +1,143 @@
+{
+  "records": 162000,
+  "archivedCodeSha256": "5ec4c84a7c88f6d8edd9e7421cb824d814908e39a85fb7c3d59ce53b35f66b49",
+  "currentCodeSha256": "6db7e0e115ed8f75ee5a6cc2a372e910dd6e521a19073d576e3b3c60e6b10070",
+  "cases": [
+    {
+      "fixture": "all-daily",
+      "basis": "api",
+      "unit": "day",
+      "equal": true,
+      "old": {
+        "totalMs": 3204.4121,
+        "redundantGroup": true,
+        "modelMs": 1677.6585999999998
+      },
+      "current": {
+        "totalMs": 2094.8069000000005,
+        "redundantGroup": false,
+        "modelMs": 310.14270000000033
+      },
+      "groups": 4
+    },
+    {
+      "fixture": "all-auto",
+      "basis": "api",
+      "unit": "auto",
+      "equal": true,
+      "old": {
+        "totalMs": 4262.532899999999,
+        "redundantGroup": true,
+        "modelMs": 2450.5792
+      },
+      "current": {
+        "totalMs": 2002.0992999999999,
+        "redundantGroup": false,
+        "modelMs": 254.5025000000005
+      },
+      "groups": 4
+    },
+    {
+      "fixture": "all-weekly-native",
+      "basis": "native",
+      "unit": "week",
+      "equal": true,
+      "old": {
+        "totalMs": 3945.7735999999986,
+        "redundantGroup": true,
+        "modelMs": 2607.411400000001
+      },
+      "current": {
+        "totalMs": 2585.879799999999,
+        "redundantGroup": false,
+        "modelMs": 406.22819999999774
+      },
+      "groups": 4
+    },
+    {
+      "fixture": "source",
+      "basis": "api",
+      "unit": "day",
+      "equal": true,
+      "old": {
+        "totalMs": 1850.7315999999992,
+        "redundantGroup": true,
+        "modelMs": 990.9490000000005
+      },
+      "current": {
+        "totalMs": 476.4346000000005,
+        "redundantGroup": false,
+        "modelMs": 67.02080000000205
+      },
+      "groups": 1
+    },
+    {
+      "fixture": "exact-provider",
+      "basis": "api",
+      "unit": "day",
+      "equal": true,
+      "old": {
+        "totalMs": 4204.966799999998,
+        "redundantGroup": true,
+        "modelMs": 2476.0334000000003
+      },
+      "current": {
+        "totalMs": 1143.0500999999967,
+        "redundantGroup": false,
+        "modelMs": 219.98689999999988
+      },
+      "groups": 1
+    },
+    {
+      "fixture": "null-model",
+      "basis": "api",
+      "unit": "day",
+      "equal": true,
+      "old": {
+        "totalMs": 3.389900000001944,
+        "redundantGroup": true,
+        "modelMs": 0.03469999999651918
+      },
+      "current": {
+        "totalMs": 2.854699999999866,
+        "redundantGroup": false,
+        "modelMs": 0.04170000000158325
+      },
+      "groups": 0
+    },
+    {
+      "fixture": "last-two-days",
+      "basis": "api",
+      "unit": "hour",
+      "equal": true,
+      "old": {
+        "totalMs": 58.4926000000014,
+        "redundantGroup": true,
+        "modelMs": 33.53259999999864
+      },
+      "current": {
+        "totalMs": 24.80449999999837,
+        "redundantGroup": false,
+        "modelMs": 3.275100000002567
+      },
+      "groups": 4
+    },
+    {
+      "fixture": "legacy-cardinality",
+      "basis": "api",
+      "unit": "auto",
+      "equal": true,
+      "old": {
+        "totalMs": 7210.284199999998,
+        "redundantGroup": true,
+        "modelMs": 4548.403200000001
+      },
+      "current": {
+        "totalMs": 3016.625399999997,
+        "redundantGroup": false,
+        "modelMs": 339.10239999999976
+      },
+      "groups": 4
+    }
+  ]
+}

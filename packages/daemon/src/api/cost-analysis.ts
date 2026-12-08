@@ -50,8 +50,9 @@ export function costAnalysis(db: DB, scope: UsageScope, basis: CostBasis, bucket
       .all({ ...where.params, bucketMs }) as Array<{ bin: number; amount: number; pricedCalls: number; pricedTokens: number; allCalls: number; allTokens: number; sessions: number }>;
     const providers = db.prepare(`SELECT u.provider, ${facts} ${from}
       GROUP BY u.provider ORDER BY amount DESC, u.provider ASC`).all(where.params);
+    // Vendor is derived from the exact model/provider pair. Compute it once per group.
     const models = db.prepare(`SELECT u.model, u.provider, ${vendor} AS vendor, ${facts} ${from}
-      GROUP BY u.model, u.provider, vendor ORDER BY amount DESC, u.model ASC, u.provider ASC`).all(where.params);
+      GROUP BY u.model, u.provider ORDER BY amount DESC, u.model ASC, u.provider ASC`).all(where.params);
     const projects = db.prepare(`SELECT sess.project AS project, ${facts} ${from}
       GROUP BY sess.project ORDER BY amount DESC, project ASC`).all(where.params);
     const sessionModel = `CASE WHEN ${qualifies} THEN NULLIF(u.model, '') END`;

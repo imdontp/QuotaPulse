@@ -4,6 +4,7 @@ import { I18nProvider } from '@/i18n';
 import { CommandPaletteSessionProvider } from '@/components/command-palette';
 import { canonicalHash } from '@/redesign/routes';
 import { RouteLoadBoundary, RouteLoadingShell } from '@/redesign/route-loading';
+import { refreshController } from '@/lib/use-live';
 const App = lazy(() => import('@/App'));
 const ProductionOverview = lazy(() => import('@/redesign/production').then(module => ({ default: module.ProductionOverview })));
 const ProductionProjects = lazy(() => import('@/redesign/projects').then(module => ({ default: module.ProductionProjects })));
@@ -44,6 +45,9 @@ function RoutedApp() {
   }, []);
   const route = hash.slice(1).split('?')[0];
   const mode = new URLSearchParams(location.search).get('mode');
+  useEffect(() => {
+    if (mode !== 'popup' && mode !== 'legacy') return refreshController.retainDashboard();
+  }, [mode]);
   if (mode === 'popup' || mode === 'legacy') return <Suspense fallback={<div role="status">Loading…</div>}><App /></Suspense>;
   const page = route === 'overview' || route === 'projects' || route === 'providers' || route === 'models' || route === 'cost' || route === 'alerts' || route === 'live' || route === 'history' ? route : 'settings';
   return <I18nProvider><CommandPaletteSessionProvider><RouteLoadBoundary key={page} page={page}><Suspense fallback={<RouteLoadingShell page={page}/>}>{page === 'overview' ? <ProductionOverview /> : page === 'projects' ? <ProductionProjects /> : page === 'providers' ? <ProductionProviders /> : page === 'models' ? <ProductionModels /> : page === 'cost' ? <ProductionCost /> : page === 'alerts' ? <ProductionAlerts /> : page === 'live' ? <ProductionLive /> : <ProductionUtilityPage page={page}/>}</Suspense></RouteLoadBoundary></CommandPaletteSessionProvider></I18nProvider>;

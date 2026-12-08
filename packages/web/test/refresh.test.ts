@@ -104,6 +104,36 @@ async function flush(): Promise<void> {
   await Promise.resolve();
 }
 
+test('the dashboard keeps its stream across route changes and pauses reads while no route is mounted', async () => {
+  let probes = 0;
+  const { controller, handle, runtime, emitData, emitStream } = setup(() => undefined, new FakeRuntime(), async () => { probes++; });
+  const release = controller.retainDashboard();
+  handle.off();
+  assert.equal(controller.snapshot().state, 'live');
+  emitStream('reconnecting');
+  emitData();
+  runtime.advance(FALLBACK_MS);
+  await flush();
+  assert.equal(probes, 0);
+  assert.equal(controller.snapshot().state, 'reconnecting');
+
+  const requests: RefreshContext[] = [];
+  const next = controller.register({ current: context => { requests.push(context); } });
+  runtime.advance(0);
+  await flush();
+  assert.equal(probes, 1);
+  emitStream('connected');
+  emitData();
+  runtime.advance(COALESCE_MS);
+  await flush();
+  assert.deepEqual(requests, [{ live: true, reason: 'sse' }]);
+
+  next.off();
+  release();
+  release();
+  assert.equal(controller.snapshot().state, 'connecting');
+});
+
 test('one stream fans out and coalesces SSE bursts, then falls back after 30 seconds', async () => {
   const contexts: RefreshContext[] = [];
   const state = setup(async (ctx) => {

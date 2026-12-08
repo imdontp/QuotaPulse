@@ -1,0 +1,2962 @@
+[
+  {
+    "build": "Review365",
+    "status": "observed",
+    "browser": "158.0.8127.107",
+    "node": "v22.13.1",
+    "platform": "win32",
+    "cpu": "Intel(R) Core(TM) Ultra 7 265U",
+    "logicalCpus": 14,
+    "webIndexSha256": "a2060a2107eaada8647375bf0240d5b0c7ad65bf80a0b69638d5eaad069927a7",
+    "fixture": {
+      "sources": 4,
+      "projects": 36,
+      "sessions": 1800,
+      "recordsPerSession": 90,
+      "days": 180,
+      "recordCount": 162000,
+      "extentDays": 165.0484236111111,
+      "databaseBytes": 30593024
+    },
+    "observations": [
+      {
+        "pass": "initial",
+        "route": "overview",
+        "hash": "#overview",
+        "readyMs": 3365.130400000001,
+        "browserStreams": {
+          "active": 1,
+          "peak": 1,
+          "created": 2
+        },
+        "streamRequests": 2,
+        "api": [
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 859.9916999999996
+          },
+          {
+            "path": "/api/settings",
+            "range": null,
+            "status": 200,
+            "ms": 1.1292999999996027
+          },
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 691.4002
+          },
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 383.47950000000037
+          },
+          {
+            "path": "/api/compare",
+            "range": null,
+            "status": 200,
+            "ms": 4.347700000000259
+          },
+          {
+            "path": "/api/runtime-map",
+            "range": null,
+            "status": 200,
+            "ms": 20.396600000000035
+          },
+          {
+            "path": "/api/trend",
+            "range": null,
+            "status": 200,
+            "ms": 3.1031999999995605
+          },
+          {
+            "path": "/api/usage",
+            "range": "today",
+            "status": 200,
+            "ms": 25.956599999999526
+          },
+          {
+            "path": "/api/usage-events",
+            "range": null,
+            "status": 200,
+            "ms": 2.9746999999988475
+          },
+          {
+            "path": "/api/usage-events",
+            "range": null,
+            "status": 200,
+            "ms": 2.2304000000003725
+          },
+          {
+            "path": "/api/usage-events",
+            "range": null,
+            "status": 200,
+            "ms": 2.3073999999996886
+          },
+          {
+            "path": "/api/usage-events",
+            "range": null,
+            "status": 200,
+            "ms": 2.0480999999999767
+          },
+          {
+            "path": "/api/trend",
+            "range": null,
+            "status": 200,
+            "ms": 1.7193999999999505
+          },
+          {
+            "path": "/api/trend",
+            "range": null,
+            "status": 200,
+            "ms": 1.2023000000008324
+          },
+          {
+            "path": "/api/trend",
+            "range": null,
+            "status": 200,
+            "ms": 1.4794999999994616
+          },
+          {
+            "path": "/api/runtime-summary",
+            "range": null,
+            "status": 200,
+            "ms": 2.518399999999019
+          },
+          {
+            "path": "/api/runtime-map",
+            "range": null,
+            "status": 200,
+            "ms": 10.102899999999863
+          },
+          {
+            "path": "/api/usage-events",
+            "range": null,
+            "status": 200,
+            "ms": 2.9641000000010536
+          }
+        ],
+        "paint": {
+          "entries": [
+            {
+              "name": "first-paint",
+              "startTime": 1256
+            },
+            {
+              "name": "first-contentful-paint",
+              "startTime": 2820
+            }
+          ],
+          "tableRows": 0,
+          "svgElements": 54
+        },
+        "cdp": {
+          "TaskDuration": 1.197281,
+          "ScriptDuration": 0.303598,
+          "LayoutDuration": 0.395159,
+          "RecalcStyleDuration": 0.302592,
+          "LayoutCount": 11,
+          "RecalcStyleCount": 17
+        },
+        "nodes": 3346,
+        "heapBytes": 7298536,
+        "decodedApiBytes": 82979,
+        "decodedAssetBytes": 2838479
+      },
+      {
+        "pass": "initial",
+        "route": "live",
+        "hash": "#live",
+        "readyMs": 1593.7718999999997,
+        "browserStreams": {
+          "active": 1,
+          "peak": 1,
+          "created": 4
+        },
+        "streamRequests": 4,
+        "api": [
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 460.0522999999994
+          },
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 445.6193999999996
+          },
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 419.7534999999989
+          },
+          {
+            "path": "/api/trend",
+            "range": null,
+            "status": 200,
+            "ms": 2.549799999998868
+          },
+          {
+            "path": "/api/usage-events",
+            "range": null,
+            "status": 200,
+            "ms": 2.8627999999989697
+          },
+          {
+            "path": "/api/trend",
+            "range": null,
+            "status": 200,
+            "ms": 3.5556999999989785
+          },
+          {
+            "path": "/api/live-sessions",
+            "range": null,
+            "status": 200,
+            "ms": 5.692900000000009
+          },
+          {
+            "path": "/api/runtime-summary",
+            "range": null,
+            "status": 200,
+            "ms": 1.4671999999991385
+          }
+        ],
+        "paint": {
+          "entries": [
+            {
+              "name": "first-paint",
+              "startTime": 1256
+            },
+            {
+              "name": "first-contentful-paint",
+              "startTime": 2820
+            }
+          ],
+          "tableRows": 164,
+          "svgElements": 105
+        },
+        "cdp": {
+          "TaskDuration": 0.2374289999999999,
+          "ScriptDuration": 0.12385800000000002,
+          "LayoutDuration": 0.03425700000000004,
+          "RecalcStyleDuration": 0.029780999999999946,
+          "LayoutCount": 5,
+          "RecalcStyleCount": 5
+        },
+        "nodes": 9393,
+        "heapBytes": 9880060,
+        "decodedApiBytes": 81681,
+        "decodedAssetBytes": 122801
+      },
+      {
+        "pass": "initial",
+        "route": "projects",
+        "hash": "#projects?range=all",
+        "readyMs": 2764.2828999999983,
+        "browserStreams": {
+          "active": 1,
+          "peak": 1,
+          "created": 6
+        },
+        "streamRequests": 6,
+        "api": [
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 427.3716999999997
+          },
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 424.1735000000008
+          },
+          {
+            "path": "/api/projects",
+            "range": "from epoch",
+            "status": 200,
+            "ms": 1141.4038999999993
+          },
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 451.3386999999984
+          },
+          {
+            "path": "/api/runtime-summary",
+            "range": "from epoch",
+            "status": 200,
+            "ms": 165.44700000000012
+          },
+          {
+            "path": "/api/project-detail",
+            "range": "from epoch",
+            "status": 200,
+            "ms": 11.259799999999814
+          }
+        ],
+        "paint": {
+          "entries": [
+            {
+              "name": "first-paint",
+              "startTime": 1256
+            },
+            {
+              "name": "first-contentful-paint",
+              "startTime": 2820
+            }
+          ],
+          "tableRows": 30,
+          "svgElements": 203
+        },
+        "cdp": {
+          "TaskDuration": 0.573625,
+          "ScriptDuration": 0.300781,
+          "LayoutDuration": 0.06111,
+          "RecalcStyleDuration": 0.08289500000000005,
+          "LayoutCount": 7,
+          "RecalcStyleCount": 7
+        },
+        "nodes": 16748,
+        "heapBytes": 11351640,
+        "decodedApiBytes": 78464,
+        "decodedAssetBytes": 76234
+      },
+      {
+        "pass": "initial",
+        "route": "models",
+        "hash": "#models?range=all",
+        "readyMs": 2937.9900000000016,
+        "browserStreams": {
+          "active": 1,
+          "peak": 1,
+          "created": 8
+        },
+        "streamRequests": 8,
+        "api": [
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 586.846599999999
+          },
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 520.8207999999995
+          },
+          {
+            "path": "/api/models",
+            "range": "from epoch",
+            "status": 200,
+            "ms": 1183.6466
+          },
+          {
+            "path": "/api/runtime-summary",
+            "range": "from epoch",
+            "status": 200,
+            "ms": 156.9267000000018
+          },
+          {
+            "path": "/api/model-trends",
+            "range": "from epoch",
+            "status": 200,
+            "ms": 229.76209999999992
+          },
+          {
+            "path": "/api/model-detail",
+            "range": "from epoch",
+            "status": 200,
+            "ms": 68.34270000000106
+          }
+        ],
+        "paint": {
+          "entries": [
+            {
+              "name": "first-paint",
+              "startTime": 1256
+            },
+            {
+              "name": "first-contentful-paint",
+              "startTime": 2820
+            }
+          ],
+          "tableRows": 64,
+          "svgElements": 39
+        },
+        "cdp": {
+          "TaskDuration": 0.3040160000000003,
+          "ScriptDuration": 0.17827099999999996,
+          "LayoutDuration": 0.032393000000000005,
+          "RecalcStyleDuration": 0.04138299999999995,
+          "LayoutCount": 9,
+          "RecalcStyleCount": 7
+        },
+        "nodes": 20775,
+        "heapBytes": 18200624,
+        "decodedApiBytes": 29958,
+        "decodedAssetBytes": 81402
+      },
+      {
+        "pass": "initial",
+        "route": "history",
+        "hash": "#history?range=all",
+        "readyMs": 2920.1056000000026,
+        "browserStreams": {
+          "active": 1,
+          "peak": 1,
+          "created": 10
+        },
+        "streamRequests": 10,
+        "api": [
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 613.9783000000025
+          },
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 497.70939999999973
+          },
+          {
+            "path": "/api/usage",
+            "range": "all",
+            "status": 200,
+            "ms": 1.3107999999992899
+          },
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 673.9134000000013
+          },
+          {
+            "path": "/api/usage-events",
+            "range": "from epoch",
+            "status": 200,
+            "ms": 83.36859999999797
+          },
+          {
+            "path": "/api/history-summary",
+            "range": "from epoch",
+            "status": 200,
+            "ms": 635.211800000001
+          },
+          {
+            "path": "/api/runtime-summary",
+            "range": "from epoch",
+            "status": 200,
+            "ms": 191.06430000000182
+          }
+        ],
+        "paint": {
+          "entries": [
+            {
+              "name": "first-paint",
+              "startTime": 1256
+            },
+            {
+              "name": "first-contentful-paint",
+              "startTime": 2820
+            }
+          ],
+          "tableRows": 50,
+          "svgElements": 242
+        },
+        "cdp": {
+          "TaskDuration": 0.3747790000000002,
+          "ScriptDuration": 0.162991,
+          "LayoutDuration": 0.048953000000000024,
+          "RecalcStyleDuration": 0.06348400000000004,
+          "LayoutCount": 9,
+          "RecalcStyleCount": 14
+        },
+        "nodes": 25407,
+        "heapBytes": 20275288,
+        "decodedApiBytes": 81305,
+        "decodedAssetBytes": 304007
+      },
+      {
+        "pass": "initial",
+        "route": "alerts",
+        "hash": "#alerts",
+        "readyMs": 2066.0673000000024,
+        "browserStreams": {
+          "active": 1,
+          "peak": 1,
+          "created": 12
+        },
+        "streamRequests": 12,
+        "api": [
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 592.9745000000003
+          },
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 603.0728000000017
+          },
+          {
+            "path": "/api/runtime-summary",
+            "range": null,
+            "status": 200,
+            "ms": 101.81369999999879
+          },
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 622.1802000000025
+          },
+          {
+            "path": "/api/alerts",
+            "range": null,
+            "status": 200,
+            "ms": 2.126699999997072
+          },
+          {
+            "path": "/api/notification-settings",
+            "range": null,
+            "status": 200,
+            "ms": 0.9413999999997031
+          }
+        ],
+        "paint": {
+          "entries": [
+            {
+              "name": "first-paint",
+              "startTime": 1256
+            },
+            {
+              "name": "first-contentful-paint",
+              "startTime": 2820
+            }
+          ],
+          "tableRows": 3,
+          "svgElements": 18
+        },
+        "cdp": {
+          "TaskDuration": 0.15460200000000013,
+          "ScriptDuration": 0.047706999999999944,
+          "LayoutDuration": 0.03060099999999999,
+          "RecalcStyleDuration": 0.024824999999999986,
+          "LayoutCount": 5,
+          "RecalcStyleCount": 13
+        },
+        "nodes": 26322,
+        "heapBytes": 22114060,
+        "decodedApiBytes": 39199,
+        "decodedAssetBytes": 64954
+      },
+      {
+        "pass": "initial",
+        "route": "providers",
+        "hash": "#providers",
+        "readyMs": 1540.9197000000022,
+        "browserStreams": {
+          "active": 1,
+          "peak": 1,
+          "created": 14
+        },
+        "streamRequests": 14,
+        "api": [
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 575.3148000000001
+          },
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 448.4881000000023
+          },
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 397.9324000000015
+          },
+          {
+            "path": "/api/runtime-summary",
+            "range": null,
+            "status": 200,
+            "ms": 52.206499999996595
+          }
+        ],
+        "paint": {
+          "entries": [
+            {
+              "name": "first-paint",
+              "startTime": 1256
+            },
+            {
+              "name": "first-contentful-paint",
+              "startTime": 2820
+            }
+          ],
+          "tableRows": 4,
+          "svgElements": 16
+        },
+        "cdp": {
+          "TaskDuration": 0.09039000000000019,
+          "ScriptDuration": 0.030194000000000054,
+          "LayoutDuration": 0.014131000000000005,
+          "RecalcStyleDuration": 0.018151999999999946,
+          "LayoutCount": 6,
+          "RecalcStyleCount": 5
+        },
+        "nodes": 27351,
+        "heapBytes": 23775032,
+        "decodedApiBytes": 39099,
+        "decodedAssetBytes": 42514
+      },
+      {
+        "pass": "initial",
+        "route": "cost",
+        "hash": "#cost?range=all",
+        "readyMs": 3813.749599999999,
+        "browserStreams": {
+          "active": 1,
+          "peak": 1,
+          "created": 16
+        },
+        "streamRequests": 16,
+        "api": [
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 373.8258999999998
+          },
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 388.231200000002
+          },
+          {
+            "path": "/api/cost-analysis",
+            "range": "from epoch",
+            "status": 200,
+            "ms": 2839.1938999999984
+          },
+          {
+            "path": "/api/runtime-summary",
+            "range": "from epoch",
+            "status": 200,
+            "ms": 108.76460000000225
+          }
+        ],
+        "paint": {
+          "entries": [
+            {
+              "name": "first-paint",
+              "startTime": 1256
+            },
+            {
+              "name": "first-contentful-paint",
+              "startTime": 2820
+            }
+          ],
+          "tableRows": 52,
+          "svgElements": 59
+        },
+        "cdp": {
+          "TaskDuration": 0.16189199999999992,
+          "ScriptDuration": 0.08844399999999997,
+          "LayoutDuration": 0.017756999999999912,
+          "RecalcStyleDuration": 0.024534000000000056,
+          "LayoutCount": 6,
+          "RecalcStyleCount": 8
+        },
+        "nodes": 30110,
+        "heapBytes": 27246096,
+        "decodedApiBytes": 35754,
+        "decodedAssetBytes": 75613
+      },
+      {
+        "pass": "initial",
+        "route": "settings",
+        "hash": "#settings",
+        "readyMs": 853.2469999999994,
+        "browserStreams": {
+          "active": 1,
+          "peak": 1,
+          "created": 17
+        },
+        "streamRequests": 17,
+        "api": [
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 367.6394
+          },
+          {
+            "path": "/api/runtime-summary",
+            "range": null,
+            "status": 200,
+            "ms": 59.23830000000089
+          },
+          {
+            "path": "/api/settings",
+            "range": null,
+            "status": 200,
+            "ms": 0.47439999999915017
+          },
+          {
+            "path": "/api/notification-settings",
+            "range": null,
+            "status": 200,
+            "ms": 0.4838000000017928
+          },
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 377.52869999999893
+          }
+        ],
+        "paint": {
+          "entries": [
+            {
+              "name": "first-paint",
+              "startTime": 1256
+            },
+            {
+              "name": "first-contentful-paint",
+              "startTime": 2820
+            }
+          ],
+          "tableRows": 0,
+          "svgElements": 9
+        },
+        "cdp": {
+          "TaskDuration": 0.16240200000000016,
+          "ScriptDuration": 0.04092899999999999,
+          "LayoutDuration": 0.011873000000000022,
+          "RecalcStyleDuration": 0.02223699999999995,
+          "LayoutCount": 5,
+          "RecalcStyleCount": 40
+        },
+        "nodes": 5026,
+        "heapBytes": 10050108,
+        "decodedApiBytes": 26281,
+        "decodedAssetBytes": 25288
+      },
+      {
+        "pass": "revisit",
+        "route": "overview",
+        "hash": "#overview",
+        "readyMs": 1016.8078999999998,
+        "browserStreams": {
+          "active": 1,
+          "peak": 1,
+          "created": 18
+        },
+        "streamRequests": 18,
+        "api": [
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 396.1376999999993
+          },
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 459.77100000000064
+          },
+          {
+            "path": "/api/compare",
+            "range": null,
+            "status": 200,
+            "ms": 4.605199999998149
+          },
+          {
+            "path": "/api/runtime-map",
+            "range": null,
+            "status": 200,
+            "ms": 19.25300000000061
+          },
+          {
+            "path": "/api/trend",
+            "range": null,
+            "status": 200,
+            "ms": 2.2366000000001804
+          },
+          {
+            "path": "/api/usage",
+            "range": "today",
+            "status": 200,
+            "ms": 6.632600000000821
+          },
+          {
+            "path": "/api/usage-events",
+            "range": null,
+            "status": 200,
+            "ms": 2.856999999999971
+          },
+          {
+            "path": "/api/usage-events",
+            "range": null,
+            "status": 200,
+            "ms": 2.3585999999995693
+          },
+          {
+            "path": "/api/usage-events",
+            "range": null,
+            "status": 200,
+            "ms": 2.3854000000028464
+          },
+          {
+            "path": "/api/usage-events",
+            "range": null,
+            "status": 200,
+            "ms": 2.420700000002398
+          },
+          {
+            "path": "/api/trend",
+            "range": null,
+            "status": 200,
+            "ms": 1.5713999999970838
+          },
+          {
+            "path": "/api/trend",
+            "range": null,
+            "status": 200,
+            "ms": 1.449400000001333
+          },
+          {
+            "path": "/api/trend",
+            "range": null,
+            "status": 200,
+            "ms": 1.3594000000011874
+          },
+          {
+            "path": "/api/runtime-summary",
+            "range": null,
+            "status": 200,
+            "ms": 2.27560000000085
+          },
+          {
+            "path": "/api/runtime-map",
+            "range": null,
+            "status": 200,
+            "ms": 10.65570000000298
+          },
+          {
+            "path": "/api/usage-events",
+            "range": null,
+            "status": 200,
+            "ms": 3.011500000000524
+          }
+        ],
+        "paint": {
+          "entries": [
+            {
+              "name": "first-paint",
+              "startTime": 1256
+            },
+            {
+              "name": "first-contentful-paint",
+              "startTime": 2820
+            }
+          ],
+          "tableRows": 0,
+          "svgElements": 54
+        },
+        "cdp": {
+          "TaskDuration": 0.16147300000000042,
+          "ScriptDuration": 0.06977500000000014,
+          "LayoutDuration": 0.010539000000000076,
+          "RecalcStyleDuration": 0.02766599999999997,
+          "LayoutCount": 8,
+          "RecalcStyleCount": 13
+        },
+        "nodes": 7863,
+        "heapBytes": 14123876,
+        "decodedApiBytes": 69931,
+        "decodedAssetBytes": 1740533
+      },
+      {
+        "pass": "revisit",
+        "route": "live",
+        "hash": "#live",
+        "readyMs": 951.4549000000006,
+        "browserStreams": {
+          "active": 1,
+          "peak": 1,
+          "created": 19
+        },
+        "streamRequests": 19,
+        "api": [
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 414.75160000000324
+          },
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 416.7397000000019
+          },
+          {
+            "path": "/api/trend",
+            "range": null,
+            "status": 200,
+            "ms": 2.0459000000009837
+          },
+          {
+            "path": "/api/usage-events",
+            "range": null,
+            "status": 200,
+            "ms": 2.6824999999989814
+          },
+          {
+            "path": "/api/trend",
+            "range": null,
+            "status": 200,
+            "ms": 2.657100000000355
+          },
+          {
+            "path": "/api/live-sessions",
+            "range": null,
+            "status": 200,
+            "ms": 3.730199999998149
+          },
+          {
+            "path": "/api/runtime-summary",
+            "range": null,
+            "status": 200,
+            "ms": 1.700300000000425
+          }
+        ],
+        "paint": {
+          "entries": [
+            {
+              "name": "first-paint",
+              "startTime": 1256
+            },
+            {
+              "name": "first-contentful-paint",
+              "startTime": 2820
+            }
+          ],
+          "tableRows": 163,
+          "svgElements": 101
+        },
+        "cdp": {
+          "TaskDuration": 0.15223299999999984,
+          "ScriptDuration": 0.08538499999999982,
+          "LayoutDuration": 0.01011799999999996,
+          "RecalcStyleDuration": 0.023990999999999985,
+          "LayoutCount": 5,
+          "RecalcStyleCount": 5
+        },
+        "nodes": 13417,
+        "heapBytes": 18984352,
+        "decodedApiBytes": 67458,
+        "decodedAssetBytes": 2160
+      },
+      {
+        "pass": "revisit",
+        "route": "projects",
+        "hash": "#projects?range=all",
+        "readyMs": 2219.053499999998,
+        "browserStreams": {
+          "active": 1,
+          "peak": 1,
+          "created": 20
+        },
+        "streamRequests": 20,
+        "api": [
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 383.8071999999993
+          },
+          {
+            "path": "/api/projects",
+            "range": "from epoch",
+            "status": 200,
+            "ms": 968.2039999999979
+          },
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 409.54849999999715
+          },
+          {
+            "path": "/api/runtime-summary",
+            "range": "from epoch",
+            "status": 200,
+            "ms": 146.537900000003
+          },
+          {
+            "path": "/api/project-detail",
+            "range": "from epoch",
+            "status": 200,
+            "ms": 10.765100000004168
+          }
+        ],
+        "paint": {
+          "entries": [
+            {
+              "name": "first-paint",
+              "startTime": 1256
+            },
+            {
+              "name": "first-contentful-paint",
+              "startTime": 2820
+            }
+          ],
+          "tableRows": 30,
+          "svgElements": 203
+        },
+        "cdp": {
+          "TaskDuration": 0.5437270000000001,
+          "ScriptDuration": 0.3347070000000001,
+          "LayoutDuration": 0.02982499999999999,
+          "RecalcStyleDuration": 0.09092,
+          "LayoutCount": 5,
+          "RecalcStyleCount": 4
+        },
+        "nodes": 22366,
+        "heapBytes": 19357776,
+        "decodedApiBytes": 65507,
+        "decodedAssetBytes": 2160
+      },
+      {
+        "pass": "revisit",
+        "route": "models",
+        "hash": "#models?range=all",
+        "readyMs": 4910.663699999997,
+        "browserStreams": {
+          "active": 1,
+          "peak": 1,
+          "created": 21
+        },
+        "streamRequests": 21,
+        "api": [
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 722.3988000000027
+          },
+          {
+            "path": "/api/models",
+            "range": "from epoch",
+            "status": 200,
+            "ms": 2882.1420999999973
+          },
+          {
+            "path": "/api/runtime-summary",
+            "range": "from epoch",
+            "status": 200,
+            "ms": 377.2227000000057
+          },
+          {
+            "path": "/api/model-trends",
+            "range": "from epoch",
+            "status": 200,
+            "ms": 532.8127999999997
+          },
+          {
+            "path": "/api/model-detail",
+            "range": "from epoch",
+            "status": 200,
+            "ms": 198.67009999999573
+          }
+        ],
+        "paint": {
+          "entries": [
+            {
+              "name": "first-paint",
+              "startTime": 1256
+            },
+            {
+              "name": "first-contentful-paint",
+              "startTime": 2820
+            }
+          ],
+          "tableRows": 64,
+          "svgElements": 39
+        },
+        "cdp": {
+          "TaskDuration": 0.4057720000000007,
+          "ScriptDuration": 0.2742650000000002,
+          "LayoutDuration": 0.018151000000000028,
+          "RecalcStyleDuration": 0.058508000000000004,
+          "LayoutCount": 8,
+          "RecalcStyleCount": 6
+        },
+        "nodes": 26099,
+        "heapBytes": 25706668,
+        "decodedApiBytes": 16975,
+        "decodedAssetBytes": 2160
+      },
+      {
+        "pass": "revisit",
+        "route": "history",
+        "hash": "#history?range=all",
+        "readyMs": 6560.159299999999,
+        "browserStreams": {
+          "active": 1,
+          "peak": 1,
+          "created": 22
+        },
+        "streamRequests": 22,
+        "api": [
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 2437.808100000002
+          },
+          {
+            "path": "/api/usage",
+            "range": "all",
+            "status": 200,
+            "ms": 2.577100000002247
+          },
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 1310.365300000005
+          },
+          {
+            "path": "/api/usage-events",
+            "range": "from epoch",
+            "status": 200,
+            "ms": 395.0332999999955
+          },
+          {
+            "path": "/api/history-summary",
+            "range": "from epoch",
+            "status": 200,
+            "ms": 1284.1167999999961
+          },
+          {
+            "path": "/api/runtime-summary",
+            "range": "from epoch",
+            "status": 200,
+            "ms": 606.5038999999961
+          }
+        ],
+        "paint": {
+          "entries": [
+            {
+              "name": "first-paint",
+              "startTime": 1256
+            },
+            {
+              "name": "first-contentful-paint",
+              "startTime": 2820
+            }
+          ],
+          "tableRows": 50,
+          "svgElements": 242
+        },
+        "cdp": {
+          "TaskDuration": 0.6986030000000003,
+          "ScriptDuration": 0.230089,
+          "LayoutDuration": 0.05267199999999994,
+          "RecalcStyleDuration": 0.09412100000000001,
+          "LayoutCount": 7,
+          "RecalcStyleCount": 13
+        },
+        "nodes": 4278,
+        "heapBytes": 11193144,
+        "decodedApiBytes": 68309,
+        "decodedAssetBytes": 2160
+      },
+      {
+        "pass": "revisit",
+        "route": "alerts",
+        "hash": "#alerts",
+        "readyMs": 2949.5227000000014,
+        "browserStreams": {
+          "active": 1,
+          "peak": 1,
+          "created": 23
+        },
+        "streamRequests": 23,
+        "api": [
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 1169.6503000000012
+          },
+          {
+            "path": "/api/runtime-summary",
+            "range": null,
+            "status": 200,
+            "ms": 164.5653999999995
+          },
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 1357.659599999999
+          },
+          {
+            "path": "/api/alerts",
+            "range": null,
+            "status": 200,
+            "ms": 1.9711999999999534
+          },
+          {
+            "path": "/api/notification-settings",
+            "range": null,
+            "status": 200,
+            "ms": 1.4410999999963678
+          }
+        ],
+        "paint": {
+          "entries": [
+            {
+              "name": "first-paint",
+              "startTime": 1256
+            },
+            {
+              "name": "first-contentful-paint",
+              "startTime": 2820
+            }
+          ],
+          "tableRows": 3,
+          "svgElements": 18
+        },
+        "cdp": {
+          "TaskDuration": 0.22640800000000016,
+          "ScriptDuration": 0.06226200000000004,
+          "LayoutDuration": 0.017959999999999976,
+          "RecalcStyleDuration": 0.028471000000000024,
+          "LayoutCount": 4,
+          "RecalcStyleCount": 16
+        },
+        "nodes": 667,
+        "heapBytes": 9109944,
+        "decodedApiBytes": 26203,
+        "decodedAssetBytes": 2160
+      },
+      {
+        "pass": "revisit",
+        "route": "providers",
+        "hash": "#providers",
+        "readyMs": 1766.9671000000017,
+        "browserStreams": {
+          "active": 1,
+          "peak": 1,
+          "created": 24
+        },
+        "streamRequests": 24,
+        "api": [
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 731.4011000000028
+          },
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 808.1672000000035
+          },
+          {
+            "path": "/api/runtime-summary",
+            "range": null,
+            "status": 200,
+            "ms": 126.79910000000382
+          }
+        ],
+        "paint": {
+          "entries": [
+            {
+              "name": "first-paint",
+              "startTime": 1256
+            },
+            {
+              "name": "first-contentful-paint",
+              "startTime": 2820
+            }
+          ],
+          "tableRows": 4,
+          "svgElements": 16
+        },
+        "cdp": {
+          "TaskDuration": 0.10525200000000012,
+          "ScriptDuration": 0.0329849999999996,
+          "LayoutDuration": 0.012534000000000045,
+          "RecalcStyleDuration": 0.027436000000000016,
+          "LayoutCount": 5,
+          "RecalcStyleCount": 4
+        },
+        "nodes": 1428,
+        "heapBytes": 10452396,
+        "decodedApiBytes": 26103,
+        "decodedAssetBytes": 2160
+      },
+      {
+        "pass": "revisit",
+        "route": "cost",
+        "hash": "#cost?range=all",
+        "readyMs": 8482.563800000004,
+        "browserStreams": {
+          "active": 1,
+          "peak": 1,
+          "created": 25
+        },
+        "streamRequests": 25,
+        "api": [
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 980.7082000000009
+          },
+          {
+            "path": "/api/cost-analysis",
+            "range": "from epoch",
+            "status": 200,
+            "ms": 6544.2764000000025
+          },
+          {
+            "path": "/api/runtime-summary",
+            "range": "from epoch",
+            "status": 200,
+            "ms": 532.3205999999991
+          }
+        ],
+        "paint": {
+          "entries": [
+            {
+              "name": "first-paint",
+              "startTime": 1256
+            },
+            {
+              "name": "first-contentful-paint",
+              "startTime": 2820
+            }
+          ],
+          "tableRows": 52,
+          "svgElements": 59
+        },
+        "cdp": {
+          "TaskDuration": 0.6312689999999996,
+          "ScriptDuration": 0.3579540000000003,
+          "LayoutDuration": 0.030093999999999954,
+          "RecalcStyleDuration": 0.09832700000000005,
+          "LayoutCount": 6,
+          "RecalcStyleCount": 6
+        },
+        "nodes": 2494,
+        "heapBytes": 10613108,
+        "decodedApiBytes": 22758,
+        "decodedAssetBytes": 2160
+      },
+      {
+        "pass": "revisit",
+        "route": "settings",
+        "hash": "#settings",
+        "readyMs": 1831.658899999995,
+        "browserStreams": {
+          "active": 1,
+          "peak": 1,
+          "created": 26
+        },
+        "streamRequests": 26,
+        "api": [
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 969.5329999999958
+          },
+          {
+            "path": "/api/runtime-summary",
+            "range": null,
+            "status": 200,
+            "ms": 109.7271000000037
+          },
+          {
+            "path": "/api/settings",
+            "range": null,
+            "status": 200,
+            "ms": 0.6736999999993714
+          },
+          {
+            "path": "/api/notification-settings",
+            "range": null,
+            "status": 200,
+            "ms": 0.8427000000010594
+          },
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 597.1466
+          }
+        ],
+        "paint": {
+          "entries": [
+            {
+              "name": "first-paint",
+              "startTime": 1256
+            },
+            {
+              "name": "first-contentful-paint",
+              "startTime": 2820
+            }
+          ],
+          "tableRows": 0,
+          "svgElements": 9
+        },
+        "cdp": {
+          "TaskDuration": 0.17836500000000033,
+          "ScriptDuration": 0.052528999999999826,
+          "LayoutDuration": 0.008262000000000103,
+          "RecalcStyleDuration": 0.034916999999999865,
+          "LayoutCount": 5,
+          "RecalcStyleCount": 56
+        },
+        "nodes": 2991,
+        "heapBytes": 10994232,
+        "decodedApiBytes": 26281,
+        "decodedAssetBytes": 2160
+      }
+    ],
+    "streams": 26,
+    "streamFailures": [
+      "net::ERR_ABORTED",
+      "net::ERR_ABORTED",
+      "net::ERR_ABORTED",
+      "net::ERR_ABORTED",
+      "net::ERR_ABORTED",
+      "net::ERR_ABORTED",
+      "net::ERR_ABORTED",
+      "net::ERR_ABORTED",
+      "net::ERR_ABORTED",
+      "net::ERR_ABORTED",
+      "net::ERR_ABORTED",
+      "net::ERR_ABORTED",
+      "net::ERR_ABORTED",
+      "net::ERR_ABORTED",
+      "net::ERR_ABORTED",
+      "net::ERR_ABORTED",
+      "net::ERR_ABORTED",
+      "net::ERR_ABORTED",
+      "net::ERR_ABORTED",
+      "net::ERR_ABORTED",
+      "net::ERR_ABORTED",
+      "net::ERR_ABORTED",
+      "net::ERR_ABORTED",
+      "net::ERR_ABORTED",
+      "net::ERR_ABORTED"
+    ],
+    "baseline": {
+      "data": 0,
+      "settings": 0
+    },
+    "afterClose": {
+      "data": 0,
+      "settings": 0
+    },
+    "limits": "Single machine and Chromium. Headless foreground route observations; native visibility and animation use separate checks."
+  },
+  {
+    "build": "Persistent dashboard stream",
+    "status": "observed",
+    "browser": "158.0.8127.107",
+    "node": "v22.13.1",
+    "platform": "win32",
+    "cpu": "Intel(R) Core(TM) Ultra 7 265U",
+    "logicalCpus": 14,
+    "webIndexSha256": "6753ab8cef68ba3d8638d461f87ca4ed0f6249cedf72425c43027e07c35df62a",
+    "fixture": {
+      "sources": 4,
+      "projects": 36,
+      "sessions": 1800,
+      "recordsPerSession": 90,
+      "days": 180,
+      "recordCount": 162000,
+      "extentDays": 165.0484236111111,
+      "databaseBytes": 30593024
+    },
+    "observations": [
+      {
+        "pass": "initial",
+        "route": "overview",
+        "hash": "#overview",
+        "readyMs": 3704.696600000001,
+        "browserStreams": {
+          "active": 1,
+          "peak": 1,
+          "created": 1
+        },
+        "streamRequests": 1,
+        "api": [
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 580.8330999999998
+          },
+          {
+            "path": "/api/settings",
+            "range": null,
+            "status": 200,
+            "ms": 0.45979999999872234
+          },
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 592.9544999999998
+          },
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 497.47299999999996
+          },
+          {
+            "path": "/api/compare",
+            "range": null,
+            "status": 200,
+            "ms": 7.753700000001118
+          },
+          {
+            "path": "/api/runtime-map",
+            "range": null,
+            "status": 200,
+            "ms": 25.356400000000576
+          },
+          {
+            "path": "/api/trend",
+            "range": null,
+            "status": 200,
+            "ms": 2.6365999999998166
+          },
+          {
+            "path": "/api/usage",
+            "range": "today",
+            "status": 200,
+            "ms": 34.49029999999948
+          },
+          {
+            "path": "/api/usage-events",
+            "range": null,
+            "status": 200,
+            "ms": 4.162800000000061
+          },
+          {
+            "path": "/api/usage-events",
+            "range": null,
+            "status": 200,
+            "ms": 3.9954999999990832
+          },
+          {
+            "path": "/api/usage-events",
+            "range": null,
+            "status": 200,
+            "ms": 1.986399999999776
+          },
+          {
+            "path": "/api/usage-events",
+            "range": null,
+            "status": 200,
+            "ms": 2.545799999999872
+          },
+          {
+            "path": "/api/trend",
+            "range": null,
+            "status": 200,
+            "ms": 2.449800000000323
+          },
+          {
+            "path": "/api/trend",
+            "range": null,
+            "status": 200,
+            "ms": 1.806800000000294
+          },
+          {
+            "path": "/api/trend",
+            "range": null,
+            "status": 200,
+            "ms": 1.9794000000001688
+          },
+          {
+            "path": "/api/runtime-summary",
+            "range": null,
+            "status": 200,
+            "ms": 3.3047000000005937
+          },
+          {
+            "path": "/api/runtime-map",
+            "range": null,
+            "status": 200,
+            "ms": 14.587600000000748
+          },
+          {
+            "path": "/api/usage-events",
+            "range": null,
+            "status": 200,
+            "ms": 2.369199999999182
+          }
+        ],
+        "paint": {
+          "entries": [
+            {
+              "name": "first-paint",
+              "startTime": 2340
+            },
+            {
+              "name": "first-contentful-paint",
+              "startTime": 2340
+            }
+          ],
+          "tableRows": 0,
+          "svgElements": 54
+        },
+        "cdp": {
+          "TaskDuration": 1.191646,
+          "ScriptDuration": 0.332829,
+          "LayoutDuration": 0.601507,
+          "RecalcStyleDuration": 0.068978,
+          "LayoutCount": 8,
+          "RecalcStyleCount": 15
+        },
+        "nodes": 3358,
+        "heapBytes": 7194696,
+        "decodedApiBytes": 82979,
+        "decodedAssetBytes": 2839045
+      },
+      {
+        "pass": "initial",
+        "route": "live",
+        "hash": "#live",
+        "readyMs": 1861.8940999999995,
+        "browserStreams": {
+          "active": 1,
+          "peak": 1,
+          "created": 1
+        },
+        "streamRequests": 1,
+        "api": [
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 471.319300000001
+          },
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 552.7139999999999
+          },
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 503.4584999999988
+          },
+          {
+            "path": "/api/trend",
+            "range": null,
+            "status": 200,
+            "ms": 4.046399999999267
+          },
+          {
+            "path": "/api/usage-events",
+            "range": null,
+            "status": 200,
+            "ms": 3.555500000000393
+          },
+          {
+            "path": "/api/trend",
+            "range": null,
+            "status": 200,
+            "ms": 4.633499999999913
+          },
+          {
+            "path": "/api/live-sessions",
+            "range": null,
+            "status": 200,
+            "ms": 10.521699999999328
+          },
+          {
+            "path": "/api/runtime-summary",
+            "range": null,
+            "status": 200,
+            "ms": 2.131099999998696
+          }
+        ],
+        "paint": {
+          "entries": [
+            {
+              "name": "first-paint",
+              "startTime": 2340
+            },
+            {
+              "name": "first-contentful-paint",
+              "startTime": 2340
+            }
+          ],
+          "tableRows": 164,
+          "svgElements": 105
+        },
+        "cdp": {
+          "TaskDuration": 0.340808,
+          "ScriptDuration": 0.17548100000000005,
+          "LayoutDuration": 0.046918000000000015,
+          "RecalcStyleDuration": 0.06067399999999999,
+          "LayoutCount": 4,
+          "RecalcStyleCount": 4
+        },
+        "nodes": 9405,
+        "heapBytes": 9605748,
+        "decodedApiBytes": 81681,
+        "decodedAssetBytes": 122801
+      },
+      {
+        "pass": "initial",
+        "route": "projects",
+        "hash": "#projects?range=all",
+        "readyMs": 7363.646900000002,
+        "browserStreams": {
+          "active": 1,
+          "peak": 1,
+          "created": 1
+        },
+        "streamRequests": 1,
+        "api": [
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 572.5884000000005
+          },
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 1266.3292000000001
+          },
+          {
+            "path": "/api/projects",
+            "range": "from epoch",
+            "status": 200,
+            "ms": 3823.123800000001
+          },
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 1183.4087999999974
+          },
+          {
+            "path": "/api/runtime-summary",
+            "range": "from epoch",
+            "status": 200,
+            "ms": 199.84180000000197
+          },
+          {
+            "path": "/api/project-detail",
+            "range": "from epoch",
+            "status": 200,
+            "ms": 15.131000000001222
+          }
+        ],
+        "paint": {
+          "entries": [
+            {
+              "name": "first-paint",
+              "startTime": 2340
+            },
+            {
+              "name": "first-contentful-paint",
+              "startTime": 2340
+            }
+          ],
+          "tableRows": 30,
+          "svgElements": 203
+        },
+        "cdp": {
+          "TaskDuration": 0.7746010000000001,
+          "ScriptDuration": 0.404957,
+          "LayoutDuration": 0.07695200000000002,
+          "RecalcStyleDuration": 0.10209800000000002,
+          "LayoutCount": 4,
+          "RecalcStyleCount": 3
+        },
+        "nodes": 16748,
+        "heapBytes": 11340612,
+        "decodedApiBytes": 78477,
+        "decodedAssetBytes": 76234
+      },
+      {
+        "pass": "initial",
+        "route": "models",
+        "hash": "#models?range=all",
+        "readyMs": 2907.2151000000013,
+        "browserStreams": {
+          "active": 1,
+          "peak": 1,
+          "created": 1
+        },
+        "streamRequests": 1,
+        "api": [
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 644.3769999999968
+          },
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 546.8237000000008
+          },
+          {
+            "path": "/api/models",
+            "range": "from epoch",
+            "status": 200,
+            "ms": 1472.623599999999
+          },
+          {
+            "path": "/api/runtime-summary",
+            "range": "from epoch",
+            "status": 200,
+            "ms": 278.14310000000114
+          },
+          {
+            "path": "/api/model-trends",
+            "range": "from epoch",
+            "status": 200,
+            "ms": 500.7907000000014
+          },
+          {
+            "path": "/api/model-detail",
+            "range": "from epoch",
+            "status": 200,
+            "ms": 185.55040000000008
+          }
+        ],
+        "paint": {
+          "entries": [
+            {
+              "name": "first-paint",
+              "startTime": 2340
+            },
+            {
+              "name": "first-contentful-paint",
+              "startTime": 2340
+            }
+          ],
+          "tableRows": 64,
+          "svgElements": 39
+        },
+        "cdp": {
+          "TaskDuration": 0.4500000000000002,
+          "ScriptDuration": 0.27688899999999994,
+          "LayoutDuration": 0.044106999999999896,
+          "RecalcStyleDuration": 0.06402399999999997,
+          "LayoutCount": 8,
+          "RecalcStyleCount": 6
+        },
+        "nodes": 20776,
+        "heapBytes": 18042868,
+        "decodedApiBytes": 29971,
+        "decodedAssetBytes": 81402
+      },
+      {
+        "pass": "initial",
+        "route": "history",
+        "hash": "#history?range=all",
+        "readyMs": 2978.7407999999996,
+        "browserStreams": {
+          "active": 1,
+          "peak": 1,
+          "created": 1
+        },
+        "streamRequests": 1,
+        "api": [
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 693.0649999999987
+          },
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 587.1703999999991
+          },
+          {
+            "path": "/api/usage",
+            "range": "all",
+            "status": 200,
+            "ms": 2.645300000000134
+          },
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 543.8644999999997
+          },
+          {
+            "path": "/api/usage-events",
+            "range": "from epoch",
+            "status": 200,
+            "ms": 84.8739999999998
+          },
+          {
+            "path": "/api/history-summary",
+            "range": "from epoch",
+            "status": 200,
+            "ms": 633.5525999999991
+          },
+          {
+            "path": "/api/runtime-summary",
+            "range": "from epoch",
+            "status": 200,
+            "ms": 198.0783999999985
+          }
+        ],
+        "paint": {
+          "entries": [
+            {
+              "name": "first-paint",
+              "startTime": 2340
+            },
+            {
+              "name": "first-contentful-paint",
+              "startTime": 2340
+            }
+          ],
+          "tableRows": 50,
+          "svgElements": 242
+        },
+        "cdp": {
+          "TaskDuration": 0.40738299999999983,
+          "ScriptDuration": 0.16938199999999992,
+          "LayoutDuration": 0.04521700000000006,
+          "RecalcStyleDuration": 0.05354600000000004,
+          "LayoutCount": 8,
+          "RecalcStyleCount": 13
+        },
+        "nodes": 8585,
+        "heapBytes": 9478356,
+        "decodedApiBytes": 81305,
+        "decodedAssetBytes": 304007
+      },
+      {
+        "pass": "initial",
+        "route": "alerts",
+        "hash": "#alerts",
+        "readyMs": 1769.827699999998,
+        "browserStreams": {
+          "active": 1,
+          "peak": 1,
+          "created": 1
+        },
+        "streamRequests": 1,
+        "api": [
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 515.3950000000004
+          },
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 471.7669999999998
+          },
+          {
+            "path": "/api/runtime-summary",
+            "range": null,
+            "status": 200,
+            "ms": 76.49250000000029
+          },
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 529.6705000000002
+          },
+          {
+            "path": "/api/alerts",
+            "range": null,
+            "status": 200,
+            "ms": 2.1257000000005064
+          },
+          {
+            "path": "/api/notification-settings",
+            "range": null,
+            "status": 200,
+            "ms": 0.742500000000291
+          }
+        ],
+        "paint": {
+          "entries": [
+            {
+              "name": "first-paint",
+              "startTime": 2340
+            },
+            {
+              "name": "first-contentful-paint",
+              "startTime": 2340
+            }
+          ],
+          "tableRows": 3,
+          "svgElements": 18
+        },
+        "cdp": {
+          "TaskDuration": 0.11566900000000002,
+          "ScriptDuration": 0.03970600000000002,
+          "LayoutDuration": 0.023081000000000018,
+          "RecalcStyleDuration": 0.017411999999999983,
+          "LayoutCount": 4,
+          "RecalcStyleCount": 10
+        },
+        "nodes": 9501,
+        "heapBytes": 11318680,
+        "decodedApiBytes": 39199,
+        "decodedAssetBytes": 64954
+      },
+      {
+        "pass": "initial",
+        "route": "providers",
+        "hash": "#providers",
+        "readyMs": 1825.1376999999993,
+        "browserStreams": {
+          "active": 1,
+          "peak": 1,
+          "created": 1
+        },
+        "streamRequests": 1,
+        "api": [
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 536.7409999999982
+          },
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 517.0159000000021
+          },
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 569.2610000000022
+          },
+          {
+            "path": "/api/runtime-summary",
+            "range": null,
+            "status": 200,
+            "ms": 111.39640000000145
+          }
+        ],
+        "paint": {
+          "entries": [
+            {
+              "name": "first-paint",
+              "startTime": 2340
+            },
+            {
+              "name": "first-contentful-paint",
+              "startTime": 2340
+            }
+          ],
+          "tableRows": 4,
+          "svgElements": 16
+        },
+        "cdp": {
+          "TaskDuration": 0.10170999999999975,
+          "ScriptDuration": 0.03485400000000016,
+          "LayoutDuration": 0.017706,
+          "RecalcStyleDuration": 0.01923999999999998,
+          "LayoutCount": 5,
+          "RecalcStyleCount": 4
+        },
+        "nodes": 10531,
+        "heapBytes": 12903676,
+        "decodedApiBytes": 39099,
+        "decodedAssetBytes": 42514
+      },
+      {
+        "pass": "initial",
+        "route": "cost",
+        "hash": "#cost?range=all",
+        "readyMs": 10440.395400000005,
+        "browserStreams": {
+          "active": 1,
+          "peak": 1,
+          "created": 1
+        },
+        "streamRequests": 1,
+        "api": [
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 563.7788
+          },
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 929.8110000000015
+          },
+          {
+            "path": "/api/cost-analysis",
+            "range": "from epoch",
+            "status": 200,
+            "ms": 8289.798899999994
+          },
+          {
+            "path": "/api/runtime-summary",
+            "range": "from epoch",
+            "status": 200,
+            "ms": 345.2618000000002
+          }
+        ],
+        "paint": {
+          "entries": [
+            {
+              "name": "first-paint",
+              "startTime": 2340
+            },
+            {
+              "name": "first-contentful-paint",
+              "startTime": 2340
+            }
+          ],
+          "tableRows": 52,
+          "svgElements": 59
+        },
+        "cdp": {
+          "TaskDuration": 0.442574,
+          "ScriptDuration": 0.22892999999999986,
+          "LayoutDuration": 0.03568799999999994,
+          "RecalcStyleDuration": 0.041078,
+          "LayoutCount": 6,
+          "RecalcStyleCount": 8
+        },
+        "nodes": 2587,
+        "heapBytes": 9108676,
+        "decodedApiBytes": 35754,
+        "decodedAssetBytes": 75613
+      },
+      {
+        "pass": "initial",
+        "route": "settings",
+        "hash": "#settings",
+        "readyMs": 2159.6803,
+        "browserStreams": {
+          "active": 1,
+          "peak": 1,
+          "created": 1
+        },
+        "streamRequests": 1,
+        "api": [
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 1063.7566000000006
+          },
+          {
+            "path": "/api/runtime-summary",
+            "range": null,
+            "status": 200,
+            "ms": 117.13549999999668
+          },
+          {
+            "path": "/api/settings",
+            "range": null,
+            "status": 200,
+            "ms": 0.7798000000038883
+          },
+          {
+            "path": "/api/notification-settings",
+            "range": null,
+            "status": 200,
+            "ms": 0.6673000000009779
+          },
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 822.4861999999994
+          }
+        ],
+        "paint": {
+          "entries": [
+            {
+              "name": "first-paint",
+              "startTime": 2340
+            },
+            {
+              "name": "first-contentful-paint",
+              "startTime": 2340
+            }
+          ],
+          "tableRows": 0,
+          "svgElements": 9
+        },
+        "cdp": {
+          "TaskDuration": 0.28597199999999967,
+          "ScriptDuration": 0.08454500000000009,
+          "LayoutDuration": 0.029254000000000002,
+          "RecalcStyleDuration": 0.049898,
+          "LayoutCount": 5,
+          "RecalcStyleCount": 66
+        },
+        "nodes": 2970,
+        "heapBytes": 9128040,
+        "decodedApiBytes": 26281,
+        "decodedAssetBytes": 25288
+      },
+      {
+        "pass": "revisit",
+        "route": "overview",
+        "hash": "#overview",
+        "readyMs": 2392.1340999999957,
+        "browserStreams": {
+          "active": 1,
+          "peak": 1,
+          "created": 1
+        },
+        "streamRequests": 1,
+        "api": [
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 674.7309999999998
+          },
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 1265.6573999999964
+          },
+          {
+            "path": "/api/compare",
+            "range": null,
+            "status": 200,
+            "ms": 8.74539999999979
+          },
+          {
+            "path": "/api/runtime-map",
+            "range": null,
+            "status": 200,
+            "ms": 41.229700000003504
+          },
+          {
+            "path": "/api/trend",
+            "range": null,
+            "status": 200,
+            "ms": 4.376899999995658
+          },
+          {
+            "path": "/api/usage",
+            "range": "today",
+            "status": 200,
+            "ms": 16.16689999999653
+          },
+          {
+            "path": "/api/usage-events",
+            "range": null,
+            "status": 200,
+            "ms": 9.546699999998964
+          },
+          {
+            "path": "/api/usage-events",
+            "range": null,
+            "status": 200,
+            "ms": 11.29609999999957
+          },
+          {
+            "path": "/api/usage-events",
+            "range": null,
+            "status": 200,
+            "ms": 7.623100000004342
+          },
+          {
+            "path": "/api/usage-events",
+            "range": null,
+            "status": 200,
+            "ms": 5.819700000000012
+          },
+          {
+            "path": "/api/trend",
+            "range": null,
+            "status": 200,
+            "ms": 3.078799999995681
+          },
+          {
+            "path": "/api/trend",
+            "range": null,
+            "status": 200,
+            "ms": 4.496899999998277
+          },
+          {
+            "path": "/api/trend",
+            "range": null,
+            "status": 200,
+            "ms": 5.177999999999884
+          },
+          {
+            "path": "/api/runtime-summary",
+            "range": null,
+            "status": 200,
+            "ms": 24.155100000003586
+          },
+          {
+            "path": "/api/runtime-map",
+            "range": null,
+            "status": 200,
+            "ms": 30.836300000002666
+          },
+          {
+            "path": "/api/usage-events",
+            "range": null,
+            "status": 200,
+            "ms": 6.467400000001362
+          }
+        ],
+        "paint": {
+          "entries": [
+            {
+              "name": "first-paint",
+              "startTime": 2340
+            },
+            {
+              "name": "first-contentful-paint",
+              "startTime": 2340
+            }
+          ],
+          "tableRows": 0,
+          "svgElements": 54
+        },
+        "cdp": {
+          "TaskDuration": 0.41092199999999934,
+          "ScriptDuration": 0.15914300000000003,
+          "LayoutDuration": 0.021438000000000068,
+          "RecalcStyleDuration": 0.06828300000000004,
+          "LayoutCount": 6,
+          "RecalcStyleCount": 13
+        },
+        "nodes": 3125,
+        "heapBytes": 10023164,
+        "decodedApiBytes": 69421,
+        "decodedAssetBytes": 1740533
+      },
+      {
+        "pass": "revisit",
+        "route": "live",
+        "hash": "#live",
+        "readyMs": 3337.5300999999963,
+        "browserStreams": {
+          "active": 1,
+          "peak": 1,
+          "created": 1
+        },
+        "streamRequests": 1,
+        "api": [
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 1292.5483999999997
+          },
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 1609.7301999999981
+          },
+          {
+            "path": "/api/trend",
+            "range": null,
+            "status": 200,
+            "ms": 11.603399999999965
+          },
+          {
+            "path": "/api/usage-events",
+            "range": null,
+            "status": 200,
+            "ms": 16.26980000000185
+          },
+          {
+            "path": "/api/trend",
+            "range": null,
+            "status": 200,
+            "ms": 14.324700000004668
+          },
+          {
+            "path": "/api/live-sessions",
+            "range": null,
+            "status": 200,
+            "ms": 12.406999999999243
+          },
+          {
+            "path": "/api/runtime-summary",
+            "range": null,
+            "status": 200,
+            "ms": 4.67160000000149
+          }
+        ],
+        "paint": {
+          "entries": [
+            {
+              "name": "first-paint",
+              "startTime": 2340
+            },
+            {
+              "name": "first-contentful-paint",
+              "startTime": 2340
+            }
+          ],
+          "tableRows": 163,
+          "svgElements": 100
+        },
+        "cdp": {
+          "TaskDuration": 0.36822200000000027,
+          "ScriptDuration": 0.19498799999999972,
+          "LayoutDuration": 0.031451999999999924,
+          "RecalcStyleDuration": 0.058513999999999955,
+          "LayoutCount": 4,
+          "RecalcStyleCount": 4
+        },
+        "nodes": 8566,
+        "heapBytes": 11647948,
+        "decodedApiBytes": 66682,
+        "decodedAssetBytes": 2160
+      },
+      {
+        "pass": "revisit",
+        "route": "projects",
+        "hash": "#projects?range=all",
+        "readyMs": 6984.727000000006,
+        "browserStreams": {
+          "active": 1,
+          "peak": 1,
+          "created": 1
+        },
+        "streamRequests": 1,
+        "api": [
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 1441.1205000000045
+          },
+          {
+            "path": "/api/projects",
+            "range": "from epoch",
+            "status": 200,
+            "ms": 3673.501400000001
+          },
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 1304.799699999996
+          },
+          {
+            "path": "/api/runtime-summary",
+            "range": "from epoch",
+            "status": 200,
+            "ms": 343.0792000000001
+          },
+          {
+            "path": "/api/project-detail",
+            "range": "from epoch",
+            "status": 200,
+            "ms": 78.1562000000049
+          }
+        ],
+        "paint": {
+          "entries": [
+            {
+              "name": "first-paint",
+              "startTime": 2340
+            },
+            {
+              "name": "first-contentful-paint",
+              "startTime": 2340
+            }
+          ],
+          "tableRows": 30,
+          "svgElements": 203
+        },
+        "cdp": {
+          "TaskDuration": 0.9053550000000001,
+          "ScriptDuration": 0.5582060000000002,
+          "LayoutDuration": 0.07711299999999999,
+          "RecalcStyleDuration": 0.14002100000000006,
+          "LayoutCount": 4,
+          "RecalcStyleCount": 3
+        },
+        "nodes": 13029,
+        "heapBytes": 14863856,
+        "decodedApiBytes": 65507,
+        "decodedAssetBytes": 2160
+      },
+      {
+        "pass": "revisit",
+        "route": "models",
+        "hash": "#models?range=all",
+        "readyMs": 7854.679799999998,
+        "browserStreams": {
+          "active": 1,
+          "peak": 1,
+          "created": 1
+        },
+        "streamRequests": 1,
+        "api": [
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 3508.2525000000023
+          },
+          {
+            "path": "/api/models",
+            "range": "from epoch",
+            "status": 200,
+            "ms": 4069.672599999991
+          },
+          {
+            "path": "/api/runtime-summary",
+            "range": "from epoch",
+            "status": 200,
+            "ms": 268.33520000000135
+          },
+          {
+            "path": "/api/model-trends",
+            "range": "from epoch",
+            "status": 200,
+            "ms": 539.8413
+          },
+          {
+            "path": "/api/model-detail",
+            "range": "from epoch",
+            "status": 200,
+            "ms": 144.68199999998615
+          }
+        ],
+        "paint": {
+          "entries": [
+            {
+              "name": "first-paint",
+              "startTime": 2340
+            },
+            {
+              "name": "first-contentful-paint",
+              "startTime": 2340
+            }
+          ],
+          "tableRows": 64,
+          "svgElements": 39
+        },
+        "cdp": {
+          "TaskDuration": 0.5043809999999995,
+          "ScriptDuration": 0.2627799999999998,
+          "LayoutDuration": 0.02519400000000016,
+          "RecalcStyleDuration": 0.08083499999999999,
+          "LayoutCount": 7,
+          "RecalcStyleCount": 5
+        },
+        "nodes": 3759,
+        "heapBytes": 10763964,
+        "decodedApiBytes": 16975,
+        "decodedAssetBytes": 2160
+      },
+      {
+        "pass": "revisit",
+        "route": "history",
+        "hash": "#history?range=all",
+        "readyMs": 3410.70229999999,
+        "browserStreams": {
+          "active": 1,
+          "peak": 1,
+          "created": 1
+        },
+        "streamRequests": 1,
+        "api": [
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 982.6658999999927
+          },
+          {
+            "path": "/api/usage",
+            "range": "all",
+            "status": 200,
+            "ms": 4.9971000000077765
+          },
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 929.118100000007
+          },
+          {
+            "path": "/api/usage-events",
+            "range": "from epoch",
+            "status": 200,
+            "ms": 100.69680000000517
+          },
+          {
+            "path": "/api/history-summary",
+            "range": "from epoch",
+            "status": 200,
+            "ms": 809.2770000000019
+          },
+          {
+            "path": "/api/runtime-summary",
+            "range": "from epoch",
+            "status": 200,
+            "ms": 265.4962000000087
+          }
+        ],
+        "paint": {
+          "entries": [
+            {
+              "name": "first-paint",
+              "startTime": 2340
+            },
+            {
+              "name": "first-contentful-paint",
+              "startTime": 2340
+            }
+          ],
+          "tableRows": 50,
+          "svgElements": 242
+        },
+        "cdp": {
+          "TaskDuration": 0.38549200000000017,
+          "ScriptDuration": 0.14894300000000005,
+          "LayoutDuration": 0.05256699999999981,
+          "RecalcStyleDuration": 0.07077,
+          "LayoutCount": 6,
+          "RecalcStyleCount": 11
+        },
+        "nodes": 4278,
+        "heapBytes": 12394264,
+        "decodedApiBytes": 68309,
+        "decodedAssetBytes": 2160
+      },
+      {
+        "pass": "revisit",
+        "route": "alerts",
+        "hash": "#alerts",
+        "readyMs": 1775.6772999999957,
+        "browserStreams": {
+          "active": 1,
+          "peak": 1,
+          "created": 1
+        },
+        "streamRequests": 1,
+        "api": [
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 797.6074999999983
+          },
+          {
+            "path": "/api/runtime-summary",
+            "range": null,
+            "status": 200,
+            "ms": 149.71400000000722
+          },
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 698.3291999999929
+          },
+          {
+            "path": "/api/alerts",
+            "range": null,
+            "status": 200,
+            "ms": 2.4768000000040047
+          },
+          {
+            "path": "/api/notification-settings",
+            "range": null,
+            "status": 200,
+            "ms": 1.2241000000067288
+          }
+        ],
+        "paint": {
+          "entries": [
+            {
+              "name": "first-paint",
+              "startTime": 2340
+            },
+            {
+              "name": "first-contentful-paint",
+              "startTime": 2340
+            }
+          ],
+          "tableRows": 3,
+          "svgElements": 18
+        },
+        "cdp": {
+          "TaskDuration": 0.13529000000000035,
+          "ScriptDuration": 0.035289000000000126,
+          "LayoutDuration": 0.010560000000000125,
+          "RecalcStyleDuration": 0.020390999999999937,
+          "LayoutCount": 3,
+          "RecalcStyleCount": 14
+        },
+        "nodes": 4895,
+        "heapBytes": 11190096,
+        "decodedApiBytes": 26203,
+        "decodedAssetBytes": 2160
+      },
+      {
+        "pass": "revisit",
+        "route": "providers",
+        "hash": "#providers",
+        "readyMs": 1549.3439000000071,
+        "browserStreams": {
+          "active": 1,
+          "peak": 1,
+          "created": 1
+        },
+        "streamRequests": 1,
+        "api": [
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 787.6068999999989
+          },
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 595.0052999999898
+          },
+          {
+            "path": "/api/runtime-summary",
+            "range": null,
+            "status": 200,
+            "ms": 96.44120000000112
+          }
+        ],
+        "paint": {
+          "entries": [
+            {
+              "name": "first-paint",
+              "startTime": 2340
+            },
+            {
+              "name": "first-contentful-paint",
+              "startTime": 2340
+            }
+          ],
+          "tableRows": 4,
+          "svgElements": 16
+        },
+        "cdp": {
+          "TaskDuration": 0.08097300000000018,
+          "ScriptDuration": 0.02740700000000018,
+          "LayoutDuration": 0.009063999999999961,
+          "RecalcStyleDuration": 0.018974000000000046,
+          "LayoutCount": 4,
+          "RecalcStyleCount": 4
+        },
+        "nodes": 5655,
+        "heapBytes": 12324476,
+        "decodedApiBytes": 26091,
+        "decodedAssetBytes": 2160
+      },
+      {
+        "pass": "revisit",
+        "route": "cost",
+        "hash": "#cost?range=all",
+        "readyMs": 7612.909700000004,
+        "browserStreams": {
+          "active": 1,
+          "peak": 1,
+          "created": 1
+        },
+        "streamRequests": 1,
+        "api": [
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 658.6719000000012
+          },
+          {
+            "path": "/api/cost-analysis",
+            "range": "from epoch",
+            "status": 200,
+            "ms": 6572.0869999999995
+          },
+          {
+            "path": "/api/runtime-summary",
+            "range": "from epoch",
+            "status": 200,
+            "ms": 225.52580000000307
+          }
+        ],
+        "paint": {
+          "entries": [
+            {
+              "name": "first-paint",
+              "startTime": 2340
+            },
+            {
+              "name": "first-contentful-paint",
+              "startTime": 2340
+            }
+          ],
+          "tableRows": 52,
+          "svgElements": 59
+        },
+        "cdp": {
+          "TaskDuration": 0.2621089999999997,
+          "ScriptDuration": 0.1403439999999998,
+          "LayoutDuration": 0.022685999999999984,
+          "RecalcStyleDuration": 0.02906299999999995,
+          "LayoutCount": 5,
+          "RecalcStyleCount": 5
+        },
+        "nodes": 2494,
+        "heapBytes": 10350904,
+        "decodedApiBytes": 22746,
+        "decodedAssetBytes": 2160
+      },
+      {
+        "pass": "revisit",
+        "route": "settings",
+        "hash": "#settings",
+        "readyMs": 2379.183499999999,
+        "browserStreams": {
+          "active": 1,
+          "peak": 1,
+          "created": 1
+        },
+        "streamRequests": 1,
+        "api": [
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 1251.7088000000076
+          },
+          {
+            "path": "/api/runtime-summary",
+            "range": null,
+            "status": 200,
+            "ms": 139.1139000000112
+          },
+          {
+            "path": "/api/settings",
+            "range": null,
+            "status": 200,
+            "ms": 1.3701000000000931
+          },
+          {
+            "path": "/api/notification-settings",
+            "range": null,
+            "status": 200,
+            "ms": 1.2949999999982538
+          },
+          {
+            "path": "/api/overview",
+            "range": null,
+            "status": 200,
+            "ms": 846.2880000000005
+          }
+        ],
+        "paint": {
+          "entries": [
+            {
+              "name": "first-paint",
+              "startTime": 2340
+            },
+            {
+              "name": "first-contentful-paint",
+              "startTime": 2340
+            }
+          ],
+          "tableRows": 0,
+          "svgElements": 9
+        },
+        "cdp": {
+          "TaskDuration": 0.19385999999999992,
+          "ScriptDuration": 0.049812999999999885,
+          "LayoutDuration": 0.006909000000000054,
+          "RecalcStyleDuration": 0.044792000000000054,
+          "LayoutCount": 4,
+          "RecalcStyleCount": 68
+        },
+        "nodes": 2984,
+        "heapBytes": 12132280,
+        "decodedApiBytes": 26257,
+        "decodedAssetBytes": 2160
+      }
+    ],
+    "streams": 1,
+    "streamFailures": [],
+    "baseline": {
+      "data": 0,
+      "settings": 0
+    },
+    "afterClose": {
+      "data": 0,
+      "settings": 0
+    },
+    "limits": "Single machine and Chromium. Headless foreground route observations; native visibility and animation use separate checks."
+  }
+]

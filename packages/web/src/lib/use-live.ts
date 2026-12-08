@@ -141,6 +141,7 @@ export class RefreshController {
   private readonly probeHealth: () => Promise<unknown>;
   private readonly handlers = new Set<Entry>();
   private readonly statusListeners = new Set<() => void>();
+  private dashboardOwners = 0;
 
   private stopData: (() => void) | null = null;
   private stopStream: (() => void) | null = null;
@@ -174,13 +175,30 @@ export class RefreshController {
     this.probeHealth = options.probeHealth ?? api.health;
   }
 
+  /** Keep an existing dashboard connection across lazy route boundaries. */
+  retainDashboard(): () => void {
+    this.dashboardOwners++;
+    let retained = true;
+    return () => {
+      if (!retained) return;
+      retained = false;
+      this.dashboardOwners--;
+      if (this.started && this.dashboardOwners === 0 && this.handlers.size === 0) this.stop();
+    };
+  }
+
   register(ref: MutableRefObject<RefreshHandler>): {
     run: (ctx: RefreshContext) => Promise<void>;
     off: () => void;
   } {
+    const wasIdle = this.handlers.size === 0;
     const entry: Entry = { ref, jobs: [], running: false, disposed: false };
     this.handlers.add(entry);
     if (!this.started) this.start();
+    else if (wasIdle) {
+      this.scheduleFallback();
+      if (this.streamState === 'reconnecting') this.scheduleHealthProbe(0);
+    }
 
     const run = (ctx: RefreshContext): Promise<void> => {
       const promise = this.enqueueEntry(entry, ctx);
@@ -201,7 +219,10 @@ export class RefreshController {
         this.handlers.delete(entry);
         const error = new Error('refresh subscriber disposed');
         for (const job of entry.jobs.splice(0)) job.reject(error);
-        if (this.handlers.size === 0) this.stop();
+        if (this.handlers.size === 0) {
+          if (this.dashboardOwners === 0) this.stop();
+          else this.clearTimers();
+        }
       },
     };
   }
@@ -268,6 +289,7 @@ export class RefreshController {
   }
 
   private onData(): void {
+    if (this.handlers.size === 0) return;
     this.clearFallbackTimer();
     if (!this.runtime.isVisible()) {
       this.dirtyWhileHidden = true;
@@ -291,7 +313,7 @@ export class RefreshController {
   }
 
   private request(reason: Exclude<RefreshReason, 'initial' | 'dependency'>): Promise<RefreshOutcome> {
-    if (!this.started) return Promise.resolve({ ok: true });
+    if (!this.started || this.handlers.size === 0) return Promise.resolve({ ok: true });
     if (!this.runtime.isVisible() && reason !== 'manual') {
       this.dirtyWhileHidden = true;
       return Promise.resolve({ ok: true });
@@ -368,7 +390,7 @@ export class RefreshController {
 
   private scheduleFallback(): void {
     this.clearFallbackTimer();
-    if (!this.started || !this.runtime.isVisible()) return;
+    if (!this.started || this.handlers.size === 0 || !this.runtime.isVisible()) return;
     this.fallbackTimer = this.runtime.setTimeout(() => {
       this.fallbackTimer = null;
       void this.request('fallback');
@@ -389,7 +411,7 @@ export class RefreshController {
   }
 
   private scheduleHealthProbe(delay = HEALTH_PROBE_MS): void {
-    if (!this.started || !this.runtime.isVisible() || this.healthProbeRunning || this.healthProbeTimer) return;
+    if (!this.started || this.handlers.size === 0 || !this.runtime.isVisible() || this.healthProbeRunning || this.healthProbeTimer) return;
     this.healthProbeTimer = this.runtime.setTimeout(() => {
       this.healthProbeTimer = null;
       void this.runHealthProbe();
@@ -397,7 +419,7 @@ export class RefreshController {
   }
 
   private async runHealthProbe(): Promise<void> {
-    if (!this.started || !this.runtime.isVisible() || this.healthProbeRunning) return;
+    if (!this.started || this.handlers.size === 0 || !this.runtime.isVisible() || this.healthProbeRunning) return;
     this.healthProbeRunning = true;
     let retry = false;
     try {

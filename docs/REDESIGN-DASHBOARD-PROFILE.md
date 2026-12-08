@@ -1,0 +1,15 @@
+# Dashboard profile and stream lifetime
+
+Run `node --import tsx scripts/check-dashboard-profile.mts` after building daemon and web on Windows. Set `QUOTAPULSE_REVIEW_ROOT` to measure the extracted daemon and renderer from a Windows review ZIP. The script creates an isolated on-disk fixture of 162,000 usage records across 1,800 sessions, 36 projects and four harness sources. It measures the eight dashboard routes and Settings, then navigates through them again in the same document.
+
+The benchmark waits for each route's populated UI, records browser renderer counters and HTTP request timing, and verifies one active stream and server listener cleanup at close. It captures SVG element counts, including UI icons, as a DOM size observation. Native visibility and Activity rendering have separate [Review365 evidence](redesign-v1.85.365/native.json).
+
+Review365 opened 26 EventSource instances across the 18 route visits. At sampled points only one was active. Route teardown removed the final refresh subscriber before the next lazy route mounted, so the controller disconnected and started again. Dashboard mode now owns the controller at the root, which retains the existing stream during that gap. The controller pauses polling and scheduled health probes while there are zero route subscribers and stops when the last dashboard owner and subscriber leave.
+
+The new renderer held one EventSource across the same 18 visits, and the daemon's listener counts returned from one to zero after the page closed. All 392 web tests passed, including checks for pause, reattach, connection recovery and timer restart. [Route and query measurements](dashboard-profile.json)
+
+All-time Cost was the slowest observed route in the baseline run. Its `/api/cost-analysis` response took approximately 2.8–6.5 s across first visit and revisit on this host. Screenshot replay was active during part of the measurements. Use the timings to locate expensive requests and design isolated follow-up measurements. The runs establish the stream-count change. Stable latency comparisons and repeatable native full-profile measurements remain open.
+
+## Cost breakdown query
+
+The model breakdown grouped by model, provider and the vendor derived from those same fields. Grouping by the exact model/provider pair lets SQLite compute the vendor once per result group. The full Cost result was exactly equal to Review365 across eight cases on the same read-only fixture, including both price bases, multiple intervals, source/provider filters, a null model, and legacy bucket cardinality. In the all-time daily case, the model-breakdown statement took 1,678 ms in Review365 and 310 ms in the updated daemon. The timing describes that SQL statement on this host. The 19 focused Cost and usage-event tests passed. [Full-result comparison and SQL timings](cost-model-query-profile.json)
