@@ -972,5 +972,21 @@
     "repeatSha256": "2d7f67438aefcb239acdf5ba2c40c40fc05a2f27ead1a4811923c27f4a138262",
     "sectionMarkExpectations": "pinned to Review357 source commit",
     "isolatedHistoryPassed": true
+  },
+  "thaiHistoryFirstDiagnostic": {
+    "status": "failed unmasked repeatability",
+    "onlyTestChange": "History ran first in each language and theme pass",
+    "case": "history-selected-th-dark.png",
+    "changedPixels": 88,
+    "pixelCount": 1573352,
+    "maxChannelDelta": 3,
+    "changedBounds": [
+      17,
+      135,
+      1401,
+      762
+    ],
+    "sha256": "a819260d7049c0288ac22bbfe33208f4b38a521de051baad7185eff5d44feafa",
+    "repeatSha256": "c951851360fb4e1dd338898878c2bbd4537eb8678a6e35c551100eb63f7a328e"
   }
 }
