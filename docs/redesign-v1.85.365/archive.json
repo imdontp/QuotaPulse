@@ -1,0 +1,21 @@
+{
+  "verification": "Every ZIP entry decompressed and SHA256-compared with its tested bundle source",
+  "archiveBytes": 211239607,
+  "archive": "C:\\Users\\TH12367283\\Projects\\QuotaPulse\\tmp\\releases\\QuotaPulse-v1.85.365-review365.zip",
+  "containsAppProfile": false,
+  "fileCount": 3168,
+  "requiredNodeAbi": "127",
+  "platform": "win32",
+  "checkpoint": "v1.85.365-review365",
+  "status": "passed",
+  "uncompressedBytes": 453778582,
+  "arch": "x64",
+  "sha256": "4c51b545f5aad6ba1b997cb407c393f40a22396d7c50d1cb1667fdfc6fa64192",
+  "verifiedExtractedEntries": 3168,
+  "changedFromReview364": [
+    "README-REVIEW.txt",
+    "review-manifest.json",
+    "scripts/stop-review.ps1"
+  ],
+  "indexSha256": "a2060a2107eaada8647375bf0240d5b0c7ad65bf80a0b69638d5eaad069927a7"
+}
