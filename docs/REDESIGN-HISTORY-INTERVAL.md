@@ -28,3 +28,5 @@ Four compiled browser cases covered English and Thai in both themes. A 59-record
 The uncropped mean RGB difference to the English dark concept fell from 15.23191 in Review366 to 15.20785 on a 0–255 scale. In the footer rectangle at x245–1363 and y891–935, it fell from 8.22985 to 7.50654. The new English dark PNG SHA-256 was `580ebb85dd783b99853be2922d6b6c497fcfb96f80d6d7c7c791ec8d66cf1abe`.
 
 The extended end-to-end suite passed the 144 locale, theme, viewport, and route checks. It also checked numeric navigation, visible model provider branding, the exact provider filter key and the History drill-down.
+
+The final build passed the focused strict History replay in both languages and themes with the rail open and at rest. Six of eight pairs were byte-identical. Both English dark pairs differed by 25 pixels with a one-level maximum RGB channel difference. The original threshold and full unmasked images were used.
