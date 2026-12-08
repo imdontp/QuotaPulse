@@ -539,6 +539,7 @@ export const en = {
   'redesign.costResolutionAdjusted': 'Showing {interval} intervals; narrow the date range for finer detail.',
   'redesign.costIntervalUpdating': 'Updating the chart. The displayed interval is still {interval}.',
   'redesign.costIntervalPrevious': 'The displayed interval is still {interval}.',
+  'redesign.costObservedStart': 'Chart and daily average start from the first matching record on {date}.',
   'redesign.costBucketAuto': 'Automatic',
   'redesign.costBucketHour': 'Hourly',
   'redesign.costBucketDay': 'Daily',

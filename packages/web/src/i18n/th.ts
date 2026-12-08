@@ -543,6 +543,7 @@ export const th: Record<MessageKey, string> = {
   'redesign.costResolutionAdjusted': 'แสดงช่วงละ {interval} เลือกช่วงวันที่สั้นลงเพื่อดูละเอียดขึ้น',
   'redesign.costIntervalUpdating': 'กำลังอัปเดตกราฟ ขณะนี้ยังแสดงช่วงละ {interval}',
   'redesign.costIntervalPrevious': 'ขณะนี้ยังแสดงช่วงละ {interval}',
+  'redesign.costObservedStart': 'กราฟและค่าเฉลี่ยรายวันเริ่มจากระเบียนแรกที่ตรงตัวกรองเมื่อ {date}',
   'redesign.costBucketAuto': 'อัตโนมัติ',
   'redesign.costBucketHour': 'รายชั่วโมง',
   'redesign.costBucketDay': 'รายวัน',

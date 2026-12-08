@@ -611,13 +611,15 @@ export function buildServer(db: DB, scheduler: Scheduler, opts: ServerOptions): 
     const now = Date.now();
     const query = req.query as Record<string, unknown>;
     try {
-      const scope = parseUsageScope(query, now, { requireRange: true, extraKeys: ['basis', 'bucket', 'max_buckets'] });
+      const scope = parseUsageScope(query, now, { requireRange: true, extraKeys: ['basis', 'bucket', 'max_buckets', 'timeline'] });
       if (query.basis !== 'api' && query.basis !== 'native') throw new Error('Expected api or native basis');
       const bucket = query.bucket ?? 'auto';
       if (bucket !== 'auto' && bucket !== 'hour' && bucket !== 'day' && bucket !== 'week') throw new Error('Expected auto, hour, day or week bucket');
       if (query.max_buckets !== undefined && !/^\d+$/.test(query.max_buckets as string)) throw new Error('Expected an integer max_buckets');
       const maxBuckets = query.max_buckets === undefined ? undefined : Number(query.max_buckets);
-      return { now, scope, basis: query.basis, ...costAnalysis(db, scope, query.basis as CostBasis, bucket as CostBucket, maxBuckets) };
+      const timeline = query.timeline ?? 'scope';
+      if (timeline !== 'scope' && timeline !== 'observed') throw new Error('Expected scope or observed timeline');
+      return { now, scope, basis: query.basis, ...costAnalysis(db, scope, query.basis as CostBasis, bucket as CostBucket, maxBuckets, timeline) };
     } catch (error) { return reply.code(400).send({ error: (error as Error).message }); }
   });
 

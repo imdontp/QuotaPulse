@@ -60,3 +60,46 @@ test('auto/day/week bounded requests retain all selected facts and disclose thei
   }
  }finally{await app.close();db.close();}
 });
+
+test('observed all-time Cost anchors the plot without narrowing the selected facts', async () => {
+ const { db, app } = fixture();
+ const first = Date.UTC(2025, 3, 1, 3);
+ const last = first + 180 * hour;
+ const read = async (basis: string, filter: string, start = 0) => {
+  const response = await app.inject({ url: `/api/cost-analysis?basis=${basis}&bucket=day&from=${start}&to=${last}&max_buckets=240${filter}`, headers });
+  assert.equal(response.statusCode, 200);
+  return response.json();
+ };
+ try {
+  const insert = db.prepare('INSERT INTO usage_event(source_id,session_id,dedup_key,ts,model,provider,total_tokens,call_count,cost_usd,cost_source) VALUES(1,1,?,?,?,\'openai\',20,1,?,?)');
+  insert.run('epoch', 0, 'Epoch model', 1, 'computed');
+  insert.run('recent-unpriced', first, 'Recent model', null, 'unknown');
+  insert.run('recent-api', first + hour, 'Recent model', 3, 'computed');
+  insert.run('recent-native', first + 48 * hour, 'Recent model', 7, 'native');
+  insert.run('exclusive-end', last, 'Recent model', 99, 'computed');
+  for (const basis of ['api', 'native']) {
+   const legacy = await read(basis, '&model=Recent%20model');
+   const observed = await read(basis, '&model=Recent%20model&timeline=observed');
+   assert.equal(legacy.timelineRange, undefined);
+   assert.ok(legacy.bucketMs > 24 * hour);
+   assert.deepEqual(observed.timelineRange, { from: first, to: last });
+   assert.equal(observed.bucketMs, 24 * hour);
+   assert.deepEqual(observed.points.map((point: { start: number }) => point.start), [first, first + 48 * hour]);
+   assert.equal(observed.totals.allCalls, 3);
+   for (const field of ['scope', 'totals', 'providers', 'models', 'projects', 'sessions']) {
+    assert.deepEqual(observed[field], legacy[field], field);
+   }
+   for (const field of ['amount', 'pricedTokens', 'allTokens', 'pricedCalls', 'allCalls']) {
+    assert.equal(observed.points.reduce((sum: number, point: Record<string, number>) => sum + point[field]!, 0), legacy.totals[field]);
+   }
+  }
+  const bounded = await read('api', '&model=Recent%20model&timeline=observed', first - hour);
+  assert.equal(bounded.timelineRange.from, first - hour);
+  const genuineEpoch = await read('api', '&model=Epoch%20model&timeline=observed');
+  assert.equal(genuineEpoch.timelineRange.from, 0);
+  const empty = await read('api', '&model=absent&timeline=observed');
+  assert.deepEqual(empty.timelineRange, { from: last, to: last });
+  assert.deepEqual(empty.points, []);
+  assert.equal((await app.inject({ url: url('api', '&timeline=invalid'), headers })).statusCode, 400);
+ } finally { await app.close(); db.close(); }
+});

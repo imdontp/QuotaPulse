@@ -22,8 +22,9 @@ const base='http://127.0.0.1:7837',app=buildServer(db,new Scheduler(db,[]),{toke
 let browser:Awaited<ReturnType<typeof chromium.launch>>|undefined,current:Page|undefined;const cases:object[]=[],extremes:object[]=[],errors:string[]=[];
 const productionIndexSha256=createHash('sha256').update(readFileSync(resolve(webRoot,'index.html'))).digest('hex');
 async function chart(page:Page,data:any){
+ const plotted=data.timelineRange??data.scope;
  const columns=page.locator('.qp-cost-column');await page.locator('.qp-cost-chart').waitFor();await columns.first().waitFor({state:'attached'});const count=await columns.count();assert.ok(count<=240,`Chart must not materialize more than240 slots; observed${count}`);
- assert.equal(count,Math.ceil((data.scope.to-data.scope.from)/data.bucketMs));assert.equal(data.resolution.maxBuckets,240);assert.equal(data.bucket,'hour');assert.equal(data.scope.sourceId,1);assert.equal(data.totals.allTokens,1100);assert.equal(data.totals.allCalls,15);
+ assert.equal(count,Math.ceil((plotted.to-plotted.from)/data.bucketMs));assert.equal(data.resolution.maxBuckets,240);assert.equal(data.bucket,'hour');assert.equal(data.scope.sourceId,1);assert.equal(data.totals.allTokens,1100);assert.equal(data.totals.allCalls,15);
  assert.ok(count>60);assert.equal(await page.locator('.qp-cost-token-dot').count(),0,'Dense plots suppress overlapping decorative dots');
  const offsets=await page.locator('.qp-cost-chart').evaluate(node=>{
   const svg=node.querySelector<SVGSVGElement>('.qp-cost-token-line')!,bounds=svg.getBoundingClientRect();
@@ -38,7 +39,7 @@ async function chart(page:Page,data:any){
  const note=page.locator('.qp-cost-resolution');await note.waitFor();assert.equal(Number(await note.getAttribute('data-interval-ms')),data.bucketMs);assert.equal(Number(await note.getAttribute('data-requested-ms')),hour);
  await page.locator('.qp-cost-chart-data>summary').click();const table=page.locator('.qp-cost-chart-data table');await table.waitFor();assert.ok((await table.locator('caption').innerText()).includes((await note.innerText()).trim()));
  const totals=await table.locator('tbody tr').evaluateAll(nodes=>nodes.reduce((s,row)=>({amount:s.amount+Number(row.getAttribute('data-amount')),tokens:s.tokens+Number(row.getAttribute('data-priced-tokens')),priced:s.priced+Number(row.getAttribute('data-priced-calls')),calls:s.calls+Number(row.getAttribute('data-all-calls'))}),{amount:0,tokens:0,priced:0,calls:0}));assert.equal(totals.amount,data.totals.amount);assert.equal(totals.tokens,data.totals.pricedTokens);assert.equal(totals.priced,data.totals.pricedCalls);assert.equal(totals.calls,15);
- await page.locator('.qp-cost-chart-data>summary').click();const plot=page.locator('.qp-cost-chart');await plot.focus();await page.keyboard.press('Home');const tooltip=page.locator('.qp-cost-inspection-tooltip');await tooltip.waitFor();assert.equal(Number(await tooltip.getAttribute('data-at')),data.scope.from);await page.keyboard.press('End');assert.equal(Number(await tooltip.getAttribute('data-at')),data.scope.from+(count-1)*data.bucketMs);await page.keyboard.press('Escape');assert.equal(await tooltip.count(),0);
+ await page.locator('.qp-cost-chart-data>summary').click();const plot=page.locator('.qp-cost-chart');await plot.focus();await page.keyboard.press('Home');const tooltip=page.locator('.qp-cost-inspection-tooltip');await tooltip.waitFor();assert.equal(Number(await tooltip.getAttribute('data-at')),plotted.from);await page.keyboard.press('End');assert.equal(Number(await tooltip.getAttribute('data-at')),plotted.from+(count-1)*data.bucketMs);await page.keyboard.press('Escape');assert.equal(await tooltip.count(),0);
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);return{slots:count,bucketMs:data.bucketMs,requestedMs:hour,totals,disclosed:true,keyboard:true};
 }
 try{
@@ -53,7 +54,22 @@ try{
   cases.push({name,api,native,shortRangeRestored:true,historyScopePreserved:true});
   if(width===1672)for(const range of ['all','maximum'])for(const basis of ['api','native']){
    const hash=range==='all'?`#cost?range=all&source=1&basis=${basis}&bucket=hour`:`#cost?range=custom&from=0&to=8640000000000000&source=1&basis=${basis}&bucket=hour`;
-   ready=page.waitForResponse(r=>r.url().includes('/api/cost-analysis?')&&new URL(r.url()).searchParams.get('from')==='0'&&new URL(r.url()).searchParams.get('basis')===basis&&r.ok());await page.goto(base+'/'+hash);data=await(await ready).json();await page.waitForFunction(expected=>document.querySelector('.qp-cost-resolution')?.getAttribute('data-interval-ms')===String(expected),data.bucketMs);const result=await chart(page,data);assert.equal(data.scope.from,0);assert.equal(data.scope.to,range==='all'?now+1:8640000000000000);assert.equal(result.slots,240);assert.equal(data.totals.amount,basis==='api'?8:4);extremes.push({name,range,basis,scope:data.scope,...result});
+   ready=page.waitForResponse(r=>r.url().includes('/api/cost-analysis?')&&new URL(r.url()).searchParams.get('from')==='0'&&new URL(r.url()).searchParams.get('basis')===basis&&r.ok());await page.goto(base+'/'+hash);data=await(await ready).json();
+   await page.waitForFunction(expected=>document.querySelector('.qp-cost-resolution')?.getAttribute('data-interval-ms')===String(expected),data.bucketMs);
+   const result=await chart(page,data);
+   assert.equal(data.scope.from,0);assert.equal(data.scope.to,range==='all'?now+1:8640000000000000);
+   assert.equal(data.totals.amount,basis==='api'?8:4);
+   assert.equal(result.slots,range==='all'?161:240);
+   if(range==='all'){
+    assert.deepEqual(data.timelineRange,{from:from+hour,to:now+1});
+    await page.locator('.qp-cost-observed-start').waitFor();
+    const history=await page.locator('.qp-cost-chart-footer>a').getAttribute('href');
+    assert.equal(new URLSearchParams(history?.split('?')[1]).get('from'),'0');
+   }else{
+    assert.equal(data.timelineRange,undefined);
+    assert.equal(await page.locator('.qp-cost-observed-start').count(),0);
+   }
+   extremes.push({name,range,basis,scope:data.scope,timelineRange:data.timelineRange,...result});
   }
   await context.close();current=undefined;
  }

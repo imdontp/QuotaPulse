@@ -33,3 +33,14 @@ test('out-of-scope samples are rejected instead of silently dropping facts',()=>
 test('displayed interval duration uses the real interval and localized units',()=>{
  assert.equal(costIntervalLabel(3*hour,'en'),'3 hours');assert.equal(costIntervalLabel(48*hour,'en'),'2 days');assert.ok(costIntervalLabel(3*hour,'th').includes('ชั่วโมง'));
 });
+
+test('observed bounds drive the slots and daily average while the response scope stays intact', () => {
+ const scope = { from: 0, to: 2000 * hour };
+ const timelineRange = { from: 1952 * hour, to: scope.to };
+ const plotted = costDisplayTimeline({ scope, timelineRange, bucketMs: 24 * hour, points: [point(timelineRange.from, 4)] });
+ assert.equal(plotted.points.length, 2);
+ assert.equal(plotted.points[0]!.start, timelineRange.from);
+ assert.equal(scope.from, 0);
+ assert.equal(costSummaryTrends(plotted.points, plotted.range, plotted.bucketMs, scope.to).average.at(-1)!.value, 2);
+ assert.deepEqual(costDisplayTimeline({ scope, timelineRange: { from: scope.to, to: scope.to }, bucketMs: hour, points: [] }).points, []);
+});

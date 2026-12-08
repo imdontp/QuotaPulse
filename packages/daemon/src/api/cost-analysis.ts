@@ -13,7 +13,7 @@ type SessionCostRow = {
 };
 
 /** Read one monetary basis across the entire scope, including server-ranked sessions. */
-export function costAnalysis(db: DB, scope: UsageScope, basis: CostBasis, bucket: CostBucket = 'auto', maxBuckets?: number) {
+export function costAnalysis(db: DB, scope: UsageScope, basis: CostBasis, bucket: CostBucket = 'auto', maxBuckets?: number, timeline: 'scope' | 'observed' = 'scope') {
   if (maxBuckets !== undefined && (!Number.isSafeInteger(maxBuckets) || maxBuckets < 1 || maxBuckets > 1000)) throw new Error('Expected max_buckets between 1 and 1000');
   const where = usageWhere(scope);
   const from = `FROM usage_event u JOIN source s ON s.id=u.source_id
@@ -28,26 +28,26 @@ export function costAnalysis(db: DB, scope: UsageScope, basis: CostBasis, bucket
     COALESCE(SUM(u.call_count),0) AS allCalls,
     COALESCE(SUM(u.total_tokens),0) AS allTokens,
     COUNT(DISTINCT sess.id) AS sessions`;
-  const span = scope.to - scope.from;
-  const requestedBucketMs = bucket === 'auto'
-    ? Math.max(60_000, Math.ceil(span / 30 / 60_000) * 60_000)
-    : { hour: 3_600_000, day: 86_400_000, week: 7 * 86_400_000 }[bucket];
-  // Opt-in only: prior clients retain their original interval/cardinality.
-  // Aggregate complete adjacent intervals; never sample or discard their facts.
-  const bucketMs = maxBuckets === undefined ? requestedBucketMs
-    : requestedBucketMs * Math.max(1, Math.ceil(span / requestedBucketMs / maxBuckets));
   const vendor = vendorSqlCase('u.model', 'u.provider');
   return db.transaction(() => {
-    const totals = db.prepare(`SELECT ${facts},
+    const { firstObservedAt, ...totals } = db.prepare(`SELECT ${facts}, MIN(u.ts) AS firstObservedAt,
       COALESCE(SUM(CASE WHEN ${COST_COVERAGE_SQL.unpriced} THEN u.call_count ELSE 0 END),0) AS unknownCalls,
       COALESCE(SUM(CASE WHEN u.cost_source='estimated' AND u.cost_usd IS NOT NULL THEN u.call_count ELSE 0 END),0) AS estimatedCalls,
       COALESCE(SUM(CASE WHEN ${USAGE_GRAIN_SQL} <> 'call' THEN u.call_count ELSE 0 END),0) AS nonCallCalls,
       COALESCE(SUM(CASE WHEN ${COST_COVERAGE_SQL.cache_savings} THEN u.cost_cache_saving_usd ELSE 0 END),0) AS knownCacheSavingUsd,
       COALESCE(SUM(CASE WHEN ${COST_COVERAGE_SQL.cache_savings} THEN u.call_count ELSE 0 END),0) AS knownCacheSavingCalls
-      ${from}`).get(where.params);
-    const points = db.prepare(`SELECT CAST((u.ts - @from) / @bucketMs AS INTEGER) AS bin,
+      ${from}`).get(where.params) as Record<string, unknown> & { firstObservedAt: number | null };
+    const timelineRange = { from: timeline === 'observed' && scope.from === 0 ? firstObservedAt ?? scope.to : scope.from, to: scope.to };
+    const span = timelineRange.to - timelineRange.from;
+    const requestedBucketMs = bucket === 'auto'
+      ? Math.max(60_000, Math.ceil(span / 30 / 60_000) * 60_000)
+      : { hour: 3_600_000, day: 86_400_000, week: 7 * 86_400_000 }[bucket];
+    // Aggregate complete adjacent intervals when callers opt into a bucket cap.
+    const bucketMs = maxBuckets === undefined ? requestedBucketMs
+      : requestedBucketMs * Math.max(1, Math.ceil(span / requestedBucketMs / maxBuckets));
+    const points = db.prepare(`SELECT CAST((u.ts - @timelineFrom) / @bucketMs AS INTEGER) AS bin,
       ${facts} ${from} GROUP BY bin ORDER BY bin ASC`)
-      .all({ ...where.params, bucketMs }) as Array<{ bin: number; amount: number; pricedCalls: number; pricedTokens: number; allCalls: number; allTokens: number; sessions: number }>;
+      .all({ ...where.params, timelineFrom: timelineRange.from, bucketMs }) as Array<{ bin: number; amount: number; pricedCalls: number; pricedTokens: number; allCalls: number; allTokens: number; sessions: number }>;
     const providers = db.prepare(`SELECT u.provider, ${facts} ${from}
       GROUP BY u.provider ORDER BY amount DESC, u.provider ASC`).all(where.params);
     // Vendor is derived from the exact model/provider pair. Compute it once per group.
@@ -74,8 +74,9 @@ export function costAnalysis(db: DB, scope: UsageScope, basis: CostBasis, bucket
     }));
     return {
       totals, providers, models, projects, sessions, bucket, bucketMs,
+      ...(timeline === 'observed' ? { timelineRange } : {}),
       ...(maxBuckets === undefined ? {} : { resolution: { requestedBucketMs, maxBuckets } }),
-      points: points.map(point => ({ start: scope.from + point.bin * bucketMs,
+      points: points.map(point => ({ start: timelineRange.from + point.bin * bucketMs,
         amount: point.amount, pricedCalls: point.pricedCalls, pricedTokens: point.pricedTokens,
         allCalls: point.allCalls, allTokens: point.allTokens })),
     };
