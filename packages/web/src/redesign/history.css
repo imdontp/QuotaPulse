@@ -29,6 +29,13 @@
 .qp-redesign[data-theme=dark] :is(.qp-history-grid-vertical,.qp-history-grid-secondary) { display:block; }
 .qp-redesign[data-theme=dark] .qp-history-grid-line { stroke:#17395d; stroke-dasharray:1 4; opacity:.8; }
 .qp-history-timeline h2 { font-size:15px; font-weight:600; }
+.qp-history-interval { display:flex; justify-content:flex-end; }
+.qp-history-interval select {
+  min-width:90px; min-height:28px; padding:3px 8px; border:1px solid var(--qp-border);
+  border-radius:6px; background:var(--qp-panel); color:var(--qp-text); font-size:12px;
+}
+.qp-history-interval select:focus-visible { outline:2px solid var(--qp-accent); outline-offset:2px; }
+.qp-history-interval select:disabled { opacity:.55; }
 .qp-history-timeline>svg { display:block; width:100%; height:144px; color:var(--qp-muted); }
 .qp-history-heading { display:flex; justify-content:space-between; align-items:center; gap:16px; min-width:0; }
 .qp-history-heading h1 { display:flex; align-items:center; gap:12px; font-size:22px; font-weight:600; }
@@ -193,13 +200,15 @@
   .qp-history-heading-identity p { max-width:400px; }
   .qp-history-heading h1 { flex:none; font-size:21px; }
   .qp-history-heading>fieldset { max-width:480px; }
-  .qp-redesign .qp-history-timeline { display:grid; grid-template-columns:auto minmax(0,1fr); gap:10px 12px; }
+  .qp-redesign .qp-history-timeline { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:10px 12px; }
   .qp-redesign .qp-history-timeline>h2 { grid-column:1; grid-row:1; }
   .qp-redesign .qp-history-timeline>h2+.qp-footnote { grid-column:2; grid-row:1; align-self:center; line-height:1.4; }
+  .qp-redesign .qp-history-interval { grid-column:3; grid-row:1; }
+  .qp-redesign .qp-history-timeline>h2 { font-weight:500; }
   .qp-redesign .qp-history-timeline>.qp-history-summary { grid-column:1/-1; grid-row:2; }
   .qp-redesign .qp-history-timeline>.qp-history-legend { grid-column:1/-1; grid-row:3; align-self:start; transform:translateY(-4px); z-index:1; pointer-events:none; }
   .qp-redesign .qp-history-timeline>svg { grid-column:1/-1; grid-row:3; height:168px; }
-  .qp-redesign .qp-history-timeline>svg+.qp-footnote { grid-column:1/-1; }
+  .qp-redesign .qp-history-timeline>svg+.qp-footnote,.qp-redesign .qp-history-resolution { grid-column:1/-1; }
   .qp-redesign .qp-history-summary { margin:0; gap:8px; }
   .qp-redesign .qp-history-summary article { padding:4px 10px; row-gap:2px; column-gap:10px; grid-template-columns:46px minmax(0,1fr); align-content:center; border-radius:8px; min-height:67px; }
   .qp-redesign .qp-history-summary article>i { width:46px; height:46px; align-self:center; }

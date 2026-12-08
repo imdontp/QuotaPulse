@@ -80,6 +80,23 @@ test('all-time History plots the matching observed extent without changing compl
     const bounded = await read(boundedFrom, '&source_id=1');
     assert.deepEqual(bounded.timelineRange, { from: boundedFrom, to }, 'explicit nonzero intervals keep their empty leading hours');
     assert.equal(bounded.timeline[0].at, first);
+    const day = 24 * hour;
+    for (const [interval, bucketMs] of [['day', day], ['week', 7 * day]] as const) {
+      const grouped = await read(boundedFrom, `&source_id=1&interval=${interval}`);
+      assert.deepEqual(grouped.scope, bounded.scope);
+      assert.deepEqual(grouped.totals, bounded.totals);
+      assert.deepEqual(grouped.effort, bounded.effort);
+      assert.equal(grouped.bucketMs, bucketMs);
+      assert.deepEqual(grouped.timeline.map(({ at, tokens }: { at: number; tokens: number }) => [at, tokens]), [[boundedFrom, 20]]);
+
+      const wide = await read(to - 121 * bucketMs, `&interval=${interval}`);
+      assert.equal(wide.bucketMs, 2 * bucketMs);
+      assert.equal(wide.totals.tokens, 20);
+      assert.ok(Math.ceil((wide.timelineRange.to - wide.timelineRange.from) / wide.bucketMs) <= 120);
+    }
+    for (const interval of ['hour', '', 'week&interval=day']) {
+      assert.equal((await app.inject({ url: `/api/history-summary?from=0&to=${to}&interval=${interval}`, headers })).statusCode, 400);
+    }
     const complete = await read(0);
     assert.equal(complete.timelineRange.from, 0, 'a real epoch timestamp must not be hidden');
     assert.equal(complete.totals.records, 3);

@@ -3,7 +3,7 @@ import { FACTS } from './detailed-aggregates.js';
 import { usageWhere, type UsageScope } from './usage-scope.js';
 
 /** Full filtered range, independently of the record table's page. */
-export function historySummary(db: DB, scope: UsageScope, timeline: 'scope' | 'observed' = 'scope') {
+export function historySummary(db: DB, scope: UsageScope, timeline: 'scope' | 'observed' = 'scope', interval: 'auto' | 'day' | 'week' = 'auto') {
   const where = usageWhere(scope);
   const hour = 3_600_000;
   const day = 24 * hour;
@@ -24,7 +24,8 @@ export function historySummary(db: DB, scope: UsageScope, timeline: 'scope' | 'o
     const timelineRange = { from: timeline === 'observed' && scope.from === 0 ? firstObservedAt ?? scope.to : scope.from, to: scope.to };
     const span = timelineRange.to - timelineRange.from;
     // At most 120 buckets; no per-record JS scan or truncation of older records.
-    const bucketMs = span <= 2 * day ? hour : Math.ceil(span / (120 * day)) * day;
+    const requestedMs = interval === 'week' ? 7 * day : interval === 'day' || span > 2 * day ? day : hour;
+    const bucketMs = requestedMs * Math.max(1, Math.ceil(span / (120 * requestedMs)));
     const points = db.prepare(`SELECT @timelineFrom + CAST((u.ts-@timelineFrom)/@bucketMs AS INTEGER)*@bucketMs AS at,
       COUNT(*) AS records, COALESCE(SUM(u.call_count),0) AS calls,
       COALESCE(SUM(u.input_tokens+u.cached_input_tokens+u.cache_write_tokens),0) AS inputTokens,

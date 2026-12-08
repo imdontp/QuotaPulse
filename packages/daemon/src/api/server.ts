@@ -402,10 +402,12 @@ export function buildServer(db: DB, scheduler: Scheduler, opts: ServerOptions): 
     const now = Date.now();
     try {
       const query = req.query as Record<string, unknown>;
-      const scope = parseUsageScope(query, now, { requireRange: true, extraKeys: ['timeline'] });
+      const scope = parseUsageScope(query, now, { requireRange: true, extraKeys: ['timeline', 'interval'] });
       const timeline = query.timeline ?? 'scope';
       if (timeline !== 'scope' && timeline !== 'observed') throw new Error('Expected scope or observed timeline');
-      return { now, scope, ...historySummary(db, scope, timeline) };
+      const interval = query.interval ?? 'auto';
+      if (interval !== 'auto' && interval !== 'day' && interval !== 'week') throw new Error('Expected auto, day or week interval');
+      return { now, scope, ...historySummary(db, scope, timeline, interval) };
     } catch (error) { return reply.code(400).send({ error: (error as Error).message }); }
   });
 

@@ -95,7 +95,34 @@ try {
     assert.equal(await chart.locator('g[data-bucket-at]').count(), 0);
     assert.equal(await chart.locator('svg[role=group]>polygon').count(), 0);
     assert.equal(await chart.locator('svg[role=group]').getAttribute('tabindex'), '-1');
-    results.push({ name, scope: summary.scope, timelineRange: summary.timelineRange, buckets, tokens: 20, keyboard: true, singleBucket: true, singleBucketKeyboard: true, empty: true });
+    await page.goto(url);
+    await chart.locator('[data-testid=history-total-tokens][aria-label="20"]').waitFor();
+    const interval = chart.getByRole('combobox', { name: lang === 'th' ? 'ช่วงรวมข้อมูลบนกราฟ' : 'Timeline interval' });
+    assert.equal(await interval.inputValue(), 'auto');
+    const chooseInterval = async (choice: 'day' | 'week', bucketMs: number) => {
+      const received = page.waitForResponse(response => {
+        const target = new URL(response.url());
+        return target.pathname === '/api/history-summary' && target.searchParams.get('interval') === choice && response.ok();
+      });
+      await interval.focus();
+      if (choice === 'week') await interval.press('End');
+      else await interval.selectOption(choice);
+      const grouped = await (await received).json();
+      await page.locator(`[data-testid=history-timeline][data-bucket-ms="${bucketMs}"]`).waitFor();
+      assert.deepEqual(grouped.totals, summary.totals);
+      assert.deepEqual(grouped.effort, summary.effort);
+      assert.deepEqual(grouped.timeline.map(({ at, inputTokens, outputTokens }: { at: number; inputTokens: number; outputTokens: number }) => [at, inputTokens, outputTokens]), [[first, 12, 8]]);
+      assert.equal(await interval.evaluate(node => document.activeElement === node), true);
+    };
+    await chooseInterval('day', 24 * hour);
+    await chooseInterval('week', 7 * 24 * hour);
+    const pause = page.locator('.qp-history-pause-button');
+    await pause.click();
+    assert.equal(await interval.isDisabled(), true);
+    await pause.click();
+    assert.equal(await interval.isEnabled(), true);
+    assert.equal(await interval.inputValue(), 'week');
+    results.push({ name, scope: summary.scope, timelineRange: summary.timelineRange, buckets, tokens: 20, keyboard: true, singleBucket: true, singleBucketKeyboard: true, empty: true, interval: ['auto', 'day', 'week'] });
     await context.close();
   }
   assert.deepEqual(errors, []);

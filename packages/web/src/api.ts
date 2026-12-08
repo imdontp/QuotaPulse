@@ -209,6 +209,8 @@ export interface DetailedProjectResponse {
   groups: Array<DetailedFacts & { key: string | null }>;
   rows: Array<DetailedFacts & { project: string | null; sourceId: number; harness: string; sourceName: string; provider: string | null; model: string | null; vendor: string }>;
 }
+export type HistoryChartInterval = 'auto' | 'day' | 'week';
+
 export interface HistorySummaryResponse {
   now: number;
   scope: UsageEventScope;
@@ -736,7 +738,7 @@ export const api = {
     params.set('offset', String(pagination.offset));
     return get<UsageEventsResponse>(`/api/usage-events?${params}`);
   },
-  historySummary: (scope: UsageEventScope) => get<HistorySummaryResponse>(`/api/history-summary?${usageEventParams(scope)}&timeline=observed`),
+  historySummary: (scope: UsageEventScope, interval: HistoryChartInterval = 'auto') => get<HistorySummaryResponse>(`/api/history-summary?${usageEventParams(scope)}&timeline=observed${interval === 'auto' ? '' : `&interval=${interval}`}`),
   exportUsageEvents: (scope: UsageEventScope) => {
     const params = usageEventParams(scope);
     params.set('order', 'desc');

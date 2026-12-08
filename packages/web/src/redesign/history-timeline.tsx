@@ -1,13 +1,23 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { Database, History, Upload, Zap } from 'lucide-react';
-import type { HistorySummaryResponse } from '@/api';
+import type { HistoryChartInterval, HistorySummaryResponse } from '@/api';
 import { useI18n, useT } from '@/i18n';
 import { useFormat } from '@/i18n/format';
 import './history.css';
 import { EffortPagination, useEffortPage } from './effort-pagination';
 import { historyAxis } from './history-axis';
 
-export function HistoryTimeline({ data }: { data: HistorySummaryResponse }) {
+const intervals = ['auto', 'day', 'week'] as const;
+const dayMs = 86_400_000;
+
+export function HistoryTimeline({ data, interval, acceptedInterval, intervalPending, paused, onIntervalChange }: {
+  data: HistorySummaryResponse;
+  interval: HistoryChartInterval;
+  acceptedInterval: HistoryChartInterval;
+  intervalPending: boolean;
+  paused: boolean;
+  onIntervalChange: (interval: HistoryChartInterval) => void;
+}) {
   const t = useT();
   const f = useFormat();
   const { lang } = useI18n();
@@ -70,10 +80,21 @@ export function HistoryTimeline({ data }: { data: HistorySummaryResponse }) {
     ...(data.bucketMs < 86_400_000 ? { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' } as const : {}),
   });
   const priced = totals.computed_calls + totals.estimated_calls;
+  const adjusted = acceptedInterval !== 'auto' && data.bucketMs > dayMs * (acceptedInterval === 'week' ? 7 : 1);
+  const resolutionNote = adjusted ? t('history.timelineAdjusted', { days: count(data.bucketMs / dayMs) }) : undefined;
   const value = (amount: number, calls: number) => totals.records === 0 ? f.money(0) : calls ? `${f.money(amount)}${calls < totals.calls ? '+' : ''}` : t('redesign.unknownValue');
   return <section className="qp-history-timeline qp-panel" data-testid="history-timeline" data-scope={JSON.stringify(data.scope)} data-timeline-range={JSON.stringify(timelineRange)} data-bucket-ms={data.bucketMs}>
     <h2><i aria-hidden="true"><History size={19}/></i>{t('history.timeline')}</h2>
     <p className="qp-footnote">{t('history.timelineNote')}</p>
+    <div className="qp-history-interval">
+      <select aria-label={t('history.timelineInterval')} value={interval} disabled={paused} onChange={event => {
+        const choice = intervals.find(item => item === event.currentTarget.value);
+        if (choice) onIntervalChange(choice);
+      }}>
+        {intervals.map(choice => <option key={choice} value={choice}>{t(`history.timelineInterval.${choice}`)}</option>)}
+      </select>
+      {intervalPending && <span className="sr-only" role="status">{t('app.loading')}</span>}
+    </div>
     <div className="qp-history-summary">
       <article><i aria-hidden="true"><svg width="22" height="22" viewBox="0 0 22 22" fill="currentColor"><rect x="3" y="12" width="3.5" height="8" rx="1"/><rect x="9" y="2" width="3.5" height="18" rx="1"/><rect x="15" y="8" width="3.5" height="12" rx="1"/></svg></i><span>{t('usage.totalTokens')}</span><strong data-testid="history-total-tokens" title={totals.tokens.toLocaleString(lang, { maximumFractionDigits: 20 })} aria-label={String(totals.tokens)}>{f.tokens(totals.tokens)}</strong></article>
       <article><i aria-hidden="true"><Upload size={20}/></i><span>{t('col.calls')}</span><strong>{count(totals.calls)}</strong><small title={`${count(totals.records)} ${t('history.records')} · ${count(totals.sessions)} ${t('redesign.sessions')}`}><span className="qp-history-full-copy">{count(totals.records)} {t('history.records')} · {count(totals.sessions)} {t('redesign.sessions')}</span><span className="qp-history-compact-copy" aria-hidden="true">{count(totals.records)} records · {count(totals.sessions)} sessions</span></small></article>
@@ -116,5 +137,6 @@ export function HistoryTimeline({ data }: { data: HistorySummaryResponse }) {
       <dt><i data-series="output"/>{t('col.output')}</dt><dd data-value={selected.outputTokens} title={selected.outputTokens.toLocaleString(lang, { maximumFractionDigits: 20 })}>{f.tokens(selected.outputTokens)}</dd></dl>
     </div>}
     {totals.tokens !== totals.inputTokens + totals.cachedInputTokens + totals.cacheWriteTokens + totals.outputTokens && <p className="qp-footnote">{t('history.partialBreakdown')}</p>}
+    {resolutionNote && <p className="qp-footnote qp-history-resolution" role="status">{resolutionNote}</p>}
   </section>;
 }

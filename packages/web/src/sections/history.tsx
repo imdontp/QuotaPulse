@@ -1,6 +1,6 @@
 import { projectTone } from '@/redesign/project-appearance';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { api, type HarnessStatus, type HistorySummaryResponse } from '@/api';
+import { api, type HarnessStatus, type HistoryChartInterval, type HistorySummaryResponse } from '@/api';
 import { HistoryTimeline } from '@/redesign/history-timeline';
 import { HistoryFilters } from '@/redesign/history-filters';
 import { HistoryRangePicker } from '@/redesign/history-range-picker';
@@ -60,6 +60,8 @@ export function HistorySection({ sources, harnesses = [], redesign = false, onSc
   const [snapshot, setSnapshot] = useState<UsageEventsResponse | null>(null);
   const [snapshotSelection, setSnapshotSelection] = useState<UsageSelection | null>(null);
   const [summary, setSummary] = useState<HistorySummaryResponse | null>(null);
+  const [chartInterval, setChartInterval] = useState<HistoryChartInterval>('auto');
+  const [summaryInterval, setSummaryInterval] = useState<HistoryChartInterval>('auto');
   const [snapshotKey, setSnapshotKey] = useState('');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -78,7 +80,7 @@ export function HistorySection({ sources, harnesses = [], redesign = false, onSc
   const returnFocus = useRef<HTMLButtonElement | null>(null);
   const [copyState, setCopyState] = useState<'idle' | 'copied' | 'failed'>('idle');
   const queryKey = JSON.stringify([route.selection, filters, sessionId, offset]);
-  const key = JSON.stringify([queryKey, paused]);
+  const key = JSON.stringify([queryKey, paused, chartInterval]);
   const currentKey = useRef(key);
   const scopeEpoch = useRef(0);
   if (currentKey.current !== key) scopeEpoch.current++;
@@ -133,12 +135,13 @@ export function HistorySection({ sources, harnesses = [], redesign = false, onSc
       const usage = await api.usagePeriod({ ...route.selection, bucket: route.selection.bucket ?? 'auto' });
       if (!current()) return;
       const scope = { from: usage.range.from, to: usage.range.to, sourceId: route.selection.sourceId, sessionId, ...filters };
-      const [result, fullRange] = await Promise.all([api.usageEvents(scope, { limit: 50, offset }), redesign ? api.historySummary(scope) : Promise.resolve(null)]);
+      const [result, fullRange] = await Promise.all([api.usageEvents(scope, { limit: 50, offset }), redesign ? api.historySummary(scope, chartInterval) : Promise.resolve(null)]);
       if (!current()) return;
       if (result.total > 0 && offset >= result.total) { setOffset(0); return; }
       setSnapshot(result);
       setSnapshotSelection(route.selection);
       setSummary(fullRange);
+      setSummaryInterval(chartInterval);
       // Refresh only the existing identity; an absent event retains the exact
       // snapshot scope from which it was selected for its related-record link.
       if (redesign) setSelection(selected => refreshedHistorySelection(selected, result));
@@ -256,7 +259,8 @@ export function HistorySection({ sources, harnesses = [], redesign = false, onSc
     <div className={redesign ? 'qp-history-heading' : undefined}>{redesign && <><div className="qp-history-heading-identity"><i aria-hidden="true"><History size={27}/></i><div><h1>{t('history.redesignTitle')}</h1><p>{t('history.redesignSubtitle')}</p></div></div>{viewActions}</>}<fieldset disabled={paused} className="min-w-0 border-0 p-0">{redesign ? <HistoryRangePicker selection={paused ? snapshotSelection ?? route.selection : route.selection} scope={displayedScope} sources={sources} disabled={paused}><UsageRangeBar route={route} sources={sources} showBucket={false} showHeading={false} onChange={next => { setOffset(0); updateRoute(next); }}/></HistoryRangePicker> : <UsageRangeBar route={route} sources={sources} showBucket={false} showHeading onChange={next => { setOffset(0); updateRoute(next); }}/>}</fieldset></div>
     {displayedCoverage && <p className="qp-footnote" data-testid="history-cost-coverage" role="status">{t('history.costCoverage')} · {t(`history.costCoverage.${displayedCoverage}`)}</p>}
     {explicitIdentityLabels.length > 0 && <p className="qp-footnote" data-testid="history-exact-identity" role="status">{explicitIdentityLabels.join(' · ')}</p>}
-    {summary ? <HistoryTimeline data={summary}/> : redesign && <section className="qp-panel qp-history-timeline qp-history-initial-timeline" aria-label={t('history.timeline')}>
+    {summary ? <HistoryTimeline data={summary} interval={chartInterval} acceptedInterval={summaryInterval}
+      intervalPending={chartInterval !== summaryInterval && !currentError && !paused} paused={paused} onIntervalChange={setChartInterval}/> : redesign && <section className="qp-panel qp-history-timeline qp-history-initial-timeline" aria-label={t('history.timeline')}>
       <h2><i aria-hidden="true"><History size={19}/></i>{t('history.timeline')}</h2>
       <p className="qp-footnote">{t('history.timelineNote')}</p>
       <div className="qp-history-summary">{(['usage.totalTokens', 'col.calls', 'history.apiTotal', 'history.effortDistribution'] as const).map((label, index) => <InitialRegion key={label} id={`history-summary-${index}`} label={t(label)} state={initialState} slots={1}/>)}</div>

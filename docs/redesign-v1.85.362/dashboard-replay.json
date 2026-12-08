@@ -227,6 +227,18 @@
         "repeatSha256": "618d16720d5f5c388b82c78a8ab9a8db58087806a50d1894f10937b1d199c682"
       },
       "checkedBeforeSelectedScreenshot": "Captured detail regions are compared across the two passes."
+    },
+    "defaultChromiumRenderer": {
+      "scope": "Focused History, both languages and themes, same compiled archive and symmetric geometry reads. Removed the diagnostic renderer flags and kept the comparison threshold.",
+      "byteIdenticalPairs": 7,
+      "failedPair": {
+        "case": "history-selected-th-light.png",
+        "changedPixels": 1076,
+        "maxChannelDelta": 2,
+        "pixelCount": 1573352,
+        "sha256": "725ac2c06308bc93d75a19c5c818620a81cf019472bc3b9a6f170a9d57273971",
+        "repeatSha256": "0c7ada83bab3b23916cb7070bd176ff36482ad96295f23d49c42d0a2c6492dfa"
+      }
     }
   }
 }
