@@ -1,0 +1,47 @@
+{
+  "installation": "C:\\Users\\TH12367283\\Projects\\QuotaPulse\\tmp\\review366-install-7cbc6a2d",
+  "status": "passed",
+  "schema": 7,
+  "stages": [
+    {
+      "plotFrom": null,
+      "amount": 3.25,
+      "profileSha256": "3e7be678e33a9703d13ac95ac59b9715df0f8057b4826d6b8b5acc88811fbdfc",
+      "checkpoint": "v1.85.365-review365",
+      "archiveSha256": "4c51b545f5aad6ba1b997cb407c393f40a22396d7c50d1cb1667fdfc6fa64192",
+      "stage": "installed",
+      "indexSha256": "a2060a2107eaada8647375bf0240d5b0c7ad65bf80a0b69638d5eaad069927a7",
+      "tokens": 75
+    },
+    {
+      "plotFrom": 1743465600000,
+      "amount": 3.25,
+      "profileSha256": "3e7be678e33a9703d13ac95ac59b9715df0f8057b4826d6b8b5acc88811fbdfc",
+      "checkpoint": "v1.85.366-review366",
+      "archiveSha256": "24d7f78cb709d9eee50e396552c32cb37bd23c2d598706ef422cb090e519c684",
+      "stage": "upgrade",
+      "indexSha256": "6eb81c9641f83aecb7ae2a7603ca2cdfeecb289e64f8cebe36393a322e561bb3",
+      "tokens": 75
+    },
+    {
+      "plotFrom": null,
+      "amount": 3.25,
+      "profileSha256": "3e7be678e33a9703d13ac95ac59b9715df0f8057b4826d6b8b5acc88811fbdfc",
+      "checkpoint": "v1.85.365-review365",
+      "archiveSha256": "4c51b545f5aad6ba1b997cb407c393f40a22396d7c50d1cb1667fdfc6fa64192",
+      "stage": "rollback",
+      "indexSha256": "a2060a2107eaada8647375bf0240d5b0c7ad65bf80a0b69638d5eaad069927a7",
+      "tokens": 75
+    },
+    {
+      "plotFrom": 1743465600000,
+      "amount": 3.25,
+      "profileSha256": "3e7be678e33a9703d13ac95ac59b9715df0f8057b4826d6b8b5acc88811fbdfc",
+      "checkpoint": "v1.85.366-review366",
+      "archiveSha256": "24d7f78cb709d9eee50e396552c32cb37bd23c2d598706ef422cb090e519c684",
+      "stage": "recover",
+      "indexSha256": "6eb81c9641f83aecb7ae2a7603ca2cdfeecb289e64f8cebe36393a322e561bb3",
+      "tokens": 75
+    }
+  ]
+}

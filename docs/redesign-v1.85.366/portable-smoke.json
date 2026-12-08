@@ -1,0 +1,30 @@
+[
+  {
+    "status": "passed",
+    "shell": "7.7.0",
+    "cases": [
+      "start WhatIf",
+      "authenticated daemon health and tray",
+      "stop WhatIf",
+      "owned process shutdown and database retention",
+      "portable restart"
+    ],
+    "port": 55086,
+    "freshProfile": true,
+    "readers": "off"
+  },
+  {
+    "port": 55156,
+    "cases": [
+      "start WhatIf",
+      "authenticated daemon health and tray",
+      "stop WhatIf",
+      "owned process shutdown and database retention",
+      "portable restart"
+    ],
+    "shell": "5.1.26100.9168",
+    "freshProfile": false,
+    "readers": "off",
+    "status": "passed"
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "archiveSha256": "4c51b545f5aad6ba1b997cb407c393f40a22396d7c50d1cb1667fdfc6fa64192",
+  "productionIndexSha256": "a2060a2107eaada8647375bf0240d5b0c7ad65bf80a0b69638d5eaad069927a7",
+  "localeThemesCompletedInFirstPass": ["en/dark", "en/light", "th/dark", "th/light"],
+  "pagesPerLocaleTheme": 9,
+  "tolerance": {
+    "maxChannelDelta": 10,
+    "maxChangedPixelFraction": 0.00005,
+    "masks": false
+  },
+  "failedRepeat": {
+    "filename": "history-selected-en-dark.png",
+    "changedPixels": 98,
+    "pixelCount": 1573352,
+    "maxChannelDelta": 2,
+    "changedBounds": [17, 20, 1515, 749],
+    "meanAbsoluteRgbDelta": 0.00003199114586776089,
+    "sha256": "5e95087b143d87b1170a98c08c21b3896993fe88b85d363947a8741c85b54829",
+    "repeatSha256": "21c1c97d5229bbc5a35bc163310da95b5db96c192ab11a170cf289d8f7f76f19"
+  },
+  "selectedDetailGeometryMatched": true,
+  "focusedHistoryEvidence": "history-replay.json",
+  "result": "Exceeded raster gate on the first repeated locale/theme set; full replay stopped."
+}
