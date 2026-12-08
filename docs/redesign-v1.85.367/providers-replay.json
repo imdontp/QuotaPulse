@@ -1,0 +1,109 @@
+{
+  "status": "repeatable within recorded raster tolerance; review candidates, not approved visual baselines",
+  "scope": "providers",
+  "productionIndexSha256": "36271f3117561875d6f46c3c6da7a4c10981be24446c37b9be663e2a446ee531",
+  "browser": "158.0.8127.107",
+  "captureMatrix": {
+    "languages": [
+      "en",
+      "th"
+    ],
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "complete": true
+  },
+  "tolerance": {
+    "maxChannelDelta": 10,
+    "maxChangedPixelFraction": 5E-05,
+    "masks": false
+  },
+  "checks": [
+    "frozen daemon and browser Date",
+    "source-matched date on the screenshot clock",
+    "reference-matched Overview section labels and model rail accessible name",
+    "reference-matched synthetic project/model names, model shares, quota owners/windows and monthly runway selection",
+    "8 screenshots / 4 pairs within raster tolerance",
+    "independent browser process per language/theme set",
+    "fresh document per route",
+    "production web without Vite",
+    "fonts ready and API settled",
+    "no page overflow",
+    "no external or write requests",
+    "no browser errors",
+    "Provider comparison API values, keyboard selection, 390/900/1280 overflow, unknown/expired/tiny/zero readings"
+  ],
+  "providerChecks": [
+    {
+      "lang": "en",
+      "theme": "dark",
+      "bottom": 760,
+      "compared": 2,
+      "unavailable": true,
+      "expired": true,
+      "proportional": true
+    },
+    {
+      "lang": "en",
+      "theme": "light",
+      "bottom": 760,
+      "compared": 2,
+      "unavailable": true,
+      "expired": true,
+      "proportional": true
+    },
+    {
+      "lang": "th",
+      "theme": "dark",
+      "bottom": 760,
+      "compared": 2,
+      "unavailable": true,
+      "expired": true,
+      "proportional": true
+    },
+    {
+      "lang": "th",
+      "theme": "light",
+      "bottom": 760,
+      "compared": 2,
+      "unavailable": true,
+      "expired": true,
+      "proportional": true
+    }
+  ],
+  "cases": [
+    {
+      "lang": "en",
+      "theme": "dark",
+      "sha256": "d404e01d46be4b5fe8a0944fa0dcbd7ab2b0a1feb49663eb18f9eb1da1e5f190",
+      "repeatSha256": "6283ee9d47e5ce1739847c235eaed3ad4b7bdbd573bf88d5182c29d406bfc553",
+      "changedPixels": 47,
+      "maxChannelDelta": 7
+    },
+    {
+      "lang": "en",
+      "theme": "light",
+      "sha256": "1ed39008ae9dafde4b64c39c56eba1925bbde02f81eab29550985164c2c63490",
+      "repeatSha256": "1ed39008ae9dafde4b64c39c56eba1925bbde02f81eab29550985164c2c63490",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "lang": "th",
+      "theme": "dark",
+      "sha256": "1e55f9dddda17ab52a4df2c9b84f2607a852bb24e21a94e31a562b706b4d3f7f",
+      "repeatSha256": "5cbf46c9e1154d4a851629f1cb854e9993ef460c4d17b0edfdde0f700a00fdd0",
+      "changedPixels": 43,
+      "maxChannelDelta": 3
+    },
+    {
+      "lang": "th",
+      "theme": "light",
+      "sha256": "29aeee1b162e95133ca36b5d14ddaa589206e62c999b3a48b1cdd99135c1b6ea",
+      "repeatSha256": "29aeee1b162e95133ca36b5d14ddaa589206e62c999b3a48b1cdd99135c1b6ea",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    }
+  ]
+}

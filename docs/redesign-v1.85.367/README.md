@@ -20,8 +20,12 @@ isolated `review-data` profile. The ZIP includes versioned installation instruct
   0–255 scale. [History validation](../REDESIGN-HISTORY-INTERVAL.md#record-pagination)
 - Providers keeps comparison and reader health visible in empty states. The
   compiled check covered eight EN/TH, theme and viewport combinations plus
-  zero catalogue owners and a populated synthetic quota.
-  [Providers validation](../REDESIGN-PROVIDERS-REFERENCE-V1.39.md#providers-with-no-local-readers)
+  zero catalogue owners and a populated synthetic quota. The extracted
+  build passed the four Providers capture pairs across languages and themes without
+  masks. Two pairs were byte-identical and the other pairs changed at most
+  47 pixels with a maximum RGB channel difference of 7.
+  [Providers validation](../REDESIGN-PROVIDERS-REFERENCE-V1.39.md#providers-with-no-local-readers) ·
+  [Packaged replay](providers-replay.json)
 - All 758 repository tests passed. All 3,168 ZIP entries matched the staged
   and extracted bytes. Start, stop and restart passed in PowerShell 7.7 and
   Windows PowerShell 5.1. The versioned installer exercised Review366
@@ -37,5 +41,10 @@ isolated `review-data` profile. The ZIP includes versioned installation instruct
   verified against the retained archives. The isolated rollback database kept
   the same file checksum. [Cleanup receipt](cleanup.json)
 
-Concept acceptance, the full localized replay on this packaged build and
+The pre-Providers History pagination build also passed the full bilingual
+light/dark dashboard replay. 31 of 40 pairs were byte-identical. The others
+changed at most 48 pixels with a maximum RGB channel difference of 7.
+[History build dashboard replay](history-build-dashboard-replay.json)
+
+Concept acceptance, the full localized replay on the packaged build and
 production performance validation remain open.
