@@ -13,6 +13,8 @@
 .qp-provider-header button:disabled { opacity:.5; }
 .qp-provider-error { padding:9px; border:1px solid #c77b33; border-radius:8px; color:var(--qp-warning); }
 .qp-provider-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.qp-provider-account-empty { grid-column:1/-1; padding:18px; color:var(--qp-muted); }
+.qp-provider-reader-empty { color:var(--qp-muted); }
 .qp-provider-card { display:grid; gap:15px; min-width:0; }
 .qp-provider-card-head { display:grid; grid-template-columns:44px minmax(0,1fr) auto; align-items:start; gap:8px; }
 .qp-provider-card-copy { display:grid; gap:4px; min-width:0; }

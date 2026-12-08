@@ -400,6 +400,7 @@ export const th: Record<MessageKey, string> = {
   'redesign.providerHeading': 'ผู้ให้บริการและสมาชิก',
   'redesign.providerSubtitle': 'เจ้าของสิทธิ หน้าต่างโควตา และข้อมูลตัวอ่านที่ตรวจพบ',
   'redesign.providerNoAccounts': 'ยังไม่พบสมาชิกหรือแหล่งข้อมูล',
+  'redesign.providerNoReaders': 'ยังไม่พบตัวอ่านข้อมูลในเครื่อง',
   'redesign.providerLinked': 'โปรไฟล์เครื่องมือที่เชื่อมโยง',
   'redesign.providerNoQuota': 'ไม่มีการรายงานเปอร์เซ็นต์โควตา',
   'redesign.providerManage': 'จัดการในการตั้งค่า',

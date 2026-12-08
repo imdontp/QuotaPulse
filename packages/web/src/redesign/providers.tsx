@@ -193,8 +193,10 @@ export function ProductionProviders() {
         <InitialRegion id="providers-health" label={t('redesign.providerReaderHealth')} state={initialState} className="qp-provider-health" slots={5}/>
       </div>
       <InitialRegion id="providers-inspector" label={t('redesign.providerDetails')} state={initialState} className={`qp-provider-inspector-pending${inspectorOpen ? ' qp-provider-inspector-pending-open' : ''}`}/>
-    </> : cards.length === 0 ? <p className="qp-panel">{t('redesign.providerNoAccounts')}</p> : <>
-      <section ref={presenceRegion} className="qp-provider-grid" aria-label={t('redesign.providerHeading')}>{cards.map(card => <article key={card.key} className="qp-panel qp-provider-card" data-provider-motion-owner={card.key} data-vendor={card.subscription?.provider ?? card.sources[0]?.vendor ?? 'unknown'} data-has-quota={card.readings.length > 0} data-window-count={card.readings.length} data-selected={selected?.key === card.key}>
+    </> : <>
+      <section ref={presenceRegion} className="qp-provider-grid" aria-label={t('redesign.providerHeading')}>
+        {cards.length === 0 && <p className="qp-panel qp-provider-account-empty">{t('redesign.providerNoAccounts')}</p>}
+        {cards.map(card => <article key={card.key} className="qp-panel qp-provider-card" data-provider-motion-owner={card.key} data-vendor={card.subscription?.provider ?? card.sources[0]?.vendor ?? 'unknown'} data-has-quota={card.readings.length > 0} data-window-count={card.readings.length} data-selected={selected?.key === card.key}>
         <div className="qp-provider-card-head"><span className="qp-provider-icon" aria-hidden="true"><SubscriptionMark framed={false} vendor={card.subscription?.provider ?? card.sources[0]?.vendor ?? 'unknown'}/></span><div className="qp-provider-card-copy"><button aria-pressed={selected?.key === card.key} onClick={event => chooseOwner(card, event)}>{card.title}</button><p className="qp-provider-linked">{t('redesign.providerLinked')}: {card.linked.join(', ') || t('redesign.unknownValue')}</p></div><span className="qp-provider-state" data-state={card.sources.length > 0 && card.sources.every(source => !source.enabled) ? 'inactive' : card.state}>{card.sources.length > 0 && card.sources.every(source => !source.enabled) ? t('redesign.providerInactive') : stateLabel(card.state)}</span></div>
         {card.hidden && <p className="qp-provider-hidden">{t('redesign.providerHidden')}</p>}
         <div className="qp-provider-windows">{card.readings.length === 0 ? <p>{t('redesign.providerNoQuota')}</p> : card.readings.map(({ primary }) => {
@@ -209,14 +211,14 @@ export function ProductionProviders() {
           <div className="qp-provider-section-head"><h2><SectionMark icon={<Activity/>}/>{t('redesign.providerComparison')}</h2>{kinds.length > 0 && <label>{t('redesign.projectRange')}<select value={kind} onChange={event => update({ window: event.target.value })}>{kinds.map(value => <option key={value} value={value}>{f.window(value)}</option>)}</select></label>}</div>
           <div className="qp-provider-comparison-meta">
             <p className="qp-footnote">{t('redesign.providerComparisonNote')}</p>
-            {excluded.length === 0 ? <span className="qp-footnote">{formatCount.format(0)} {t('redesign.providerExcluded')}</span>
+            {cards.length > 0 && (excluded.length === 0 ? <span className="qp-footnote">{formatCount.format(0)} {t('redesign.providerExcluded')}</span>
               : <details className="qp-provider-exclusions">
                 <summary>{formatCount.format(excluded.length)} {t('redesign.providerExcluded')}</summary>
                 <ul>{excluded.map(({ card, reason }) => <li key={card.key}>
                   <button type="button" aria-pressed={selected?.key === card.key} onClick={event => chooseOwner(card, event)}>{card.title}</button>
                   <span>{t(reason)}</span>
                 </li>)}</ul>
-              </details>}
+              </details>)}
           </div>
           {comparable.length === 0 ? <p>{t('redesign.providerNoComparison')}</p> : <div className="qp-provider-comparison-chart"><div className="qp-provider-axis" aria-hidden="true">{[100, 75, 50, 25, 0].map(value => <span key={value} style={{ top: `${100 - value}%` }}>{f.pct(value)}</span>)}</div><ol>{comparable.map(({ card, reading }) => <li key={card.key} data-provider-motion-owner={card.key} data-vendor={card.subscription?.provider ?? card.sources[0]?.vendor ?? 'unknown'}><button aria-pressed={selected?.key === card.key} onClick={event => chooseOwner(card, event)}><span aria-hidden="true"><SubscriptionMark vendor={card.subscription?.provider ?? card.sources[0]?.vendor ?? 'unknown'}/></span><span className="qp-provider-comparison-name" title={card.title}>{card.title}</span></button><span className="qp-bar" aria-hidden="true" data-empty={(reading.used_percent ?? 0) <= 0} style={{ '--qp-quota-used': `${Math.max(0, Math.min(100, reading.used_percent ?? 0))}%` } as CSSProperties}><span/></span><strong style={{ '--qp-value-top': `calc(var(--qp-provider-plot-height, 144px) * ${1 - Math.max(0, Math.min(100, reading.used_percent ?? 0)) / 100})` } as CSSProperties}>{f.pct(reading.used_percent)}</strong></li>)}</ol></div>}
         </section>
@@ -230,6 +232,7 @@ export function ProductionProviders() {
             </ul>}
           </div>
           <p className="qp-footnote">{t('redesign.providerReaderNote')}</p>
+          {overview.sourceStatus.length === 0 ? <p className="qp-provider-reader-empty">{t('redesign.providerNoReaders')}</p> :
           <div className="qp-provider-table" tabIndex={0} role="region" aria-label={t('redesign.providerReaderHealth')}>
             <table><thead><tr><th>{t('redesign.providerReader')}</th><th>{t('redesign.providerOwner')}</th><th>{t('redesign.providerState')}</th><th>{t('redesign.providerFreshness')}</th><th>{t('redesign.providerAge')}</th><th>{t('redesign.providerSamples')}</th></tr></thead>
             <tbody>{overview.sourceStatus.map(source => <tr key={source.source_id}>
@@ -241,7 +244,7 @@ export function ProductionProviders() {
               <td><span className="qp-provider-freshness" data-freshness={source.telemetry.freshness}>{freshnessLabel(source.telemetry.freshness)}</span></td>
               <td>{age(source.last_limit_at)}</td><td>{source.limit_samples}</td>
             </tr>)}</tbody></table>
-          </div>
+          </div>}
         </section>
       </div>
       {selected && <details className="qp-provider-inspector" open={inspectorOpen} onToggle={event => setInspectorOpen(event.currentTarget.open)}

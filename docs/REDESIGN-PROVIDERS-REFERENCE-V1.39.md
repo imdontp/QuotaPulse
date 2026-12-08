@@ -80,3 +80,25 @@ The 99–100% target remains open. Typography, detailed window/plan treatment an
 the remaining [per-page gaps](REDESIGN-REFERENCE-REPAIR.md) need further work.
 Full release regression, extracted runtime/installer verification and manual
 screen-reader review were not rerun in this scoped checkpoint.
+## Providers with no local readers
+
+The dashboard shows the quota comparison and reader health panels even when
+the API returns zero owners. A fresh profile can also return subscription
+entries from the existing catalogue in waiting or inactive states. The
+reader panel now explicitly reports that no local readers were detected,
+and the comparison panel displays its unavailable-reading message.
+
+Run `node --import tsx scripts/check-providers-empty.mts [web-dist]` to
+exercise the compiled page against a daemon with an in-memory database.
+Chrome passed English and Thai, light and dark, and 390px and 1672px
+viewports, including keyboard access to Diagnostics. Additional checks
+covered an API response with zero catalogue owners and a synthetic reader
+with a published 42% quota. The web suite passed all 393 tests.
+
+The compiled index SHA-256 was
+`36271f3117561875d6f46c3c6da7a4c10981be24446c37b9be663e2a446ee531`.
+The populated 1672×941 English dark screenshot repeated byte for byte and
+matched the same fixture captured from Windows Review366. Both PNGs have
+SHA-256 `555fa8c6429888a1d8c6018607e6a5984119fc7771cb470650ae82750bc6779c`.
+See the [Review366 evidence](redesign-v1.85.366/concept-captures.json) for
+the comparison with the original concept.

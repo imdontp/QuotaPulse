@@ -396,6 +396,7 @@ export const en = {
   'redesign.providerHeading': 'Providers & Subscriptions',
   'redesign.providerSubtitle': 'Known owners, quota windows and reader diagnostics',
   'redesign.providerNoAccounts': 'No account or source has been detected yet',
+  'redesign.providerNoReaders': 'No local readers have been detected yet.',
   'redesign.providerLinked': 'Linked harness profiles',
   'redesign.providerNoQuota': 'No quota percentage published',
   'redesign.providerManage': 'Manage in Settings',
