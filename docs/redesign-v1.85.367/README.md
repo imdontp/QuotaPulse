@@ -41,10 +41,10 @@ isolated `review-data` profile. The ZIP includes versioned installation instruct
   verified against the retained archives. The isolated rollback database kept
   the same file checksum. [Cleanup receipt](cleanup.json)
 
-The pre-Providers History pagination build also passed the full bilingual
-light/dark dashboard replay. 31 of 40 pairs were byte-identical. The others
-changed at most 48 pixels with a maximum RGB channel difference of 7.
-[History build dashboard replay](history-build-dashboard-replay.json)
+The packaged build passed the full bilingual light/dark dashboard replay.
+27 of 40 pairs were byte-identical. The others changed at most 29 pixels with
+a maximum RGB channel difference of 7. No masks were applied.
+[Packaged dashboard replay](dashboard-replay.json) ·
+[Earlier History build replay](history-build-dashboard-replay.json)
 
-Concept acceptance, the full localized replay on the packaged build and
-production performance validation remain open.
+Concept acceptance and production performance validation remain open.
