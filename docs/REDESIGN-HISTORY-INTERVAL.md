@@ -18,3 +18,13 @@ The chart controls now offer Tokens and Calls next to the interval selector. Cal
 - The canonical English dark build captured all eight pages twice using Chromium 158.0.8127.107 and fixture data. All eight pairs were byte-identical. The production index SHA-256 was `a2060a2107eaada8647375bf0240d5b0c7ad65bf80a0b69638d5eaad069927a7`. The History PNG SHA-256 was `d309edbda82919b52c8f05a2a513ccd68aab5138fc04b9a62e667372e7ba587b`.
 - Against the Review362 canonical images, six pages were pixel-identical. History changed in its header/plot area. Cost differed in 154 pixels within a 25×11 region, with unmasked RGB mean difference to the concept changing from 16.02396 to 16.02447. The cause of the Cost difference is unverified.
 - The unmasked whole-image RGB mean difference to the History concept was 15.23133 on a 0–255 scale. The control area at x1145–1359, y145–189 scored 9.95883 after fitting both selectors to the reference geometry, versus 14.65564 in the first two-selector build. Concept acceptance and the complete localized replay remain open.
+
+## Record pagination
+
+The History footer adds numbered navigation and selectable 20, 50, and 100 record pages. The initial size is 50. Page numbers derive from the filtered record count, and choosing a size starts at page one. The chart keeps its full filtered totals as the table pages through results.
+
+Four compiled browser cases covered English and Thai in both themes. A 59-record fixture yielded 19 rows on page three at size 20, returned all 59 rows after selecting 100, and preserved the full-range token total. Keyboard focus stayed with the control and the page fit at 390 px. An empty response received after moving to page three disabled both navigation arrows. All four 1672×941 capture pairs were byte-identical. The web index SHA-256 was `7c24f7b3fb61fbc293438aad02dcb2bcaba3c5a83f7bd9e51e48f5bb28465001`.
+
+The uncropped mean RGB difference to the English dark concept fell from 15.23191 in Review366 to 15.20785 on a 0–255 scale. In the footer rectangle at x245–1363 and y891–935, it fell from 8.22985 to 7.50654. The new English dark PNG SHA-256 was `580ebb85dd783b99853be2922d6b6c497fcfb96f80d6d7c7c791ec8d66cf1abe`.
+
+The extended end-to-end suite passed the 144 locale, theme, viewport, and route checks. It also checked numeric navigation, visible model provider branding, the exact provider filter key and the History drill-down.

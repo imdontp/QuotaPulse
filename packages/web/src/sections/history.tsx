@@ -4,6 +4,7 @@ import { api, type HarnessStatus, type HistoryChartInterval, type HistorySummary
 import { HistoryTimeline } from '@/redesign/history-timeline';
 import { HistoryFilters } from '@/redesign/history-filters';
 import { HistoryRangePicker } from '@/redesign/history-range-picker';
+import { HistoryPagination, type HistoryPageSize } from '@/redesign/history-pagination';
 import { InitialRegion, type InitialRegionState } from '@/redesign/initial-region';
 import { useHistoryMotion } from '@/redesign/use-history-motion';
 import { historyRecordMotionKey } from '@/redesign/history-motion';
@@ -55,6 +56,7 @@ export function HistorySection({ sources, harnesses = [], redesign = false, onSc
   const [draft, setDraft] = useState<Filters>(routeFilters);
   const [filters, setFilters] = useState<Filters>(routeFilters);
   const [offset, setOffset] = useState(0);
+  const [pageSize, setPageSize] = useState<HistoryPageSize>(50);
   const [paused, setPaused] = useState(false);
   const pausedRef = useRef(false);
   const [snapshot, setSnapshot] = useState<UsageEventsResponse | null>(null);
@@ -79,7 +81,7 @@ export function HistorySection({ sources, harnesses = [], redesign = false, onSc
   const revealedSelection = useRef(0);
   const returnFocus = useRef<HTMLButtonElement | null>(null);
   const [copyState, setCopyState] = useState<'idle' | 'copied' | 'failed'>('idle');
-  const queryKey = JSON.stringify([route.selection, filters, sessionId, offset]);
+  const queryKey = JSON.stringify([route.selection, filters, sessionId, offset, pageSize]);
   const key = JSON.stringify([queryKey, paused, chartInterval]);
   const currentKey = useRef(key);
   const scopeEpoch = useRef(0);
@@ -135,7 +137,7 @@ export function HistorySection({ sources, harnesses = [], redesign = false, onSc
       const usage = await api.usagePeriod({ ...route.selection, bucket: route.selection.bucket ?? 'auto' });
       if (!current()) return;
       const scope = { from: usage.range.from, to: usage.range.to, sourceId: route.selection.sourceId, sessionId, ...filters };
-      const [result, fullRange] = await Promise.all([api.usageEvents(scope, { limit: 50, offset }), redesign ? api.historySummary(scope, chartInterval) : Promise.resolve(null)]);
+      const [result, fullRange] = await Promise.all([api.usageEvents(scope, { limit: pageSize, offset }), redesign ? api.historySummary(scope, chartInterval) : Promise.resolve(null)]);
       if (!current()) return;
       if (result.total > 0 && offset >= result.total) { setOffset(0); return; }
       setSnapshot(result);
@@ -312,7 +314,13 @@ export function HistorySection({ sources, harnesses = [], redesign = false, onSc
         })}</TableBody>
       </Table>}
       </div>
-      <div className={redesign ? 'qp-history-pagination' : 'flex flex-wrap justify-between gap-2 p-3'}>{redesign && <span className="text-xs text-muted-foreground" aria-live="polite">{displayedRange}</span>}<Button disabled={paused || loading || !snapshot || snapshot.offset === 0} onClick={() => setOffset(Math.max(0, offset - 50))}>{t('history.previous')}</Button><Button disabled={paused || loading || !snapshot || snapshot.offset + snapshot.limit >= snapshot.total} onClick={() => setOffset(offset + 50)}>{t('history.next')}</Button></div>
+      {redesign ? <HistoryPagination offset={snapshot?.offset ?? 0} limit={snapshot?.limit ?? pageSize} pageSize={pageSize}
+        total={snapshot?.total ?? 0} range={displayedRange} locked={paused || loading || !snapshot || snapshotKey !== queryKey}
+        busy={!paused && loading} onPage={setOffset} onPageSize={size => { setOffset(0); setPageSize(size); }}/>
+        : <div className="flex flex-wrap justify-between gap-2 p-3">
+          <Button disabled={paused || loading || !snapshot || snapshot.offset === 0} onClick={() => setOffset(Math.max(0, offset - pageSize))}>{t('history.previous')}</Button>
+          <Button disabled={paused || loading || !snapshot || snapshot.offset + snapshot.limit >= snapshot.total} onClick={() => setOffset(offset + pageSize)}>{t('history.next')}</Button>
+        </div>}
     </Card>}
     <p className="text-xs leading-relaxed text-muted-foreground">{t('history.coverage')}</p>
     {redesign && !snapshot && <InitialRegion id="history-detail" label={t('history.detail')} state={initialState} className="qp-history-initial-detail" slots={6}/>}
