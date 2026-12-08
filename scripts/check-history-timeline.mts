@@ -20,8 +20,8 @@ db.exec(`INSERT INTO source(id,harness,profile,root_path,display_name,detected_a
   INSERT INTO session(id,source_id,native_session_id,project) VALUES
   (1,1,'recent-session','Recent project'),(2,2,'old-session','Old project');`);
 const insert = db.prepare(`INSERT INTO usage_event(source_id,session_id,dedup_key,ts,model,provider,input_tokens,output_tokens,total_tokens,call_count)
-  VALUES (?,?,?,?, 'gpt-test','openrouter',6,4,10,1)`);
-insert.run(1,1,'first',first); insert.run(1,1,'second',first + 2 * hour); insert.run(2,2,'old',0);
+  VALUES (?,?,?,?, 'gpt-test','openrouter',6,4,10,?)`);
+insert.run(1,1,'first',first,7); insert.run(1,1,'second',first + 2 * hour,1); insert.run(2,2,'old',0,1);
 const app = buildServer(db, new Scheduler(db, []), { token: 'history-timeline-test', port: 7826, webRoot: resolve(root, 'packages/web/dist') });
 let browser: Awaited<ReturnType<typeof chromium.launch>> | undefined;
 const results: object[] = [], errors: string[] = [];
@@ -97,7 +97,28 @@ try {
     assert.equal(await chart.locator('svg[role=group]').getAttribute('tabindex'), '-1');
     await page.goto(url);
     await chart.locator('[data-testid=history-total-tokens][aria-label="20"]').waitFor();
-    const interval = chart.getByRole('combobox', { name: lang === 'th' ? 'ช่วงรวมข้อมูลบนกราฟ' : 'Timeline interval' });
+    const metric = chart.getByRole('combobox', { name: lang === 'th' ? 'ข้อมูลบนกราฟ' : 'Timeline metric', exact: true });
+    assert.equal(await metric.inputValue(), 'tokens');
+    await metric.focus();
+    await metric.press('End');
+    await chart.locator('svg[data-metric=calls]').waitFor();
+    assert.equal(await metric.evaluate(node => document.activeElement === node), true);
+    assert.equal(await plot.locator('polyline[data-series=calls]').count(), 1);
+    assert.equal(await plot.locator('polyline').count(), 1);
+    const callValues = await plot.locator('g[data-bucket-at]').evaluateAll(nodes => nodes.map(node => Number(node.getAttribute('data-calls'))));
+    assert.equal(callValues[0], 7);
+    assert.equal(callValues.reduce((sum, calls) => sum + calls, 0), 8);
+    await plot.scrollIntoViewIfNeeded();
+    await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+    await plot.focus();
+    await page.keyboard.press('Home');
+    assert.deepEqual(await chart.locator('.qp-history-tooltip dd').evaluateAll(nodes => nodes.map(node => Number(node.getAttribute('data-value')))), [7]);
+    await metric.focus();
+    await metric.press('Home');
+    await chart.locator('svg[data-metric=tokens]').waitFor();
+    assert.equal(await plot.locator('polyline').count(), 2);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+    const interval = chart.getByRole('combobox', { name: lang === 'th' ? 'ช่วงรวมข้อมูลบนกราฟ' : 'Timeline interval', exact: true });
     assert.equal(await interval.inputValue(), 'auto');
     const chooseInterval = async (choice: 'day' | 'week', bucketMs: number) => {
       const received = page.waitForResponse(response => {
@@ -116,13 +137,17 @@ try {
     };
     await chooseInterval('day', 24 * hour);
     await chooseInterval('week', 7 * 24 * hour);
+    await metric.selectOption('calls');
+    await chart.locator('svg[data-metric=calls]').waitFor();
+    assert.deepEqual(await plot.locator('g[data-bucket-at]').evaluateAll(nodes => nodes.map(node => Number(node.getAttribute('data-calls')))), [8]);
     const pause = page.locator('.qp-history-pause-button');
     await pause.click();
     assert.equal(await interval.isDisabled(), true);
+    assert.equal(await metric.isDisabled(), true);
     await pause.click();
     assert.equal(await interval.isEnabled(), true);
     assert.equal(await interval.inputValue(), 'week');
-    results.push({ name, scope: summary.scope, timelineRange: summary.timelineRange, buckets, tokens: 20, keyboard: true, singleBucket: true, singleBucketKeyboard: true, empty: true, interval: ['auto', 'day', 'week'] });
+    results.push({ name, scope: summary.scope, timelineRange: summary.timelineRange, buckets, tokens: 20, calls: 8, keyboard: true, singleBucket: true, singleBucketKeyboard: true, empty: true, interval: ['auto', 'day', 'week'] });
     await context.close();
   }
   assert.deepEqual(errors, []);
