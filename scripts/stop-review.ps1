@@ -6,7 +6,11 @@ $root=Split-Path -Parent $PSScriptRoot
 $data=Get-ReviewDataPath $root $InstallationRoot
 $statePath=Join-Path $data 'review-processes.json'
 if (-not (Test-Path -LiteralPath $statePath)) { return }
-$state=Get-Content -LiteralPath $statePath -Raw | ConvertFrom-Json
+# The creation timestamp is an exact identity value. PowerShell 7.5+ can
+# otherwise deserialize it as DateTime and change its string representation.
+$jsonOptions=@{}
+if ((Get-Command ConvertFrom-Json).Parameters.ContainsKey('DateKind')) { $jsonOptions.DateKind='String' }
+$state=Get-Content -LiteralPath $statePath -Raw | ConvertFrom-Json @jsonOptions
 $entry=Join-Path $PSScriptRoot 'task-entry.cjs'
 $stopping=@{}
 foreach ($role in @('tray','daemon')) {
