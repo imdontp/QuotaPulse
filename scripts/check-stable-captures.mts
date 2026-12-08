@@ -1612,7 +1612,8 @@ async function checkModelCostAccess(page: Page, destination: 'models' | 'cost', 
       const expectedBucket = route.includes('bucket=week') ? 'week' : 'day';
       assert.equal(cost.bucket, expectedBucket, `${route}: response bucket must match the selected interval`);
       assert.equal(cost.bucketMs, expectedBucket === 'week' ? 7 * 86_400_000 : 86_400_000);
-      assert.equal(await page.locator('.qp-cost-toolbar select').nth(2).inputValue(), expectedBucket, `${route}: interval selection must match API aggregation`);
+      const interval = page.locator('.qp-cost-trend').getByRole('combobox', { name: (lang === 'th' ? th : en)['redesign.costBucket'], exact: true });
+      assert.equal(await interval.inputValue(), expectedBucket, `${route}: interval selection must match API aggregation`);
       if (route === 'cost?basis=api&range=month') {
         const monthStart = new Date(fixedNow); monthStart.setDate(1); monthStart.setHours(0, 0, 0, 0);
         assert.equal(await page.locator('.qp-cost-toolbar select').first().inputValue(), 'month', 'Explicit month Cost route must select month-to-date');

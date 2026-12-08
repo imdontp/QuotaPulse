@@ -1,0 +1,596 @@
+{
+  "referenceSha256": "f90cf0c904c8dcc7872032207ba4aebf849d9f891809e66884c4c7bf5689f88a",
+  "trendRegion": [
+    237,
+    341,
+    1025,
+    644
+  ],
+  "before": {
+    "indexSha256": "9ccbb16f357a0dc08dc8e2524fc705952b7ff69c92c767771899ecb21de79626",
+    "imageSha256": "7a9b976c50548a269c480c58554c73cb7c0d9623fd5d0b6f2aee1135f127d5d2",
+    "viewport": {
+      "width": 1672,
+      "height": 941
+    },
+    "unmaskedMeanAbsoluteRgbDelta": {
+      "wholeImage": 16.01591,
+      "trendPanel": 24.87362
+    }
+  },
+  "after": {
+    "indexSha256": "0f6b7876aa9635ae939da866b319fc21c93697025edc1dabd94bea97a927386b",
+    "imageSha256": "c5933ae5823a8e0a3de5bcbbb293024aa9d36556b6d630a13bf6e96cd0894dbf",
+    "viewport": {
+      "width": 1672,
+      "height": 941
+    },
+    "unmaskedMeanAbsoluteRgbDelta": {
+      "wholeImage": 16.02447,
+      "trendPanel": 24.92999
+    }
+  },
+  "repeatedImagesByteIdentical": true,
+  "identicalBarHeights": [
+    20.6467,
+    24.0878,
+    27.5289,
+    28.2172,
+    33.0347,
+    28.9054,
+    35.7876,
+    31.6583,
+    33.0347,
+    38.5405,
+    43.3581,
+    44.7345,
+    45.4227,
+    48.1756,
+    68.8223,
+    55.0579,
+    100
+  ],
+  "maxTokenPointAndBucketOffsetPx": 0.015625,
+  "rangeCases": [
+    {
+      "name": "en-dark-390",
+      "initialScope": {
+        "from": 1747489200000,
+        "to": 1747489320000,
+        "sourceId": 1
+      },
+      "exactNativeAmount": 0.25,
+      "sourcePreserved": true,
+      "clearedEndIgnored": true,
+      "inclusiveDateEdits": true,
+      "basesSeparated": true,
+      "bucketPreserved": true,
+      "bucketFocusRetainedDuringLoading": true,
+      "pendingCaptionTruthful": true,
+      "customSeedsCurrentScope": true,
+      "keyboard": true,
+      "outsideAndTabDismiss": true,
+      "popoverContained": true
+    },
+    {
+      "name": "en-dark-900",
+      "initialScope": {
+        "from": 1747489200000,
+        "to": 1747489320000,
+        "sourceId": 1
+      },
+      "exactNativeAmount": 0.25,
+      "sourcePreserved": true,
+      "clearedEndIgnored": true,
+      "inclusiveDateEdits": true,
+      "basesSeparated": true,
+      "bucketPreserved": true,
+      "bucketFocusRetainedDuringLoading": true,
+      "pendingCaptionTruthful": true,
+      "customSeedsCurrentScope": true,
+      "keyboard": true,
+      "outsideAndTabDismiss": true,
+      "popoverContained": true
+    },
+    {
+      "name": "en-dark-1280",
+      "initialScope": {
+        "from": 1747489200000,
+        "to": 1747489320000,
+        "sourceId": 1
+      },
+      "exactNativeAmount": 0.25,
+      "sourcePreserved": true,
+      "clearedEndIgnored": true,
+      "inclusiveDateEdits": true,
+      "basesSeparated": true,
+      "bucketPreserved": true,
+      "bucketFocusRetainedDuringLoading": true,
+      "pendingCaptionTruthful": true,
+      "customSeedsCurrentScope": true,
+      "keyboard": true,
+      "outsideAndTabDismiss": true,
+      "popoverContained": true
+    },
+    {
+      "name": "en-dark-1672",
+      "initialScope": {
+        "from": 1747489200000,
+        "to": 1747489320000,
+        "sourceId": 1
+      },
+      "exactNativeAmount": 0.25,
+      "sourcePreserved": true,
+      "clearedEndIgnored": true,
+      "inclusiveDateEdits": true,
+      "basesSeparated": true,
+      "bucketPreserved": true,
+      "bucketFocusRetainedDuringLoading": true,
+      "pendingCaptionTruthful": true,
+      "customSeedsCurrentScope": true,
+      "keyboard": true,
+      "outsideAndTabDismiss": true,
+      "popoverContained": true
+    },
+    {
+      "name": "en-light-390",
+      "initialScope": {
+        "from": 1747489200000,
+        "to": 1747489320000,
+        "sourceId": 1
+      },
+      "exactNativeAmount": 0.25,
+      "sourcePreserved": true,
+      "clearedEndIgnored": true,
+      "inclusiveDateEdits": true,
+      "basesSeparated": true,
+      "bucketPreserved": true,
+      "bucketFocusRetainedDuringLoading": true,
+      "pendingCaptionTruthful": true,
+      "customSeedsCurrentScope": true,
+      "keyboard": true,
+      "outsideAndTabDismiss": true,
+      "popoverContained": true
+    },
+    {
+      "name": "en-light-900",
+      "initialScope": {
+        "from": 1747489200000,
+        "to": 1747489320000,
+        "sourceId": 1
+      },
+      "exactNativeAmount": 0.25,
+      "sourcePreserved": true,
+      "clearedEndIgnored": true,
+      "inclusiveDateEdits": true,
+      "basesSeparated": true,
+      "bucketPreserved": true,
+      "bucketFocusRetainedDuringLoading": true,
+      "pendingCaptionTruthful": true,
+      "customSeedsCurrentScope": true,
+      "keyboard": true,
+      "outsideAndTabDismiss": true,
+      "popoverContained": true
+    },
+    {
+      "name": "en-light-1280",
+      "initialScope": {
+        "from": 1747489200000,
+        "to": 1747489320000,
+        "sourceId": 1
+      },
+      "exactNativeAmount": 0.25,
+      "sourcePreserved": true,
+      "clearedEndIgnored": true,
+      "inclusiveDateEdits": true,
+      "basesSeparated": true,
+      "bucketPreserved": true,
+      "bucketFocusRetainedDuringLoading": true,
+      "pendingCaptionTruthful": true,
+      "customSeedsCurrentScope": true,
+      "keyboard": true,
+      "outsideAndTabDismiss": true,
+      "popoverContained": true
+    },
+    {
+      "name": "en-light-1672",
+      "initialScope": {
+        "from": 1747489200000,
+        "to": 1747489320000,
+        "sourceId": 1
+      },
+      "exactNativeAmount": 0.25,
+      "sourcePreserved": true,
+      "clearedEndIgnored": true,
+      "inclusiveDateEdits": true,
+      "basesSeparated": true,
+      "bucketPreserved": true,
+      "bucketFocusRetainedDuringLoading": true,
+      "pendingCaptionTruthful": true,
+      "customSeedsCurrentScope": true,
+      "keyboard": true,
+      "outsideAndTabDismiss": true,
+      "popoverContained": true
+    },
+    {
+      "name": "th-dark-390",
+      "initialScope": {
+        "from": 1747489200000,
+        "to": 1747489320000,
+        "sourceId": 1
+      },
+      "exactNativeAmount": 0.25,
+      "sourcePreserved": true,
+      "clearedEndIgnored": true,
+      "inclusiveDateEdits": true,
+      "basesSeparated": true,
+      "bucketPreserved": true,
+      "bucketFocusRetainedDuringLoading": true,
+      "pendingCaptionTruthful": true,
+      "customSeedsCurrentScope": true,
+      "keyboard": true,
+      "outsideAndTabDismiss": true,
+      "popoverContained": true
+    },
+    {
+      "name": "th-dark-900",
+      "initialScope": {
+        "from": 1747489200000,
+        "to": 1747489320000,
+        "sourceId": 1
+      },
+      "exactNativeAmount": 0.25,
+      "sourcePreserved": true,
+      "clearedEndIgnored": true,
+      "inclusiveDateEdits": true,
+      "basesSeparated": true,
+      "bucketPreserved": true,
+      "bucketFocusRetainedDuringLoading": true,
+      "pendingCaptionTruthful": true,
+      "customSeedsCurrentScope": true,
+      "keyboard": true,
+      "outsideAndTabDismiss": true,
+      "popoverContained": true
+    },
+    {
+      "name": "th-dark-1280",
+      "initialScope": {
+        "from": 1747489200000,
+        "to": 1747489320000,
+        "sourceId": 1
+      },
+      "exactNativeAmount": 0.25,
+      "sourcePreserved": true,
+      "clearedEndIgnored": true,
+      "inclusiveDateEdits": true,
+      "basesSeparated": true,
+      "bucketPreserved": true,
+      "bucketFocusRetainedDuringLoading": true,
+      "pendingCaptionTruthful": true,
+      "customSeedsCurrentScope": true,
+      "keyboard": true,
+      "outsideAndTabDismiss": true,
+      "popoverContained": true
+    },
+    {
+      "name": "th-dark-1672",
+      "initialScope": {
+        "from": 1747489200000,
+        "to": 1747489320000,
+        "sourceId": 1
+      },
+      "exactNativeAmount": 0.25,
+      "sourcePreserved": true,
+      "clearedEndIgnored": true,
+      "inclusiveDateEdits": true,
+      "basesSeparated": true,
+      "bucketPreserved": true,
+      "bucketFocusRetainedDuringLoading": true,
+      "pendingCaptionTruthful": true,
+      "customSeedsCurrentScope": true,
+      "keyboard": true,
+      "outsideAndTabDismiss": true,
+      "popoverContained": true
+    },
+    {
+      "name": "th-light-390",
+      "initialScope": {
+        "from": 1747489200000,
+        "to": 1747489320000,
+        "sourceId": 1
+      },
+      "exactNativeAmount": 0.25,
+      "sourcePreserved": true,
+      "clearedEndIgnored": true,
+      "inclusiveDateEdits": true,
+      "basesSeparated": true,
+      "bucketPreserved": true,
+      "bucketFocusRetainedDuringLoading": true,
+      "pendingCaptionTruthful": true,
+      "customSeedsCurrentScope": true,
+      "keyboard": true,
+      "outsideAndTabDismiss": true,
+      "popoverContained": true
+    },
+    {
+      "name": "th-light-900",
+      "initialScope": {
+        "from": 1747489200000,
+        "to": 1747489320000,
+        "sourceId": 1
+      },
+      "exactNativeAmount": 0.25,
+      "sourcePreserved": true,
+      "clearedEndIgnored": true,
+      "inclusiveDateEdits": true,
+      "basesSeparated": true,
+      "bucketPreserved": true,
+      "bucketFocusRetainedDuringLoading": true,
+      "pendingCaptionTruthful": true,
+      "customSeedsCurrentScope": true,
+      "keyboard": true,
+      "outsideAndTabDismiss": true,
+      "popoverContained": true
+    },
+    {
+      "name": "th-light-1280",
+      "initialScope": {
+        "from": 1747489200000,
+        "to": 1747489320000,
+        "sourceId": 1
+      },
+      "exactNativeAmount": 0.25,
+      "sourcePreserved": true,
+      "clearedEndIgnored": true,
+      "inclusiveDateEdits": true,
+      "basesSeparated": true,
+      "bucketPreserved": true,
+      "bucketFocusRetainedDuringLoading": true,
+      "pendingCaptionTruthful": true,
+      "customSeedsCurrentScope": true,
+      "keyboard": true,
+      "outsideAndTabDismiss": true,
+      "popoverContained": true
+    },
+    {
+      "name": "th-light-1672",
+      "initialScope": {
+        "from": 1747489200000,
+        "to": 1747489320000,
+        "sourceId": 1
+      },
+      "exactNativeAmount": 0.25,
+      "sourcePreserved": true,
+      "clearedEndIgnored": true,
+      "inclusiveDateEdits": true,
+      "basesSeparated": true,
+      "bucketPreserved": true,
+      "bucketFocusRetainedDuringLoading": true,
+      "pendingCaptionTruthful": true,
+      "customSeedsCurrentScope": true,
+      "keyboard": true,
+      "outsideAndTabDismiss": true,
+      "popoverContained": true
+    }
+  ],
+  "dstCases": [
+    {
+      "kind": "spring",
+      "lang": "en",
+      "theme": "dark",
+      "hours": 23,
+      "scope": {
+        "from": 1741496400000,
+        "to": 1741579200000,
+        "sourceId": 1
+      }
+    },
+    {
+      "kind": "spring",
+      "lang": "th",
+      "theme": "light",
+      "hours": 23,
+      "scope": {
+        "from": 1741496400000,
+        "to": 1741579200000,
+        "sourceId": 1
+      }
+    },
+    {
+      "kind": "fall",
+      "lang": "en",
+      "theme": "dark",
+      "hours": 25,
+      "scope": {
+        "from": 1762056000000,
+        "to": 1762146000000,
+        "sourceId": 1
+      }
+    },
+    {
+      "kind": "fall",
+      "lang": "th",
+      "theme": "light",
+      "hours": 25,
+      "scope": {
+        "from": 1762056000000,
+        "to": 1762146000000,
+        "sourceId": 1
+      }
+    }
+  ],
+  "bareCostAllTime": true,
+  "resolutionCaseCount": 32,
+  "stableCaptureCases": [
+    {
+      "page": "cost",
+      "lang": "en",
+      "theme": "dark",
+      "filename": "cost-en-dark.png",
+      "sha256": "1ec455861ec376be9f9d63f19126472b425f39c64009f1a3b51531fabb92c268",
+      "semanticContrasts": [
+        {
+          "role": "danger",
+          "color": "#ff6b75",
+          "minimumRatio": 6.908033471113596
+        },
+        {
+          "role": "warning",
+          "color": "#f3b25c",
+          "minimumRatio": 10.285557832200997
+        },
+        {
+          "role": "series",
+          "color": "#a873f9",
+          "minimumRatio": 5.885453812610461
+        },
+        {
+          "role": "success",
+          "color": "#38d4b3",
+          "minimumRatio": 10.197384625219907
+        },
+        {
+          "role": "muted",
+          "color": "#a6b9dc",
+          "minimumRatio": 9.61472249279132
+        }
+      ],
+      "checkedElements": [
+        ".qp-cost-chart-labels>span:nth-child(2)",
+        ".qp-daemon-badge[data-state=live]"
+      ],
+      "repeatSha256": "1ec455861ec376be9f9d63f19126472b425f39c64009f1a3b51531fabb92c268",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "page": "cost",
+      "lang": "en",
+      "theme": "light",
+      "filename": "cost-en-light.png",
+      "sha256": "43ba3dbdd00286516dc1ddf6d27dca30cea6b10bc68bb7aa588bf55574d96d9e",
+      "semanticContrasts": [
+        {
+          "role": "danger",
+          "color": "#b42335",
+          "minimumRatio": 5.303262686629763
+        },
+        {
+          "role": "warning",
+          "color": "#875000",
+          "minimumRatio": 5.394781813745665
+        },
+        {
+          "role": "series",
+          "color": "#7040bb",
+          "minimumRatio": 5.459668018288356
+        },
+        {
+          "role": "success",
+          "color": "#006b57",
+          "minimumRatio": 5.289808851177433
+        },
+        {
+          "role": "muted",
+          "color": "#52657c",
+          "minimumRatio": 4.882168252171452
+        }
+      ],
+      "checkedElements": [
+        ".qp-cost-chart-labels>span:nth-child(2)",
+        ".qp-daemon-badge[data-state=live]"
+      ],
+      "repeatSha256": "43ba3dbdd00286516dc1ddf6d27dca30cea6b10bc68bb7aa588bf55574d96d9e",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "page": "cost",
+      "lang": "th",
+      "theme": "dark",
+      "filename": "cost-th-dark.png",
+      "sha256": "c698de07571497254d65f002c23a35a4d2e8773bc9f22f3190a31c361e890747",
+      "semanticContrasts": [
+        {
+          "role": "danger",
+          "color": "#ff6b75",
+          "minimumRatio": 6.908033471113596
+        },
+        {
+          "role": "warning",
+          "color": "#f3b25c",
+          "minimumRatio": 10.285557832200997
+        },
+        {
+          "role": "series",
+          "color": "#a873f9",
+          "minimumRatio": 5.885453812610461
+        },
+        {
+          "role": "success",
+          "color": "#38d4b3",
+          "minimumRatio": 10.197384625219907
+        },
+        {
+          "role": "muted",
+          "color": "#a6b9dc",
+          "minimumRatio": 9.61472249279132
+        }
+      ],
+      "checkedElements": [
+        ".qp-cost-chart-labels>span:nth-child(2)",
+        ".qp-daemon-badge[data-state=live]"
+      ],
+      "repeatSha256": "c698de07571497254d65f002c23a35a4d2e8773bc9f22f3190a31c361e890747",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "page": "cost",
+      "lang": "th",
+      "theme": "light",
+      "filename": "cost-th-light.png",
+      "sha256": "01496e7760629dfa8b58fe778f36181f0f9bbc79b49d9cbf82bb41d20f72881f",
+      "semanticContrasts": [
+        {
+          "role": "danger",
+          "color": "#b42335",
+          "minimumRatio": 5.303262686629763
+        },
+        {
+          "role": "warning",
+          "color": "#875000",
+          "minimumRatio": 5.394781813745665
+        },
+        {
+          "role": "series",
+          "color": "#7040bb",
+          "minimumRatio": 5.459668018288356
+        },
+        {
+          "role": "success",
+          "color": "#006b57",
+          "minimumRatio": 5.289808851177433
+        },
+        {
+          "role": "muted",
+          "color": "#52657c",
+          "minimumRatio": 4.882168252171452
+        }
+      ],
+      "checkedElements": [
+        ".qp-cost-chart-labels>span:nth-child(2)",
+        ".qp-daemon-badge[data-state=live]"
+      ],
+      "repeatSha256": "01496e7760629dfa8b58fe778f36181f0f9bbc79b49d9cbf82bb41d20f72881f",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    }
+  ],
+  "tolerance": {
+    "maxChannelDelta": 10,
+    "maxChangedPixelFraction": 5e-05,
+    "masks": false
+  },
+  "webTestsPassed": 391
+}
