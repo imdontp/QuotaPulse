@@ -36,8 +36,26 @@
   vector-effect:non-scaling-stroke;
 }
 .qp-live-flow-component circle[data-state=missing] { visibility:hidden; }
-.qp-redesign[data-theme=dark] .qp-live-flow-input .qp-live-flow-line { filter:drop-shadow(0 0 4px var(--qp-flow-input)); }
-.qp-redesign[data-theme=dark] .qp-live-flow-output .qp-live-flow-line { filter:drop-shadow(0 0 4px var(--qp-flow-output)); }
+.qp-live-flow-input { --qp-flow-trace:var(--qp-flow-input); }
+.qp-live-flow-output { --qp-flow-trace:var(--qp-flow-output); }
+.qp-live-flow-total { --qp-flow-trace:var(--qp-flow-total); }
+.qp-redesign[data-theme=dark] .qp-live-flow-canvas {
+  background:linear-gradient(90deg,#060f1d,#071123 56%,#07182d);
+}
+.qp-redesign[data-theme=dark] .qp-live-flow-total>line {
+  stroke:color-mix(in srgb,var(--qp-flow-input) 12%,var(--qp-border));
+}
+.qp-redesign[data-theme=dark] .qp-live-flow-line {
+  filter:drop-shadow(0 0 4px var(--qp-flow-trace));
+}
+.qp-redesign[data-theme=dark] .qp-live-flow-total .qp-live-flow-line {
+  filter:drop-shadow(0 0 2px var(--qp-flow-trace));
+}
+.qp-live-flow-canvas circle[data-latest=true] { r:3.25px; }
+.qp-redesign[data-theme=dark] .qp-live-flow-canvas circle[data-latest=true] {
+  fill:color-mix(in srgb,var(--qp-flow-trace) 55%,white);
+  filter:drop-shadow(0 0 2px var(--qp-flow-trace)) drop-shadow(0 0 4px var(--qp-flow-trace));
+}
 .qp-live-flow-axis { position:relative; grid-column:2; grid-row:2; min-width:0; color:var(--qp-muted); font-size:9px; line-height:14px; font-variant-numeric:tabular-nums; }
 .qp-live-flow-axis>span { position:absolute; top:0; white-space:nowrap; }
 .qp-live-flow-latest {
@@ -199,6 +217,16 @@
     display:grid;
     justify-content:start;
     gap:0;
+  }
+  [data-testid=production-live] .qp-live-flow-latest-values>span+span {
+    position:relative;
+  }
+  [data-testid=production-live] .qp-live-flow-latest-values>span+span::before {
+    content:"";
+    position:absolute;
+    inset:-6px 0 auto;
+    border-top:1px solid var(--qp-border);
+    pointer-events:none;
   }
   [data-testid=production-live] .qp-live-trend:has(.qp-live-token-flow[data-panel-summary]) .qp-live-flow-latest-values small {
     font-size:9px;

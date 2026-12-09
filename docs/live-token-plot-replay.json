@@ -1,0 +1,56 @@
+{
+  "status": "repeatable within recorded raster tolerance; review candidates, not approved visual baselines",
+  "scope": "live",
+  "productionIndexSha256": "a0386a696e17a6db912f5d9425b739b63f3796c1e08216f1d14e77177f4b2248",
+  "browser": "158.0.8127.107",
+  "captureMatrix": {
+    "languages": [
+      "en",
+      "th"
+    ],
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "complete": true
+  },
+  "tolerance": {
+    "maxChannelDelta": 10,
+    "maxChangedPixelFraction": 5E-05,
+    "masks": false
+  },
+  "cases": [
+    {
+      "lang": "en",
+      "theme": "dark",
+      "sha256": "c12b6e72da11eafa1a5cece395c12f1ed70595b72e6506b60d1116ad24a62ae7",
+      "repeatSha256": "c12b6e72da11eafa1a5cece395c12f1ed70595b72e6506b60d1116ad24a62ae7",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "lang": "en",
+      "theme": "light",
+      "sha256": "5928c013a9d2ad09e6a0083dfd680420e1a95b937a22c64b2b8bb407d6833661",
+      "repeatSha256": "5928c013a9d2ad09e6a0083dfd680420e1a95b937a22c64b2b8bb407d6833661",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "lang": "th",
+      "theme": "dark",
+      "sha256": "b8482fda068bf528e55649cd650b898671ffb1878b41a6465d7fb58f454cc81f",
+      "repeatSha256": "b8482fda068bf528e55649cd650b898671ffb1878b41a6465d7fb58f454cc81f",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "lang": "th",
+      "theme": "light",
+      "sha256": "c6fddf1c9cdfb79985efaa6193164839ef36a4c5c4d8ddf2b7e541eb455697b2",
+      "repeatSha256": "c6fddf1c9cdfb79985efaa6193164839ef36a4c5c4d8ddf2b7e541eb455697b2",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    }
+  ]
+}

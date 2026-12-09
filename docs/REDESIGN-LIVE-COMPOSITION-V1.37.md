@@ -89,3 +89,41 @@ Overview/Models and the other five pages retain the gaps in the
 [reference repair register](REDESIGN-REFERENCE-REPAIR.md).
 Manual visual acceptance, screen-reader review, full release regression and
 extracted installer/runtime checks are outside this scoped validation.
+## Recorded-token plot compared with Review367
+
+The dark Live plot uses a blue gradient, blue-tinted guides and a restrained
+halo on each existing trace. Each highlighted marker belongs to the same latest
+recorded minute as the summary and appears only for a positive stored value.
+The wide summary uses separators placed within its existing spacing. The
+recorded values, curve coordinates, missing-data treatment and motion lifecycle
+follow the existing Live data contract (OVR-009 and OVR-022).
+
+The concept and both compiled captures use 1672×941. The before and after
+images use the same isolated synthetic fixture, Chromium 158.0.8127.107,
+English, dark theme and reduced motion. Each measurement is the mean absolute
+RGB channel difference on a 0–255 scale, using all pixels in the named region.
+
+| Region | Rectangle (left, top, right, bottom) | Review367 | Candidate |
+|---|---|---:|---:|
+| Full page | 0, 0, 1672, 941 | 16.38411 | 16.33096 |
+| Chart panel | 237, 567, 1281, 774 | 21.45109 | 21.06416 |
+| Plot | 276, 621, 1057, 732 | 29.78010 | 28.77501 |
+| Upper plot | 276, 624, 1057, 643 | 9.76414 | 7.52659 |
+| Latest-minute summary | 1082, 587, 1266, 764 | 19.06205 | 19.16164 |
+
+The summary gained separators and its measured RGB difference rose slightly.
+The original curve and figures depict different observations. The comparison
+includes those differences as well as the visual treatment.
+
+The final PNG repeated byte for byte. Its SHA-256 is
+`79dc1204732af1bf72eb3aff477123241814159afdfdc4bffed6bb82eede7ee38`.
+The compiled index SHA-256 is
+`a0386a696e17a6db912f5d9425b739b63f3796c1e08216f1d14e77177f4b2248`.
+The full capture and the three-way chart comparison are in
+`tmp/fidelity235/live368-refined` in the redesign worktree.
+
+The compiled Live browser checks passed English and Thai, dark and light,
+across all four capture pairs with byte-identical repeats. They also verified
+the recorded point values and positions, positive latest markers, omitted
+breakdowns, empty windows, keyboard data access and refresh recovery. All 16
+focused data and motion unit tests passed. [Capture manifest](live-token-plot-replay.json)

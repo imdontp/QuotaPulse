@@ -282,6 +282,11 @@ async function checkValues(page: Page, data: MinuteTrendResponse, lang: string, 
   assert.ok(snapshot.guides.every(item => Math.abs(item.x1 - tickX(item.at)) < .0001 && item.x1 === item.x2 && item.y1 === 6 && item.y2 === 94), `${state}: time guides must span the plotted scale`);
   const latestIndex = expected.map(point => point.records > 0).lastIndexOf(true);
   const latest = latestIndex < 0 ? null : expected[latestIndex]!;
+  const highlighted = await page.locator('.qp-live-flow-canvas circle[data-latest=true]').evaluateAll(points =>
+    points.map(point => ({ series: point.getAttribute('data-series'), at: Number(point.getAttribute('data-at')) })));
+  const seriesOrder = ['total', 'input', 'output'] as const;
+  assert.deepEqual(highlighted, latest ? seriesOrder.filter(key => (latest[key] ?? 0) > 0)
+    .map(series => ({ series, at: latest.at })) : [], `${state}: emphasis must mark only positive values at the latest recorded minute`);
   assert.deepEqual(snapshot.latest.attrs, latest ? [latest.at, latest.start, latest.end, latest.partial ? 'true' : null, latest.input, latest.output, latest.total].map(value => value === null ? null : String(value)) : [null, null, null, null, null, null, null], `${state}: latest rail metadata must belong to one actual recorded minute`);
   assert.equal(snapshot.latest.heading, messages['redesign.liveLatestMinute']);
   if (latest) {
