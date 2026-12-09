@@ -1,0 +1,27 @@
+{
+  "status": "failed",
+  "scope": "packaged dashboard, English and Thai, dark and light",
+  "sourceCommit": "90cf7bfecd6707acb686b62a0d0d35304ed4a1af",
+  "archiveSha256": "09231b7cd9378123276d5311dd734182a36c21411238302a1e90a85a756cc2c2",
+  "productionIndexSha256": "8adbaf2d3e7ef2bd52a562e6113e18d2d63101760d68f7d5aeea08a32c2bb3f9",
+  "firstPassCompleted": ["en/dark", "en/light", "th/dark", "th/light"],
+  "failedCapture": {
+    "name": "history-selected-en-dark.png",
+    "sha256": "b0de4e219aa61cf71df16dea9a8b36d9de19af63d6644cb828eb444850bc64e7",
+    "repeatSha256": "b9279329e0de5d09dfa573e1dc5241fdf5c3044373edd89c618c5b1b3228144c",
+    "width": 1672,
+    "height": 941,
+    "changedPixels": 150,
+    "maxChannelDelta": 3,
+    "maxChangedPixelFraction": 0.00005,
+    "maxAllowedChannelDelta": 10,
+    "masks": false,
+    "changedPixelsByRegion": {
+      "sidebar": 6,
+      "mainContent": 105,
+      "detailRail": 39
+    }
+  },
+  "captureDirectory": "tmp/review368-dashboard-replay",
+  "log": "tmp/review368-dashboard-replay.log"
+}

@@ -47,5 +47,10 @@ its own `review-data` profile and includes the versioned installer.
   the retained ZIPs. The isolated rollback database kept the same checksum.
   [Cleanup receipt](cleanup.json)
 
-Concept acceptance, the full localized dashboard replay from this ZIP and
-production performance validation remain open.
+The localized replay from this ZIP completed the first pass in both
+languages and themes. Its English dark selected History repeat differed in
+150 pixels and exceeded the pixel-count gate. The maximum channel
+difference was 3. The remaining repeat checks did not run.
+[Packaged replay failure](dashboard-replay-failure.json)
+
+Concept acceptance and production performance validation remain open.

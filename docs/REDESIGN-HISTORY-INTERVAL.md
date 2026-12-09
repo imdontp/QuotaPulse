@@ -30,3 +30,48 @@ The uncropped mean RGB difference to the English dark concept fell from 15.23191
 The extended end-to-end suite passed the 144 locale, theme, viewport, and route checks. It also checked numeric navigation, visible model provider branding, the exact provider filter key and the History drill-down.
 
 The final build passed the focused strict History replay in both languages and themes with the rail open and at rest. Six of eight pairs were byte-identical. Both English dark pairs differed by 25 pixels with a one-level maximum RGB channel difference. The original threshold and full unmasked images were used.
+## Record detail actions compared with Review368
+
+The detail rail now presents safe metadata copy and related session
+navigation as full-width rows with separate icons and keyboard focus.
+Its dark surface uses a blue tint. Copy uses
+the existing metadata allowlist, and the related link retains the selected
+record's session scope (OVR-018).
+
+The original concept and both English dark captures used 1672×941. Both
+application captures used the same synthetic fixture, Chromium 158.0.8127.107
+and reduced motion. These are mean absolute RGB channel differences on
+a 0–255 scale, using all pixels in each rectangle.
+
+| Region | Rectangle (left, top, right, bottom) | Review368 | Candidate |
+|---|---|---:|---:|
+| Full page | 0, 0, 1672, 941 | 15.20843 | 15.21239 |
+| Detail rail | 1370, 60, 1672, 940 | 15.76475 | 15.78818 |
+| Action region | 1386, 695, 1644, 924 | 18.92307 | 17.48117 |
+
+Pixels to the left of the rail matched Review368 exactly. The concept includes
+prompt, response and raw source content, which the blueprint excludes from this
+rail. The candidate PNG repeated byte for byte. Its SHA-256 is
+`88ef89758ac56b76ccb421147b155a926840a99f02428ded0cc649703ef2ebbc`.
+The compiled index SHA-256 is
+`595402d98efe1660c1225ce6bf41a35039353f5d3e28cfc39fc3da71f8861992`.
+The capture and three-way rail comparison are in
+`tmp/fidelity235/history-rail-solid` in the redesign worktree.
+
+The compiled clipboard and link checks passed in both languages and themes
+at 390px and 1672px across four cases. Enter copied the expected record
+and token count, the clipboard excluded private sentinel fields, Tab reached
+the related link, and Enter opened the exact fixture session.
+
+An earlier gradient candidate exceeded the dark selected-History repeat
+pixel-count gate in multiple runs. Review368's full packaged replay reproduced
+the same kind of failure. Comparison found 146 shared changed pixels between
+the English dark candidate and Review368 failures, including the same
+39 positions within the rail. The failure can occur with either build.
+[Review368 packaged replay evidence](redesign-v1.85.368/dashboard-replay-failure.json)
+
+The final solid-color candidate passed the original focused History suite
+across both languages and themes. Six of eight pairs were byte-identical.
+Each English dark pair changed 25 pixels with a maximum channel difference
+of 1. The original threshold and unmasked full images were used.
+[Final History replay](history-rail-replay.json)

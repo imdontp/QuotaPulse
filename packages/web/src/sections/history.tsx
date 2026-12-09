@@ -22,7 +22,7 @@ import { Button } from '@/components/ui/button';
 import { Select } from '@/components/ui/select';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Empty, ErrorBox } from '@/components/primitives';
-import { ArrowDown, Folder, History, Pause, Play, X } from 'lucide-react';
+import { ArrowDown, ChevronRight, Copy, Folder, History, Link2, Pause, Play, X } from 'lucide-react';
 import { VendorIcon } from '@/components/vendor-icon';
 import { ProviderMark } from '@/redesign/provider-mark';
 import { DashboardHarnessIcon as HarnessIcon } from '@/redesign/dashboard-marks';
@@ -330,7 +330,16 @@ export function HistorySection({ sources, harnesses = [], redesign = false, onSc
       <div className="qp-history-detail-heading"><h2 id="history-detail-title">{t('history.detail')} <span>#{selected.event_id}</span></h2><Button className="qp-history-detail-close" variant="ghost" size="icon" aria-label={t('history.close')} title={t('history.close')} onClick={closeRail}><X size={16} aria-hidden="true"/></Button></div>
       {historySelectionOutsidePage(selection, snapshot) && <p className="qp-history-detail-outside" data-testid="history-selection-outside-page" role="status">{t('history.selectionOutsidePage')}</p>}
       <HistoryRecordDetails key={selected.event_id} asOf={snapshot?.now} row={selected} harnessVendor={harnessVendor(selected)} basis={basis(selected)} date={date(selected.timestamp_ms)}/>
-      <section className="qp-history-detail-actions" aria-label={t('history.relatedRecords')}><h3>{t('history.relatedRecords')}</h3><Button onClick={() => void copyMetadata()}>{t('history.copyMetadata')}</Button>{copyState !== 'idle' && <span role="status">{t(copyState === 'copied' ? 'history.copied' : 'history.copyFailed')}</span>}{relatedSession && <a className="underline" href={relatedSession} onClick={() => setSelection(null)}>{t('history.relatedSession')}</a>}</section>
+      <section className="qp-history-detail-actions" aria-label={t('history.relatedRecords')}>
+        <h3>{t('history.relatedRecords')}</h3>
+        <Button variant="ghost" className="qp-history-detail-action" onClick={() => void copyMetadata()}>
+          <Copy size={16} aria-hidden="true"/><span>{t('history.copyMetadata')}</span>
+        </Button>
+        {copyState !== 'idle' && <span role="status">{t(copyState === 'copied' ? 'history.copied' : 'history.copyFailed')}</span>}
+        {relatedSession && <a className="qp-history-detail-action" href={relatedSession} onClick={() => setSelection(null)}>
+          <Link2 size={16} aria-hidden="true"/><span>{t('history.relatedSession')}</span><ChevronRight size={15} aria-hidden="true"/>
+        </a>}
+      </section>
     </aside>}
     {!redesign && <dialog ref={dialog} onClose={() => { setSelection(null); returnFocus.current?.focus(); }} aria-labelledby="history-detail-title" className="m-auto max-h-[85vh] w-[min(640px,92vw)] overflow-auto rounded-xl border bg-background p-5 text-foreground backdrop:bg-black/60">
       <div className={redesign ? 'qp-history-detail-heading' : 'flex items-center justify-between gap-3'}><h2 id="history-detail-title">{t('history.detail')} <span>#{selected?.event_id}</span></h2><Button autoFocus onClick={() => dialog.current?.close()}>{t('history.close')}</Button></div>
