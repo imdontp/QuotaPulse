@@ -11,6 +11,12 @@ export interface QuotaRisk {
   reason: 'forecast' | 'threshold' | 'stale';
 }
 
+export const QUOTA_RISK_THRESHOLDS = [
+  { percent: 50, level: 'info', label: 'redesign.alertInfo' },
+  { percent: 80, level: 'warning', label: 'redesign.alertWarning' },
+  { percent: 95, level: 'critical', label: 'redesign.alertCritical' },
+] as const;
+
 export interface QuotaRiskModel {
   windows: Array<WindowReadings<Limit>>;
   risks: QuotaRisk[];
@@ -38,10 +44,9 @@ export function getQuotaRiskModel(readings: Limit[], hiddenSubscriptions: string
     const forecastBeforeReset = primary.forecast?.status === 'ready' && primary.forecast.projectedFullAt != null &&
       primary.resets_at != null && primary.forecast.projectedFullAt < primary.resets_at;
     if (forecastBeforeReset) return [{ ...base, level: 'critical', reason: 'forecast' }];
-    if (primary.used_percent >= 95) return [{ ...base, level: 'critical', reason: 'threshold' }];
-    if (primary.used_percent >= 80) return [{ ...base, level: 'warning', reason: 'threshold' }];
-    if (primary.used_percent >= 50) return [{ ...base, level: 'info', reason: 'threshold' }];
-    return [];
+    const used = primary.used_percent;
+    const threshold = QUOTA_RISK_THRESHOLDS.filter(rule => used >= rule.percent).at(-1);
+    return threshold ? [{ ...base, level: threshold.level, reason: 'threshold' }] : [];
   }).sort((a, b) => ({ critical: 0, warning: 1, info: 2, stale: 3 })[a.level] -
     ({ critical: 0, warning: 1, info: 2, stale: 3 })[b.level] || a.title.localeCompare(b.title));
   const activeRisks = risks.filter(risk => risk.level !== 'stale');

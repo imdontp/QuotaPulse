@@ -3234,17 +3234,37 @@ async function checkQuotaAccess(page: Page, destination: 'overview' | 'alerts', 
   assert.equal(points.length, known.length);
   const viewBox = (await chart.locator('svg').getAttribute('viewBox'))!.split(' ').map(Number);
   const first = Math.min(...samples.map(sample => sample.observedAt)); const last = Math.max(...samples.map(sample => sample.observedAt));
+  const showsLegend = destination === 'alerts' && viewBox[2] >= 600;
+  const plotLeft = showsLegend ? 44 : 34;
+  const plotRight = viewBox[2] - (showsLegend ? 160 : 6);
+  const pointX = (at: number) => first === last ? (plotLeft + plotRight) / 2 : plotLeft + (at - first) / (last - first) * (plotRight - plotLeft);
+  const thresholdGuides = chart.locator('.qp-quota-threshold[data-threshold]');
+  assert.equal(await chart.locator('.qp-quota-legend').count(), showsLegend ? 1 : 0);
+  if (destination === 'alerts') {
+    assert.deepEqual(await thresholdGuides.evaluateAll(lines => lines.map(line => ({
+      value: Number(line.getAttribute('data-threshold')),
+      level: line.getAttribute('data-level'),
+      right: Number(line.getAttribute('x2')),
+      y: Number(line.getAttribute('y1')),
+    }))), [50, 80, 95].map((value, index) => ({ value, level: ['info', 'warning', 'critical'][index],
+      right: plotRight, y: 6 + (100 - value) / 100 * 98 })));
+    assert.match((await chart.locator('svg').getAttribute('aria-label'))!, /50%.*80%.*95%/);
+    if (showsLegend) {
+      assert.ok(await chart.locator('.qp-quota-legend').evaluate(element =>
+        element.getBoundingClientRect().right <= element.closest('svg')!.getBoundingClientRect().right + 1));
+    }
+  } else assert.equal(await thresholdGuides.count(), 0);
   const guides = await chart.locator('.qp-quota-time-grid').evaluateAll(elements => elements.map(element => ({ at: Number(element.getAttribute('data-at')), x: Number(element.getAttribute('x1')), endX: Number(element.getAttribute('x2')), hidden: element.getAttribute('aria-hidden') })));
   assert.equal(guides.length, first === last ? 1 : 5);
   guides.forEach((guide, index) => {
     const expectedTime = first === last ? first : first + (last - first) * index / 4;
-    const expectedX = first === last ? (34 + viewBox[2] - 6) / 2 : 34 + (expectedTime - first) / (last - first) * (viewBox[2] - 40);
+    const expectedX = pointX(expectedTime);
     assert.equal(guide.at, expectedTime); assert.ok(Math.abs(guide.x - expectedX) < .0001); assert.equal(guide.x, guide.endX); assert.equal(guide.hidden, 'true');
   });
   points.forEach((point, index) => {
     const sample = known[index]; assert.equal(point.at, sample.observedAt); assert.equal(point.value, sample.usedPercent);
     assert.ok(Math.abs(point.y - (6 + (100 - sample.usedPercent!) / 100 * 98)) < 0.0001, 'Incorrect percentage ordinate');
-    assert.ok(Math.abs(point.x - (34 + (sample.observedAt - first) / (last - first) * (viewBox[2] - 40))) < 0.0001, 'Incorrect timestamp abscissa');
+    assert.ok(Math.abs(point.x - pointX(sample.observedAt)) < 0.0001, 'Incorrect timestamp abscissa');
   });
   const expectedLines = history.segments.reduce((total, segment) => total + segment.samples.filter((sample, index) => index > 0 && sample.usedPercent !== null && segment.samples[index - 1].usedPercent !== null).length, 0);
   assert.equal(await chart.locator('.qp-quota-series').count(), expectedLines, 'Unknown/reset intervals must break the series');
@@ -3268,7 +3288,6 @@ async function checkQuotaAccess(page: Page, destination: 'overview' | 'alerts', 
     const expected = expectedAreas[index];
     const firstSample = expected.samples[0], lastSample = expected.samples[expected.samples.length - 1];
     assert.equal(area.from, firstSample.observedAt); assert.equal(area.to, lastSample.observedAt); assert.equal(area.count, expected.samples.length); assert.equal(area.reset, expected.reset); assert.equal(area.hidden, 'true');
-    const pointX = (at: number) => first === last ? (34 + viewBox[2] - 6) / 2 : 34 + (at - first) / (last - first) * (viewBox[2] - 40);
     const pointY = (pct: number) => 6 + (100 - Math.min(100, Math.max(0, pct))) / 100 * 98;
     const expectedPoints = [[pointX(firstSample.observedAt),104],...expected.samples.map(sample => [pointX(sample.observedAt),pointY(sample.usedPercent)]),[pointX(lastSample.observedAt),104]];
     assert.equal(area.points.length, expectedPoints.length);
@@ -3278,6 +3297,10 @@ async function checkQuotaAccess(page: Page, destination: 'overview' | 'alerts', 
   for (const width of [390, 900, 1280]) {
     await page.setViewportSize({ width, height: 941 });
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${destination}: quota table overflow at ${width}`);
+    if (destination === 'alerts' && width === 390) {
+      await chart.locator('.qp-quota-legend').waitFor({ state: 'detached' });
+      assert.equal(await thresholdGuides.count(), 3);
+    }
   }
   await summary.focus(); await page.keyboard.press('Enter'); assert.equal(await disclosure.getAttribute('open'), null);
   await disclosure.locator('table').waitFor({ state: 'detached' });

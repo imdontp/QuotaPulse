@@ -12,7 +12,7 @@
 .qp-quota-area-bottom { stop-opacity:.015; }
 .qp-redesign[data-theme=light] .qp-quota-area-top { stop-opacity:.12; }
 .qp-redesign[data-theme=light] .qp-quota-area-bottom { stop-opacity:.01; }
-.qp-quota-series { stroke:var(--qp-accent); stroke-width:2; }
+.qp-quota-series,.qp-quota-legend-observed { stroke:var(--qp-accent); stroke-width:2; }
 .qp-quota-point { fill:var(--qp-accent); }
 .qp-quota-samples { font-size:11px; color:var(--qp-muted); }
 .qp-quota-samples summary { cursor:pointer; min-height:24px; display:list-item; }
@@ -20,3 +20,14 @@
 .qp-quota-samples table { width:100%; border-collapse:collapse; }
 .qp-quota-samples th,.qp-quota-samples td { padding:5px; text-align:left; border-bottom:1px solid var(--qp-border); vertical-align:top; overflow-wrap:anywhere; }
 .qp-quota-samples caption { text-align:left; font-weight:600; padding:4px 0; }
+
+.qp-quota-plot-surface { fill:color-mix(in srgb,var(--qp-accent) 3%,var(--qp-panel)); }
+.qp-redesign[data-theme=dark] .qp-quota-plot-surface { fill:#081323; }
+.qp-redesign[data-theme=dark] .qp-alert-chart .qp-quota-area-top { stop-color:#1687ff; stop-opacity:.14; }
+.qp-redesign[data-theme=dark] .qp-alert-chart .qp-quota-area-bottom { stop-color:#1687ff; }
+.qp-redesign[data-theme=dark] .qp-alert-chart :is(.qp-quota-series,.qp-quota-legend-observed) { stroke:#168fff; }
+.qp-redesign[data-theme=dark] .qp-alert-chart .qp-quota-point { fill:#168fff; }
+.qp-quota-threshold { stroke:var(--qp-accent); stroke-dasharray:4 4; opacity:.62; pointer-events:none; }
+.qp-quota-threshold[data-level=warning] { stroke:var(--qp-warning); }
+.qp-quota-threshold[data-level=critical] { stroke:var(--qp-danger); }
+.qp-quota-legend .qp-quota-threshold { opacity:1; }

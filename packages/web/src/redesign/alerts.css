@@ -233,6 +233,7 @@
   .qp-alert-chart .qp-quota-chart-label { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
   .qp-alert-chart .qp-alert-segments { grid-column:1/-1; grid-row:1; }
   .qp-alert-chart .qp-quota-chart-dates { grid-column:1; grid-row:2; }
+  .qp-alert-chart [data-threshold-legend] .qp-quota-chart-dates { grid-column:1/-1; padding-inline:44px 160px; }
   .qp-alert-chart .qp-quota-samples { grid-column:2; grid-row:2; }
   .qp-alert-chart .qp-quota-samples[open] { grid-column:1/-1; grid-row:3; }
 }
