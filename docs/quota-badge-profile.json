@@ -1,0 +1,586 @@
+{
+  "browserRuns": [
+    {
+      "webIndexSha256": "a0386a696e17a6db912f5d9425b739b63f3796c1e08216f1d14e77177f4b2248",
+      "browser": "158.0.8127.107",
+      "fixture": {
+        "sources": 4,
+        "projects": 36,
+        "sessions": 1800,
+        "recordsPerSession": 90,
+        "days": 180,
+        "recordCount": 162000,
+        "extentDays": 165.0484236111111,
+        "databaseBytes": 30593024
+      },
+      "routeVisits": 18,
+      "fullOverviewReads": 40,
+      "quotaOverviewReads": 0,
+      "quotaOverviewMaximumMs": null,
+      "streams": 1,
+      "listenerBaseline": {
+        "data": 0,
+        "settings": 0
+      },
+      "afterClose": {
+        "data": 0,
+        "settings": 0
+      },
+      "routes": [
+        {
+          "pass": "initial",
+          "route": "overview",
+          "readyMs": 3534.6912999999986,
+          "cdp": {
+            "TaskDuration": 1.456554,
+            "ScriptDuration": 0.434359,
+            "LayoutDuration": 0.286722,
+            "RecalcStyleDuration": 0.093514,
+            "LayoutCount": 9,
+            "RecalcStyleCount": 16
+          }
+        },
+        {
+          "pass": "initial",
+          "route": "live",
+          "readyMs": 4844.490199999998,
+          "cdp": {
+            "TaskDuration": 0.5964990000000001,
+            "ScriptDuration": 0.29095200000000004,
+            "LayoutDuration": 0.09777400000000003,
+            "RecalcStyleDuration": 0.080299,
+            "LayoutCount": 5,
+            "RecalcStyleCount": 5
+          }
+        },
+        {
+          "pass": "initial",
+          "route": "projects",
+          "readyMs": 6355.803400000001,
+          "cdp": {
+            "TaskDuration": 1.019672,
+            "ScriptDuration": 0.555793,
+            "LayoutDuration": 0.10740299999999997,
+            "RecalcStyleDuration": 0.12575599999999998,
+            "LayoutCount": 4,
+            "RecalcStyleCount": 4
+          }
+        },
+        {
+          "pass": "initial",
+          "route": "models",
+          "readyMs": 4742.622600000002,
+          "cdp": {
+            "TaskDuration": 0.5088620000000001,
+            "ScriptDuration": 0.31090799999999996,
+            "LayoutDuration": 0.057711999999999986,
+            "RecalcStyleDuration": 0.06146400000000002,
+            "LayoutCount": 8,
+            "RecalcStyleCount": 6
+          }
+        },
+        {
+          "pass": "initial",
+          "route": "history",
+          "readyMs": 3311.1517999999996,
+          "cdp": {
+            "TaskDuration": 0.40938899999999956,
+            "ScriptDuration": 0.17311300000000007,
+            "LayoutDuration": 0.052981000000000056,
+            "RecalcStyleDuration": 0.070237,
+            "LayoutCount": 8,
+            "RecalcStyleCount": 15
+          }
+        },
+        {
+          "pass": "initial",
+          "route": "alerts",
+          "readyMs": 2046.2078000000038,
+          "cdp": {
+            "TaskDuration": 0.1466700000000003,
+            "ScriptDuration": 0.04480700000000004,
+            "LayoutDuration": 0.03600000000000003,
+            "RecalcStyleDuration": 0.02148,
+            "LayoutCount": 5,
+            "RecalcStyleCount": 10
+          }
+        },
+        {
+          "pass": "initial",
+          "route": "providers",
+          "readyMs": 2295.3250999999946,
+          "cdp": {
+            "TaskDuration": 0.13304700000000036,
+            "ScriptDuration": 0.04319799999999985,
+            "LayoutDuration": 0.02225199999999994,
+            "RecalcStyleDuration": 0.029673000000000005,
+            "LayoutCount": 5,
+            "RecalcStyleCount": 4
+          }
+        },
+        {
+          "pass": "initial",
+          "route": "cost",
+          "readyMs": 3919.9198000000033,
+          "cdp": {
+            "TaskDuration": 0.3728170000000004,
+            "ScriptDuration": 0.17423699999999998,
+            "LayoutDuration": 0.03967699999999996,
+            "RecalcStyleDuration": 0.044337000000000015,
+            "LayoutCount": 5,
+            "RecalcStyleCount": 6
+          }
+        },
+        {
+          "pass": "initial",
+          "route": "settings",
+          "readyMs": 1097.6350999999995,
+          "cdp": {
+            "TaskDuration": 0.15549999999999997,
+            "ScriptDuration": 0.04641800000000007,
+            "LayoutDuration": 0.01746700000000001,
+            "RecalcStyleDuration": 0.03168599999999999,
+            "LayoutCount": 5,
+            "RecalcStyleCount": 48
+          }
+        },
+        {
+          "pass": "revisit",
+          "route": "overview",
+          "readyMs": 1261.4546000000046,
+          "cdp": {
+            "TaskDuration": 0.21879999999999988,
+            "ScriptDuration": 0.08961700000000006,
+            "LayoutDuration": 0.015095999999999998,
+            "RecalcStyleDuration": 0.04489500000000002,
+            "LayoutCount": 6,
+            "RecalcStyleCount": 12
+          }
+        },
+        {
+          "pass": "revisit",
+          "route": "live",
+          "readyMs": 1656.4933999999994,
+          "cdp": {
+            "TaskDuration": 0.3371620000000002,
+            "ScriptDuration": 0.17251400000000006,
+            "LayoutDuration": 0.024129000000000067,
+            "RecalcStyleDuration": 0.05210999999999999,
+            "LayoutCount": 4,
+            "RecalcStyleCount": 4
+          }
+        },
+        {
+          "pass": "revisit",
+          "route": "projects",
+          "readyMs": 3601.787599999996,
+          "cdp": {
+            "TaskDuration": 0.5708989999999998,
+            "ScriptDuration": 0.32840899999999973,
+            "LayoutDuration": 0.06456699999999993,
+            "RecalcStyleDuration": 0.08158100000000001,
+            "LayoutCount": 4,
+            "RecalcStyleCount": 3
+          }
+        },
+        {
+          "pass": "revisit",
+          "route": "models",
+          "readyMs": 2465.7388999999966,
+          "cdp": {
+            "TaskDuration": 0.36901099999999953,
+            "ScriptDuration": 0.2416640000000001,
+            "LayoutDuration": 0.017484000000000055,
+            "RecalcStyleDuration": 0.05406500000000003,
+            "LayoutCount": 7,
+            "RecalcStyleCount": 5
+          }
+        },
+        {
+          "pass": "revisit",
+          "route": "history",
+          "readyMs": 5718.4783000000025,
+          "cdp": {
+            "TaskDuration": 0.42807700000000004,
+            "ScriptDuration": 0.18403999999999998,
+            "LayoutDuration": 0.04159999999999997,
+            "RecalcStyleDuration": 0.06780399999999998,
+            "LayoutCount": 6,
+            "RecalcStyleCount": 10
+          }
+        },
+        {
+          "pass": "revisit",
+          "route": "alerts",
+          "readyMs": 1768.4319000000032,
+          "cdp": {
+            "TaskDuration": 0.11853400000000036,
+            "ScriptDuration": 0.04032800000000014,
+            "LayoutDuration": 0.011639000000000066,
+            "RecalcStyleDuration": 0.02140199999999992,
+            "LayoutCount": 3,
+            "RecalcStyleCount": 15
+          }
+        },
+        {
+          "pass": "revisit",
+          "route": "providers",
+          "readyMs": 1267.3413,
+          "cdp": {
+            "TaskDuration": 0.06398700000000002,
+            "ScriptDuration": 0.023168999999999773,
+            "LayoutDuration": 0.007646999999999959,
+            "RecalcStyleDuration": 0.012472000000000039,
+            "LayoutCount": 4,
+            "RecalcStyleCount": 3
+          }
+        },
+        {
+          "pass": "revisit",
+          "route": "cost",
+          "readyMs": 3444.875899999999,
+          "cdp": {
+            "TaskDuration": 0.3328169999999995,
+            "ScriptDuration": 0.17877900000000002,
+            "LayoutDuration": 0.01943499999999998,
+            "RecalcStyleDuration": 0.039059000000000066,
+            "LayoutCount": 4,
+            "RecalcStyleCount": 3
+          }
+        },
+        {
+          "pass": "revisit",
+          "route": "settings",
+          "readyMs": 2025.412400000001,
+          "cdp": {
+            "TaskDuration": 0.21450799999999948,
+            "ScriptDuration": 0.06083499999999997,
+            "LayoutDuration": 0.007194000000000034,
+            "RecalcStyleDuration": 0.04292499999999999,
+            "LayoutCount": 4,
+            "RecalcStyleCount": 73
+          }
+        }
+      ]
+    },
+    {
+      "webIndexSha256": "8adbaf2d3e7ef2bd52a562e6113e18d2d63101760d68f7d5aeea08a32c2bb3f9",
+      "browser": "158.0.8127.107",
+      "fixture": {
+        "sources": 4,
+        "projects": 36,
+        "sessions": 1800,
+        "recordsPerSession": 90,
+        "days": 180,
+        "recordCount": 162000,
+        "extentDays": 165.0484236111111,
+        "databaseBytes": 30593024
+      },
+      "routeVisits": 18,
+      "fullOverviewReads": 14,
+      "quotaOverviewReads": 26,
+      "quotaOverviewMaximumMs": 3.2655000000013388,
+      "streams": 1,
+      "listenerBaseline": {
+        "data": 0,
+        "settings": 0
+      },
+      "afterClose": {
+        "data": 0,
+        "settings": 0
+      },
+      "routes": [
+        {
+          "pass": "initial",
+          "route": "overview",
+          "readyMs": 1673.9385999999995,
+          "cdp": {
+            "TaskDuration": 0.8101130000000001,
+            "ScriptDuration": 0.250598,
+            "LayoutDuration": 0.250848,
+            "RecalcStyleDuration": 0.047729,
+            "LayoutCount": 11,
+            "RecalcStyleCount": 16
+          }
+        },
+        {
+          "pass": "initial",
+          "route": "live",
+          "readyMs": 806.0475999999999,
+          "cdp": {
+            "TaskDuration": 0.2949649999999999,
+            "ScriptDuration": 0.145028,
+            "LayoutDuration": 0.04549799999999998,
+            "RecalcStyleDuration": 0.041927,
+            "LayoutCount": 4,
+            "RecalcStyleCount": 4
+          }
+        },
+        {
+          "pass": "initial",
+          "route": "projects",
+          "readyMs": 2331.8655,
+          "cdp": {
+            "TaskDuration": 0.5453920000000001,
+            "ScriptDuration": 0.259473,
+            "LayoutDuration": 0.06839299999999998,
+            "RecalcStyleDuration": 0.077109,
+            "LayoutCount": 5,
+            "RecalcStyleCount": 5
+          }
+        },
+        {
+          "pass": "initial",
+          "route": "models",
+          "readyMs": 2182.7618,
+          "cdp": {
+            "TaskDuration": 0.31962099999999993,
+            "ScriptDuration": 0.200368,
+            "LayoutDuration": 0.031237000000000015,
+            "RecalcStyleDuration": 0.039189,
+            "LayoutCount": 8,
+            "RecalcStyleCount": 6
+          }
+        },
+        {
+          "pass": "initial",
+          "route": "history",
+          "readyMs": 1335.9248000000007,
+          "cdp": {
+            "TaskDuration": 0.3119400000000001,
+            "ScriptDuration": 0.14291200000000004,
+            "LayoutDuration": 0.03355400000000003,
+            "RecalcStyleDuration": 0.05063300000000001,
+            "LayoutCount": 9,
+            "RecalcStyleCount": 15
+          }
+        },
+        {
+          "pass": "initial",
+          "route": "alerts",
+          "readyMs": 738.5600000000013,
+          "cdp": {
+            "TaskDuration": 0.13160099999999986,
+            "ScriptDuration": 0.0391149999999999,
+            "LayoutDuration": 0.026637999999999995,
+            "RecalcStyleDuration": 0.01915,
+            "LayoutCount": 5,
+            "RecalcStyleCount": 14
+          }
+        },
+        {
+          "pass": "initial",
+          "route": "providers",
+          "readyMs": 1269.0806000000011,
+          "cdp": {
+            "TaskDuration": 0.14402099999999995,
+            "ScriptDuration": 0.05032100000000006,
+            "LayoutDuration": 0.019876999999999978,
+            "RecalcStyleDuration": 0.029577999999999993,
+            "LayoutCount": 6,
+            "RecalcStyleCount": 5
+          }
+        },
+        {
+          "pass": "initial",
+          "route": "cost",
+          "readyMs": 2941.1961999999985,
+          "cdp": {
+            "TaskDuration": 0.3696849999999996,
+            "ScriptDuration": 0.20664100000000007,
+            "LayoutDuration": 0.03854200000000002,
+            "RecalcStyleDuration": 0.056360999999999994,
+            "LayoutCount": 6,
+            "RecalcStyleCount": 7
+          }
+        },
+        {
+          "pass": "initial",
+          "route": "settings",
+          "readyMs": 707.6755000000012,
+          "cdp": {
+            "TaskDuration": 0.23857099999999987,
+            "ScriptDuration": 0.05621100000000001,
+            "LayoutDuration": 0.01930900000000002,
+            "RecalcStyleDuration": 0.03121099999999999,
+            "LayoutCount": 5,
+            "RecalcStyleCount": 50
+          }
+        },
+        {
+          "pass": "revisit",
+          "route": "overview",
+          "readyMs": 794.5592999999972,
+          "cdp": {
+            "TaskDuration": 0.23113699999999993,
+            "ScriptDuration": 0.0926410000000002,
+            "LayoutDuration": 0.017706,
+            "RecalcStyleDuration": 0.04478099999999996,
+            "LayoutCount": 7,
+            "RecalcStyleCount": 11
+          }
+        },
+        {
+          "pass": "revisit",
+          "route": "live",
+          "readyMs": 717.8588999999993,
+          "cdp": {
+            "TaskDuration": 0.21631299999999998,
+            "ScriptDuration": 0.12113200000000002,
+            "LayoutDuration": 0.015687999999999924,
+            "RecalcStyleDuration": 0.03719800000000001,
+            "LayoutCount": 4,
+            "RecalcStyleCount": 4
+          }
+        },
+        {
+          "pass": "revisit",
+          "route": "projects",
+          "readyMs": 2219.7318000000014,
+          "cdp": {
+            "TaskDuration": 0.5194330000000003,
+            "ScriptDuration": 0.2656259999999999,
+            "LayoutDuration": 0.04407800000000006,
+            "RecalcStyleDuration": 0.08717399999999997,
+            "LayoutCount": 4,
+            "RecalcStyleCount": 3
+          }
+        },
+        {
+          "pass": "revisit",
+          "route": "models",
+          "readyMs": 1432.5461000000032,
+          "cdp": {
+            "TaskDuration": 0.26732199999999917,
+            "ScriptDuration": 0.17021300000000017,
+            "LayoutDuration": 0.01786500000000002,
+            "RecalcStyleDuration": 0.0390370000000001,
+            "LayoutCount": 7,
+            "RecalcStyleCount": 5
+          }
+        },
+        {
+          "pass": "revisit",
+          "route": "history",
+          "readyMs": 1567.250899999999,
+          "cdp": {
+            "TaskDuration": 0.2841629999999995,
+            "ScriptDuration": 0.09841599999999984,
+            "LayoutDuration": 0.031026999999999916,
+            "RecalcStyleDuration": 0.039654999999999996,
+            "LayoutCount": 6,
+            "RecalcStyleCount": 11
+          }
+        },
+        {
+          "pass": "revisit",
+          "route": "alerts",
+          "readyMs": 622.0342999999993,
+          "cdp": {
+            "TaskDuration": 0.08455000000000013,
+            "ScriptDuration": 0.022241000000000177,
+            "LayoutDuration": 0.01026500000000008,
+            "RecalcStyleDuration": 0.014788999999999941,
+            "LayoutCount": 3,
+            "RecalcStyleCount": 14
+          }
+        },
+        {
+          "pass": "revisit",
+          "route": "providers",
+          "readyMs": 581.4032000000007,
+          "cdp": {
+            "TaskDuration": 0.05340900000000026,
+            "ScriptDuration": 0.017457999999999974,
+            "LayoutDuration": 0.006052999999999975,
+            "RecalcStyleDuration": 0.01153000000000004,
+            "LayoutCount": 4,
+            "RecalcStyleCount": 3
+          }
+        },
+        {
+          "pass": "revisit",
+          "route": "cost",
+          "readyMs": 2301.349699999999,
+          "cdp": {
+            "TaskDuration": 0.25695900000000016,
+            "ScriptDuration": 0.17246300000000003,
+            "LayoutDuration": 0.016523999999999983,
+            "RecalcStyleDuration": 0.03159499999999993,
+            "LayoutCount": 4,
+            "RecalcStyleCount": 3
+          }
+        },
+        {
+          "pass": "revisit",
+          "route": "settings",
+          "readyMs": 798.3344999999972,
+          "cdp": {
+            "TaskDuration": 0.19822400000000062,
+            "ScriptDuration": 0.04189799999999977,
+            "LayoutDuration": 0.0070790000000000575,
+            "RecalcStyleDuration": 0.03582400000000008,
+            "LayoutCount": 4,
+            "RecalcStyleCount": 55
+          }
+        }
+      ]
+    }
+  ],
+  "pairedRequests": {
+    "fixture": {
+      "rowCount": 162000,
+      "sha256": "455ccf45241b35a6ecaef387f18b3a9807f21e626f076200ace5a5857b383109",
+      "mode": "read-only"
+    },
+    "browser": null,
+    "transport": "Fastify injection",
+    "samplesPerMode": 8,
+    "order": "alternating",
+    "actualResponseBytes": {
+      "legacyFull": 12983,
+      "currentQuota": 72,
+      "currentFull": 12983
+    },
+    "medianMs": {
+      "legacyFull": 501.45165,
+      "currentFull": 557.7313000000004,
+      "currentQuota": 1.7029500000001008
+    },
+    "samplesMs": {
+      "legacyFull": [
+        339.0528999999997,
+        623.6922,
+        621.2336999999998,
+        425.08799999999974,
+        456.2370999999994,
+        551.4790000000012,
+        517.4578000000001,
+        485.4454999999998
+      ],
+      "currentFull": [
+        583.1199000000001,
+        564.9254000000001,
+        501.1323000000002,
+        471.6989999999996,
+        571.7304000000004,
+        615.5171,
+        550.5372000000007,
+        473.6939000000002
+      ],
+      "currentQuota": [
+        37.13520000000017,
+        1.684700000000248,
+        1.5360000000000582,
+        1.3025000000006912,
+        5.839599999999336,
+        1.7211999999999534,
+        1.7227999999995518,
+        1.1013999999995576
+      ]
+    },
+    "legacyQueryReturnsFullOverview": true,
+    "exactQuotaProjection": true,
+    "fullResponsesIdentical": true
+  }
+}

@@ -47,13 +47,13 @@ const scheduler = new Scheduler(db, [], { pollMs: 1_000_000, detectMs: 1_000_000
 const webRoot = resolve(runtime, 'packages/web/dist');
 const token = 'dashboard-profile-fixture';
 const daemon = buildServer(db, scheduler, { token, port: 0, webRoot });
-const serverSamples: Array<{ path: string; range: string | null; status: number; ms: number }> = [];
+const serverSamples: Array<{ path: string; range: string | null; view: string | null; status: number; ms: number }> = [];
 daemon.addHook('onResponse', async (request, reply) => {
   const url = new URL(request.url, 'http://127.0.0.1');
   const path = url.pathname;
   if (path.startsWith('/api/') && path !== '/api/events/stream') {
     const range = url.searchParams.get('range') ?? (url.searchParams.get('from') === '0' ? 'from epoch' : null);
-    serverSamples.push({ path, range, status: reply.statusCode, ms: reply.elapsedTime });
+    serverSamples.push({ path, range, view: url.searchParams.get('view'), status: reply.statusCode, ms: reply.elapsedTime });
   }
 });
 const listeners = () => ({ data: scheduler.listenerCount('data'), settings: scheduler.listenerCount('settings') });

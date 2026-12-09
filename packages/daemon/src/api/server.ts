@@ -159,9 +159,15 @@ export function buildServer(db: DB, scheduler: Scheduler, opts: ServerOptions): 
     }
   });
 
-  app.get('/api/overview', async () => {
+  app.get('/api/overview', async (req) => {
     const now = Date.now();
-    const limits = q.latestLimits(db, now);
+    const limits = withBurn(db, q.latestLimits(db, now), now);
+    const settings = q.appSettings(db);
+    // The dashboard badge needs the same quota rules and freshness as Overview.
+    // This view avoids scanning usage totals for an unscoped badge refresh.
+    if ((req.query as { view?: string }).view === 'quota') {
+      return { now, limits, settings: { hidden_subscriptions: settings.hidden_subscriptions } };
+    }
     /*
      * Computed once and shared. `sourceStatus` is the costliest query in this handler (eight
      * correlated subqueries per source row) and `harnessStatus` used to run it internally
@@ -181,10 +187,10 @@ export function buildServer(db: DB, scheduler: Scheduler, opts: ServerOptions): 
       allTime: q.totalsSince(db, 0),
       bySourceToday: q.totalsBySource(db, startOfToday(now)),
       bySourceAll: q.totalsBySource(db, 0),
-      limits: withBurn(db, limits, now),
+      limits,
       subscriptions: q.subscriptionStatus(db, observed),
       harnesses: q.harnessStatus(db, sourceRows),
-      settings: q.appSettings(db),
+      settings,
       sources: q.listSources(db),
       // Raw source rows remain useful to diagnostics; the dashboard renders the
       // hierarchical harnesses field above.

@@ -473,6 +473,10 @@ export interface RuntimeSummary {
   recentSessions: number;
 }
 
+export type QuotaRiskSnapshot = Pick<Overview, 'now' | 'limits'> & {
+  settings: Pick<Overview['settings'], 'hidden_subscriptions'>;
+};
+
 export interface TrendRow {
   bucket_ts: number;
   series: string;
@@ -751,6 +755,7 @@ export const api = {
     `/api/pricing/coverage?from=${p.from}&to=${p.to}` + (p.sourceId == null ? '' : `&source_id=${p.sourceId}`),
   ),
   overview: () => get<Overview>('/api/overview'),
+  quotaRiskSnapshot: () => get<QuotaRiskSnapshot>('/api/overview?view=quota'),
   runtimeSummary: (scope?: UsageEventScope) => get<RuntimeSummary>(`/api/runtime-summary${scope ? `?${usageEventParams(scope)}` : ''}`),
   settings: () => get<AppSettings>('/api/settings'),
   updateSettings: (patch: Partial<AppSettings>) => put<AppSettings>('/api/settings', patch),

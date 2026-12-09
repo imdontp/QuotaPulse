@@ -1,5 +1,5 @@
 import { isExpired, primaryLimits, type WindowReadings } from '../format.js';
-import type { Limit, Overview } from '../api.js';
+import type { Limit, QuotaRiskSnapshot } from '../api.js';
 
 export interface QuotaRisk {
   key: string;
@@ -49,6 +49,6 @@ export function getQuotaRiskModel(readings: Limit[], hiddenSubscriptions: string
   return { windows, risks, activeRisks, freshCount };
 }
 
-export function activeQuotaRiskCount(overview: Overview): number {
+export function activeQuotaRiskCount(overview: QuotaRiskSnapshot): number {
   return getQuotaRiskModel(overview.limits, overview.settings.hidden_subscriptions, overview.now).activeRisks.length;
 }

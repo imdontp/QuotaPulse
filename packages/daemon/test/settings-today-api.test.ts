@@ -135,3 +135,34 @@ test('Today endpoint returns only the current local calendar day and groups by h
     database.close();
   }
 });
+
+test('quota overview view shares the quota snapshot and omits usage and profile details', async t => {
+  const database = openDb(':memory:');
+  const now = Date.now();
+  t.mock.method(Date, 'now', () => now);
+  seedUsage(database, now);
+  database.prepare(`INSERT INTO limit_sample (
+    source_id, window_kind, used_percent, resets_at, observed_at, last_seen_at, origin
+  ) VALUES (1, 'weekly', 83, ?, ?, ?, 'fixture')`).run(now + 60_000, now - 500, now - 500);
+  const scheduler = new Scheduler(database, [], { pollMs: 1_000_000, detectMs: 1_000_000 });
+  const app = buildServer(database, scheduler, { port: 0, token: 'quota-token', webRoot: tmpRoot() });
+  const headers = { 'x-quotapulse-token': 'quota-token' };
+  try {
+    const updated = await app.inject({ method: 'PUT', url: '/api/settings', headers, payload: { hidden_subscriptions: ['fixture-owner'] } });
+    assert.equal(updated.statusCode, 200);
+    assert.equal((await app.inject('/api/overview?view=quota')).statusCode, 401);
+    const full = await app.inject({ url: '/api/overview', headers });
+    const quota = await app.inject({ url: '/api/overview?view=quota', headers });
+    assert.equal(full.statusCode, 200);
+    assert.equal(quota.statusCode, 200);
+    const overview = full.json();
+    assert.equal(overview.allTime.total_tokens, 91);
+    assert.equal(overview.limits[0].used_percent, 83);
+    assert.deepEqual(quota.json(), {
+      now, limits: overview.limits, settings: { hidden_subscriptions: ['fixture-owner'] },
+    });
+  } finally {
+    await app.close();
+    database.close();
+  }
+});

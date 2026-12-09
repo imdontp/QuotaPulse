@@ -44,7 +44,7 @@ export function QuickStats({ t, language, scope, paused = false, onAlertCountCha
   // Current quota risk is machine-wide, independently of recorded usage filters.
   useLiveRefresh(async () => {
     try {
-      const overview = await api.overview();
+      const overview = await api.quotaRiskSnapshot();
       if (mounted.current) onAlertCountChange(activeQuotaRiskCount(overview));
     } catch (cause) {
       if (mounted.current) onAlertCountChange(null);
