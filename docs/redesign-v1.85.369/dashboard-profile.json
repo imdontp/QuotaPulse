@@ -1,0 +1,1171 @@
+{
+  "status": "observed",
+  "webIndexSha256": "4226b60d7bf268393a2295c04649d1f85e414e503d3c40005db5bd15b18fc211",
+  "browser": "158.0.8127.107",
+  "node": "v22.13.1",
+  "platform": "win32",
+  "cpu": "Intel(R) Core(TM) Ultra 7 265U",
+  "logicalCpus": 14,
+  "fixture": {
+    "sources": 4,
+    "projects": 36,
+    "sessions": 1800,
+    "recordsPerSession": 90,
+    "days": 180,
+    "recordCount": 162000,
+    "extentDays": 165.0484236111111,
+    "databaseBytes": 30593024
+  },
+  "streamRequests": 1,
+  "streamFailures": [],
+  "listenersBeforeStart": {
+    "data": 0,
+    "settings": 0
+  },
+  "listenersAfterClose": {
+    "data": 0,
+    "settings": 0
+  },
+  "limits": "Single observation of each route for the initial visit and revisit in one headless Chromium document. Concurrent localized capture activity on the same host. Wall-clock times describe this run. Browser and API phases have separate observations.",
+  "observations": [
+    {
+      "pass": "initial",
+      "route": "overview",
+      "readyMs": 1790.0642000000007,
+      "api": [
+        {
+          "path": "/api/overview",
+          "range": null,
+          "view": "quota",
+          "status": 200,
+          "ms": 5.061700000000201
+        },
+        {
+          "path": "/api/settings",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 1.2041000000008353
+        },
+        {
+          "path": "/api/overview",
+          "range": null,
+          "view": "quota",
+          "status": 200,
+          "ms": 1.9843000000000757
+        },
+        {
+          "path": "/api/overview",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 497.09180000000015
+        },
+        {
+          "path": "/api/compare",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 6.403500000000349
+        },
+        {
+          "path": "/api/runtime-map",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 26.044599999999264
+        },
+        {
+          "path": "/api/trend",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 5.636599999999817
+        },
+        {
+          "path": "/api/usage",
+          "range": "today",
+          "view": null,
+          "status": 200,
+          "ms": 32.809299999998984
+        },
+        {
+          "path": "/api/usage-events",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 3.6988000000001193
+        },
+        {
+          "path": "/api/usage-events",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 2.943199999999706
+        },
+        {
+          "path": "/api/usage-events",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 2.9588999999996304
+        },
+        {
+          "path": "/api/usage-events",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 2.3752999999996973
+        },
+        {
+          "path": "/api/trend",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 2.376800000000003
+        },
+        {
+          "path": "/api/trend",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 2.0547000000005937
+        },
+        {
+          "path": "/api/trend",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 2.048399999999674
+        },
+        {
+          "path": "/api/runtime-summary",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 3.5481999999992695
+        },
+        {
+          "path": "/api/runtime-map",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 15.124099999999089
+        },
+        {
+          "path": "/api/usage-events",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 4.90099999999984
+        }
+      ],
+      "cdp": {
+        "TaskDuration": 1.132003,
+        "ScriptDuration": 0.272303,
+        "LayoutDuration": 0.340303,
+        "RecalcStyleDuration": 0.060547,
+        "LayoutCount": 10,
+        "RecalcStyleCount": 16
+      },
+      "nodes": 3357,
+      "heapBytes": 7117932
+    },
+    {
+      "pass": "initial",
+      "route": "live",
+      "readyMs": 1234.1292999999987,
+      "api": [
+        {
+          "path": "/api/overview",
+          "range": null,
+          "view": "quota",
+          "status": 200,
+          "ms": 1.8027000000001863
+        },
+        {
+          "path": "/api/overview",
+          "range": null,
+          "view": "quota",
+          "status": 200,
+          "ms": 1.5881000000008498
+        },
+        {
+          "path": "/api/overview",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 793.7124999999996
+        },
+        {
+          "path": "/api/trend",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 2.9999000000007072
+        },
+        {
+          "path": "/api/usage-events",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 4.889100000000326
+        },
+        {
+          "path": "/api/trend",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 5.977100000000064
+        },
+        {
+          "path": "/api/live-sessions",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 12.360099999999875
+        },
+        {
+          "path": "/api/runtime-summary",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 2.811600000000908
+        }
+      ],
+      "cdp": {
+        "TaskDuration": 0.38327200000000006,
+        "ScriptDuration": 0.19754099999999997,
+        "LayoutDuration": 0.05760299999999996,
+        "RecalcStyleDuration": 0.042622,
+        "LayoutCount": 4,
+        "RecalcStyleCount": 4
+      },
+      "nodes": 9401,
+      "heapBytes": 9440460
+    },
+    {
+      "pass": "initial",
+      "route": "projects",
+      "readyMs": 2412.2219999999998,
+      "api": [
+        {
+          "path": "/api/overview",
+          "range": null,
+          "view": "quota",
+          "status": 200,
+          "ms": 1.5702000000001135
+        },
+        {
+          "path": "/api/overview",
+          "range": null,
+          "view": "quota",
+          "status": 200,
+          "ms": 1.1388999999999214
+        },
+        {
+          "path": "/api/projects",
+          "range": "from epoch",
+          "view": null,
+          "status": 200,
+          "ms": 1512.4084000000003
+        },
+        {
+          "path": "/api/overview",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 528.1990999999998
+        },
+        {
+          "path": "/api/runtime-summary",
+          "range": "from epoch",
+          "view": null,
+          "status": 200,
+          "ms": 203.33050000000003
+        },
+        {
+          "path": "/api/project-detail",
+          "range": "from epoch",
+          "view": null,
+          "status": 200,
+          "ms": 17.04910000000018
+        }
+      ],
+      "cdp": {
+        "TaskDuration": 0.653278,
+        "ScriptDuration": 0.30569700000000005,
+        "LayoutDuration": 0.064525,
+        "RecalcStyleDuration": 0.093491,
+        "LayoutCount": 4,
+        "RecalcStyleCount": 3
+      },
+      "nodes": 16743,
+      "heapBytes": 11335392
+    },
+    {
+      "pass": "initial",
+      "route": "models",
+      "readyMs": 1613.4945000000007,
+      "api": [
+        {
+          "path": "/api/overview",
+          "range": null,
+          "view": "quota",
+          "status": 200,
+          "ms": 1.4156999999995605
+        },
+        {
+          "path": "/api/overview",
+          "range": null,
+          "view": "quota",
+          "status": 200,
+          "ms": 1.1784999999999854
+        },
+        {
+          "path": "/api/models",
+          "range": "from epoch",
+          "view": null,
+          "status": 200,
+          "ms": 1326.0393000000004
+        },
+        {
+          "path": "/api/runtime-summary",
+          "range": "from epoch",
+          "view": null,
+          "status": 200,
+          "ms": 210.566499999999
+        },
+        {
+          "path": "/api/model-trends",
+          "range": "from epoch",
+          "view": null,
+          "status": 200,
+          "ms": 271.09929999999986
+        },
+        {
+          "path": "/api/model-detail",
+          "range": "from epoch",
+          "view": null,
+          "status": 200,
+          "ms": 92.9393
+        }
+      ],
+      "cdp": {
+        "TaskDuration": 0.40920500000000004,
+        "ScriptDuration": 0.22797,
+        "LayoutDuration": 0.05834699999999998,
+        "RecalcStyleDuration": 0.063832,
+        "LayoutCount": 8,
+        "RecalcStyleCount": 6
+      },
+      "nodes": 20794,
+      "heapBytes": 18070144
+    },
+    {
+      "pass": "initial",
+      "route": "history",
+      "readyMs": 1603.3765999999978,
+      "api": [
+        {
+          "path": "/api/overview",
+          "range": null,
+          "view": "quota",
+          "status": 200,
+          "ms": 1.6216999999996915
+        },
+        {
+          "path": "/api/overview",
+          "range": null,
+          "view": "quota",
+          "status": 200,
+          "ms": 1.4861999999993714
+        },
+        {
+          "path": "/api/usage",
+          "range": "all",
+          "view": null,
+          "status": 200,
+          "ms": 1.165099999998347
+        },
+        {
+          "path": "/api/overview",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 589.3885999999984
+        },
+        {
+          "path": "/api/usage-events",
+          "range": "from epoch",
+          "view": null,
+          "status": 200,
+          "ms": 91.17050000000017
+        },
+        {
+          "path": "/api/history-summary",
+          "range": "from epoch",
+          "view": null,
+          "status": 200,
+          "ms": 522.490600000001
+        },
+        {
+          "path": "/api/runtime-summary",
+          "range": "from epoch",
+          "view": null,
+          "status": 200,
+          "ms": 161.3709000000017
+        }
+      ],
+      "cdp": {
+        "TaskDuration": 0.33085299999999984,
+        "ScriptDuration": 0.13238899999999987,
+        "LayoutDuration": 0.04988300000000001,
+        "RecalcStyleDuration": 0.05454999999999999,
+        "LayoutCount": 8,
+        "RecalcStyleCount": 14
+      },
+      "nodes": 25489,
+      "heapBytes": 19869272
+    },
+    {
+      "pass": "initial",
+      "route": "alerts",
+      "readyMs": 776.5432999999975,
+      "api": [
+        {
+          "path": "/api/overview",
+          "range": null,
+          "view": "quota",
+          "status": 200,
+          "ms": 0.9935000000004948
+        },
+        {
+          "path": "/api/overview",
+          "range": null,
+          "view": "quota",
+          "status": 200,
+          "ms": 0.9722000000001572
+        },
+        {
+          "path": "/api/runtime-summary",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 82.59430000000066
+        },
+        {
+          "path": "/api/overview",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 511.33860000000277
+        },
+        {
+          "path": "/api/alerts",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 1.4539999999979045
+        },
+        {
+          "path": "/api/notification-settings",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 0.8866999999991094
+        }
+      ],
+      "cdp": {
+        "TaskDuration": 0.12037699999999996,
+        "ScriptDuration": 0.03616900000000012,
+        "LayoutDuration": 0.02465800000000007,
+        "RecalcStyleDuration": 0.018546000000000007,
+        "LayoutCount": 5,
+        "RecalcStyleCount": 13
+      },
+      "nodes": 26405,
+      "heapBytes": 21657784
+    },
+    {
+      "pass": "initial",
+      "route": "providers",
+      "readyMs": 683.6189999999988,
+      "api": [
+        {
+          "path": "/api/overview",
+          "range": null,
+          "view": "quota",
+          "status": 200,
+          "ms": 1.5925999999999476
+        },
+        {
+          "path": "/api/overview",
+          "range": null,
+          "view": "quota",
+          "status": 200,
+          "ms": 1.7089999999989232
+        },
+        {
+          "path": "/api/overview",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 492.3701000000001
+        },
+        {
+          "path": "/api/runtime-summary",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 87.04460000000108
+        }
+      ],
+      "cdp": {
+        "TaskDuration": 0.0985159999999996,
+        "ScriptDuration": 0.03856700000000002,
+        "LayoutDuration": 0.014440000000000008,
+        "RecalcStyleDuration": 0.01689299999999999,
+        "LayoutCount": 5,
+        "RecalcStyleCount": 4
+      },
+      "nodes": 27435,
+      "heapBytes": 23224728
+    },
+    {
+      "pass": "initial",
+      "route": "cost",
+      "readyMs": 4981.313300000002,
+      "api": [
+        {
+          "path": "/api/overview",
+          "range": null,
+          "view": "quota",
+          "status": 200,
+          "ms": 1.5979000000006636
+        },
+        {
+          "path": "/api/overview",
+          "range": null,
+          "view": "quota",
+          "status": 200,
+          "ms": 1.6683999999986554
+        },
+        {
+          "path": "/api/cost-analysis",
+          "range": "from epoch",
+          "view": null,
+          "status": 200,
+          "ms": 4613.822500000002
+        },
+        {
+          "path": "/api/runtime-summary",
+          "range": "from epoch",
+          "view": null,
+          "status": 200,
+          "ms": 281.7347000000009
+        }
+      ],
+      "cdp": {
+        "TaskDuration": 0.47004400000000013,
+        "ScriptDuration": 0.30504399999999987,
+        "LayoutDuration": 0.04725299999999999,
+        "RecalcStyleDuration": 0.05664600000000003,
+        "LayoutCount": 6,
+        "RecalcStyleCount": 7
+      },
+      "nodes": 30336,
+      "heapBytes": 26851188
+    },
+    {
+      "pass": "initial",
+      "route": "settings",
+      "readyMs": 1115.3257000000012,
+      "api": [
+        {
+          "path": "/api/overview",
+          "range": null,
+          "view": "quota",
+          "status": 200,
+          "ms": 2.1414000000004307
+        },
+        {
+          "path": "/api/runtime-summary",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 133.58260000000155
+        },
+        {
+          "path": "/api/settings",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 0.9071000000003551
+        },
+        {
+          "path": "/api/notification-settings",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 1.1296000000002095
+        },
+        {
+          "path": "/api/overview",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 903.0211000000018
+        }
+      ],
+      "cdp": {
+        "TaskDuration": 0.3871959999999999,
+        "ScriptDuration": 0.08626900000000015,
+        "LayoutDuration": 0.023293000000000008,
+        "RecalcStyleDuration": 0.05771699999999996,
+        "LayoutCount": 5,
+        "RecalcStyleCount": 71
+      },
+      "nodes": 5549,
+      "heapBytes": 9445048
+    },
+    {
+      "pass": "revisit",
+      "route": "overview",
+      "readyMs": 1085.956900000001,
+      "api": [
+        {
+          "path": "/api/overview",
+          "range": null,
+          "view": "quota",
+          "status": 200,
+          "ms": 1.910699999996723
+        },
+        {
+          "path": "/api/overview",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 773.2536
+        },
+        {
+          "path": "/api/compare",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 6.263200000001234
+        },
+        {
+          "path": "/api/runtime-map",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 29.811699999998382
+        },
+        {
+          "path": "/api/trend",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 5.341800000001967
+        },
+        {
+          "path": "/api/usage",
+          "range": "today",
+          "view": null,
+          "status": 200,
+          "ms": 10.001599999999598
+        },
+        {
+          "path": "/api/usage-events",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 4.888200000001234
+        },
+        {
+          "path": "/api/usage-events",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 4.050699999999779
+        },
+        {
+          "path": "/api/usage-events",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 5.02270000000135
+        },
+        {
+          "path": "/api/usage-events",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 5.184400000001915
+        },
+        {
+          "path": "/api/trend",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 3.5133000000023458
+        },
+        {
+          "path": "/api/trend",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 3.9747000000024855
+        },
+        {
+          "path": "/api/trend",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 3.631999999997788
+        },
+        {
+          "path": "/api/runtime-summary",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 3.3048999999991793
+        },
+        {
+          "path": "/api/runtime-map",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 24.236300000000483
+        },
+        {
+          "path": "/api/usage-events",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 6.0679999999993015
+        }
+      ],
+      "cdp": {
+        "TaskDuration": 0.32918499999999984,
+        "ScriptDuration": 0.13261800000000012,
+        "LayoutDuration": 0.021584999999999965,
+        "RecalcStyleDuration": 0.06316499999999997,
+        "LayoutCount": 6,
+        "RecalcStyleCount": 11
+      },
+      "nodes": 8386,
+      "heapBytes": 13297812
+    },
+    {
+      "pass": "revisit",
+      "route": "live",
+      "readyMs": 1215.1208000000006,
+      "api": [
+        {
+          "path": "/api/overview",
+          "range": null,
+          "view": "quota",
+          "status": 200,
+          "ms": 2.1713999999992666
+        },
+        {
+          "path": "/api/overview",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 903.7661000000007
+        },
+        {
+          "path": "/api/trend",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 3.9196000000010827
+        },
+        {
+          "path": "/api/usage-events",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 4.803299999999581
+        },
+        {
+          "path": "/api/trend",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 4.729499999997643
+        },
+        {
+          "path": "/api/live-sessions",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 7.40849999999773
+        },
+        {
+          "path": "/api/runtime-summary",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 2.6362000000008265
+        }
+      ],
+      "cdp": {
+        "TaskDuration": 0.29020400000000013,
+        "ScriptDuration": 0.16686800000000002,
+        "LayoutDuration": 0.018318999999999974,
+        "RecalcStyleDuration": 0.05054100000000006,
+        "LayoutCount": 4,
+        "RecalcStyleCount": 4
+      },
+      "nodes": 14079,
+      "heapBytes": 18059392
+    },
+    {
+      "pass": "revisit",
+      "route": "projects",
+      "readyMs": 2771.134299999998,
+      "api": [
+        {
+          "path": "/api/overview",
+          "range": null,
+          "view": "quota",
+          "status": 200,
+          "ms": 2.168100000002596
+        },
+        {
+          "path": "/api/projects",
+          "range": "from epoch",
+          "view": null,
+          "status": 200,
+          "ms": 1874.6481000000022
+        },
+        {
+          "path": "/api/overview",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 606.5673999999999
+        },
+        {
+          "path": "/api/runtime-summary",
+          "range": "from epoch",
+          "view": null,
+          "status": 200,
+          "ms": 187.18829999999434
+        },
+        {
+          "path": "/api/project-detail",
+          "range": "from epoch",
+          "view": null,
+          "status": 200,
+          "ms": 11.434399999998277
+        }
+      ],
+      "cdp": {
+        "TaskDuration": 0.5424860000000002,
+        "ScriptDuration": 0.26675099999999974,
+        "LayoutDuration": 0.05150699999999997,
+        "RecalcStyleDuration": 0.09714999999999996,
+        "LayoutCount": 4,
+        "RecalcStyleCount": 3
+      },
+      "nodes": 11258,
+      "heapBytes": 16587836
+    },
+    {
+      "pass": "revisit",
+      "route": "models",
+      "readyMs": 1607.7702999999965,
+      "api": [
+        {
+          "path": "/api/overview",
+          "range": null,
+          "view": "quota",
+          "status": 200,
+          "ms": 1.2819999999992433
+        },
+        {
+          "path": "/api/models",
+          "range": "from epoch",
+          "view": null,
+          "status": 200,
+          "ms": 1412.6180000000022
+        },
+        {
+          "path": "/api/runtime-summary",
+          "range": "from epoch",
+          "view": null,
+          "status": 200,
+          "ms": 249.7905000000028
+        },
+        {
+          "path": "/api/model-trends",
+          "range": "from epoch",
+          "view": null,
+          "status": 200,
+          "ms": 316.95350000000326
+        },
+        {
+          "path": "/api/model-detail",
+          "range": "from epoch",
+          "view": null,
+          "status": 200,
+          "ms": 159.511599999998
+        }
+      ],
+      "cdp": {
+        "TaskDuration": 0.33788900000000055,
+        "ScriptDuration": 0.21736600000000017,
+        "LayoutDuration": 0.019060000000000077,
+        "RecalcStyleDuration": 0.04853799999999997,
+        "LayoutCount": 7,
+        "RecalcStyleCount": 5
+      },
+      "nodes": 15013,
+      "heapBytes": 22277320
+    },
+    {
+      "pass": "revisit",
+      "route": "history",
+      "readyMs": 2440.2072000000044,
+      "api": [
+        {
+          "path": "/api/overview",
+          "range": null,
+          "view": "quota",
+          "status": 200,
+          "ms": 8.191200000001118
+        },
+        {
+          "path": "/api/usage",
+          "range": "all",
+          "view": null,
+          "status": 200,
+          "ms": 4.510000000002037
+        },
+        {
+          "path": "/api/overview",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 744.9447
+        },
+        {
+          "path": "/api/usage-events",
+          "range": "from epoch",
+          "view": null,
+          "status": 200,
+          "ms": 100.15969999999652
+        },
+        {
+          "path": "/api/history-summary",
+          "range": "from epoch",
+          "view": null,
+          "status": 200,
+          "ms": 770.630799999999
+        },
+        {
+          "path": "/api/runtime-summary",
+          "range": "from epoch",
+          "view": null,
+          "status": 200,
+          "ms": 525.0763999999981
+        }
+      ],
+      "cdp": {
+        "TaskDuration": 0.4441139999999999,
+        "ScriptDuration": 0.1425200000000002,
+        "LayoutDuration": 0.03722799999999993,
+        "RecalcStyleDuration": 0.06671899999999997,
+        "LayoutCount": 6,
+        "RecalcStyleCount": 11
+      },
+      "nodes": 8681,
+      "heapBytes": 10990884
+    },
+    {
+      "pass": "revisit",
+      "route": "alerts",
+      "readyMs": 1041.3318999999974,
+      "api": [
+        {
+          "path": "/api/overview",
+          "range": null,
+          "view": "quota",
+          "status": 200,
+          "ms": 2.342799999998533
+        },
+        {
+          "path": "/api/runtime-summary",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 177.71579999999813
+        },
+        {
+          "path": "/api/overview",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 726.9799999999959
+        },
+        {
+          "path": "/api/alerts",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 2.400500000003376
+        },
+        {
+          "path": "/api/notification-settings",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 1.3691000000035274
+        }
+      ],
+      "cdp": {
+        "TaskDuration": 0.1391119999999999,
+        "ScriptDuration": 0.04944499999999996,
+        "LayoutDuration": 0.009751999999999983,
+        "RecalcStyleDuration": 0.02489600000000003,
+        "LayoutCount": 3,
+        "RecalcStyleCount": 14
+      },
+      "nodes": 9298,
+      "heapBytes": 12489536
+    },
+    {
+      "pass": "revisit",
+      "route": "providers",
+      "readyMs": 726.088499999998,
+      "api": [
+        {
+          "path": "/api/overview",
+          "range": null,
+          "view": "quota",
+          "status": 200,
+          "ms": 2.000899999999092
+        },
+        {
+          "path": "/api/overview",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 654.2649999999994
+        },
+        {
+          "path": "/api/runtime-summary",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 113.49259999999776
+        }
+      ],
+      "cdp": {
+        "TaskDuration": 0.07710400000000028,
+        "ScriptDuration": 0.02342999999999984,
+        "LayoutDuration": 0.008224000000000009,
+        "RecalcStyleDuration": 0.018610000000000015,
+        "LayoutCount": 4,
+        "RecalcStyleCount": 4
+      },
+      "nodes": 10058,
+      "heapBytes": 13620188
+    },
+    {
+      "pass": "revisit",
+      "route": "cost",
+      "readyMs": 2066.0857000000033,
+      "api": [
+        {
+          "path": "/api/overview",
+          "range": null,
+          "view": "quota",
+          "status": 200,
+          "ms": 1.1607000000003609
+        },
+        {
+          "path": "/api/cost-analysis",
+          "range": "from epoch",
+          "view": null,
+          "status": 200,
+          "ms": 1912.9725999999937
+        },
+        {
+          "path": "/api/runtime-summary",
+          "range": "from epoch",
+          "view": null,
+          "status": 200,
+          "ms": 177.82979999999952
+        }
+      ],
+      "cdp": {
+        "TaskDuration": 0.23544300000000007,
+        "ScriptDuration": 0.15161399999999992,
+        "LayoutDuration": 0.018948000000000076,
+        "RecalcStyleDuration": 0.03284100000000001,
+        "LayoutCount": 5,
+        "RecalcStyleCount": 4
+      },
+      "nodes": 12619,
+      "heapBytes": 16836168
+    },
+    {
+      "pass": "revisit",
+      "route": "settings",
+      "readyMs": 1164.8785999999964,
+      "api": [
+        {
+          "path": "/api/overview",
+          "range": null,
+          "view": "quota",
+          "status": 200,
+          "ms": 3.4855999999999767
+        },
+        {
+          "path": "/api/runtime-summary",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 106.33420000000478
+        },
+        {
+          "path": "/api/settings",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 0.7278999999980442
+        },
+        {
+          "path": "/api/notification-settings",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 0.8399000000063097
+        },
+        {
+          "path": "/api/overview",
+          "range": null,
+          "view": null,
+          "status": 200,
+          "ms": 963.8090000000011
+        }
+      ],
+      "cdp": {
+        "TaskDuration": 0.23160899999999973,
+        "ScriptDuration": 0.056508,
+        "LayoutDuration": 0.005402999999999936,
+        "RecalcStyleDuration": 0.049699999999999966,
+        "LayoutCount": 4,
+        "RecalcStyleCount": 78
+      },
+      "nodes": 13109,
+      "heapBytes": 18588252
+    }
+  ]
+}

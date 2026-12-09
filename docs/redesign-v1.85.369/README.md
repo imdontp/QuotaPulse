@@ -54,5 +54,14 @@ flag also passed and produced four byte-identical pairs. The flag trial showed
 no improvement in this comparison. The standard settings remain in use for the
 full dashboard replay. [Focused History replay](history-replay.json)
 
-Concept acceptance, the full localized dashboard replay from this ZIP, and
-production performance validation remain open.
+The extracted build completed the large-history dashboard profile with 162,000
+synthetic records across 1,800 sessions. The nine tested routes shared one
+event stream, and listeners returned to baseline when the page closed. Initial
+ready times ranged from 0.68 to 4.98 seconds. Cost was slowest and spent 4.61
+seconds in the /api/cost-analysis request on the initial visit. The capture
+suite was active on the same host, so these times describe one run under that
+load. Native performance remains a separate check.
+[Dashboard profile](dashboard-profile.json)
+
+Concept acceptance and the full localized dashboard replay from this ZIP
+remain open.
