@@ -72,3 +72,36 @@ remain open. Repeat captures do not measure similarity to the source concept.
 Evidence: [browser verification](redesign-v1.40/verification.json),
 [bundle build](redesign-v1.40/bundle-build.json),
 [archive verification](redesign-v1.40/archive-verification.json).
+## Cost trend compared with Review368
+
+The dark trend plot now uses the reference's blue-tinted surface and axis
+rails, with violet filled markers on the priced-token series. The recorded
+amount bars, independently scaled token coordinates, time buckets and
+pricing coverage still come from the existing Cost response (OVR-017 and
+OVR-022). Light-theme styling retains its current palette.
+
+The table compares the original concept and both 1672×941 English dark
+captures, using the same isolated fixture, Chromium 158.0.8127.107 and
+reduced motion. Each value is the mean absolute RGB channel difference on
+a 0–255 scale, using all pixels inside the listed rectangle.
+
+| Region | Rectangle (left, top, right, bottom) | Review368 | Candidate |
+|---|---|---:|---:|
+| Full page | 0, 0, 1672, 941 | 16.02447 | 15.89800 |
+| Chart panel | 237, 341, 1037, 649 | 24.40424 | 23.59667 |
+| Plot | 299, 411, 956, 600 | 34.22833 | 32.59465 |
+| Upper plot | 299, 411, 956, 458 | 11.80991 | 11.71990 |
+
+The chart uses the fixture's 17 daily buckets and selected API-value basis.
+The concept uses different monetary and token values, so its shape and
+scale differ. The full PNG and three-way chart comparison are in
+`tmp/fidelity235/cost-plot-candidate` in the redesign worktree. The PNG
+repeated byte for byte. Its SHA-256 is
+`c334bfc22e697936cb645fe4e7b3c2fa909699a8670353b27e79a9df9550f42c`.
+The compiled index SHA-256 is
+`41a1b3ee42f0622aa3303f7a7ca61e1bc859488d7f4069a4824028473bd0602c`.
+
+The compiled Cost browser suite passed both languages and themes, including
+12 API-backed axis checks and keyboard bucket inspection. Both light-theme
+capture pairs repeated byte for byte. Each dark pair changed 30 pixels with
+a maximum RGB channel difference of 3. [Capture manifest](cost-plot-replay.json)

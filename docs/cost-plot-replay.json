@@ -1,0 +1,73 @@
+{
+  "status": "repeatable within recorded raster tolerance; review candidates, not approved visual baselines",
+  "scope": "cost",
+  "productionIndexSha256": "41a1b3ee42f0622aa3303f7a7ca61e1bc859488d7f4069a4824028473bd0602c",
+  "browser": "158.0.8127.107",
+  "captureMatrix": {
+    "languages": [
+      "en",
+      "th"
+    ],
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "complete": true
+  },
+  "tolerance": {
+    "maxChannelDelta": 10,
+    "maxChangedPixelFraction": 5E-05,
+    "masks": false
+  },
+  "checks": [
+    "frozen daemon and browser Date",
+    "source-matched date on the screenshot clock",
+    "reference-matched Overview section labels and model rail accessible name",
+    "reference-matched synthetic project/model names, model shares, quota owners/windows and monthly runway selection",
+    "8 screenshots / 4 pairs within raster tolerance",
+    "independent browser process per language/theme set",
+    "fresh document per route",
+    "production web without Vite",
+    "fonts ready and API settled",
+    "no page overflow",
+    "no external or write requests",
+    "no browser errors",
+    "API-matched complete chart tables, keyboard and 390/900/1280 overflow",
+    "proportional one-token and zero bars/line points"
+  ],
+  "cases": [
+    {
+      "lang": "en",
+      "theme": "dark",
+      "sha256": "c88df9655dc6884719dc4b759c1b98167a0f9c82c6b6b4279bbbb75cd310209d",
+      "repeatSha256": "b554961bd63bbd6fc102541c0fe04a9f658abd932d84faa48410532b980503c1",
+      "changedPixels": 30,
+      "maxChannelDelta": 3
+    },
+    {
+      "lang": "en",
+      "theme": "light",
+      "sha256": "43ba3dbdd00286516dc1ddf6d27dca30cea6b10bc68bb7aa588bf55574d96d9e",
+      "repeatSha256": "43ba3dbdd00286516dc1ddf6d27dca30cea6b10bc68bb7aa588bf55574d96d9e",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "lang": "th",
+      "theme": "dark",
+      "sha256": "197c76eda99539e6238af4f95a0e1fcf94c40f5b8880ce0a5b70e809d0c8b46a",
+      "repeatSha256": "5eeb33acb998a1449c89f05b2efe1a23454be7443662804adebbb614e318b6af",
+      "changedPixels": 30,
+      "maxChannelDelta": 3
+    },
+    {
+      "lang": "th",
+      "theme": "light",
+      "sha256": "01496e7760629dfa8b58fe778f36181f0f9bbc79b49d9cbf82bb41d20f72881f",
+      "repeatSha256": "01496e7760629dfa8b58fe778f36181f0f9bbc79b49d9cbf82bb41d20f72881f",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    }
+  ],
+  "costAxisCheckCount": 12
+}
