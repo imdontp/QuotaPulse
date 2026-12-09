@@ -596,3 +596,23 @@
       repeating-linear-gradient(90deg,transparent 0 15px,color-mix(in srgb,var(--qp-accent) 4%,transparent) 15px 16px);
   }
 }
+
+/* Keep the selected project's chart readable against the dark detail rail. */
+.qp-redesign[data-theme=dark] .qp-project-trend-axes > .qp-project-trend {
+  --qp-accent:#17baff;
+  --qp-series:#7766ff;
+  background:linear-gradient(180deg,#091a32,#08152a 76%,#070f20);
+  border-radius:3px;
+}
+.qp-redesign[data-theme=dark] .qp-project-trend > line {
+  stroke:#253c5d;
+}
+.qp-redesign[data-theme=dark] .qp-project-trend .qp-observed-time-guide {
+  stroke:#1c3358;
+}
+.qp-redesign[data-theme=dark] .qp-project-trend [id$="-spectrum-area"] stop:first-child {
+  stop-opacity:.64;
+}
+.qp-redesign[data-theme=dark] .qp-project-trend [id$="-spectrum-area"] stop:nth-child(2) {
+  stop-opacity:.46;
+}

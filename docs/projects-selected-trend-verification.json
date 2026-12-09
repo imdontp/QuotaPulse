@@ -1,0 +1,114 @@
+{
+  "scope": "projects",
+  "productionIndexSha256": "a8c81725698798e55c901b8454d745844c25273e524c80ff2c501d2572e2cbf1",
+  "browser": "158.0.8127.107",
+  "tolerance": {
+    "maxChannelDelta": 10,
+    "maxChangedPixelFraction": 5E-05,
+    "masks": false
+  },
+  "cases": [
+    {
+      "page": "projects",
+      "lang": "en",
+      "theme": "dark",
+      "filename": "projects-en-dark.png",
+      "sha256": "eaaef1c010d18ed6cf9a74d4dd79cfe0c2b7dfb48b4f8d003600cbe746da3e46",
+      "repeatSha256": "eaaef1c010d18ed6cf9a74d4dd79cfe0c2b7dfb48b4f8d003600cbe746da3e46",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "page": "projects",
+      "lang": "en",
+      "theme": "light",
+      "filename": "projects-en-light.png",
+      "sha256": "65fbaa36164ffdec278da82228d070f7b2df86f97906d0b21c8e821ca12667f5",
+      "repeatSha256": "65fbaa36164ffdec278da82228d070f7b2df86f97906d0b21c8e821ca12667f5",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "page": "projects",
+      "lang": "th",
+      "theme": "dark",
+      "filename": "projects-th-dark.png",
+      "sha256": "d7cae6e6aa49e02c7743d28e8f15d0ace648baa64905ca7c2fd0a483cc04a396",
+      "repeatSha256": "d7cae6e6aa49e02c7743d28e8f15d0ace648baa64905ca7c2fd0a483cc04a396",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "page": "projects",
+      "lang": "th",
+      "theme": "light",
+      "filename": "projects-th-light.png",
+      "sha256": "e4864c86ba22abe7e069a554d0e403107352c4aaa82b9f46c2c603ad5d6259fc",
+      "repeatSha256": "e4864c86ba22abe7e069a554d0e403107352c4aaa82b9f46c2c603ad5d6259fc",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    }
+  ],
+  "trendInspectionChecks": [
+    {
+      "page": "projects",
+      "lang": "en",
+      "theme": "dark",
+      "result": {
+        "points": 30,
+        "apiFacts": true,
+        "fullTable": true,
+        "keyboard": true,
+        "pointer": true,
+        "viewport": true,
+        "resizeDismissal": true,
+        "scrollChecked": true
+      }
+    },
+    {
+      "page": "projects",
+      "lang": "en",
+      "theme": "light",
+      "result": {
+        "points": 30,
+        "apiFacts": true,
+        "fullTable": true,
+        "keyboard": true,
+        "pointer": true,
+        "viewport": true,
+        "resizeDismissal": true,
+        "scrollChecked": true
+      }
+    },
+    {
+      "page": "projects",
+      "lang": "th",
+      "theme": "dark",
+      "result": {
+        "points": 30,
+        "apiFacts": true,
+        "fullTable": true,
+        "keyboard": true,
+        "pointer": true,
+        "viewport": true,
+        "resizeDismissal": true,
+        "scrollChecked": true
+      }
+    },
+    {
+      "page": "projects",
+      "lang": "th",
+      "theme": "light",
+      "result": {
+        "points": 30,
+        "apiFacts": true,
+        "fullTable": true,
+        "keyboard": true,
+        "pointer": true,
+        "viewport": true,
+        "resizeDismissal": true,
+        "scrollChecked": true
+      }
+    }
+  ]
+}
