@@ -99,13 +99,30 @@
 .qp-model-trend-axes { --qp-trend-axis-width:30px; }
 .qp-model-trend-axes .qp-trend-y>span { right:5px; font-size:8px; }
 .qp-model-trend-axes>.qp-model-trend { padding:0; border-bottom:0; }
+.qp-model-trend-heading { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px; }
+.qp-model-trend-heading>select {
+  max-width:100%;
+  min-height:26px;
+  border:1px solid var(--qp-border);
+  border-radius:7px;
+  padding:3px 8px;
+  background:var(--qp-panel);
+  color:var(--qp-text);
+  font-size:11px;
+}
+.qp-model-trend-heading>select:focus-visible { outline:2px solid var(--qp-accent); outline-offset:2px; }
+.qp-redesign[data-theme=dark] .qp-model-trend-axes>.qp-model-trend {
+  --qp-accent:#12a8ff;
+  background:linear-gradient(180deg,#091423,#0a1c30);
+}
+.qp-redesign[data-theme=dark] .qp-model-trend>line { stroke:#18314c; }
+.qp-redesign[data-theme=dark] .qp-model-trend stop:first-child { stop-opacity:.48; }
 @media(min-width:1280px) {
   .qp-model-detail>.qp-model-trend-panel { position:relative; min-height:192px; align-content:start; }
-  .qp-model-trend-panel h2 { padding-right:135px; }
-  .qp-model-trend-panel .qp-model-trend-axes { margin-top:12px; }
+  .qp-model-trend-panel .qp-model-trend-axes { margin-top:4px; }
   .qp-model-trend-panel .qp-model-trend { height:100px; }
   .qp-model-trend-panel .qp-chart-scale { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
-  .qp-model-trend-panel .qp-chart-data:not([open]) { position:absolute; top:10px; right:12px; }
+  .qp-model-trend-panel .qp-chart-data:not([open]) { position:absolute; bottom:8px; right:12px; }
   .qp-model-trend-panel .qp-chart-access:has(.qp-chart-data:not([open])) { height:0; }
 }
 .qp-model-detail dl { display:grid; grid-template-columns:minmax(110px,1fr) minmax(0,1fr); gap:7px; margin:0; font-size:11px; }
@@ -399,6 +416,6 @@
   .qp-redesign[data-testid=production-models][data-theme=dark][lang=en] .qp-model-detail>.qp-panel:first-child>h2 { font-size:16px; font-weight:500; line-height:20.8px; transform:translate(2px,-1px); }
   .qp-redesign[data-testid=production-models][data-theme=dark][lang=en] .qp-model-detail-identity h3 { font-size:17.5px; font-weight:450; line-height:23.4px; transform:translate(2px,-1px); }
   .qp-redesign[data-testid=production-models][data-theme=dark][lang=en] .qp-model-distribution>h2 { font-size:13.5px; font-weight:550; line-height:18.2px; transform:translateX(1px); }
-  .qp-redesign[data-testid=production-models][data-theme=dark][lang=en] .qp-model-trend-panel>h2 { font-size:14px; font-weight:550; line-height:18.2px; transform:translate(-2px,1px); }
+  .qp-redesign[data-testid=production-models][data-theme=dark][lang=en] .qp-model-trend-heading>h2 { font-size:14px; font-weight:550; line-height:18.2px; transform:translate(-2px,1px); }
   .qp-redesign[data-testid=production-models][data-theme=dark][lang=en] .qp-model-providers-heading>h2 { font-size:12px; font-weight:600; line-height:19.5px; gap:2px; transform:translateY(-2px); }
 }

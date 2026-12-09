@@ -1790,6 +1790,21 @@ async function checkModelCostAccess(page: Page, destination: 'models' | 'cost', 
     await summary.focus(); await page.keyboard.press('Enter'); assert.equal(await disclosure.getAttribute('open'), null);
     modelCostChecks.push({ route, lang, theme, buckets: starts.length, collapsedBottom });
     if (destination === 'models') trendInspectionChecks.push({ page: destination, lang, theme, route, result: await checkTrendInspection(page, starts.map((at, index) => ({ at, value: values[index] })), (lang === 'th' ? th : en)[calls ? 'redesign.modelsCalls' : 'redesign.modelsTokens']) });
+    if (route === 'models?metric=tokens') {
+      const trendMetric = page.locator('.qp-model-trend-heading select');
+      const before = await page.evaluate(() => location.hash);
+      assert.equal(await trendMetric.inputValue(), 'tokens');
+      await trendMetric.focus();
+      await page.keyboard.press('ArrowDown');
+      assert.equal(await trendMetric.inputValue(), 'calls');
+      assert.equal(await page.evaluate(() => location.hash), before, 'The chart control must preserve the model comparison route');
+      assert.ok(await trendMetric.evaluate(node => document.activeElement === node));
+      const detail = data as ModelDetailResponse;
+      const callValues = starts.map(at => detail.points.find(point => point.start === at)?.calls ?? 0);
+      assert.deepEqual(await page.locator('.qp-model-trend>circle').evaluateAll(elements =>
+        elements.map(element => Number(element.getAttribute('data-value')))), callValues);
+      assert.deepEqual(await disclosure.locator('tbody tr td:nth-child(2)').allTextContents(), callValues.map(value => number.format(value)));
+    }
   }
 }
 

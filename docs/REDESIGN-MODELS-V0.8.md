@@ -50,3 +50,42 @@ main-bundle size warning.
 Cost, Alerts and Settings redesign slices remain, along with canonical Live
 route migration, full concept geometry/SSIM review, hardening and RC gates.
 `visualApproval` remains `pending`.
+## Usage Trend compared with Review368
+
+The selected model's Usage Trend panel has a Tokens/Calls selector in the
+position used by the concept. It changes the existing plot, bucket
+inspection and recorded-data table together. Ranking and model/provider
+selection retain their existing route. The initial plot metric follows the
+comparison route until the user chooses a chart metric. The selector uses
+the accepted snapshot's counts and token values (OVR-015 and OVR-022).
+
+The dark plot uses a blue surface, brighter blue trace and a stronger
+fill under the same recorded points. The comparison uses the full original
+and compiled screenshots at 1672×941. The application images share the
+synthetic fixture, English dark theme, Chromium 158.0.8127.107 and reduced
+motion. Values below are unmasked mean absolute RGB differences on a
+0–255 scale.
+
+| Region | Rectangle (left, top, right, bottom) | Review368 | Candidate |
+|---|---|---:|---:|
+| Full page | 0, 0, 1672, 941 | 13.95081 | 13.95016 |
+| Trend panel | 1289, 529, 1672, 722 | 17.40386 | 17.38994 |
+| Plot | 1330, 579, 1648, 678 | 23.69294 | 22.56125 |
+| Trend heading | 1294, 535, 1648, 570 | 13.48171 | 14.65104 |
+
+The heading has a larger pixel difference with the selector present.
+The fixture's bucket times and shape come from recorded model data.
+The candidate PNG repeated byte for byte and has SHA-256
+`79c72297f58726a144435492341b57ac6f1ea728225647e157c9a0638a4eea04`.
+The compiled index SHA-256 is
+`4226b60d7bf268393a2295c04649d1f85e414e503d3c40005db5bd15b18fc211`.
+The full capture and chart comparison are in
+`tmp/fidelity235/models-trend-candidate` in the redesign worktree.
+
+The compiled browser suite passed 12 model trend/data-table and keyboard
+inspection cases across English and Thai and both themes. The new selector
+showed the daemon's per-bucket call counts in the chart and table, kept
+keyboard focus, and preserved the comparison route. Three of the four
+repeat pairs were byte-identical. Thai dark differed in 27 pixels with a
+maximum channel difference of 3. All 62 focused model tests passed.
+[Models replay evidence](models-trend-replay.json)
