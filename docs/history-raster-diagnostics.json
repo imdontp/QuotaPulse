@@ -1,0 +1,153 @@
+{
+  "scope": "Unmasked History selected-record captures in English and Thai dark theme",
+  "tolerance": {
+    "maxChannelDelta": 10,
+    "maxChangedPixelFraction": 5e-05,
+    "masks": false
+  },
+  "runs": [
+    {
+      "build": "packaged",
+      "productionIndexSha256": "8adbaf2d3e7ef2bd52a562e6113e18d2d63101760d68f7d5aeea08a32c2bb3f9",
+      "browser": "158.0.8127.107",
+      "captureDirectory": "tmp/history-raster-packaged-observed",
+      "failed": true,
+      "selectedHistory": [
+        {
+          "capture": "history-selected-en-dark.png",
+          "changedPixelsAcrossBrowserProcesses": 51,
+          "maxChannelDeltaAcrossBrowserProcesses": 1,
+          "firstSha256": "6175a75b8ea092c0700427e1faaf3d766116d6a50fdd2729720ff92e522b3733",
+          "repeatSha256": "95b1b7c256e42c06bd1d6a3ea9a30ead9d0fefbada4af8820eb1799433320fd5",
+          "adjacentCapturesPerDocument": 2,
+          "adjacentChangedPixels": 0,
+          "observedDomStateEqualAcrossProcesses": true,
+          "measuredState": [
+            "viewport",
+            "active element",
+            "font state",
+            "animation state",
+            "rail and sidebar DOM bounds",
+            "scroll",
+            "computed styles and pseudo-elements"
+          ]
+        },
+        {
+          "capture": "history-selected-th-dark.png",
+          "changedPixelsAcrossBrowserProcesses": 147,
+          "maxChannelDeltaAcrossBrowserProcesses": 2,
+          "firstSha256": "01f87118e87c0595f97a3c98bb8e6f71d37bbab4465b273bfa6a25c88b4a9f98",
+          "repeatSha256": "f93b0a0f3632a9cc8f3d441e9c062493337955ae53b157a63c88b60322650df1",
+          "adjacentCapturesPerDocument": 2,
+          "adjacentChangedPixels": 0,
+          "observedDomStateEqualAcrossProcesses": true,
+          "measuredState": [
+            "viewport",
+            "active element",
+            "font state",
+            "animation state",
+            "rail and sidebar DOM bounds",
+            "scroll",
+            "computed styles and pseudo-elements"
+          ]
+        }
+      ]
+    },
+    {
+      "build": "candidate",
+      "productionIndexSha256": "595402d98efe1660c1225ce6bf41a35039353f5d3e28cfc39fc3da71f8861992",
+      "browser": "158.0.8127.107",
+      "captureDirectory": "tmp/history-raster-candidate-observed",
+      "failed": false,
+      "selectedHistory": [
+        {
+          "capture": "history-selected-en-dark.png",
+          "changedPixelsAcrossBrowserProcesses": 51,
+          "maxChannelDeltaAcrossBrowserProcesses": 1,
+          "firstSha256": "adc42441f9e87c3011a35ab981f784067069650dabfb55c8bd74435348decba7",
+          "repeatSha256": "895f417d01216f6cf01a1d75ab4f7c1223d65a1e7842836ff43c07df5b1aa911",
+          "adjacentCapturesPerDocument": 2,
+          "adjacentChangedPixels": 0,
+          "observedDomStateEqualAcrossProcesses": true,
+          "measuredState": [
+            "viewport",
+            "active element",
+            "font state",
+            "animation state",
+            "rail and sidebar DOM bounds",
+            "scroll",
+            "computed styles and pseudo-elements"
+          ]
+        },
+        {
+          "capture": "history-selected-th-dark.png",
+          "changedPixelsAcrossBrowserProcesses": 33,
+          "maxChannelDeltaAcrossBrowserProcesses": 7,
+          "firstSha256": "e3716f887e2dafc3719fb3f515a7a6fee0d4f617975fe043913fb4beef6cd465",
+          "repeatSha256": "e8f583fe3fd70af4222e9d72c2d8d54fe3522a6c7bccb48f883feb9f6d2de170",
+          "adjacentCapturesPerDocument": 2,
+          "adjacentChangedPixels": 0,
+          "observedDomStateEqualAcrossProcesses": true,
+          "measuredState": [
+            "viewport",
+            "active element",
+            "font state",
+            "animation state",
+            "rail and sidebar DOM bounds",
+            "scroll",
+            "computed styles and pseudo-elements"
+          ]
+        }
+      ]
+    }
+  ],
+  "failureReportingControl": {
+    "method": "A fixed orange square added only to repeat screenshots of an isolated test run",
+    "recordedFailures": [
+      {
+        "filename": "history-en-dark.png",
+        "changedPixels": 601,
+        "maxChannelDelta": 251,
+        "pixelCount": 1573352
+      },
+      {
+        "filename": "history-selected-en-dark.png",
+        "changedPixels": 601,
+        "maxChannelDelta": 251,
+        "pixelCount": 1573352
+      }
+    ],
+    "completedPairs": 2,
+    "successManifestWritten": false,
+    "exitCode": 1
+  },
+  "latestFullMatrix": {
+    "productionIndexSha256": "595402d98efe1660c1225ce6bf41a35039353f5d3e28cfc39fc3da71f8861992",
+    "browser": "158.0.8127.107",
+    "languages": [
+      "en",
+      "th"
+    ],
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "comparedPairs": 40,
+    "byteIdenticalPairs": 33,
+    "failures": [
+      {
+        "filename": "history-selected-en-dark.png",
+        "changedPixels": 146,
+        "maxChannelDelta": 2,
+        "pixelCount": 1573352
+      },
+      {
+        "filename": "history-selected-en-light.png",
+        "changedPixels": 84,
+        "maxChannelDelta": 3,
+        "pixelCount": 1573352
+      }
+    ],
+    "captureDirectory": "tmp/latest-dashboard-raster-matrix"
+  }
+}

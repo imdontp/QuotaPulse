@@ -51,6 +51,7 @@ const output = resolve(root, process.env.QUOTAPULSE_CAPTURE_OUTPUT ?? (runtimeLa
 mkdirSync(output, { recursive: true });
 // A failed attempt must never leave a previous success manifest in this folder.
 rmSync(resolve(output, 'verification.json'), { force: true });
+rmSync(resolve(output, 'raster-failures.json'), { force: true });
 rmSync(resolve(output, 'cost-reference-layout.json'), { force: true });
 rmSync(resolve(output, 'reference-detail-regions.json'), { force: true });
 const fixedNow = Date.parse('2025-05-17T13:42:00.000Z');
@@ -185,6 +186,8 @@ const workspaceChecks: Array<{ page: string; lang: string; theme: string; label:
 const fontChecks: Array<{ page: string; lang: string; theme: string; family: string; custom: boolean; glyphs: number }> = [];
 const settingsChecks: Array<{ lang: string; theme: string; sections: number; language: boolean; currency: boolean; rate: number; widths: number[] }> = [];
 const cases: Array<{ page: string; lang: string; theme: string; filename: string; sha256: string; repeatSha256?: string; changedPixels?: number; maxChannelDelta?: number; semanticContrasts: Array<{ role: string; color: string; minimumRatio: number }>; checkedElements: string[] }> = [];
+const rasterTolerance = { maxChannelDelta: 10, maxChangedPixelFraction: 0.00005, masks: false };
+const rasterFailures: Array<{ filename: string; changedPixels: number; maxChannelDelta: number; pixelCount: number }> = [];
 const overviewLayouts: Array<{ lang: string; theme: string; heroBottom: number; activityBottom: number; models: number; railHeight: number; runtimeProvidersVisible: number; edgeMaxError: number; pulseCenter: { x: number; y: number }; modelTitleOutside: boolean }> = [];
 const overviewReferenceLabelChecks: Array<{ lang: string; theme: string; labels: string[]; modelRailLabel: string | null }> = [];
 const overviewConceptDataChecks: Array<{ lang: string; theme: string; periodRange: string; modelNames: string[]; modelShares: number[]; quotaGroups: Array<{ owner: string; windows: string[]; labels: string[] }>; quotaContentHeight: number; quotaViewportHeight: number; selectedWindow: string | null; pulsePercent: number | null; pulseLabel: string | null; pulseDetail: string | null; cacheShare: number | null; cacheSavingsUsd: number | null; cacheSavingsKnownCalls: number; mapProject: string | null; mapProjects: number; mapRecords: number; mapSessions: number; mapHarnessSessions: Record<string, number> }> = [];
@@ -1014,12 +1017,7 @@ async function checkHistoryDetails(page: Page, lang: string, theme: string, pass
   await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
   const screenshot = await page.screenshot({ path: resolve(output, pass === 0 ? filename : `repeat-${filename}`), animations: 'disabled' });
   if (pass === 0) cases.push({ page: 'history-selected', lang, theme, filename, sha256: sha(screenshot), semanticContrasts: [], checkedElements: ['API-matched recorded metadata', 'nonmodal detail rail', 'selected record'] });
-  else {
-    const item = cases.find(item => item.filename === filename)!; item.repeatSha256 = sha(screenshot);
-    const difference = await comparePixels(page, readFileSync(resolve(output, filename)), screenshot);
-    item.changedPixels = difference.changedPixels; item.maxChannelDelta = difference.maxChannelDelta;
-    assert.ok(difference.maxChannelDelta <= 10 && difference.changedPixels / difference.pixelCount <= 0.00005, `${filename}: ${JSON.stringify(difference)}`);
-  }
+  else await recordRepeatCapture(page, filename, screenshot);
   if (pass === 0) {
     for (const width of [390, 900, 1280]) {
       await page.setViewportSize({ width, height: 941 });
@@ -1456,6 +1454,21 @@ async function comparePixels(page: Page, first: Buffer, second: Buffer) {
     }
     return { changedPixels, maxChannelDelta, pixelCount: a.width * a.height };
   }, { first: first.toString('base64'), second: second.toString('base64') });
+}
+
+async function recordRepeatCapture(page: Page, filename: string, screenshot: Buffer) {
+  const item = cases.find(item => item.filename === filename);
+  assert.ok(item, `Missing first capture: ${filename}`);
+  item.repeatSha256 = sha(screenshot);
+  const difference = await comparePixels(page, readFileSync(resolve(output, filename)), screenshot);
+  item.changedPixels = difference.changedPixels;
+  item.maxChannelDelta = difference.maxChannelDelta;
+  // Collect every unmasked raster failure before failing the run.
+  if (difference.maxChannelDelta > rasterTolerance.maxChannelDelta ||
+      difference.changedPixels / difference.pixelCount > rasterTolerance.maxChangedPixelFraction) {
+    rasterFailures.push({ filename, ...difference });
+    console.error(`${filename}: capture differs beyond raster tolerance (${JSON.stringify(difference)})`);
+  }
 }
 
 // WCAG relative luminance. Check computed CSS colors, rather than antialiased glyphs.
@@ -3742,15 +3755,7 @@ try {
           }
           const screenshot = await page.screenshot({ path: resolve(output, pass === 0 ? filename : `repeat-${filename}`), animations: 'disabled' });
           if (pass === 0) cases.push({ page: destination, lang, theme, filename, sha256: sha(screenshot), ...contrastEvidence });
-          else {
-            const item = cases.find(item => item.filename === filename)!;
-            item.repeatSha256 = sha(screenshot);
-            const difference = await comparePixels(page, readFileSync(resolve(output, filename)), screenshot);
-            item.changedPixels = difference.changedPixels; item.maxChannelDelta = difference.maxChannelDelta;
-            // Compare every pixel without masks. Permit only a bounded anti-alias
-            // fringe (10 channel levels across at most 0.005% of the frame).
-            assert.ok(difference.maxChannelDelta <= 10 && difference.changedPixels / difference.pixelCount <= 0.00005, `${filename}: capture differs beyond raster tolerance (${JSON.stringify(difference)})`);
-          }
+          else await recordRepeatCapture(page, filename, screenshot);
           if (destination === 'history') await checkHistoryDetails(page, lang, theme, pass, pending);
           if (pass === 0 && destination === 'history') await checkHistoryDensity(page, lang, theme);
           if (pass === 0 && ['live', 'cost', 'providers', 'models'].includes(destination)) sectionMarkChecks.push(await checkSectionMarks(page, destination, lang, theme));
@@ -3791,9 +3796,22 @@ try {
     }
   }
   assert.deepEqual(errors, []); assert.deepEqual(forbidden, []);
+  if (rasterFailures.length) {
+    writeFileSync(resolve(output, 'raster-failures.json'), JSON.stringify({
+      status: 'failed',
+      productionIndexSha256: sha(readFileSync(resolve(root, 'packages/web/dist/index.html'))),
+      browser: browser.version(),
+      languages: captureLanguages,
+      themes: captureThemes,
+      tolerance: rasterTolerance,
+      failures: rasterFailures,
+      cases,
+    }, null, 2));
+    assert.fail(`${rasterFailures.length} of ${cases.length} capture pairs exceeded raster tolerance. See raster-failures.json.`);
+  }
   if (referenceDetailRegions.length) writeFileSync(resolve(output, 'reference-detail-regions.json'), JSON.stringify({ evidence: 'measured application regions for source review; not whole-image similarity or acceptance', captures: referenceDetailRegions }, null, 2));
   if (costReferenceRegions.length) writeFileSync(resolve(output, 'cost-reference-layout.json'), JSON.stringify({ source: 'quotapulse_build_blueprint/refs/cost.png', evidence: 'region estimates within 3px, not whole-image similarity or visual acceptance', captures: costReferenceRegions }, null, 2));
-  writeFileSync(resolve(output, 'verification.json'), JSON.stringify({ status: 'repeatable within recorded raster tolerance; review candidates, not approved visual baselines', scope: runtimeLayoutOnly ? 'runtime-layout' : liveOnly ? 'live' : compositionOnly ? 'composition' : overviewOnly ? 'overview' : projectsOnly ? 'projects' : providersOnly ? 'providers' : modelsOnly ? 'models' : costOnly ? 'cost' : historyOnly ? 'history' : alertsOnly ? 'alerts' : settingsOnly ? 'settings' : 'all', captureMatrix: { languages: captureLanguages, themes: captureThemes, complete: captureLanguages.length === 2 && captureThemes.length === 2 }, clock: fixedNow, isoClock: new realDate(fixedNow).toISOString(), browser: browser.version(), rendererArgs, timezone: 'Asia/Bangkok', dpr: 1, reducedMotion: true, tolerance: { maxChannelDelta: 10, maxChangedPixelFraction: 0.00005, masks: false }, captureNormalization: ['CSS transitions disabled and caret hidden before screenshot only', 'Playwright animations disabled during screenshot'], productionIndexSha256: sha(readFileSync(resolve(root, 'packages/web/dist/index.html'))), fixture: { database: 'in-memory synthetic', sessions: 12, runtimeMapProject: 'QuotaPulse', runtimeMapSessions: 12, runtimeMapRecords: 39, allRangeProjects: 5, allRangeRecords: 43, namedProjects: referenceProjects.length, projectNames: referenceProjects, models: referenceModels.length, modelNames: referenceModels.map(model => model.name), modelShares: referenceModels.map(model => model.share), providers: 4, records: 39, quotaOwners: ['OpenAI Subscription', 'OpenCode Go Subscription'], cacheSharePercent: 42, monthlySelection: 'OpenAI Subscription · monthly' }, checks: ['frozen daemon and browser Date', 'source-matched date on the screenshot clock', 'reference-matched Overview section labels and model rail accessible name', 'reference-matched synthetic project/model names, model shares, quota owners/windows and monthly runway selection', `${cases.length * 2} screenshots / ${cases.length} pairs within raster tolerance`, 'independent browser process per language/theme set', 'fresh document per route', 'production web without Vite', 'fonts ready and API settled', 'no page overflow', 'no external or write requests', 'no browser errors', ...(runtimeLayoutOnly ? ['Nonempty API edge identities/count on both canonical passes', 'Independent screen-space endpoints after resize and actual internal scrolling', 'Single-project keyboard detail/focus and same-document empty/restore', 'Four source-estimated card x/width boxes within 2px; not whole-image similarity'] : settingsOnly ? ['Settings local language/currency/rate controls, six preserved sections and 390/900/1280 overflow', 'No daemon writes or pricing-refresh requests'] : alertsOnly ? ['Alerts occupied panels, API-matched thresholds, show-more scope, complete 60-event keyboard scrolling and empty history', 'Complete quota sample table, null/reset gaps and 390/900/1280 overflow'] : historyOnly ? ['History recorded metadata matches API, nonmodal detail rail, background focus, selected row, Escape restoration and 390/900/1280 overflow'] : providersOnly ? ['Provider comparison API values, keyboard selection, 390/900/1280 overflow, unknown/expired/tiny/zero readings'] : overviewOnly ? ['Overview model rail geometry and keyboard navigation to Models with the same period/source', 'complete Runtime Map table and quota-history access, most-active project selector/API filtering, keyboard and 390/900/1280 overflow'] : ['API-matched complete chart tables, keyboard and 390/900/1280 overflow', 'proportional one-token and zero bars/line points'])], referenceColumnChecks, liveDensityChecks, liveMinuteChecks, liveRefreshChecks, overviewLayouts, overviewReferenceLabelChecks, overviewConceptDataChecks, projectCardChecks, providerChecks, modelComparisonChecks, modelMakerChecks, costAxisChecks, historyChecks, historyRailChecks, pageHeadingChecks, sectionMarkChecks, historyDensityChecks, alertChecks, chartChecks, modelCostChecks, trendInspectionChecks, quotaChecks, pulseCoreChecks, pulseAmbientChecks, modelMarkChecks, topModelScopeChecks, overviewPeriodChecks, overviewInsightChecks, quotaGroupChecks, recentActivityChecks, activityBitmapChecks, activityRendererChecks, runtimeChecks, runtimeProjectIdentityChecks, runtimeGeometryChecks, shellChecks, headerChecks, workspaceChecks, fontProvenance, fontChecks, settingsChecks, cases }, null, 2));
+  writeFileSync(resolve(output, 'verification.json'), JSON.stringify({ status: 'repeatable within recorded raster tolerance; review candidates, not approved visual baselines', scope: runtimeLayoutOnly ? 'runtime-layout' : liveOnly ? 'live' : compositionOnly ? 'composition' : overviewOnly ? 'overview' : projectsOnly ? 'projects' : providersOnly ? 'providers' : modelsOnly ? 'models' : costOnly ? 'cost' : historyOnly ? 'history' : alertsOnly ? 'alerts' : settingsOnly ? 'settings' : 'all', captureMatrix: { languages: captureLanguages, themes: captureThemes, complete: captureLanguages.length === 2 && captureThemes.length === 2 }, clock: fixedNow, isoClock: new realDate(fixedNow).toISOString(), browser: browser.version(), rendererArgs, timezone: 'Asia/Bangkok', dpr: 1, reducedMotion: true, tolerance: rasterTolerance, captureNormalization: ['CSS transitions disabled and caret hidden before screenshot only', 'Playwright animations disabled during screenshot'], productionIndexSha256: sha(readFileSync(resolve(root, 'packages/web/dist/index.html'))), fixture: { database: 'in-memory synthetic', sessions: 12, runtimeMapProject: 'QuotaPulse', runtimeMapSessions: 12, runtimeMapRecords: 39, allRangeProjects: 5, allRangeRecords: 43, namedProjects: referenceProjects.length, projectNames: referenceProjects, models: referenceModels.length, modelNames: referenceModels.map(model => model.name), modelShares: referenceModels.map(model => model.share), providers: 4, records: 39, quotaOwners: ['OpenAI Subscription', 'OpenCode Go Subscription'], cacheSharePercent: 42, monthlySelection: 'OpenAI Subscription · monthly' }, checks: ['frozen daemon and browser Date', 'source-matched date on the screenshot clock', 'reference-matched Overview section labels and model rail accessible name', 'reference-matched synthetic project/model names, model shares, quota owners/windows and monthly runway selection', `${cases.length * 2} screenshots / ${cases.length} pairs within raster tolerance`, 'independent browser process per language/theme set', 'fresh document per route', 'production web without Vite', 'fonts ready and API settled', 'no page overflow', 'no external or write requests', 'no browser errors', ...(runtimeLayoutOnly ? ['Nonempty API edge identities/count on both canonical passes', 'Independent screen-space endpoints after resize and actual internal scrolling', 'Single-project keyboard detail/focus and same-document empty/restore', 'Four source-estimated card x/width boxes within 2px; not whole-image similarity'] : settingsOnly ? ['Settings local language/currency/rate controls, six preserved sections and 390/900/1280 overflow', 'No daemon writes or pricing-refresh requests'] : alertsOnly ? ['Alerts occupied panels, API-matched thresholds, show-more scope, complete 60-event keyboard scrolling and empty history', 'Complete quota sample table, null/reset gaps and 390/900/1280 overflow'] : historyOnly ? ['History recorded metadata matches API, nonmodal detail rail, background focus, selected row, Escape restoration and 390/900/1280 overflow'] : providersOnly ? ['Provider comparison API values, keyboard selection, 390/900/1280 overflow, unknown/expired/tiny/zero readings'] : overviewOnly ? ['Overview model rail geometry and keyboard navigation to Models with the same period/source', 'complete Runtime Map table and quota-history access, most-active project selector/API filtering, keyboard and 390/900/1280 overflow'] : ['API-matched complete chart tables, keyboard and 390/900/1280 overflow', 'proportional one-token and zero bars/line points'])], referenceColumnChecks, liveDensityChecks, liveMinuteChecks, liveRefreshChecks, overviewLayouts, overviewReferenceLabelChecks, overviewConceptDataChecks, projectCardChecks, providerChecks, modelComparisonChecks, modelMakerChecks, costAxisChecks, historyChecks, historyRailChecks, pageHeadingChecks, sectionMarkChecks, historyDensityChecks, alertChecks, chartChecks, modelCostChecks, trendInspectionChecks, quotaChecks, pulseCoreChecks, pulseAmbientChecks, modelMarkChecks, topModelScopeChecks, overviewPeriodChecks, overviewInsightChecks, quotaGroupChecks, recentActivityChecks, activityBitmapChecks, activityRendererChecks, runtimeChecks, runtimeProjectIdentityChecks, runtimeGeometryChecks, shellChecks, headerChecks, workspaceChecks, fontProvenance, fontChecks, settingsChecks, cases }, null, 2));
   console.log(`Stable captures passed: ${cases.length} pairs, ${cases.filter(item => item.sha256 === item.repeatSha256).length} byte-identical, remaining pairs within recorded raster tolerance; no masks.`);
 } finally {
   await browser?.close(); await daemon.close(); db.close(); globalThis.Date = realDate;

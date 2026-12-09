@@ -75,3 +75,29 @@ across both languages and themes. Six of eight pairs were byte-identical.
 Each English dark pair changed 25 pixels with a maximum channel difference
 of 1. The original threshold and unmasked full images were used.
 [Final History replay](history-rail-replay.json)
+
+## Isolating selected-record raster differences
+
+On both Review368 and the later History build, three adjacent captures of
+each selected dark History document were pixel-identical. Between fresh
+browser processes, the sampled viewport, focus, font state, animation state,
+scroll, bounding boxes and computed styles also matched. Raw images across
+processes still varied by 51–147 pixels in the instrumented cases. Exact
+renderer behavior remains unresolved. [Instrumented observations](history-raster-diagnostics.json)
+
+The full replay of the latest History build finished all 40 comparisons.
+In both English themes, the original page captures matched byte for byte.
+The selected captures exceeded the pixel-count limit at 146 pixels in dark
+and 84 pixels in light, with maximum channel differences of 2 and 3.
+The first selected capture matched the original page in each failing pair.
+The repeat diverged after keyboard selection and focus normalization.
+Selecting another record and returning to the same record before capturing
+still exceeded the threshold in English dark (88 pixels) and Thai dark
+(81 pixels). Both differences had a maximum channel difference of 2.
+The alternate sequence was confined to the diagnostic run.
+
+The replay now saves `raster-failures.json` with every out-of-tolerance pair
+after completing the matrix. It exits with a failure and omits the success
+manifest. The full unmasked pixel and channel thresholds stay the same.
+An isolated control introduced a known visual difference in two pairs
+and confirmed both failures were recorded.
