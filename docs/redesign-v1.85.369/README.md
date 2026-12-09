@@ -63,5 +63,12 @@ suite was active on the same host, so these times describe one run under that
 load. Native performance remains a separate check.
 [Dashboard profile](dashboard-profile.json)
 
-Concept acceptance and the full localized dashboard replay from this ZIP
-remain open.
+The standard full replay passed 37 of 40 unmasked pairs across English and
+Thai, dark and light. Twenty-eight were byte-identical. All three failures
+were selected History captures. English dark had 182 changed pixels, English
+light had 84, and Thai dark had 147. Maximum channel changes ranged from 2
+to 3 levels. The frame-wide count limit was 78 pixels at 1672 × 941. A full
+matrix acceptance result remains open despite the passing focused History
+runs. [Full replay results](dashboard-replay.json)
+
+Concept acceptance remains open.
