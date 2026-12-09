@@ -1,0 +1,193 @@
+{
+  "productionIndexSha256": "4226b60d7bf268393a2295c04649d1f85e414e503d3c40005db5bd15b18fc211",
+  "browser": "158.0.8127.107",
+  "tolerance": {
+    "maxChannelDelta": 10,
+    "maxChangedPixelFraction": 5E-05,
+    "masks": false
+  },
+  "scope": "Focused History replay of Review369. Unselected and selected record in both languages and both themes.",
+  "runs": [
+    {
+      "rendererArgs": [
+        "--disable-gpu",
+        "--deterministic-mode",
+        "--disable-skia-runtime-opts",
+        "--force-color-profile=srgb"
+      ],
+      "cases": [
+        {
+          "page": "history",
+          "lang": "en",
+          "theme": "dark",
+          "filename": "history-en-dark.png",
+          "sha256": "0425e443f28b43cb4a21a0a3e6978c98e600fb0ee0e7936aec7ed53c8d2a80f9",
+          "repeatSha256": "f30d4ab5b5d0dd31e96ebbf92710955a99b25ef7b098bde4b26304ddddbd413b",
+          "changedPixels": 26,
+          "maxChannelDelta": 1
+        },
+        {
+          "page": "history-selected",
+          "lang": "en",
+          "theme": "dark",
+          "filename": "history-selected-en-dark.png",
+          "sha256": "0425e443f28b43cb4a21a0a3e6978c98e600fb0ee0e7936aec7ed53c8d2a80f9",
+          "repeatSha256": "f30d4ab5b5d0dd31e96ebbf92710955a99b25ef7b098bde4b26304ddddbd413b",
+          "changedPixels": 26,
+          "maxChannelDelta": 1
+        },
+        {
+          "page": "history",
+          "lang": "en",
+          "theme": "light",
+          "filename": "history-en-light.png",
+          "sha256": "3dbb99e6b5ec05e228880c86f11b45e0548eed907a50288dfafa4185b389186d",
+          "repeatSha256": "3dbb99e6b5ec05e228880c86f11b45e0548eed907a50288dfafa4185b389186d",
+          "changedPixels": 0,
+          "maxChannelDelta": 0
+        },
+        {
+          "page": "history-selected",
+          "lang": "en",
+          "theme": "light",
+          "filename": "history-selected-en-light.png",
+          "sha256": "3dbb99e6b5ec05e228880c86f11b45e0548eed907a50288dfafa4185b389186d",
+          "repeatSha256": "3dbb99e6b5ec05e228880c86f11b45e0548eed907a50288dfafa4185b389186d",
+          "changedPixels": 0,
+          "maxChannelDelta": 0
+        },
+        {
+          "page": "history",
+          "lang": "th",
+          "theme": "dark",
+          "filename": "history-th-dark.png",
+          "sha256": "cc46829b7a1c146ab9fd2e90b60ab9eb7f2296d70391bb98375675e260cb0e5b",
+          "repeatSha256": "cc46829b7a1c146ab9fd2e90b60ab9eb7f2296d70391bb98375675e260cb0e5b",
+          "changedPixels": 0,
+          "maxChannelDelta": 0
+        },
+        {
+          "page": "history-selected",
+          "lang": "th",
+          "theme": "dark",
+          "filename": "history-selected-th-dark.png",
+          "sha256": "cc46829b7a1c146ab9fd2e90b60ab9eb7f2296d70391bb98375675e260cb0e5b",
+          "repeatSha256": "cc46829b7a1c146ab9fd2e90b60ab9eb7f2296d70391bb98375675e260cb0e5b",
+          "changedPixels": 0,
+          "maxChannelDelta": 0
+        },
+        {
+          "page": "history",
+          "lang": "th",
+          "theme": "light",
+          "filename": "history-th-light.png",
+          "sha256": "2a326652334a35f4aff52a488d961ca20426f10212065673a171b1b20b19051d",
+          "repeatSha256": "2a326652334a35f4aff52a488d961ca20426f10212065673a171b1b20b19051d",
+          "changedPixels": 0,
+          "maxChannelDelta": 0
+        },
+        {
+          "page": "history-selected",
+          "lang": "th",
+          "theme": "light",
+          "filename": "history-selected-th-light.png",
+          "sha256": "2a326652334a35f4aff52a488d961ca20426f10212065673a171b1b20b19051d",
+          "repeatSha256": "2a326652334a35f4aff52a488d961ca20426f10212065673a171b1b20b19051d",
+          "changedPixels": 0,
+          "maxChannelDelta": 0
+        }
+      ]
+    },
+    {
+      "rendererArgs": [
+        "--disable-gpu",
+        "--deterministic-mode",
+        "--disable-skia-runtime-opts",
+        "--force-color-profile=srgb",
+        "--run-all-compositor-stages-before-draw"
+      ],
+      "cases": [
+        {
+          "page": "history",
+          "lang": "en",
+          "theme": "dark",
+          "filename": "history-en-dark.png",
+          "sha256": "133e2af0ca67b0768a5d08755a7d7c21754e9893a7b76eaf7168386c42e75f8d",
+          "repeatSha256": "0425e443f28b43cb4a21a0a3e6978c98e600fb0ee0e7936aec7ed53c8d2a80f9",
+          "changedPixels": 45,
+          "maxChannelDelta": 7
+        },
+        {
+          "page": "history-selected",
+          "lang": "en",
+          "theme": "dark",
+          "filename": "history-selected-en-dark.png",
+          "sha256": "133e2af0ca67b0768a5d08755a7d7c21754e9893a7b76eaf7168386c42e75f8d",
+          "repeatSha256": "0425e443f28b43cb4a21a0a3e6978c98e600fb0ee0e7936aec7ed53c8d2a80f9",
+          "changedPixels": 45,
+          "maxChannelDelta": 7
+        },
+        {
+          "page": "history",
+          "lang": "en",
+          "theme": "light",
+          "filename": "history-en-light.png",
+          "sha256": "3dbb99e6b5ec05e228880c86f11b45e0548eed907a50288dfafa4185b389186d",
+          "repeatSha256": "3dbb99e6b5ec05e228880c86f11b45e0548eed907a50288dfafa4185b389186d",
+          "changedPixels": 0,
+          "maxChannelDelta": 0
+        },
+        {
+          "page": "history-selected",
+          "lang": "en",
+          "theme": "light",
+          "filename": "history-selected-en-light.png",
+          "sha256": "3dbb99e6b5ec05e228880c86f11b45e0548eed907a50288dfafa4185b389186d",
+          "repeatSha256": "3dbb99e6b5ec05e228880c86f11b45e0548eed907a50288dfafa4185b389186d",
+          "changedPixels": 0,
+          "maxChannelDelta": 0
+        },
+        {
+          "page": "history",
+          "lang": "th",
+          "theme": "dark",
+          "filename": "history-th-dark.png",
+          "sha256": "9002dddb7d21b9d745ce7f93c6136f3f976134a160e57e8951dc25baffc953e9",
+          "repeatSha256": "cc46829b7a1c146ab9fd2e90b60ab9eb7f2296d70391bb98375675e260cb0e5b",
+          "changedPixels": 43,
+          "maxChannelDelta": 2
+        },
+        {
+          "page": "history-selected",
+          "lang": "th",
+          "theme": "dark",
+          "filename": "history-selected-th-dark.png",
+          "sha256": "d00f697b148415f27b1b3f13db4f677fed3ae16b4ac276eb9495d4bd24b50e76",
+          "repeatSha256": "cc46829b7a1c146ab9fd2e90b60ab9eb7f2296d70391bb98375675e260cb0e5b",
+          "changedPixels": 26,
+          "maxChannelDelta": 1
+        },
+        {
+          "page": "history",
+          "lang": "th",
+          "theme": "light",
+          "filename": "history-th-light.png",
+          "sha256": "2a326652334a35f4aff52a488d961ca20426f10212065673a171b1b20b19051d",
+          "repeatSha256": "2a326652334a35f4aff52a488d961ca20426f10212065673a171b1b20b19051d",
+          "changedPixels": 0,
+          "maxChannelDelta": 0
+        },
+        {
+          "page": "history-selected",
+          "lang": "th",
+          "theme": "light",
+          "filename": "history-selected-th-light.png",
+          "sha256": "2a326652334a35f4aff52a488d961ca20426f10212065673a171b1b20b19051d",
+          "repeatSha256": "2a326652334a35f4aff52a488d961ca20426f10212065673a171b1b20b19051d",
+          "changedPixels": 0,
+          "maxChannelDelta": 0
+        }
+      ]
+    }
+  ]
+}

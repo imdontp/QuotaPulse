@@ -47,5 +47,12 @@ uses its own `review-data` profile and includes a versioned installer.
   The original ZIPs and the isolated rollback database were retained.
   [Cleanup receipt](cleanup.json)
 
-Concept acceptance, the localized dashboard replay from this ZIP, and
+The focused History replay passed all eight unmasked pairs from the extracted
+ZIP at the established tolerance. Six pairs were byte-identical with the
+standard renderer settings. An isolated repeat with an additional compositor
+flag also passed and produced four byte-identical pairs. The flag trial showed
+no improvement in this comparison. The standard settings remain in use for the
+full dashboard replay. [Focused History replay](history-replay.json)
+
+Concept acceptance, the full localized dashboard replay from this ZIP, and
 production performance validation remain open.
