@@ -103,3 +103,56 @@ test('observed all-time Cost anchors the plot without narrowing the selected fac
   assert.equal((await app.inject({ url: url('api', '&timeline=invalid'), headers })).statusCode, 400);
  } finally { await app.close(); db.close(); }
 });
+
+test('Cost ranks sessions by the selected basis before calculating their scoped display facts', async () => {
+  const db = openDb(':memory:');
+  const app = buildServer(db, new Scheduler(db, []), { token: 'owned-cost-resolution' });
+  try {
+    db.exec("INSERT INTO source(id,harness,profile,root_path,display_name,detected_at) VALUES(1,'codex','qa','/synthetic/rank','Rank fixture',0)");
+    const session = db.prepare("INSERT INTO session(id,source_id,native_session_id,project) VALUES(?,1,?,'ranked')");
+    const usage = db.prepare(`INSERT INTO usage_event
+      (source_id,session_id,dedup_key,ts,model,provider,total_tokens,call_count,cost_usd,cost_source)
+      VALUES(1,?,?,?,?,?,10,1,?,?)`);
+    db.transaction(() => {
+      for (let id = 1; id <= 14; id++) {
+        session.run(id, `session-${id}`);
+        usage.run(id, `api-${id}`, 10, 'model-a', 'openai', 2, 'computed');
+        usage.run(id, `other-${id}`, id === 1 ? 30 : 20, 'other-model', 'anthropic', id === 2 ? 150 : 100, 'native');
+      }
+      usage.run(14, 'missing-provider', 15, 'model-a', null, 0, 'estimated');
+      usage.run(13, 'mixed-model', 15, 'model-b', 'openai', 0, 'computed');
+      usage.run(12, 'missing-model', 15, '', 'openai', 0, 'computed');
+      usage.run(11, 'out-of-scope', 50, 'other-model', 'anthropic', 500, 'computed');
+      usage.run(null, 'sessionless', 30, 'other-model', 'anthropic', 500, 'computed');
+    })();
+    const read = async (basis: 'api' | 'native') => {
+      const response = await app.inject({ url: `/api/cost-analysis?basis=${basis}&from=0&to=50`, headers });
+      assert.equal(response.statusCode, 200);
+      return response.json();
+    };
+
+    const api = await read('api');
+    assert.deepEqual(api.sessions.map((row: { sessionKey: number }) => row.sessionKey), [1, 14, 13, 12, 11, 10, 9, 8, 7, 6]);
+    assert.equal(api.totals.amount, 528);
+    assert.equal(api.sessions[0].lastObservedAt, 30);
+    assert.equal(api.sessions[1].allCalls, 3);
+    assert.equal(api.sessions[1].allTokens, 30);
+    assert.equal(api.sessions[1].pricedCalls, 2);
+    assert.equal(api.sessions[1].pricedTokens, 20);
+    assert.equal(api.sessions[1].sessions, 1);
+    assert.deepEqual(api.sessions[1].pricedModel, { kind: 'single', model: 'model-a', provider: null });
+    assert.deepEqual(api.sessions[2].pricedModel, { kind: 'mixed' });
+    assert.deepEqual(api.sessions[3].pricedModel, { kind: 'unknown' });
+
+    const native = await read('native');
+    assert.deepEqual(native.sessions.map((row: { sessionKey: number }) => row.sessionKey), [2, 1, 14, 13, 12, 11, 10, 9, 8, 7]);
+    assert.equal(native.sessions[0].amount, 150);
+    assert.equal(native.sessions[2].amount, 100);
+    assert.equal(native.sessions[2].allCalls, 3);
+    assert.equal(native.sessions[2].pricedCalls, 1);
+    assert.deepEqual(native.sessions[2].pricedModel, { kind: 'single', model: 'other-model', provider: 'anthropic' });
+  } finally {
+    await app.close();
+    db.close();
+  }
+});

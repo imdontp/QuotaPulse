@@ -1,0 +1,954 @@
+{
+  "fixtureRecords": 162000,
+  "fixtureSessions": 1800,
+  "webIndexSha256": "a8c81725698798e55c901b8454d745844c25273e524c80ff2c501d2572e2cbf1",
+  "originalCostQuerySha256": "24de7f7c65e83405bfa08db6e57f644e9c6bc29bebeb01fa9a6d9ae61d403a6c",
+  "candidateCostQuerySha256": "9e79f51086f857b61af3cc35679ac275fd8459f80365dfebf264fbf24f81cb32",
+  "measurement": "Each run consists of five paired calls against one read-only synthetic database, with alternating execution order. Per-query numbers are monotonic elapsed wall time in milliseconds. The localized capture suite was active on the same machine.",
+  "queryOrder": [
+    "totals",
+    "points",
+    "providers",
+    "models",
+    "projects",
+    "ranked sessions"
+  ],
+  "equality": "Every field compared by deep equality for all 16 scope and basis combinations.",
+  "sourceTrial": {
+    "scope": {
+      "from": 0,
+      "to": 1796805820528
+    },
+    "cases": [
+      {
+        "basis": "api",
+        "scope": {
+          "from": 0,
+          "to": 1796805820528
+        },
+        "allCalls": 486000,
+        "sessions": 10
+      },
+      {
+        "basis": "api",
+        "scope": {
+          "from": 1796201020527,
+          "to": 1796805820528
+        },
+        "allCalls": 20370,
+        "sessions": 10
+      },
+      {
+        "basis": "api",
+        "scope": {
+          "from": 0,
+          "to": 1796805820528,
+          "sourceId": 1
+        },
+        "allCalls": 121500,
+        "sessions": 10
+      },
+      {
+        "basis": "api",
+        "scope": {
+          "from": 0,
+          "to": 1796805820528,
+          "provider": "openai"
+        },
+        "allCalls": 243000,
+        "sessions": 10
+      },
+      {
+        "basis": "api",
+        "scope": {
+          "from": 0,
+          "to": 1796805820528,
+          "project": "Project 4"
+        },
+        "allCalls": 13500,
+        "sessions": 10
+      },
+      {
+        "basis": "api",
+        "scope": {
+          "from": 0,
+          "to": 1796805820528,
+          "sessionId": 1
+        },
+        "allCalls": 270,
+        "sessions": 1
+      },
+      {
+        "basis": "api",
+        "scope": {
+          "from": 0,
+          "to": 1796805820528,
+          "harness": "codex"
+        },
+        "allCalls": 121500,
+        "sessions": 10
+      },
+      {
+        "basis": "api",
+        "scope": {
+          "from": 0,
+          "to": 1796805820528,
+          "sourceId": 99
+        },
+        "allCalls": 0,
+        "sessions": 0
+      },
+      {
+        "basis": "native",
+        "scope": {
+          "from": 0,
+          "to": 1796805820528
+        },
+        "allCalls": 486000,
+        "sessions": 0
+      },
+      {
+        "basis": "native",
+        "scope": {
+          "from": 1796201020527,
+          "to": 1796805820528
+        },
+        "allCalls": 20370,
+        "sessions": 0
+      },
+      {
+        "basis": "native",
+        "scope": {
+          "from": 0,
+          "to": 1796805820528,
+          "sourceId": 1
+        },
+        "allCalls": 121500,
+        "sessions": 0
+      },
+      {
+        "basis": "native",
+        "scope": {
+          "from": 0,
+          "to": 1796805820528,
+          "provider": "openai"
+        },
+        "allCalls": 243000,
+        "sessions": 0
+      },
+      {
+        "basis": "native",
+        "scope": {
+          "from": 0,
+          "to": 1796805820528,
+          "project": "Project 4"
+        },
+        "allCalls": 13500,
+        "sessions": 0
+      },
+      {
+        "basis": "native",
+        "scope": {
+          "from": 0,
+          "to": 1796805820528,
+          "sessionId": 1
+        },
+        "allCalls": 270,
+        "sessions": 0
+      },
+      {
+        "basis": "native",
+        "scope": {
+          "from": 0,
+          "to": 1796805820528,
+          "harness": "codex"
+        },
+        "allCalls": 121500,
+        "sessions": 0
+      },
+      {
+        "basis": "native",
+        "scope": {
+          "from": 0,
+          "to": 1796805820528,
+          "sourceId": 99
+        },
+        "allCalls": 0,
+        "sessions": 0
+      }
+    ],
+    "samples": [
+      {
+        "trial": 0,
+        "order": [
+          "original",
+          "candidate"
+        ],
+        "original": {
+          "elapsedMs": 1894,
+          "queriesMs": [
+            221,
+            202,
+            256,
+            333,
+            286,
+            593
+          ],
+          "sessionIds": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        "candidate": {
+          "elapsedMs": 1449,
+          "queriesMs": [
+            323,
+            217,
+            215,
+            251,
+            244,
+            195
+          ],
+          "sessionIds": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        }
+      },
+      {
+        "trial": 1,
+        "order": [
+          "candidate",
+          "original"
+        ],
+        "candidate": {
+          "elapsedMs": 1519,
+          "queriesMs": [
+            338,
+            248,
+            211,
+            303,
+            227,
+            189
+          ],
+          "sessionIds": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        "original": {
+          "elapsedMs": 1826,
+          "queriesMs": [
+            244,
+            176,
+            182,
+            210,
+            218,
+            794
+          ],
+          "sessionIds": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        }
+      },
+      {
+        "trial": 2,
+        "order": [
+          "original",
+          "candidate"
+        ],
+        "original": {
+          "elapsedMs": 1996,
+          "queriesMs": [
+            329,
+            224,
+            254,
+            254,
+            224,
+            707
+          ],
+          "sessionIds": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        "candidate": {
+          "elapsedMs": 1256,
+          "queriesMs": [
+            329,
+            195,
+            208,
+            220,
+            166,
+            134
+          ],
+          "sessionIds": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        }
+      },
+      {
+        "trial": 3,
+        "order": [
+          "candidate",
+          "original"
+        ],
+        "candidate": {
+          "elapsedMs": 1377,
+          "queriesMs": [
+            274,
+            212,
+            177,
+            273,
+            254,
+            183
+          ],
+          "sessionIds": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        "original": {
+          "elapsedMs": 2531,
+          "queriesMs": [
+            290,
+            224,
+            228,
+            278,
+            280,
+            1229
+          ],
+          "sessionIds": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        }
+      },
+      {
+        "trial": 4,
+        "order": [
+          "original",
+          "candidate"
+        ],
+        "original": {
+          "elapsedMs": 2539,
+          "queriesMs": [
+            384,
+            244,
+            240,
+            478,
+            299,
+            892
+          ],
+          "sessionIds": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        "candidate": {
+          "elapsedMs": 2003,
+          "queriesMs": [
+            367,
+            397,
+            389,
+            305,
+            281,
+            259
+          ],
+          "sessionIds": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        }
+      }
+    ]
+  },
+  "compiledTrial": {
+    "scope": {
+      "from": 0,
+      "to": 1796805820528
+    },
+    "cases": [
+      {
+        "basis": "api",
+        "scope": {
+          "from": 0,
+          "to": 1796805820528
+        },
+        "allCalls": 486000,
+        "sessions": 10
+      },
+      {
+        "basis": "api",
+        "scope": {
+          "from": 1796201020527,
+          "to": 1796805820528
+        },
+        "allCalls": 20370,
+        "sessions": 10
+      },
+      {
+        "basis": "api",
+        "scope": {
+          "from": 0,
+          "to": 1796805820528,
+          "sourceId": 1
+        },
+        "allCalls": 121500,
+        "sessions": 10
+      },
+      {
+        "basis": "api",
+        "scope": {
+          "from": 0,
+          "to": 1796805820528,
+          "provider": "openai"
+        },
+        "allCalls": 243000,
+        "sessions": 10
+      },
+      {
+        "basis": "api",
+        "scope": {
+          "from": 0,
+          "to": 1796805820528,
+          "project": "Project 4"
+        },
+        "allCalls": 13500,
+        "sessions": 10
+      },
+      {
+        "basis": "api",
+        "scope": {
+          "from": 0,
+          "to": 1796805820528,
+          "sessionId": 1
+        },
+        "allCalls": 270,
+        "sessions": 1
+      },
+      {
+        "basis": "api",
+        "scope": {
+          "from": 0,
+          "to": 1796805820528,
+          "harness": "codex"
+        },
+        "allCalls": 121500,
+        "sessions": 10
+      },
+      {
+        "basis": "api",
+        "scope": {
+          "from": 0,
+          "to": 1796805820528,
+          "sourceId": 99
+        },
+        "allCalls": 0,
+        "sessions": 0
+      },
+      {
+        "basis": "native",
+        "scope": {
+          "from": 0,
+          "to": 1796805820528
+        },
+        "allCalls": 486000,
+        "sessions": 0
+      },
+      {
+        "basis": "native",
+        "scope": {
+          "from": 1796201020527,
+          "to": 1796805820528
+        },
+        "allCalls": 20370,
+        "sessions": 0
+      },
+      {
+        "basis": "native",
+        "scope": {
+          "from": 0,
+          "to": 1796805820528,
+          "sourceId": 1
+        },
+        "allCalls": 121500,
+        "sessions": 0
+      },
+      {
+        "basis": "native",
+        "scope": {
+          "from": 0,
+          "to": 1796805820528,
+          "provider": "openai"
+        },
+        "allCalls": 243000,
+        "sessions": 0
+      },
+      {
+        "basis": "native",
+        "scope": {
+          "from": 0,
+          "to": 1796805820528,
+          "project": "Project 4"
+        },
+        "allCalls": 13500,
+        "sessions": 0
+      },
+      {
+        "basis": "native",
+        "scope": {
+          "from": 0,
+          "to": 1796805820528,
+          "sessionId": 1
+        },
+        "allCalls": 270,
+        "sessions": 0
+      },
+      {
+        "basis": "native",
+        "scope": {
+          "from": 0,
+          "to": 1796805820528,
+          "harness": "codex"
+        },
+        "allCalls": 121500,
+        "sessions": 0
+      },
+      {
+        "basis": "native",
+        "scope": {
+          "from": 0,
+          "to": 1796805820528,
+          "sourceId": 99
+        },
+        "allCalls": 0,
+        "sessions": 0
+      }
+    ],
+    "samples": [
+      {
+        "trial": 0,
+        "order": [
+          "original",
+          "candidate"
+        ],
+        "original": {
+          "elapsedMs": 7538,
+          "queriesMs": [
+            1579,
+            1270,
+            631,
+            1026,
+            913,
+            2110
+          ],
+          "sessionIds": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        "candidate": {
+          "elapsedMs": 2191,
+          "queriesMs": [
+            414,
+            316,
+            312,
+            407,
+            396,
+            344
+          ],
+          "sessionIds": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        }
+      },
+      {
+        "trial": 1,
+        "order": [
+          "candidate",
+          "original"
+        ],
+        "candidate": {
+          "elapsedMs": 2470,
+          "queriesMs": [
+            415,
+            366,
+            312,
+            337,
+            511,
+            525
+          ],
+          "sessionIds": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        "original": {
+          "elapsedMs": 5639,
+          "queriesMs": [
+            1492,
+            650,
+            829,
+            902,
+            344,
+            1415
+          ],
+          "sessionIds": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        }
+      },
+      {
+        "trial": 2,
+        "order": [
+          "original",
+          "candidate"
+        ],
+        "original": {
+          "elapsedMs": 4227,
+          "queriesMs": [
+            456,
+            314,
+            285,
+            667,
+            1118,
+            1381
+          ],
+          "sessionIds": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        "candidate": {
+          "elapsedMs": 3604,
+          "queriesMs": [
+            805,
+            427,
+            540,
+            938,
+            558,
+            331
+          ],
+          "sessionIds": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        }
+      },
+      {
+        "trial": 3,
+        "order": [
+          "candidate",
+          "original"
+        ],
+        "candidate": {
+          "elapsedMs": 4969,
+          "queriesMs": [
+            773,
+            929,
+            664,
+            1078,
+            1017,
+            501
+          ],
+          "sessionIds": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        "original": {
+          "elapsedMs": 3222,
+          "queriesMs": [
+            670,
+            316,
+            300,
+            583,
+            420,
+            927
+          ],
+          "sessionIds": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        }
+      },
+      {
+        "trial": 4,
+        "order": [
+          "original",
+          "candidate"
+        ],
+        "original": {
+          "elapsedMs": 5482,
+          "queriesMs": [
+            327,
+            337,
+            534,
+            847,
+            664,
+            2763
+          ],
+          "sessionIds": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        "candidate": {
+          "elapsedMs": 2883,
+          "queriesMs": [
+            625,
+            309,
+            333,
+            925,
+            471,
+            217
+          ],
+          "sessionIds": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        }
+      }
+    ]
+  },
+  "validation": {
+    "daemonBuild": "passed",
+    "daemonTests": 169,
+    "costTests": 7,
+    "browser": "158.0.8127.107",
+    "tolerance": {
+      "maxChannelDelta": 10,
+      "maxChangedPixelFraction": 5E-05,
+      "masks": false
+    },
+    "screenshotPairs": [
+      {
+        "page": "cost",
+        "lang": "en",
+        "theme": "dark",
+        "filename": "cost-en-dark.png",
+        "sha256": "b554961bd63bbd6fc102541c0fe04a9f658abd932d84faa48410532b980503c1",
+        "repeatSha256": "b554961bd63bbd6fc102541c0fe04a9f658abd932d84faa48410532b980503c1",
+        "changedPixels": 0,
+        "maxChannelDelta": 0
+      },
+      {
+        "page": "cost",
+        "lang": "en",
+        "theme": "light",
+        "filename": "cost-en-light.png",
+        "sha256": "43ba3dbdd00286516dc1ddf6d27dca30cea6b10bc68bb7aa588bf55574d96d9e",
+        "repeatSha256": "43ba3dbdd00286516dc1ddf6d27dca30cea6b10bc68bb7aa588bf55574d96d9e",
+        "changedPixels": 0,
+        "maxChannelDelta": 0
+      },
+      {
+        "page": "cost",
+        "lang": "th",
+        "theme": "dark",
+        "filename": "cost-th-dark.png",
+        "sha256": "5eeb33acb998a1449c89f05b2efe1a23454be7443662804adebbb614e318b6af",
+        "repeatSha256": "5eeb33acb998a1449c89f05b2efe1a23454be7443662804adebbb614e318b6af",
+        "changedPixels": 0,
+        "maxChannelDelta": 0
+      },
+      {
+        "page": "cost",
+        "lang": "th",
+        "theme": "light",
+        "filename": "cost-th-light.png",
+        "sha256": "01496e7760629dfa8b58fe778f36181f0f9bbc79b49d9cbf82bb41d20f72881f",
+        "repeatSha256": "01496e7760629dfa8b58fe778f36181f0f9bbc79b49d9cbf82bb41d20f72881f",
+        "changedPixels": 0,
+        "maxChannelDelta": 0
+      }
+    ],
+    "baselineCaptureComparison": [
+      {
+        "filename": "cost-en-dark.png",
+        "sha256": "b554961bd63bbd6fc102541c0fe04a9f658abd932d84faa48410532b980503c1",
+        "byteIdentical": true
+      },
+      {
+        "filename": "cost-en-light.png",
+        "sha256": "43ba3dbdd00286516dc1ddf6d27dca30cea6b10bc68bb7aa588bf55574d96d9e",
+        "byteIdentical": true
+      },
+      {
+        "filename": "cost-th-dark.png",
+        "sha256": "5eeb33acb998a1449c89f05b2efe1a23454be7443662804adebbb614e318b6af",
+        "byteIdentical": true
+      },
+      {
+        "filename": "cost-th-light.png",
+        "sha256": "01496e7760629dfa8b58fe778f36181f0f9bbc79b49d9cbf82bb41d20f72881f",
+        "byteIdentical": true
+      }
+    ]
+  }
+}

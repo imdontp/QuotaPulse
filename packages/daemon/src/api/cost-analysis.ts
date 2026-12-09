@@ -57,15 +57,30 @@ export function costAnalysis(db: DB, scope: UsageScope, basis: CostBasis, bucket
       GROUP BY sess.project ORDER BY amount DESC, project ASC`).all(where.params);
     const sessionModel = `CASE WHEN ${qualifies} THEN NULLIF(u.model, '') END`;
     const sessionProvider = `CASE WHEN ${qualifies} THEN NULLIF(u.provider, '') END`;
-    const sessionRows = db.prepare(`SELECT sess.id AS sessionKey, sess.native_session_id AS nativeSessionId,
-      sess.project, s.harness, s.display_name AS sourceName, MAX(u.ts) AS lastObservedAt,
+    // Rank on the selected monetary basis, then calculate display facts for only the displayed sessions.
+    const sessionRows = db.prepare(`WITH ranked AS MATERIALIZED (
+      SELECT sess.id AS sessionKey, SUM(${amount}) AS amount, SUM(${calls}) AS pricedCalls,
+        MAX(u.ts) AS lastObservedAt
+      ${from} AND sess.id IS NOT NULL
+      GROUP BY sess.id HAVING pricedCalls > 0
+      ORDER BY amount DESC, lastObservedAt DESC, sess.id DESC LIMIT 10
+    )
+    SELECT ranked.sessionKey, sess.native_session_id AS nativeSessionId,
+      sess.project, s.harness, s.display_name AS sourceName,
+      ranked.lastObservedAt, ranked.amount, ranked.pricedCalls,
       MIN(${sessionModel}) AS firstModel, MAX(${sessionModel}) AS lastModel,
       MAX(CASE WHEN ${qualifies} AND NULLIF(u.model, '') IS NULL THEN 1 ELSE 0 END) AS missingModel,
       MIN(${sessionProvider}) AS firstProvider, MAX(${sessionProvider}) AS lastProvider,
       MAX(CASE WHEN ${qualifies} AND NULLIF(u.provider, '') IS NULL THEN 1 ELSE 0 END) AS missingProvider,
-      ${facts} ${from} AND sess.id IS NOT NULL
-      GROUP BY sess.id HAVING pricedCalls > 0
-      ORDER BY amount DESC, lastObservedAt DESC, sess.id DESC LIMIT 10`).all(where.params) as SessionCostRow[];
+      COALESCE(SUM(${tokens}),0) AS pricedTokens, COALESCE(SUM(u.call_count),0) AS allCalls,
+      COALESCE(SUM(u.total_tokens),0) AS allTokens, 1 AS sessions
+    FROM ranked
+    CROSS JOIN usage_event u ON u.session_id = ranked.sessionKey
+    JOIN session sess ON sess.id = ranked.sessionKey
+    JOIN source s ON s.id = u.source_id
+    WHERE ${where.sql}
+    GROUP BY ranked.sessionKey
+    ORDER BY ranked.amount DESC, ranked.lastObservedAt DESC, ranked.sessionKey DESC`).all(where.params) as SessionCostRow[];
     const sessions = sessionRows.map(({ firstModel, lastModel, missingModel, firstProvider, lastProvider, missingProvider, ...row }) => ({
       ...row,
       pricedModel: firstModel !== lastModel ? { kind: 'mixed' as const }
