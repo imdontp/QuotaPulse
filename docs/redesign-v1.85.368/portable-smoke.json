@@ -1,0 +1,30 @@
+{
+  "WindowsPowerShell": {
+    "port": 7874,
+    "cases": [
+      "start WhatIf",
+      "authenticated daemon health and tray",
+      "stop WhatIf",
+      "owned process shutdown and database retention",
+      "portable restart"
+    ],
+    "shell": "5.1.26100.9168",
+    "freshProfile": false,
+    "readers": "off",
+    "status": "passed"
+  },
+  "PowerShell7": {
+    "cases": [
+      "start WhatIf",
+      "authenticated daemon health and tray",
+      "stop WhatIf",
+      "owned process shutdown and database retention",
+      "portable restart"
+    ],
+    "readers": "off",
+    "status": "passed",
+    "freshProfile": false,
+    "shell": "7.7.0",
+    "port": 7873
+  }
+}

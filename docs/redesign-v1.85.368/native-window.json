@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "sourceCommit": "90cf7bfecd6707acb686b62a0d0d35304ed4a1af",
+  "archiveSha256": "09231b7cd9378123276d5311dd734182a36c21411238302a1e90a85a756cc2c2",
+  "productionIndexSha256": "8adbaf2d3e7ef2bd52a562e6113e18d2d63101760d68f7d5aeea08a32c2bb3f9",
+  "initialSize": [
+    1371,
+    887
+  ],
+  "updatedSize": [
+    1461,
+    877
+  ],
+  "checks": [
+    "packaged popup-to-dashboard bridge",
+    "isolated Electron userData",
+    "saved size hydration",
+    "native size and stored preferences updated from Settings",
+    "reload preserves window size",
+    "no renderer or preload errors"
+  ]
+}
