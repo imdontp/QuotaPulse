@@ -1,0 +1,45 @@
+{
+  "status": "failed raster tolerance",
+  "archiveSha256": "c5f34435ccf5225e9f88e861a60439ee1c99df21636083e852b3945f08750de5",
+  "productionIndexSha256": "fa048d0517e991c3a7815e2bbc0fee79c2e4498b9287215f44a5b93c30ea7a3e",
+  "browser": "159.0.8154.59",
+  "rendererArgs": [
+    "--disable-gpu",
+    "--deterministic-mode",
+    "--disable-skia-runtime-opts",
+    "--force-color-profile=srgb"
+  ],
+  "languages": [
+    "en",
+    "th"
+  ],
+  "themes": [
+    "dark",
+    "light"
+  ],
+  "tolerance": {
+    "maxChannelDelta": 10,
+    "maxChangedPixelFraction": 5e-05,
+    "masks": false
+  },
+  "pairs": 40,
+  "byteIdenticalPairs": 31,
+  "withinTolerancePairs": 39,
+  "failures": [
+    {
+      "filename": "history-selected-en-dark.png",
+      "changedPixels": 122,
+      "maxChannelDelta": 2,
+      "pixelCount": 1573352,
+      "differenceBounds": {
+        "left": 17,
+        "top": 20,
+        "rightExclusive": 1516,
+        "bottomExclusive": 925
+      },
+      "changedFraction": 7.754145289801646e-05,
+      "firstSha256": "43b037a9263ab2a744ba83be62048c59303ecc0a60323ce7b0a43580bcbcec4a",
+      "repeatSha256": "5b63b198b0eb864afcef5f32193da89a54f083a5bc24a063e307826c2f7e6e75"
+    }
+  ]
+}
