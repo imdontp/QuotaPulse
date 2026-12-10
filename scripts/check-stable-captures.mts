@@ -1898,7 +1898,7 @@ async function checkShellAccess(page: Page, destination: string, lang: string, t
     assert.ok(valueBox && labelBox && valueBox.y + valueBox.height <= labelBox.y, 'Quick-stat count is not above its label');
   }
   assert.equal(await page.locator('.qp-sidebar-brand').count(), 1);
-  for (const width of [originalViewport.width, 390, 900, 1280]) {
+  for (const width of [originalViewport.width, 390, 900, 1280, 1440]) {
     await page.setViewportSize({ width, height: originalViewport.height });
     const header = await page.locator('.qp-topbar').boundingBox();
     const brand = await page.locator('.qp-topbar .qp-brand').boundingBox();
