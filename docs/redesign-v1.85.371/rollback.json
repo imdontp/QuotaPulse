@@ -1,0 +1,55 @@
+{
+  "stages": [
+    {
+      "quotaReturnedFullOverview": false,
+      "stage": "installed",
+      "indexSha256": "da61311195b1e01021b46b8e401d0727a1a8987acf7bf1e222e438441efc477f",
+      "amount": 3.25,
+      "plotFrom": null,
+      "quotaRequiresToken": true,
+      "checkpoint": "v1.85.370-review370",
+      "profileSha256": "3e7be678e33a9703d13ac95ac59b9715df0f8057b4826d6b8b5acc88811fbdfc",
+      "tokens": 75,
+      "archiveSha256": "37e3758467e153c67d29c5ad75407f52a267770594b7d03abd77935e9fe4c5a7"
+    },
+    {
+      "quotaReturnedFullOverview": false,
+      "stage": "upgrade",
+      "indexSha256": "fa048d0517e991c3a7815e2bbc0fee79c2e4498b9287215f44a5b93c30ea7a3e",
+      "amount": 3.25,
+      "plotFrom": 1743465600000,
+      "quotaRequiresToken": true,
+      "checkpoint": "v1.85.371-review371",
+      "profileSha256": "3e7be678e33a9703d13ac95ac59b9715df0f8057b4826d6b8b5acc88811fbdfc",
+      "tokens": 75,
+      "archiveSha256": "c5f34435ccf5225e9f88e861a60439ee1c99df21636083e852b3945f08750de5"
+    },
+    {
+      "quotaReturnedFullOverview": false,
+      "stage": "rollback",
+      "indexSha256": "da61311195b1e01021b46b8e401d0727a1a8987acf7bf1e222e438441efc477f",
+      "amount": 3.25,
+      "plotFrom": null,
+      "quotaRequiresToken": true,
+      "checkpoint": "v1.85.370-review370",
+      "profileSha256": "3e7be678e33a9703d13ac95ac59b9715df0f8057b4826d6b8b5acc88811fbdfc",
+      "tokens": 75,
+      "archiveSha256": "37e3758467e153c67d29c5ad75407f52a267770594b7d03abd77935e9fe4c5a7"
+    },
+    {
+      "quotaReturnedFullOverview": false,
+      "stage": "recover",
+      "indexSha256": "fa048d0517e991c3a7815e2bbc0fee79c2e4498b9287215f44a5b93c30ea7a3e",
+      "amount": 3.25,
+      "plotFrom": 1743465600000,
+      "quotaRequiresToken": true,
+      "checkpoint": "v1.85.371-review371",
+      "profileSha256": "3e7be678e33a9703d13ac95ac59b9715df0f8057b4826d6b8b5acc88811fbdfc",
+      "tokens": 75,
+      "archiveSha256": "c5f34435ccf5225e9f88e861a60439ee1c99df21636083e852b3945f08750de5"
+    }
+  ],
+  "installation": "C:\\Users\\TH12367283\\Projects\\QuotaPulse\\tmp\\review371-install-ec63b403",
+  "schema": 7,
+  "status": "passed"
+}
