@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "archiveSha256": "37e3758467e153c67d29c5ad75407f52a267770594b7d03abd77935e9fe4c5a7",
+  "productionIndexSha256": "da61311195b1e01021b46b8e401d0727a1a8987acf7bf1e222e438441efc477f",
+  "sourceCommit": "0477d80fd52eff66648da0b3c45c9e71a308ede4",
+  "checks": [
+    "Packaged popup-to-dashboard bridge and isolated profile",
+    "Window size persisted across native resize and reload",
+    "Model trend changed from 150 tokens to 2 calls by keyboard with focus and route preserved",
+    "Alerts rendered 52% and 63% observed points and 50%, 80%, 95% threshold guides",
+    "Alerts sample table opened by keyboard and contained two rows"
+  ],
+  "runner": "tmp/check-review370-native.mts",
+  "log": "tmp/review370-native.log"
+}

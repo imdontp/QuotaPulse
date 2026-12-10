@@ -1,0 +1,73 @@
+{
+  "productionIndexSha256": "da61311195b1e01021b46b8e401d0727a1a8987acf7bf1e222e438441efc477f",
+  "browser": "158.0.8127.107",
+  "tolerance": {
+    "maxChannelDelta": 10,
+    "maxChangedPixelFraction": 5E-05,
+    "masks": false
+  },
+  "quotaChecks": [
+    {
+      "page": "overview",
+      "lang": "en",
+      "theme": "dark",
+      "segments": 5,
+      "samples": 50,
+      "unknown": 4
+    },
+    {
+      "page": "overview",
+      "lang": "en",
+      "theme": "light",
+      "segments": 5,
+      "samples": 50,
+      "unknown": 4
+    },
+    {
+      "page": "overview",
+      "lang": "th",
+      "theme": "dark",
+      "segments": 5,
+      "samples": 50,
+      "unknown": 4
+    },
+    {
+      "page": "overview",
+      "lang": "th",
+      "theme": "light",
+      "segments": 5,
+      "samples": 50,
+      "unknown": 4
+    }
+  ],
+  "cases": [
+    {
+      "filename": "overview-en-dark.png",
+      "sha256": "f69117f2016e429e38a39773bbce6001531d4cfc73986c487d42826c4070d1f0",
+      "repeatSha256": "f69117f2016e429e38a39773bbce6001531d4cfc73986c487d42826c4070d1f0",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "filename": "overview-en-light.png",
+      "sha256": "e72c8b80b1d200a6282093ad9ca439a3356838239a0f54746e6b0131bc372fa6",
+      "repeatSha256": "698a040bf9aa05a1cd007c1309767a041de8af10d98d135bb8eb1df855425654",
+      "changedPixels": 10,
+      "maxChannelDelta": 1
+    },
+    {
+      "filename": "overview-th-dark.png",
+      "sha256": "0fb8dda4c50029e55eec6f9382851d17c22277b172ebe046af00bc2264a56f4a",
+      "repeatSha256": "2fa1bff5792b4516d3c072d7776d25e7ed5f69ab29bda6e7d85edfb2b30b989c",
+      "changedPixels": 17,
+      "maxChannelDelta": 1
+    },
+    {
+      "filename": "overview-th-light.png",
+      "sha256": "72fe08ca32ed196dec714ba45bc3d742ad58eb6fa16375b8672d416b2fe7f109",
+      "repeatSha256": "5c6ed892a71dfde927f0f0dcd9fb44583f655d02e97f252c1154737637893091",
+      "changedPixels": 10,
+      "maxChannelDelta": 1
+    }
+  ]
+}

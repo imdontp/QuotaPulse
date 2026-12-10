@@ -1,0 +1,33 @@
+{
+  "status": "failed",
+  "productionIndexSha256": "4226b60d7bf268393a2295c04649d1f85e414e503d3c40005db5bd15b18fc211",
+  "browser": "158.0.8127.107",
+  "tolerance": {
+    "maxChannelDelta": 10,
+    "maxChangedPixelFraction": 5E-05,
+    "masks": false
+  },
+  "pairCount": 40,
+  "passingPairs": 37,
+  "failures": [
+    {
+      "filename": "history-selected-en-dark.png",
+      "changedPixels": 146,
+      "maxChannelDelta": 2,
+      "pixelCount": 1573352
+    },
+    {
+      "filename": "history-selected-th-dark.png",
+      "changedPixels": 180,
+      "maxChannelDelta": 7,
+      "pixelCount": 1573352
+    },
+    {
+      "filename": "history-selected-th-light.png",
+      "changedPixels": 108,
+      "maxChannelDelta": 3,
+      "pixelCount": 1573352
+    }
+  ],
+  "diagnostic": "History opened first with the same Review369 web content and no raster masks."
+}

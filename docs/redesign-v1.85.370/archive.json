@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "checkpoint": "v1.85.370-review370",
+  "sourceCommit": "0477d80fd52eff66648da0b3c45c9e71a308ede4",
+  "archive": "C:\\Users\\TH12367283\\Projects\\QuotaPulse\\tmp\\releases\\QuotaPulse-v1.85.370-review370.zip",
+  "sha256": "37e3758467e153c67d29c5ad75407f52a267770594b7d03abd77935e9fe4c5a7",
+  "archiveBytes": 206605016,
+  "fileCount": 3168,
+  "verifiedExtractedEntries": 3168,
+  "priorReleaseMatchingEntries": 3073,
+  "changedDaemonEntries": [
+    "packages/daemon/dist/api/cost-analysis.js",
+    "packages/daemon/dist/api/cost-analysis.js.map"
+  ],
+  "containsAppProfile": false,
+  "uncompressedBytes": 453794737,
+  "indexSha256": "da61311195b1e01021b46b8e401d0727a1a8987acf7bf1e222e438441efc477f",
+  "arch": "x64",
+  "platform": "win32",
+  "requiredNodeAbi": "127"
+}
