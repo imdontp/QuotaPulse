@@ -329,7 +329,7 @@ export function HistorySection({ sources, harnesses = [], redesign = false, onSc
     }}>
       <div className="qp-history-detail-heading"><h2 id="history-detail-title">{t('history.detail')} <span>#{selected.event_id}</span></h2><Button className="qp-history-detail-close" variant="ghost" size="icon" aria-label={t('history.close')} title={t('history.close')} onClick={closeRail}><X size={16} aria-hidden="true"/></Button></div>
       {historySelectionOutsidePage(selection, snapshot) && <p className="qp-history-detail-outside" data-testid="history-selection-outside-page" role="status">{t('history.selectionOutsidePage')}</p>}
-      <HistoryRecordDetails key={selected.event_id} asOf={snapshot?.now} row={selected} harnessVendor={harnessVendor(selected)} basis={basis(selected)} date={date(selected.timestamp_ms)}/>
+      <HistoryRecordDetails key={selected.event_id} asOf={snapshot?.now} row={selected} harnessVendor={harnessVendor(selected)} basis={basis(selected)}/>
       <section className="qp-history-detail-actions" aria-label={t('history.relatedRecords')}>
         <h3>{t('history.relatedRecords')}</h3>
         <Button variant="ghost" className="qp-history-detail-action" onClick={() => void copyMetadata()}>

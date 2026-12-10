@@ -1,0 +1,582 @@
+{
+  "productionIndexSha256": "8d717211dad5968670b4efc058d1ef510026b654e8a63ee4238843c253a0f2ba",
+  "browser": "159.0.8154.59",
+  "tolerance": {
+    "maxChannelDelta": 10,
+    "maxChangedPixelFraction": 5E-05,
+    "masks": false
+  },
+  "cases": [
+    {
+      "page": "history",
+      "lang": "en",
+      "theme": "dark",
+      "filename": "history-en-dark.png",
+      "sha256": "e7bb2742146d1fcffab6031f43c4be57d12d6264d984297deb5dfbcfa3ce607b",
+      "repeatSha256": "5b63b198b0eb864afcef5f32193da89a54f083a5bc24a063e307826c2f7e6e75",
+      "changedPixels": 25,
+      "maxChannelDelta": 1
+    },
+    {
+      "page": "history-selected",
+      "lang": "en",
+      "theme": "dark",
+      "filename": "history-selected-en-dark.png",
+      "sha256": "5a292189797dbc8165e4c149d3fb299c54e1ae63e10887a5c237d3c483db49e9",
+      "repeatSha256": "43b037a9263ab2a744ba83be62048c59303ecc0a60323ce7b0a43580bcbcec4a",
+      "changedPixels": 25,
+      "maxChannelDelta": 1
+    },
+    {
+      "page": "history",
+      "lang": "en",
+      "theme": "light",
+      "filename": "history-en-light.png",
+      "sha256": "97bf2c42401f64a48da6ba0c27244429c2e23b7f73f4ca4bea8846a63141a57c",
+      "repeatSha256": "97bf2c42401f64a48da6ba0c27244429c2e23b7f73f4ca4bea8846a63141a57c",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "page": "history-selected",
+      "lang": "en",
+      "theme": "light",
+      "filename": "history-selected-en-light.png",
+      "sha256": "673afdcf165583acb4079923f791c9957bf8ccfc88986a3af9d0743b21d20528",
+      "repeatSha256": "673afdcf165583acb4079923f791c9957bf8ccfc88986a3af9d0743b21d20528",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "page": "history",
+      "lang": "th",
+      "theme": "dark",
+      "filename": "history-th-dark.png",
+      "sha256": "42488499fabbd94e4a85cdb2dda4f1207995741afda1c7eee24c217e0d300d19",
+      "repeatSha256": "8c1c4af2b661533f55b8b307c0b93065cfb8798fde772cde612696c2ed34c9df",
+      "changedPixels": 2,
+      "maxChannelDelta": 2
+    },
+    {
+      "page": "history-selected",
+      "lang": "th",
+      "theme": "dark",
+      "filename": "history-selected-th-dark.png",
+      "sha256": "2955651e9f86766823bf70b66d44fecdee70280aa72565ce5145c884674b445a",
+      "repeatSha256": "2955651e9f86766823bf70b66d44fecdee70280aa72565ce5145c884674b445a",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "page": "history",
+      "lang": "th",
+      "theme": "light",
+      "filename": "history-th-light.png",
+      "sha256": "965a4ca82a46d833ec144bb53f0318b51b9acb175b7f9a66ec2342f468257616",
+      "repeatSha256": "965a4ca82a46d833ec144bb53f0318b51b9acb175b7f9a66ec2342f468257616",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "page": "history-selected",
+      "lang": "th",
+      "theme": "light",
+      "filename": "history-selected-th-light.png",
+      "sha256": "549cf641d2ceec3ce9d794665251b39660b7644da4a4f902286e01a6c542acdb",
+      "repeatSha256": "965a4ca82a46d833ec144bb53f0318b51b9acb175b7f9a66ec2342f468257616",
+      "changedPixels": 108,
+      "maxChannelDelta": 3
+    }
+  ],
+  "failures": [
+    {
+      "filename": "history-selected-th-light.png",
+      "changedPixels": 108,
+      "maxChannelDelta": 3,
+      "pixelCount": 1573352
+    }
+  ],
+  "recurrentThaiLightPixels": {
+    "referenceIndexSha256": "4226b60d7bf268393a2295c04649d1f85e414e503d3c40005db5bd15b18fc211",
+    "referenceBrowser": "158.0.8127.107",
+    "referenceCapture": "Review369 full replay with History first",
+    "sameChangedCoordinates": 108,
+    "sameRgbValuesWithInitialAndRepeatSwapped": 108
+  },
+  "thaiLightRendererTrials": [
+    {
+      "mode": "control",
+      "trial": 1,
+      "pass": true,
+      "changedPixels": [
+        {
+          "filename": "history-th-light.png",
+          "changedPixels": 0,
+          "maxChannelDelta": 0
+        },
+        {
+          "filename": "history-selected-th-light.png",
+          "changedPixels": 0,
+          "maxChannelDelta": 0
+        }
+      ],
+      "rasterThreads": null
+    },
+    {
+      "mode": "control",
+      "trial": 2,
+      "pass": false,
+      "changedPixels": [
+        {
+          "filename": "history-th-light.png",
+          "changedPixels": 0,
+          "maxChannelDelta": 0
+        },
+        {
+          "filename": "history-selected-th-light.png",
+          "changedPixels": 108,
+          "maxChannelDelta": 3
+        }
+      ],
+      "rasterThreads": null
+    },
+    {
+      "mode": "control",
+      "trial": 3,
+      "pass": true,
+      "changedPixels": [
+        {
+          "filename": "history-th-light.png",
+          "changedPixels": 0,
+          "maxChannelDelta": 0
+        },
+        {
+          "filename": "history-selected-th-light.png",
+          "changedPixels": 0,
+          "maxChannelDelta": 0
+        }
+      ],
+      "rasterThreads": null
+    },
+    {
+      "mode": "thread",
+      "trial": 1,
+      "pass": true,
+      "changedPixels": [
+        {
+          "filename": "history-th-light.png",
+          "changedPixels": 0,
+          "maxChannelDelta": 0
+        },
+        {
+          "filename": "history-selected-th-light.png",
+          "changedPixels": 0,
+          "maxChannelDelta": 0
+        }
+      ],
+      "rasterThreads": 1
+    },
+    {
+      "mode": "thread",
+      "trial": 2,
+      "pass": true,
+      "changedPixels": [
+        {
+          "filename": "history-th-light.png",
+          "changedPixels": 0,
+          "maxChannelDelta": 0
+        },
+        {
+          "filename": "history-selected-th-light.png",
+          "changedPixels": 0,
+          "maxChannelDelta": 0
+        }
+      ],
+      "rasterThreads": 1
+    },
+    {
+      "mode": "thread",
+      "trial": 3,
+      "pass": true,
+      "changedPixels": [
+        {
+          "filename": "history-th-light.png",
+          "changedPixels": 0,
+          "maxChannelDelta": 0
+        },
+        {
+          "filename": "history-selected-th-light.png",
+          "changedPixels": 0,
+          "maxChannelDelta": 0
+        }
+      ],
+      "rasterThreads": 1
+    }
+  ],
+  "standardRetry": {
+    "passingPairs": 5,
+    "failures": [
+      {
+        "filename": "history-selected-en-dark.png",
+        "changedPixels": 191,
+        "maxChannelDelta": 7,
+        "pixelCount": 1573352
+      },
+      {
+        "filename": "history-th-light.png",
+        "changedPixels": 79,
+        "maxChannelDelta": 2,
+        "pixelCount": 1573352
+      },
+      {
+        "filename": "history-selected-th-light.png",
+        "changedPixels": 79,
+        "maxChannelDelta": 2,
+        "pixelCount": 1573352
+      }
+    ]
+  },
+  "singleRasterThreadFullHistoryTrial": {
+    "passingPairs": 7,
+    "failures": [
+      {
+        "filename": "history-selected-th-dark.png",
+        "changedPixels": 156,
+        "maxChannelDelta": 7,
+        "pixelCount": 1573352
+      }
+    ],
+    "flag": "--num-raster-threads=1"
+  },
+  "integratedCanonicalCaptures": {
+    "browser": "159.0.8154.59",
+    "productionIndexSha256": "8d717211dad5968670b4efc058d1ef510026b654e8a63ee4238843c253a0f2ba",
+    "comparisonBaseline": "Review370 packaged capture",
+    "cases": [
+      {
+        "route": "overview",
+        "viewport": {
+          "width": 1586,
+          "height": 992
+        },
+        "repeatedIdentically": true,
+        "changedPixels": 0,
+        "maxChannelDelta": 0
+      },
+      {
+        "route": "live",
+        "viewport": {
+          "width": 1672,
+          "height": 941
+        },
+        "repeatedIdentically": true,
+        "changedPixels": 0,
+        "maxChannelDelta": 0
+      },
+      {
+        "route": "projects",
+        "viewport": {
+          "width": 1672,
+          "height": 941
+        },
+        "repeatedIdentically": true,
+        "changedPixels": 0,
+        "maxChannelDelta": 0
+      },
+      {
+        "route": "models",
+        "viewport": {
+          "width": 1672,
+          "height": 941
+        },
+        "repeatedIdentically": true,
+        "changedPixels": 1,
+        "maxChannelDelta": 1
+      },
+      {
+        "route": "history",
+        "viewport": {
+          "width": 1672,
+          "height": 941
+        },
+        "repeatedIdentically": true,
+        "changedPixels": 211280,
+        "maxChannelDelta": 232
+      },
+      {
+        "route": "alerts",
+        "viewport": {
+          "width": 1672,
+          "height": 941
+        },
+        "repeatedIdentically": true,
+        "changedPixels": 0,
+        "maxChannelDelta": 0
+      },
+      {
+        "route": "providers",
+        "viewport": {
+          "width": 1672,
+          "height": 941
+        },
+        "repeatedIdentically": true,
+        "changedPixels": 4515,
+        "maxChannelDelta": 143
+      },
+      {
+        "route": "cost",
+        "viewport": {
+          "width": 1672,
+          "height": 941
+        },
+        "repeatedIdentically": true,
+        "changedPixels": 154,
+        "maxChannelDelta": 231
+      }
+    ]
+  },
+  "sameBrowserIntegratedComparison": {
+    "browser": "159.0.8154.59",
+    "baselineIndexSha256": "da61311195b1e01021b46b8e401d0727a1a8987acf7bf1e222e438441efc477f",
+    "productionIndexSha256": "8d717211dad5968670b4efc058d1ef510026b654e8a63ee4238843c253a0f2ba",
+    "cases": [
+      {
+        "route": "overview",
+        "repeatedIdentically": true,
+        "changedPixels": 9244,
+        "maxChannelDelta": 9,
+        "changedPixelExtent": [
+          581,
+          87,
+          888,
+          396
+        ]
+      },
+      {
+        "route": "live",
+        "repeatedIdentically": true,
+        "changedPixels": 0,
+        "maxChannelDelta": 0,
+        "changedPixelExtent": null
+      },
+      {
+        "route": "projects",
+        "repeatedIdentically": true,
+        "changedPixels": 0,
+        "maxChannelDelta": 0,
+        "changedPixelExtent": null
+      },
+      {
+        "route": "models",
+        "repeatedIdentically": true,
+        "changedPixels": 1,
+        "maxChannelDelta": 1,
+        "changedPixelExtent": [
+          1077,
+          533,
+          1077,
+          533
+        ]
+      },
+      {
+        "route": "history",
+        "repeatedIdentically": true,
+        "changedPixels": 211280,
+        "maxChannelDelta": 232,
+        "changedPixelExtent": [
+          1376,
+          60,
+          1663,
+          926
+        ]
+      },
+      {
+        "route": "alerts",
+        "repeatedIdentically": true,
+        "changedPixels": 0,
+        "maxChannelDelta": 0,
+        "changedPixelExtent": null
+      },
+      {
+        "route": "providers",
+        "repeatedIdentically": true,
+        "changedPixels": 4515,
+        "maxChannelDelta": 143,
+        "changedPixelExtent": [
+          742,
+          639,
+          803,
+          714
+        ]
+      },
+      {
+        "route": "cost",
+        "repeatedIdentically": true,
+        "changedPixels": 0,
+        "maxChannelDelta": 0,
+        "changedPixelExtent": null
+      }
+    ]
+  },
+  "compiledCompatibility": {
+    "status": "passed",
+    "renderer": "served production assets from the local daemon",
+    "viewportWidths": [
+      390,
+      900,
+      1280,
+      1440
+    ],
+    "routesPerCombination": 9,
+    "localeThemeCombinations": 4,
+    "log": "tmp/history371-privacy-final.log"
+  },
+  "partialRasterDisabledTrials": [
+    {
+      "browser": "159.0.8154.59",
+      "rendererArgs": [
+        "--disable-gpu",
+        "--deterministic-mode",
+        "--disable-skia-runtime-opts",
+        "--force-color-profile=srgb",
+        "--disable-partial-raster"
+      ],
+      "tolerance": {
+        "maxChannelDelta": 10,
+        "maxChangedPixelFraction": 5E-05,
+        "masks": false
+      },
+      "cases": [
+        {
+          "filename": "history-en-dark.png",
+          "sha256": "5b63b198b0eb864afcef5f32193da89a54f083a5bc24a063e307826c2f7e6e75",
+          "repeatSha256": "5b63b198b0eb864afcef5f32193da89a54f083a5bc24a063e307826c2f7e6e75",
+          "changedPixels": 0,
+          "maxChannelDelta": 0
+        },
+        {
+          "filename": "history-selected-en-dark.png",
+          "sha256": "5b63b198b0eb864afcef5f32193da89a54f083a5bc24a063e307826c2f7e6e75",
+          "repeatSha256": "5b63b198b0eb864afcef5f32193da89a54f083a5bc24a063e307826c2f7e6e75",
+          "changedPixels": 0,
+          "maxChannelDelta": 0
+        },
+        {
+          "filename": "history-en-light.png",
+          "sha256": "1b5560fc6006eae815a8076d205bcb0a81ff96f43ac146e56a7e45ac4a4dd0d6",
+          "repeatSha256": "1b5560fc6006eae815a8076d205bcb0a81ff96f43ac146e56a7e45ac4a4dd0d6",
+          "changedPixels": 0,
+          "maxChannelDelta": 0
+        },
+        {
+          "filename": "history-selected-en-light.png",
+          "sha256": "1b5560fc6006eae815a8076d205bcb0a81ff96f43ac146e56a7e45ac4a4dd0d6",
+          "repeatSha256": "1b5560fc6006eae815a8076d205bcb0a81ff96f43ac146e56a7e45ac4a4dd0d6",
+          "changedPixels": 0,
+          "maxChannelDelta": 0
+        },
+        {
+          "filename": "history-th-dark.png",
+          "sha256": "42488499fabbd94e4a85cdb2dda4f1207995741afda1c7eee24c217e0d300d19",
+          "repeatSha256": "42488499fabbd94e4a85cdb2dda4f1207995741afda1c7eee24c217e0d300d19",
+          "changedPixels": 0,
+          "maxChannelDelta": 0
+        },
+        {
+          "filename": "history-selected-th-dark.png",
+          "sha256": "42488499fabbd94e4a85cdb2dda4f1207995741afda1c7eee24c217e0d300d19",
+          "repeatSha256": "42488499fabbd94e4a85cdb2dda4f1207995741afda1c7eee24c217e0d300d19",
+          "changedPixels": 0,
+          "maxChannelDelta": 0
+        },
+        {
+          "filename": "history-th-light.png",
+          "sha256": "965a4ca82a46d833ec144bb53f0318b51b9acb175b7f9a66ec2342f468257616",
+          "repeatSha256": "965a4ca82a46d833ec144bb53f0318b51b9acb175b7f9a66ec2342f468257616",
+          "changedPixels": 0,
+          "maxChannelDelta": 0
+        },
+        {
+          "filename": "history-selected-th-light.png",
+          "sha256": "965a4ca82a46d833ec144bb53f0318b51b9acb175b7f9a66ec2342f468257616",
+          "repeatSha256": "965a4ca82a46d833ec144bb53f0318b51b9acb175b7f9a66ec2342f468257616",
+          "changedPixels": 0,
+          "maxChannelDelta": 0
+        }
+      ]
+    },
+    {
+      "browser": "159.0.8154.59",
+      "rendererArgs": [
+        "--disable-gpu",
+        "--deterministic-mode",
+        "--disable-skia-runtime-opts",
+        "--force-color-profile=srgb",
+        "--disable-partial-raster"
+      ],
+      "tolerance": {
+        "maxChannelDelta": 10,
+        "maxChangedPixelFraction": 5E-05,
+        "masks": false
+      },
+      "cases": [
+        {
+          "filename": "history-en-dark.png",
+          "sha256": "5b63b198b0eb864afcef5f32193da89a54f083a5bc24a063e307826c2f7e6e75",
+          "repeatSha256": "5b63b198b0eb864afcef5f32193da89a54f083a5bc24a063e307826c2f7e6e75",
+          "changedPixels": 0,
+          "maxChannelDelta": 0
+        },
+        {
+          "filename": "history-selected-en-dark.png",
+          "sha256": "5b63b198b0eb864afcef5f32193da89a54f083a5bc24a063e307826c2f7e6e75",
+          "repeatSha256": "5b63b198b0eb864afcef5f32193da89a54f083a5bc24a063e307826c2f7e6e75",
+          "changedPixels": 0,
+          "maxChannelDelta": 0
+        },
+        {
+          "filename": "history-en-light.png",
+          "sha256": "1b5560fc6006eae815a8076d205bcb0a81ff96f43ac146e56a7e45ac4a4dd0d6",
+          "repeatSha256": "1b5560fc6006eae815a8076d205bcb0a81ff96f43ac146e56a7e45ac4a4dd0d6",
+          "changedPixels": 0,
+          "maxChannelDelta": 0
+        },
+        {
+          "filename": "history-selected-en-light.png",
+          "sha256": "1b5560fc6006eae815a8076d205bcb0a81ff96f43ac146e56a7e45ac4a4dd0d6",
+          "repeatSha256": "1b5560fc6006eae815a8076d205bcb0a81ff96f43ac146e56a7e45ac4a4dd0d6",
+          "changedPixels": 0,
+          "maxChannelDelta": 0
+        },
+        {
+          "filename": "history-th-dark.png",
+          "sha256": "42488499fabbd94e4a85cdb2dda4f1207995741afda1c7eee24c217e0d300d19",
+          "repeatSha256": "42488499fabbd94e4a85cdb2dda4f1207995741afda1c7eee24c217e0d300d19",
+          "changedPixels": 0,
+          "maxChannelDelta": 0
+        },
+        {
+          "filename": "history-selected-th-dark.png",
+          "sha256": "42488499fabbd94e4a85cdb2dda4f1207995741afda1c7eee24c217e0d300d19",
+          "repeatSha256": "42488499fabbd94e4a85cdb2dda4f1207995741afda1c7eee24c217e0d300d19",
+          "changedPixels": 0,
+          "maxChannelDelta": 0
+        },
+        {
+          "filename": "history-th-light.png",
+          "sha256": "965a4ca82a46d833ec144bb53f0318b51b9acb175b7f9a66ec2342f468257616",
+          "repeatSha256": "965a4ca82a46d833ec144bb53f0318b51b9acb175b7f9a66ec2342f468257616",
+          "changedPixels": 0,
+          "maxChannelDelta": 0
+        },
+        {
+          "filename": "history-selected-th-light.png",
+          "sha256": "965a4ca82a46d833ec144bb53f0318b51b9acb175b7f9a66ec2342f468257616",
+          "repeatSha256": "965a4ca82a46d833ec144bb53f0318b51b9acb175b7f9a66ec2342f468257616",
+          "changedPixels": 0,
+          "maxChannelDelta": 0
+        }
+      ]
+    }
+  ]
+}

@@ -968,6 +968,13 @@ async function checkHistoryDetails(page: Page, lang: string, theme: string, pass
   assert.equal(await history.locator('dialog').count(), 0, 'Redesign details use a nonmodal aside');
   assert.equal(await dialog.getAttribute('role'), null);
   assert.equal(await dialog.evaluate(element => element.tagName), 'ASIDE');
+  const recordedAt = dialog.locator('.qp-history-detail-record-meta time');
+  assert.equal(await recordedAt.getAttribute('datetime'), new Date(row.timestamp_ms).toISOString());
+  assert.equal(await recordedAt.innerText(), new Intl.DateTimeFormat(lang === 'th' ? 'th-TH' : 'en-US', {
+    timeZone: 'Asia/Bangkok', month: 'short', day: 'numeric', year: 'numeric',
+    hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23',
+  }).format(row.timestamp_ms));
+
   assert.equal(await history.locator('tr[data-selected=true]').count(), 1);
   assert.equal(await history.locator('tr[data-selected=true] button').innerText(), `#${eventId}`);
   const groups = dialog.locator('.qp-history-detail-groups section'); assert.equal(await groups.count(), 4);

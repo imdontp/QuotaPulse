@@ -17,11 +17,15 @@ function recordAge(timestamp: number, asOf: number | undefined, language: string
 }
 
 /** Render recorded, allowlisted metadata; never request prompt or source payloads. */
-export function HistoryRecordDetails({ row, harnessVendor, basis, date, asOf }: { asOf?: number; row: UsageEventRow; harnessVendor?: string; basis: string; date: string }) {
+export function HistoryRecordDetails({ row, harnessVendor, basis, asOf }: { asOf?: number; row: UsageEventRow; harnessVendor?: string; basis: string }) {
   const t = useT();
   const f = useFormat();
   const { lang } = useI18n();
   const age = recordAge(row.timestamp_ms, asOf, lang);
+  const recordedAt = new Intl.DateTimeFormat(lang === 'th' ? 'th-TH' : 'en-US', {
+    month: 'short', day: 'numeric', year: 'numeric',
+    hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23',
+  }).format(row.timestamp_ms);
   const unknown = t('redesign.unknownValue');
   const count = (value: number) => value.toLocaleString(lang, { maximumFractionDigits: 20 });
   const pricedValue = row.cost_usd !== null && ['native', 'computed', 'estimated'].includes(row.cost_source) ? f.money(row.cost_usd) : unknown;
@@ -50,7 +54,7 @@ export function HistoryRecordDetails({ row, harnessVendor, basis, date, asOf }: 
       <dl className="qp-history-detail-record-meta">
         <div data-field="1"><dt>{t('history.kind')}</dt><dd className="qp-history-record-kind">{t(`history.${row.grain}`)}</dd></div>
         <div data-field="7"><dt>{t('col.calls')}</dt><dd title={count(row.call_count)} aria-label={String(row.call_count)}>{count(row.call_count)}</dd></div>
-        <div data-field="0"><dt>{t('history.recordedAt')}</dt><dd><time dateTime={new Date(row.timestamp_ms).toISOString()}>{date}</time>{age !== null && <small>{age}</small>}</dd></div>
+        <div data-field="0"><dt>{t('history.recordedAt')}</dt><dd><time dateTime={new Date(row.timestamp_ms).toISOString()}>{recordedAt}</time>{age !== null && <small>{age}</small>}</dd></div>
       </dl>
       <dl className="qp-history-detail-identities">
         <div data-field="2" className="qp-history-detail-identity"><i aria-hidden="true"><Folder size={21}/></i><dt>{t('col.project')}</dt><dd>{row.project ?? t('redesign.unassigned')}</dd></div>
