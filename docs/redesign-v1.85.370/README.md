@@ -70,5 +70,10 @@ The selected English light History capture differed in 84 pixels by up
 to three channel levels. The unmasked limit is 78 changed pixels for
 that frame. [Full replay results](dashboard-replay.json)
 
-Concept acceptance and screenshot repeatability for selected History
-remain open.
+The repeat from the same ZIP with partial raster disabled passed all
+40 pairs byte for byte. It used the same Chromium version, fixture,
+unmasked tolerances and independent browser launches. This establishes
+repeatability under the revised browser test setting.
+[Full-raster evidence](dashboard-full-raster.json)
+
+Concept acceptance remains open.
