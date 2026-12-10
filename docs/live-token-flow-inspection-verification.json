@@ -1,0 +1,303 @@
+{
+  "productionIndexSha256": "fa048d0517e991c3a7815e2bbc0fee79c2e4498b9287215f44a5b93c30ea7a3e",
+  "browser": "159.0.8154.59",
+  "tolerance": {
+    "maxChannelDelta": 10,
+    "maxChangedPixelFraction": 5E-05,
+    "masks": false
+  },
+  "cases": [
+    {
+      "page": "live",
+      "lang": "en",
+      "theme": "dark",
+      "filename": "live-en-dark.png",
+      "sha256": "c12b6e72da11eafa1a5cece395c12f1ed70595b72e6506b60d1116ad24a62ae7",
+      "repeatSha256": "3773f2de60f0c3c7307bd4a3b09402331ba59e82b5858ac6292702bb01513a96",
+      "changedPixels": 24,
+      "maxChannelDelta": 1
+    },
+    {
+      "page": "live",
+      "lang": "en",
+      "theme": "light",
+      "filename": "live-en-light.png",
+      "sha256": "5928c013a9d2ad09e6a0083dfd680420e1a95b937a22c64b2b8bb407d6833661",
+      "repeatSha256": "5928c013a9d2ad09e6a0083dfd680420e1a95b937a22c64b2b8bb407d6833661",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "page": "live",
+      "lang": "th",
+      "theme": "dark",
+      "filename": "live-th-dark.png",
+      "sha256": "7bee939c2a80c9bd6631f0dc33a4a9ee63f44e6ade6e7ca147ae5410470e6223",
+      "repeatSha256": "49446694108e20b06b92533f5d6ac4673e69a4b09eb6417699a830ecdf4fc3fc",
+      "changedPixels": 27,
+      "maxChannelDelta": 3
+    },
+    {
+      "page": "live",
+      "lang": "th",
+      "theme": "light",
+      "filename": "live-th-light.png",
+      "sha256": "c6fddf1c9cdfb79985efaa6193164839ef36a4c5c4d8ddf2b7e541eb455697b2",
+      "repeatSha256": "c6fddf1c9cdfb79985efaa6193164839ef36a4c5c4d8ddf2b7e541eb455697b2",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    }
+  ],
+  "fixtureStates": [
+    {
+      "lang": "en",
+      "theme": "dark",
+      "state": "baseline",
+      "scope": {
+        "from": 1747487520000,
+        "to": 1747489320001
+      },
+      "buckets": 31,
+      "recordedMinutes": 15,
+      "missingMinutes": 16,
+      "zeroMinutes": 0,
+      "unknownInputMinutes": 0,
+      "unknownOutputMinutes": 0,
+      "partialMinutes": 1,
+      "exactApiValues": true,
+      "clippedIntervals": true,
+      "keyboardOpenedAndClosed": true,
+      "pointerAndKeyboardInspection": true
+    },
+    {
+      "lang": "en",
+      "theme": "dark",
+      "state": "diagnostic",
+      "scope": {
+        "from": 1747487520000,
+        "to": 1747489320001
+      },
+      "buckets": 31,
+      "recordedMinutes": 14,
+      "missingMinutes": 16,
+      "zeroMinutes": 1,
+      "unknownInputMinutes": 1,
+      "unknownOutputMinutes": 1,
+      "partialMinutes": 1,
+      "exactApiValues": true,
+      "clippedIntervals": true,
+      "keyboardOpenedAndClosed": true,
+      "pointerAndKeyboardInspection": true
+    },
+    {
+      "lang": "en",
+      "theme": "dark",
+      "state": "empty",
+      "scope": {
+        "from": 1747487520000,
+        "to": 1747489320001
+      },
+      "buckets": 31,
+      "recordedMinutes": 0,
+      "missingMinutes": 31,
+      "zeroMinutes": 0,
+      "unknownInputMinutes": 0,
+      "unknownOutputMinutes": 0,
+      "partialMinutes": 1,
+      "exactApiValues": true,
+      "clippedIntervals": true,
+      "keyboardOpenedAndClosed": true,
+      "pointerAndKeyboardInspection": true
+    },
+    {
+      "lang": "en",
+      "theme": "light",
+      "state": "baseline",
+      "scope": {
+        "from": 1747487520000,
+        "to": 1747489320001
+      },
+      "buckets": 31,
+      "recordedMinutes": 15,
+      "missingMinutes": 16,
+      "zeroMinutes": 0,
+      "unknownInputMinutes": 0,
+      "unknownOutputMinutes": 0,
+      "partialMinutes": 1,
+      "exactApiValues": true,
+      "clippedIntervals": true,
+      "keyboardOpenedAndClosed": true,
+      "pointerAndKeyboardInspection": true
+    },
+    {
+      "lang": "en",
+      "theme": "light",
+      "state": "diagnostic",
+      "scope": {
+        "from": 1747487520000,
+        "to": 1747489320001
+      },
+      "buckets": 31,
+      "recordedMinutes": 14,
+      "missingMinutes": 16,
+      "zeroMinutes": 1,
+      "unknownInputMinutes": 1,
+      "unknownOutputMinutes": 1,
+      "partialMinutes": 1,
+      "exactApiValues": true,
+      "clippedIntervals": true,
+      "keyboardOpenedAndClosed": true,
+      "pointerAndKeyboardInspection": true
+    },
+    {
+      "lang": "en",
+      "theme": "light",
+      "state": "empty",
+      "scope": {
+        "from": 1747487520000,
+        "to": 1747489320001
+      },
+      "buckets": 31,
+      "recordedMinutes": 0,
+      "missingMinutes": 31,
+      "zeroMinutes": 0,
+      "unknownInputMinutes": 0,
+      "unknownOutputMinutes": 0,
+      "partialMinutes": 1,
+      "exactApiValues": true,
+      "clippedIntervals": true,
+      "keyboardOpenedAndClosed": true,
+      "pointerAndKeyboardInspection": true
+    },
+    {
+      "lang": "th",
+      "theme": "dark",
+      "state": "baseline",
+      "scope": {
+        "from": 1747487520000,
+        "to": 1747489320001
+      },
+      "buckets": 31,
+      "recordedMinutes": 15,
+      "missingMinutes": 16,
+      "zeroMinutes": 0,
+      "unknownInputMinutes": 0,
+      "unknownOutputMinutes": 0,
+      "partialMinutes": 1,
+      "exactApiValues": true,
+      "clippedIntervals": true,
+      "keyboardOpenedAndClosed": true,
+      "pointerAndKeyboardInspection": true
+    },
+    {
+      "lang": "th",
+      "theme": "dark",
+      "state": "diagnostic",
+      "scope": {
+        "from": 1747487520000,
+        "to": 1747489320001
+      },
+      "buckets": 31,
+      "recordedMinutes": 14,
+      "missingMinutes": 16,
+      "zeroMinutes": 1,
+      "unknownInputMinutes": 1,
+      "unknownOutputMinutes": 1,
+      "partialMinutes": 1,
+      "exactApiValues": true,
+      "clippedIntervals": true,
+      "keyboardOpenedAndClosed": true,
+      "pointerAndKeyboardInspection": true
+    },
+    {
+      "lang": "th",
+      "theme": "dark",
+      "state": "empty",
+      "scope": {
+        "from": 1747487520000,
+        "to": 1747489320001
+      },
+      "buckets": 31,
+      "recordedMinutes": 0,
+      "missingMinutes": 31,
+      "zeroMinutes": 0,
+      "unknownInputMinutes": 0,
+      "unknownOutputMinutes": 0,
+      "partialMinutes": 1,
+      "exactApiValues": true,
+      "clippedIntervals": true,
+      "keyboardOpenedAndClosed": true,
+      "pointerAndKeyboardInspection": true
+    },
+    {
+      "lang": "th",
+      "theme": "light",
+      "state": "baseline",
+      "scope": {
+        "from": 1747487520000,
+        "to": 1747489320001
+      },
+      "buckets": 31,
+      "recordedMinutes": 15,
+      "missingMinutes": 16,
+      "zeroMinutes": 0,
+      "unknownInputMinutes": 0,
+      "unknownOutputMinutes": 0,
+      "partialMinutes": 1,
+      "exactApiValues": true,
+      "clippedIntervals": true,
+      "keyboardOpenedAndClosed": true,
+      "pointerAndKeyboardInspection": true
+    },
+    {
+      "lang": "th",
+      "theme": "light",
+      "state": "diagnostic",
+      "scope": {
+        "from": 1747487520000,
+        "to": 1747489320001
+      },
+      "buckets": 31,
+      "recordedMinutes": 14,
+      "missingMinutes": 16,
+      "zeroMinutes": 1,
+      "unknownInputMinutes": 1,
+      "unknownOutputMinutes": 1,
+      "partialMinutes": 1,
+      "exactApiValues": true,
+      "clippedIntervals": true,
+      "keyboardOpenedAndClosed": true,
+      "pointerAndKeyboardInspection": true
+    },
+    {
+      "lang": "th",
+      "theme": "light",
+      "state": "empty",
+      "scope": {
+        "from": 1747487520000,
+        "to": 1747489320001
+      },
+      "buckets": 31,
+      "recordedMinutes": 0,
+      "missingMinutes": 31,
+      "zeroMinutes": 0,
+      "unknownInputMinutes": 0,
+      "unknownOutputMinutes": 0,
+      "partialMinutes": 1,
+      "exactApiValues": true,
+      "clippedIntervals": true,
+      "keyboardOpenedAndClosed": true,
+      "pointerAndKeyboardInspection": true
+    }
+  ],
+  "conceptFrame": {
+    "width": 1672,
+    "height": 941,
+    "fixture": "isolated synthetic fixture with sixteen additional historical cost records",
+    "sha256": "decc7149d090dda94913c76f9414c4f1413af7f25f32b0ec003f866cca255468",
+    "referenceSha256": "35f1e735c0d020824f666285038475a6be4af6413c02b3a20f9af75a54e46db6",
+    "repeatIdentical": true,
+    "idleChangedPixelsFromPriorCapture": 69,
+    "idleMaximumChannelDelta": 1
+  }
+}

@@ -1,5 +1,5 @@
 import { dashboardHidden, onDashboardVisibilityChange } from '../lib/dashboard-visibility';
-import { useId, useLayoutEffect, useMemo, useRef, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
 import { useMotionPref } from '@/lib/motion';
 import { minuteFlowTransitions, playMinuteFlowTransitions, type MinuteFlowSnapshot } from './live-token-flow-motion';
 import type { MessageKey } from '@/i18n/en';
@@ -41,6 +41,8 @@ export function LiveTokenFlow({ data, language, t, showLegend = true, excludedDe
   const wideSummary = useSyncExternalStore(panelSummary ? subscribeSummaryMedia : noSummarySubscription, panelSummary ? summaryMediaSnapshot : summaryServerSnapshot, summaryServerSnapshot);
   const flow = useMemo(() => liveTokenFlow(data), [data]);
   const motion = useMotionPref();
+  const [inspection, setInspection] = useState<{ scope: string; at: number; input: 'keyboard' | 'pointer' } | null>(null);
+  useEffect(() => setInspection(null), [scopeKey]);
   const region = useRef<HTMLDivElement>(null);
   const previous = useRef<MinuteFlowSnapshot>();
   const accepted = useRef<LiveTokenFlowResponse>();
@@ -110,6 +112,38 @@ export function LiveTokenFlow({ data, language, t, showLegend = true, excludedDe
   const partial = (point: LiveTokenFlowPoint, index: number) => t(index === flow.points.length - 1 && point.end === data.to && point.end % 60000 !== 0 ? 'redesign.liveMinuteCurrent' : 'redesign.liveMinutePartial');
   const describe = (point: LiveTokenFlowPoint, key: LiveTokenFlowSeries, index: number) => `${date.format(point.start)} – ${date.format(point.end)} · ${state(point)} · ${t(labels[key])}: ${cell(point, point[key])}${point.partial ? ` · ${partial(point, index)}` : ''}`;
 
+  const selectedIndex = inspection?.scope === scopeKey ? flow.points.findIndex(point => point.at === inspection.at) : -1;
+  const selectedPoint = flow.points[selectedIndex];
+  const inspectionClock = selectedPoint?.partial ? new Intl.DateTimeFormat(locale, {
+    hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23',
+    ...(selectedPoint.end - selectedPoint.start < 1000 ? { fractionalSecondDigits: 3 } : {}),
+  }) : clock;
+  const selectPoint = (index: number, input: 'keyboard' | 'pointer') => {
+    const point = flow.points[index];
+    if (!point) return;
+    setInspection(prior => prior?.at === point.at && prior.scope === scopeKey && prior.input === input ? prior : { scope: scopeKey, at: point.at, input });
+  };
+  const inspectAt = (event: PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === 'touch' || !flow.points.length) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const coordinate = (event.clientX - rect.left) / rect.width * 1000;
+    const index = flow.points.reduce((nearest, point, current) =>
+      Math.abs(x(point.start) - coordinate) < Math.abs(x(flow.points[nearest].start) - coordinate) ? current : nearest, 0);
+    selectPoint(index, 'pointer');
+  };
+  const inspectWithKey = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (!flow.points.length || !['ArrowLeft', 'ArrowRight', 'Home', 'End', 'Escape'].includes(event.key)) return;
+    if (event.key === 'Escape' && !selectedPoint) return;
+    event.preventDefault();
+    event.stopPropagation();
+    if (event.key === 'Escape') { setInspection(null); return; }
+    const end = flow.points.length - 1;
+    const origin = selectedIndex < 0 ? latest?.index ?? end : selectedIndex;
+    const next = event.key === 'Home' ? 0 : event.key === 'End' ? end
+      : Math.max(0, Math.min(end, origin + (event.key === 'ArrowLeft' ? -1 : 1)));
+    selectPoint(next, 'keyboard');
+  };
+
   const summaryInPanel = panelSummary && wideSummary;
   const latestSummary = <section className="qp-live-flow-latest" data-at={latest?.at} data-start={latest?.start} data-end={latest?.end} data-partial={latest?.partial || undefined} data-input={latest?.input ?? undefined} data-output={latest?.output ?? undefined} data-total={latest?.total} aria-label={t('redesign.liveLatestMinute')}>
         <div className="qp-live-flow-latest-heading"><span>{t('redesign.liveLatestMinute')}</span>{latest && <time dateTime={new Date(latest.start).toISOString()} title={`${date.format(latest.start)} – ${date.format(latest.end)}`}>{clock.format(latest.start)} – {clock.format(latest.end)}{latest.partial ? ` · ${partial(latest, latest.index)}` : ''}</time>}</div>
@@ -120,7 +154,12 @@ export function LiveTokenFlow({ data, language, t, showLegend = true, excludedDe
     {showLegend && <LiveTokenFlowLegend t={t}/>}
     <div className="qp-live-flow-plot">
       <div className="qp-live-flow-y-axis" data-widest-label={yTicks.map(value => axisNumber.format(value)).reduce((a, b) => a.length >= b.length ? a : b)} aria-hidden="true">{yTicks.map((value, index) => <span key={`${value}-${index}`} data-value={value} title={number(value)} style={{ top: `${y(value)}%`, '--qp-live-flow-y': y(value) } as CSSProperties}>{axisNumber.format(value)}</span>)}</div>
-      <div className="qp-live-flow-canvas" role="img" aria-label={`${t('redesign.liveChart')} · ${series.map(key => t(labels[key])).join(' · ')} · 0 – ${number(flow.maximum)}`} aria-describedby={`${id}-data`}>
+      <div className="qp-live-flow-canvas" role="group" tabIndex={flow.points.length ? 0 : undefined}
+        aria-label={`${t('redesign.liveChart')} · ${series.map(key => t(labels[key])).join(' · ')} · 0 – ${number(flow.maximum)}`}
+        aria-describedby={`${id}-help ${id}-data`}
+        onKeyDown={inspectWithKey} onBlur={() => setInspection(null)} onPointerMove={inspectAt}
+        onPointerLeave={() => setInspection(prior => prior?.input === 'pointer' ? null : prior)}>
+      <span id={`${id}-help`} className="qp-visually-hidden">{t('history.timelineHelp')}</span>
       {/* The total SVG retains the existing total-point selector; the other traces use separate SVGs. */}
       <svg className="qp-live-chart qp-live-flow-total" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
         <defs><linearGradient id={`${id}-area`} x1="0" y1="0" x2="0" y2="1"><stop stopColor="var(--qp-flow-total)" stopOpacity=".18"/><stop offset="1" stopColor="var(--qp-flow-total)" stopOpacity="0"/></linearGradient></defs>
@@ -134,6 +173,18 @@ export function LiveTokenFlow({ data, language, t, showLegend = true, excludedDe
         {liveTokenFlowSegments(flow.points, key).map((segment, index) => <path key={index} data-segment={index} className="qp-live-flow-line" data-series={key} d={liveTokenFlowPath(segment.map(point => ({ x:x(point.start), y:y(point.value) })))} fill="none" stroke={`var(--qp-flow-${key})`} strokeWidth="1.8" vectorEffect="non-scaling-stroke"/>)}
         {flow.points.map((point, index) => point[key] === null ? null : <circle key={point.at} data-series={key} data-at={point.at} data-value={point[key]} data-state={point.state} data-partial={point.partial || undefined} data-latest={index === latest?.index && point[key]! > 0 || undefined} cx={x(point.start)} cy={y(point[key]!)} r="1.6" fill={`var(--qp-flow-${key})`}><title>{describe(point, key, index)}</title></circle>)}
       </svg>)}
+      {selectedPoint && <>
+        <span className="qp-live-flow-inspection-guide" aria-hidden="true" style={{ left: `${x(selectedPoint.start) / 10}%` }}/>
+        <div className="qp-live-flow-inspection" role={inspection?.input === 'keyboard' ? 'status' : undefined}
+          data-at={selectedPoint.at} data-state={selectedPoint.state}
+          style={{ '--qp-inspection-x': `${x(selectedPoint.start) / 10}%` } as CSSProperties}>
+          <time dateTime={new Date(selectedPoint.start).toISOString()} title={`${date.format(selectedPoint.start)} – ${date.format(selectedPoint.end)}`}>
+            {inspectionClock.format(selectedPoint.start)} – {inspectionClock.format(selectedPoint.end)}
+          </time>
+          <span>{state(selectedPoint)}{selectedPoint.partial && ` · ${partial(selectedPoint, selectedIndex)}`}</span>
+          <dl>{latestSeries.map(key => <div key={key} data-series={key}><dt>{t(labels[key])}</dt><dd>{cell(selectedPoint, selectedPoint[key])}</dd></div>)}</dl>
+        </div>
+      </>}
       </div>
       {!!xTicks.length && <div className="qp-live-flow-axis" role="group" aria-label={t('redesign.liveChart')}>{xTicks.map((at, index) => <span key={`${at}-${index}`} data-at={at} title={date.format(at)} style={{ left: `${x(at) / 10}%`, transform: index === 0 ? 'translateX(0)' : index === xTicks.length - 1 ? 'translateX(-100%)' : 'translateX(-50%)' }}>{clock.format(at)}</span>)}</div>}
       {!summaryInPanel && latestSummary}

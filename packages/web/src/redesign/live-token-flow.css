@@ -264,3 +264,31 @@
   .qp-redesign[data-testid=production-live][data-theme=dark] .qp-live-flow-legend [data-series=total] { background:#052331; }
   .qp-redesign[data-testid=production-live][data-theme=dark] .qp-live-flow-legend i { box-shadow:0 0 7px currentColor; }
 }
+
+.qp-live-flow-canvas:focus-visible { outline:2px solid var(--qp-accent); outline-offset:2px; }
+.qp-live-flow-inspection-guide {
+  position:absolute;
+  inset-block:6% 6%;
+  border-inline-start:1px dashed var(--qp-muted);
+  pointer-events:none;
+}
+.qp-live-flow-inspection {
+  position:absolute;
+  top:3px;
+  left:clamp(4px,var(--qp-inspection-x),calc(100% - 198px));
+  width:min(194px,calc(100% - 8px));
+  padding:4px 6px;
+  border:1px solid var(--qp-border);
+  border-radius:6px;
+  background:var(--qp-panel);
+  color:var(--qp-text);
+  box-shadow:0 4px 12px #0004;
+  font-size:9px;
+  line-height:12px;
+  pointer-events:none;
+}
+.qp-live-flow-inspection time { font-weight:600; }
+.qp-live-flow-inspection>span { margin-inline-start:5px; color:var(--qp-muted); }
+.qp-live-flow-inspection dl { display:grid; gap:1px; margin:3px 0 0; }
+.qp-live-flow-inspection dl>div { display:flex; justify-content:space-between; gap:5px; }
+.qp-live-flow-inspection dd { margin:0; font-variant-numeric:tabular-nums; }

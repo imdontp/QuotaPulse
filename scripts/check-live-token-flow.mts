@@ -216,7 +216,10 @@ async function checkValues(page: Page, data: MinuteTrendResponse, lang: string, 
   });
   assert.equal(snapshot.maximum, maximum, `${state}: the shared scale ignored an actual component`);
   assert.equal(snapshot.totalOnly, true, 'Existing .qp-live-chart point selector must retain total only');
-  assert.equal(snapshot.role, 'img'); assert.equal(snapshot.description, snapshot.tableId);
+  assert.equal(snapshot.role, 'group');
+  const descriptions = snapshot.description?.split(' ') ?? [];
+  assert.ok(snapshot.tableId && descriptions.includes(snapshot.tableId));
+  assert.equal(await page.locator('[id$="-help"]').filter({ hasText: messages['history.timelineHelp'] }).count(), 1);
   assert.ok(snapshot.imageLabel?.includes(number.format(maximum)), 'Accessible plot label omits its shared range');
   const expectedYTicks = maximum > 0 ? [maximum, Math.round(maximum * 2 / 3), Math.round(maximum / 3), 0].filter((value, index, values) => index === 0 || value < values[index - 1]!) : [0];
   assert.deepEqual(snapshot.yAxis.map(item => item.exact), expectedYTicks, `${state}: compact y-axis labels must retain the exact shared scale`);
@@ -463,6 +466,51 @@ async function checkValues(page: Page, data: MinuteTrendResponse, lang: string, 
       strokeBackgrounds: stroke.measured, legendBackgrounds: legendBackgrounds.map(candidate => candidate.color) };
   });
   assert.equal(new Set(colorEvidence.map(item => JSON.stringify(rgb(item.stroke)))).size, 3, 'The three token series must retain distinct colors');
+  const canvas = page.locator('.qp-live-flow-canvas');
+  const inspection = canvas.locator('.qp-live-flow-inspection');
+  const checkInspection = async (point: ExpectedMinute, keyboard: boolean) => {
+    assert.equal(await inspection.getAttribute('data-at'), String(point.at));
+    assert.equal(await inspection.getAttribute('data-state'), point.state);
+    assert.equal(await inspection.getAttribute('role'), keyboard ? 'status' : null);
+    assert.equal(await inspection.locator('time').getAttribute('datetime'), new Date(point.start).toISOString());
+    const intervalClock = new Intl.DateTimeFormat(locale, { timeZone, hour: '2-digit', minute: '2-digit',
+      ...(point.partial ? { second: '2-digit' } : {}), hourCycle: 'h23',
+      ...(point.end - point.start < 1000 ? { fractionalSecondDigits: 3 } : {}) });
+    assert.equal(await inspection.locator('time').innerText(), `${intervalClock.format(point.start)} – ${intervalClock.format(point.end)}`);
+    for (const key of ['total', 'input', 'output'] as const) {
+      assert.equal(await inspection.locator(`[data-series="${key}"] dd`).innerText(), value(point, point[key]));
+    }
+    const fits = await inspection.evaluate(element => {
+      const bounds = element.getBoundingClientRect(), plot = element.parentElement!.getBoundingClientRect();
+      return bounds.left >= plot.left && bounds.right <= plot.right + 1 && bounds.bottom <= plot.bottom + 1;
+    });
+    assert.ok(fits, 'Inspection readout must fit the plot');
+  };
+  await canvas.scrollIntoViewIfNeeded();
+  await canvas.focus();
+  await page.keyboard.press('Home');
+  await checkInspection(expected[0]!, true);
+  await page.keyboard.press('ArrowRight');
+  await checkInspection(expected[Math.min(1, expected.length - 1)]!, true);
+  await page.keyboard.press('End');
+  await checkInspection(expected[expected.length - 1]!, true);
+  await page.keyboard.press('Escape');
+  assert.equal(await inspection.count(), 0);
+  assert.ok(await canvas.evaluate(element => element === document.activeElement));
+  const bounds = (await canvas.boundingBox())!;
+  const pointedMinutes = [latest ?? expected[0]!, expected.find(point => point.state === 'zero'),
+    expected.find(point => point.input === null || point.output === null)];
+  for (const point of pointedMinutes) {
+    if (!point) continue;
+    const fraction = .008 + .984 * (point.start - data.from) / Math.max(1, data.to - 1 - data.from);
+    await page.mouse.move(bounds.x + fraction * bounds.width, bounds.y + bounds.height / 2);
+    await checkInspection(point, false);
+  }
+  await page.mouse.move(0, 0);
+  assert.equal(await inspection.count(), 0);
+  await canvas.evaluate(element => (element as HTMLElement).blur());
+  await page.evaluate(() => window.scrollTo(0, 0));
+
   return { lang, theme, state, synthetic: state !== 'baseline', latestRailEmpty: !latest, latestMinuteAt: latest?.at ?? null, scope: { from: data.from, to: data.to }, buckets: expected.length,
     recordedMinutes: expected.filter(point => point.state === 'recorded').length, missingMinutes: expected.filter(point => point.state === 'missing').length,
     zeroMinutes: expected.filter(point => point.state === 'zero').length, unknownInputMinutes: expected.filter(point => point.input === null).length,
@@ -470,7 +518,7 @@ async function checkValues(page: Page, data: MinuteTrendResponse, lang: string, 
     mismatchedMinutes: expected.filter(point => point.input !== null && point.output !== null && point.input + point.output !== point.total).length,
     sharedMaximum: maximum, recordedTotalTokens: expected.reduce((sum, point) => sum + point.total, 0), pointCounts, segmentCounts,
     exactApiValues: true, unknownLineGaps: true, totalSelectorPreserved: true, clippedIntervals: true, tableColumns: 9,
-    keyboardOpenedAndClosed: true, keyboardFinalMinute: expected.length > 0, widths, colorEvidence, nativeSourceGeometry, tickAlignment, nativeSummaryContained,
+    keyboardOpenedAndClosed: true, keyboardFinalMinute: expected.length > 0, pointerAndKeyboardInspection: true, widths, colorEvidence, nativeSourceGeometry, tickAlignment, nativeSummaryContained,
     backgroundLayers: styles.backgroundLayers.map(layer => ({ ...layer, parsedColor: rgba(layer.color) })), resolvedPlotBackgrounds: plotBackgrounds };
 }
 
