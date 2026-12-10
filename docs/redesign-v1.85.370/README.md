@@ -64,4 +64,11 @@ SHA-256-compared with their ZIPs and removed. This reclaimed 907,585,978 bytes.
 Both ZIPs and the isolated test database were retained.
 [Cleanup receipt](cleanup.json)
 
-Full localized replay of Review370 and concept acceptance remain open.
+The full Review370 replay completed all 40 pairs from the extracted ZIP
+in Chromium 159.0.8154.59. Thirty-nine passed and 32 were byte-identical.
+The selected English light History capture differed in 84 pixels by up
+to three channel levels. The unmasked limit is 78 changed pixels for
+that frame. [Full replay results](dashboard-replay.json)
+
+Concept acceptance and screenshot repeatability for selected History
+remain open.
