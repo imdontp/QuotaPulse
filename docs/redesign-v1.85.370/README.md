@@ -53,4 +53,15 @@ pairs. All three differences beyond tolerance occurred in selected History.
 Changing route order alone did not clear the repeatability gate.
 [Review369 order experiment](history-first-review369.json)
 
+The dark History pixel differences recurred at the same positions in the
+two Review369 runs. All 146 English dark pixels from the History-first run
+also differed in the standard run. All 147 Thai dark pixels from the standard
+run also differed in the History-first run.
+[Pixel location evidence](history-pixel-locations.json)
+
+After the install and rollback checks, the two installed runtime copies were
+SHA-256-compared with their ZIPs and removed. This reclaimed 907,585,978 bytes.
+Both ZIPs and the isolated test database were retained.
+[Cleanup receipt](cleanup.json)
+
 Full localized replay of Review370 and concept acceptance remain open.
