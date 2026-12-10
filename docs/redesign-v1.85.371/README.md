@@ -48,4 +48,8 @@ and the Live interval readout.
 [Portable checks](portable-smoke.json) · [Install and rollback](rollback.json) ·
 [Reader check](reader-opt-in.json) · [Native UI check](native-window.json)
 
+The two installed runtime copies were verified against both retained ZIPs
+and removed, reclaiming 907,592,990 bytes. The isolated test database
+retained its original checksum. [Cleanup receipt](cleanup.json)
+
 Full localized replay and concept acceptance remain open.
