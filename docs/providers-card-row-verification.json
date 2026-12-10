@@ -1,0 +1,110 @@
+{
+  "browser": "159.0.8154.59",
+  "tolerance": {
+    "maxChannelDelta": 10,
+    "maxChangedPixelFraction": 5E-05,
+    "masks": false
+  },
+  "cases": [
+    {
+      "page": "providers",
+      "lang": "en",
+      "theme": "dark",
+      "filename": "providers-en-dark.png",
+      "sha256": "9caf8a23d36bf5944ba60ac009773888f151d6cad82e356671ab458c7ad36d3e",
+      "repeatSha256": "5e6124f7706c53e06a82c65af98f61a2887442ae012a4548feef05494d2c10ec",
+      "changedPixels": 7,
+      "maxChannelDelta": 7
+    },
+    {
+      "page": "providers",
+      "lang": "en",
+      "theme": "light",
+      "filename": "providers-en-light.png",
+      "sha256": "1ed39008ae9dafde4b64c39c56eba1925bbde02f81eab29550985164c2c63490",
+      "repeatSha256": "1ed39008ae9dafde4b64c39c56eba1925bbde02f81eab29550985164c2c63490",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "page": "providers",
+      "lang": "th",
+      "theme": "dark",
+      "filename": "providers-th-dark.png",
+      "sha256": "eeeee10d35be6fbe251cf0436900bf76ec70f4caf15c155a8f9174d53ddfcd7e",
+      "repeatSha256": "eeeee10d35be6fbe251cf0436900bf76ec70f4caf15c155a8f9174d53ddfcd7e",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "page": "providers",
+      "lang": "th",
+      "theme": "light",
+      "filename": "providers-th-light.png",
+      "sha256": "29aeee1b162e95133ca36b5d14ddaa589206e62c999b3a48b1cdd99135c1b6ea",
+      "repeatSha256": "29aeee1b162e95133ca36b5d14ddaa589206e62c999b3a48b1cdd99135c1b6ea",
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    }
+  ],
+  "providerChecks": [
+    {
+      "lang": "en",
+      "theme": "dark",
+      "bottom": 760,
+      "compared": 2,
+      "unavailable": true,
+      "expired": true,
+      "proportional": true
+    },
+    {
+      "lang": "en",
+      "theme": "light",
+      "bottom": 760,
+      "compared": 2,
+      "unavailable": true,
+      "expired": true,
+      "proportional": true
+    },
+    {
+      "lang": "th",
+      "theme": "dark",
+      "bottom": 760,
+      "compared": 2,
+      "unavailable": true,
+      "expired": true,
+      "proportional": true
+    },
+    {
+      "lang": "th",
+      "theme": "light",
+      "bottom": 760,
+      "compared": 2,
+      "unavailable": true,
+      "expired": true,
+      "proportional": true
+    }
+  ],
+  "visualComparison": [
+    {
+      "productionIndexSha256": "da61311195b1e01021b46b8e401d0727a1a8987acf7bf1e222e438441efc477f",
+      "viewport": {
+        "width": 1672,
+        "height": 941
+      },
+      "referenceSha256": "12b01fc5549c79cb3043619401b993d8ae265e3bcbde9ef8cf4efe0f3d2210a6",
+      "screenshotSha256": "956fa394e6c795f27e66b20d44e05ff63490bec036221bc3e8c6b96f0a95f10f",
+      "repeatSha256": "956fa394e6c795f27e66b20d44e05ff63490bec036221bc3e8c6b96f0a95f10f"
+    },
+    {
+      "productionIndexSha256": "6560e2374e3c3b605e2e897f7cd4429ce5ac4d005e2b20b8ffe3672d3f2a042a",
+      "viewport": {
+        "width": 1672,
+        "height": 941
+      },
+      "referenceSha256": "12b01fc5549c79cb3043619401b993d8ae265e3bcbde9ef8cf4efe0f3d2210a6",
+      "screenshotSha256": "1d71916a3f926c65a55869014cdff67710289b2af2ce8823fe59cc9692aeaf2d",
+      "repeatSha256": "1d71916a3f926c65a55869014cdff67710289b2af2ce8823fe59cc9692aeaf2d"
+    }
+  ]
+}

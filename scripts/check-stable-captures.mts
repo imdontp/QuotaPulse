@@ -1275,11 +1275,20 @@ async function checkProviders(page: Page, lang: string, theme: string, pending: 
     assert.equal(await page.locator('.qp-provider-card').count(), 8);
     const compact = page.locator('.qp-provider-card[data-window-count="1"]');
     assert.equal(await compact.count(), 4);
-    const sizes = await compact.evaluateAll(cards => cards.map(card => ({
-      height: card.getBoundingClientRect().height,
-      footerInside: card.querySelector('footer')!.getBoundingClientRect().bottom <= card.getBoundingClientRect().bottom,
-    })));
-    assert.ok(sizes.every(card => card.height < 245 && card.footerInside), `Single-window cards must stay compact with their footer visible: ${JSON.stringify(sizes)}`);
+    const sizes = await compact.evaluateAll(cards => cards.map(card => {
+      const bounds = card.getBoundingClientRect();
+      const rowPeers = [...card.parentElement!.querySelectorAll('.qp-provider-card[data-has-quota=true]')]
+        .filter(peer => Math.abs(peer.getBoundingClientRect().top - bounds.top) <= 0.5);
+      return {
+        height: bounds.height,
+        footerInside: card.querySelector('footer')!.getBoundingClientRect().bottom <= bounds.bottom,
+        rowAligned: rowPeers.every(peer => Math.abs(peer.getBoundingClientRect().bottom - bounds.bottom) <= 0.5),
+        rowHasLongerCard: rowPeers.some(peer => peer.getAttribute('data-window-count') !== '1'),
+      };
+    }));
+    assert.ok(sizes.some(card => card.rowHasLongerCard) && sizes.some(card => !card.rowHasLongerCard));
+    assert.ok(sizes.every(card => card.footerInside && card.rowAligned && (card.rowHasLongerCard || card.height < 245)),
+      `Single-window cards align with the quota cards in their row and stay compact in compact rows: ${JSON.stringify(sizes)}`);
     assert.equal(await rows.count(), 6);
     const chart = await page.locator('.qp-provider-comparison-chart').boundingBox();
     assert.ok(chart && chart.y >= 0 && chart.y + chart.height <= 941, `Dense provider cards must leave the complete comparison in view: ${JSON.stringify(chart)}`);
