@@ -417,7 +417,9 @@
  .qp-redesign[data-testid=production-cost][data-theme=dark] .qp-cost-projects tbody tr { height:35px; }
  .qp-cost-projects .qp-cost-table td { vertical-align:middle; }
  .qp-cost-project-link { vertical-align:middle; }
- .qp-redesign[data-testid=production-cost][data-theme=dark] .qp-cost-project-link svg { color:var(--badge-ink); background:var(--badge-fill); padding:3px; border-radius:6px; }
+ .qp-redesign[data-testid=production-cost][data-theme=dark] .qp-cost-project-link { gap:5px; }
+ .qp-redesign[data-testid=production-cost][data-theme=dark] .qp-cost-project-link svg { color:var(--badge-ink); background:var(--badge-fill); padding:4px; border-radius:6px; }
+ .qp-redesign[data-testid=production-cost][data-theme=dark] .qp-cost-projects .qp-cost-share>i { height:10px; }
  .qp-redesign[data-testid=production-cost][data-theme=dark] .qp-cost-projects .qp-cost-share b { background:var(--rank-bar); }
 }
 
