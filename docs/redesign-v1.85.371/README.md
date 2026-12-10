@@ -52,8 +52,12 @@ The two installed runtime copies were verified against both retained ZIPs
 and removed, reclaiming 907,592,990 bytes. The isolated test database
 retained its original checksum. [Cleanup receipt](cleanup.json)
 
-The standard Chromium raster replay completed all 40 pairs across both
-languages and themes. Thirty-nine met the existing tolerance. The selected
-English dark History capture differed at 122 pixels, with a maximum RGB
-channel delta of two. The full-raster replay and concept acceptance remain
-open. [Standard raster replay](dashboard-standard-raster.json)
+The extracted package passed the localized full-raster replay in both
+languages and themes. All 40 pairs matched byte for byte, including Settings
+and the selected History state. The standard Chromium raster run met the
+same tolerance in 39 of 40 pairs. Its selected English dark History capture
+differed at 122 pixels, with a maximum RGB channel delta of two.
+[Full-raster replay](dashboard-full-raster.json) ·
+[Standard raster replay](dashboard-standard-raster.json)
+
+Concept acceptance remains open.
