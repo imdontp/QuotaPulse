@@ -1,0 +1,142 @@
+{
+  "productionIndexSha256": "d7553987c07aedf371df57a74625ede5343e0229ada9846d48d5d846166347f9",
+  "browser": "159.0.8154.59",
+  "language": "en",
+  "theme": "dark",
+  "deviceScaleFactor": 1,
+  "reducedMotion": "reduce",
+  "fixture": "isolated synthetic fixture with sixteen additional historical cost records",
+  "archiveSha256": "ca59a5668d76c900cb642f3e4b7660f6b64be78c7b3f43f733d1193966b36683",
+  "sourceCommit": "19063dc5b55a25ef105af21b5a21b8a699a0da76",
+  "mask": false,
+  "cases": [
+    {
+      "route": "overview",
+      "viewport": {
+        "width": 1586,
+        "height": 992
+      },
+      "conceptSha256": "924849d96af48d5f0aae3ab330e01df929485020ef91e9c0516f1fd7cc0d96ce",
+      "captureSha256": "3105ad7069ff3768327f42475437ca37ad88348acd0deeef311846d23f2ec085",
+      "repeatSha256": "3105ad7069ff3768327f42475437ca37ad88348acd0deeef311846d23f2ec085",
+      "meanAbsoluteRgbToConcept": {
+        "review371": 14.461227,
+        "review372": 14.459838
+      },
+      "changedPixelsFromReview371": 52525,
+      "maxChannelDeltaFromReview371": 91
+    },
+    {
+      "route": "live",
+      "viewport": {
+        "width": 1672,
+        "height": 941
+      },
+      "conceptSha256": "35f1e735c0d020824f666285038475a6be4af6413c02b3a20f9af75a54e46db6",
+      "captureSha256": "b522448905f3c359a9c9133b30f4b6971cedf9d346db9ae16bc691e99aff6b03",
+      "repeatSha256": "b522448905f3c359a9c9133b30f4b6971cedf9d346db9ae16bc691e99aff6b03",
+      "meanAbsoluteRgbToConcept": {
+        "review371": 16.330961,
+        "review372": 16.333908
+      },
+      "changedPixelsFromReview371": 5340,
+      "maxChannelDeltaFromReview371": 40
+    },
+    {
+      "route": "projects",
+      "viewport": {
+        "width": 1672,
+        "height": 941
+      },
+      "conceptSha256": "279a3d044139bac6d8bf2f0abc0d4ddbc7dfcf82a67d3378992cca19bff74e75",
+      "captureSha256": "53cbda363711780f22ad07599d76e4b39435cf95b1af975600bf5701d3e47344",
+      "repeatSha256": "53cbda363711780f22ad07599d76e4b39435cf95b1af975600bf5701d3e47344",
+      "meanAbsoluteRgbToConcept": {
+        "review371": 15.222862,
+        "review372": 15.222862
+      },
+      "changedPixelsFromReview371": 0,
+      "maxChannelDeltaFromReview371": 0
+    },
+    {
+      "route": "models",
+      "viewport": {
+        "width": 1672,
+        "height": 941
+      },
+      "conceptSha256": "b055379b1469f65bcf85819a1b1e32ff431e72f4f0c7d4b23192d53212f83d2c",
+      "captureSha256": "79c72297f58726a144435492341b57ac6f1ea728225647e157c9a0638a4eea04",
+      "repeatSha256": "79c72297f58726a144435492341b57ac6f1ea728225647e157c9a0638a4eea04",
+      "meanAbsoluteRgbToConcept": {
+        "review371": 13.950157,
+        "review372": 13.950157
+      },
+      "changedPixelsFromReview371": 0,
+      "maxChannelDeltaFromReview371": 0
+    },
+    {
+      "route": "history",
+      "viewport": {
+        "width": 1672,
+        "height": 941
+      },
+      "conceptSha256": "c1955ddc3343731812a4995223f0134cdba9dfa5932a7d25b6fa2e7f7eab5edf",
+      "captureSha256": "db8404d05a8ed35c2533de2a12c45f595c923dedd79f54061e85e125ca33c40f",
+      "repeatSha256": "db8404d05a8ed35c2533de2a12c45f595c923dedd79f54061e85e125ca33c40f",
+      "meanAbsoluteRgbToConcept": {
+        "review371": 14.875867,
+        "review372": 14.876449
+      },
+      "changedPixelsFromReview371": 418,
+      "maxChannelDeltaFromReview371": 231
+    },
+    {
+      "route": "alerts",
+      "viewport": {
+        "width": 1672,
+        "height": 941
+      },
+      "conceptSha256": "f2d05a17e7613035e2a41302baf6a8792ed519de66af0ab159dd56842062f104",
+      "captureSha256": "12e03aaaeb07ebad7673268f5cbd481997fd9ded40360974984c7084754b39ae",
+      "repeatSha256": "12e03aaaeb07ebad7673268f5cbd481997fd9ded40360974984c7084754b39ae",
+      "meanAbsoluteRgbToConcept": {
+        "review371": 15.411136,
+        "review372": 15.411136
+      },
+      "changedPixelsFromReview371": 0,
+      "maxChannelDeltaFromReview371": 0
+    },
+    {
+      "route": "providers",
+      "viewport": {
+        "width": 1672,
+        "height": 941
+      },
+      "conceptSha256": "12b01fc5549c79cb3043619401b993d8ae265e3bcbde9ef8cf4efe0f3d2210a6",
+      "captureSha256": "a31c1bbef59f50aa0aec0e21e9e745de89bdc1ff6af819b270c2e1c9325c4326",
+      "repeatSha256": "a31c1bbef59f50aa0aec0e21e9e745de89bdc1ff6af819b270c2e1c9325c4326",
+      "meanAbsoluteRgbToConcept": {
+        "review371": 15.946307,
+        "review372": 15.946307
+      },
+      "changedPixelsFromReview371": 0,
+      "maxChannelDeltaFromReview371": 0
+    },
+    {
+      "route": "cost",
+      "viewport": {
+        "width": 1672,
+        "height": 941
+      },
+      "conceptSha256": "f90cf0c904c8dcc7872032207ba4aebf849d9f891809e66884c4c7bf5689f88a",
+      "captureSha256": "b956a0a53f69f2c86529f62d76370595d2691ef9fc2def2776ad16afa52184dd",
+      "repeatSha256": "b956a0a53f69f2c86529f62d76370595d2691ef9fc2def2776ad16afa52184dd",
+      "meanAbsoluteRgbToConcept": {
+        "review371": 15.897998,
+        "review372": 15.894794
+      },
+      "changedPixelsFromReview371": 2403,
+      "maxChannelDeltaFromReview371": 222
+    }
+  ]
+}

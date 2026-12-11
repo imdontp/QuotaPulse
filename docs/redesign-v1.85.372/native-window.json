@@ -1,0 +1,14 @@
+{
+  "archiveSha256": "ca59a5668d76c900cb642f3e4b7660f6b64be78c7b3f43f733d1193966b36683",
+  "status": "passed",
+  "indexSha256": "d7553987c07aedf371df57a74625ede5343e0229ada9846d48d5d846166347f9",
+  "checks": [
+    "Electron launch with explicit review data directory and readers disabled",
+    "verified popup bridge",
+    "saved window size, user resize and reload",
+    "Models Tokens/Calls interaction",
+    "Alerts threshold samples",
+    "Live keyboard and pointer inspection of 150 recorded tokens",
+    "owned Electron and daemon shutdown"
+  ]
+}

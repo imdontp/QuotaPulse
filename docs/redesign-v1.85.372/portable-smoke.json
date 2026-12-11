@@ -1,0 +1,32 @@
+{
+  "archiveSha256": "ca59a5668d76c900cb642f3e4b7660f6b64be78c7b3f43f733d1193966b36683",
+  "status": "passed",
+  "powerShell7": {
+    "port": 7907,
+    "status": "passed",
+    "shell": "7.7.0",
+    "freshProfile": false,
+    "cases": [
+      "start WhatIf",
+      "authenticated daemon health and tray",
+      "stop WhatIf",
+      "owned process shutdown and database retention",
+      "portable restart"
+    ],
+    "readers": "off"
+  },
+  "windowsPowerShell": {
+    "port": 7906,
+    "cases": [
+      "start WhatIf",
+      "authenticated daemon health and tray",
+      "stop WhatIf",
+      "owned process shutdown and database retention",
+      "portable restart"
+    ],
+    "shell": "5.1.26100.9168",
+    "freshProfile": false,
+    "readers": "off",
+    "status": "passed"
+  }
+}
