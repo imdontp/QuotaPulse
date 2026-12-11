@@ -224,17 +224,19 @@ export function ProductionProviders() {
         </section>
         <section className="qp-panel qp-provider-health">
           <div className="qp-provider-health-heading">
-            <h2><SectionMark icon={<ShieldCheck/>}/>{t('redesign.providerReaderHealth')}</h2>
+              <div className="qp-provider-health-copy">
+                <h2><SectionMark icon={<ShieldCheck/>}/>{t('redesign.providerReaderHealth')}</h2>
+                <p className="qp-footnote">{t('redesign.providerReaderNote')}</p>
+              </div>
             {overview.sourceStatus.some(source => source.enabled) && <ul className="qp-provider-health-summary" aria-label={t('redesign.providerEnabledReaders')}>
               <li data-status="fresh">{t('redesign.providerReaderFresh')} <strong>{formatCount.format(readerCounts.fresh)}</strong></li>
               <li data-status="review">{t('redesign.providerReaderNeedsReview')} <strong>{formatCount.format(readerCounts.review)}</strong></li>
               <li data-status="error" title={t('redesign.liveReaderErrors')}>{t('redesign.providerReaderErrors')} <strong>{formatCount.format(readerCounts.error)}</strong></li>
             </ul>}
           </div>
-          <p className="qp-footnote">{t('redesign.providerReaderNote')}</p>
           {overview.sourceStatus.length === 0 ? <p className="qp-provider-reader-empty">{t('redesign.providerNoReaders')}</p> :
           <div className="qp-provider-table" tabIndex={0} role="region" aria-label={t('redesign.providerReaderHealth')}>
-            <table><thead><tr><th>{t('redesign.providerReader')}</th><th>{t('redesign.providerOwner')}</th><th>{t('redesign.providerState')}</th><th>{t('redesign.providerFreshness')}</th><th>{t('redesign.providerAge')}</th><th>{t('redesign.providerSamples')}</th></tr></thead>
+              <table><thead><tr><th scope="col">{t('redesign.providerReader')}</th><th scope="col">{t('redesign.providerOwner')}</th><th scope="col">{t('redesign.providerState')}</th><th scope="col">{t('redesign.providerFreshness')}</th><th scope="col">{t('redesign.providerAge')}</th><th scope="col">{t('redesign.providerSamples')}</th></tr></thead>
             <tbody>{overview.sourceStatus.map(source => <tr key={source.source_id}>
               <td><span className="qp-provider-reader-identity"><HarnessIcon harness={source.harness} vendor={overview.harnesses.find(harness => harness.harness === source.harness)?.vendor}/>{source.display_name}</span><small>{source.harness}/{source.profile}</small></td>
               <td>{cards.find(card => card.sources.some(item => item.source_id === source.source_id))?.title ?? t('redesign.unknownValue')}</td>

@@ -1170,6 +1170,28 @@ async function checkProviders(page: Page, lang: string, theme: string, pending: 
   assert.equal(result.statusCode, 200);
   const data = result.json<Overview>();
   const expectedVendors = [...data.subscriptions.map(subscription => subscription.provider), ...data.sourceStatus.filter(source => source.account_key === null).map(source => source.vendor ?? 'unknown')].sort();
+  const readerTable = page.getByRole('region', { name: providerMessages['redesign.providerReaderHealth'], exact: true });
+  assert.equal(await readerTable.locator('tbody tr').count(), data.sourceStatus.length);
+  assert.equal(await readerTable.locator('th[scope=col]').count(), 6);
+  const stickyReaderHeader = await readerTable.evaluate(element => {
+    const region = element as HTMLElement;
+    const previousHeight = region.style.maxHeight;
+    const previousScroll = region.scrollTop;
+    try {
+      const header = region.querySelector('th')!;
+      region.style.maxHeight = '88px';
+      const topBefore = header.getBoundingClientRect().top;
+      region.scrollTop = region.scrollHeight;
+      const topAfter = header.getBoundingClientRect().top;
+      return { scrolled: region.scrollTop > 0, headerOffset: Math.abs(topAfter - topBefore) };
+    } finally {
+      region.style.maxHeight = previousHeight;
+      region.scrollTop = previousScroll;
+    }
+  });
+  assert.ok(stickyReaderHeader.scrolled && stickyReaderHeader.headerOffset < 1, 'Reader column labels must remain visible while rows scroll');
+  await readerTable.focus();
+  assert.ok(await readerTable.evaluate(element => element === document.activeElement && element.matches(':focus-visible')));
   const actualVendors = await page.locator('.qp-provider-card').evaluateAll(elements => elements.map(element => element.getAttribute('data-vendor') ?? 'unknown').sort());
   assert.deepEqual(actualVendors, expectedVendors, 'Provider card tint selector must use the card\'s actual vendor metadata');
   const latest = [1, 2].map(source => data.limits.filter(reading => reading.source_id === source && reading.window_kind === 'monthly').sort((a, b) => b.last_seen_at - a.last_seen_at)[0]);

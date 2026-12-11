@@ -86,6 +86,9 @@
   flex-wrap:wrap;
   gap:6px 12px;
 }
+.qp-provider-health-copy { display:grid; row-gap:2px; min-width:0; }
+.qp-provider-health .qp-provider-health-copy h2 { display:flex; align-items:center; gap:10px; min-height:24px; }
+.qp-provider-health-copy .qp-footnote { margin-inline-start:44px; }
 .qp-provider-health-summary {
   display:flex;
   flex-wrap:wrap;
@@ -143,6 +146,7 @@
 .qp-provider-table table { width:100%; border-collapse:collapse; font-size:11px; }
 .qp-provider-table th,.qp-provider-table td { padding:8px; text-align:left; border-bottom:1px solid var(--qp-border); vertical-align:top; }
 .qp-provider-table small { display:block; color:var(--qp-muted); }
+.qp-provider-table:focus-visible { outline:2px solid var(--qp-accent); outline-offset:2px; }
 @media(min-width:1280px) {
   [data-testid=production-providers] main { padding:12px; gap:12px; }
   .qp-provider-header { min-height:68px; padding:9px 12px; border:1px solid var(--qp-border); border-radius:10px; background:var(--qp-panel); }
@@ -179,10 +183,26 @@
   .qp-provider-card { padding:14px; gap:12px; align-content:start; }
   .qp-provider-card[data-window-count="1"] { gap:6px; }
   .qp-provider-card footer { gap:4px 8px; }
-  .qp-provider-health .qp-provider-table { max-height:162px; overflow:auto; overscroll-behavior:contain; }
+  .qp-provider-health .qp-provider-table {
+    max-height:180px;
+    overflow:auto;
+    overscroll-behavior:contain;
+    border:1px solid var(--qp-border);
+    border-radius:8px;
+  }
+  .qp-provider-health .qp-provider-table table { border-collapse:separate; border-spacing:0; }
   .qp-provider-health th,.qp-provider-health td { padding:2px 6px; line-height:1.35; }
+  .qp-provider-health th {
+    position:sticky;
+    top:0;
+    z-index:1;
+    padding-block:5px;
+    color:var(--qp-muted);
+    background:var(--qp-panel);
+    font-weight:500;
+  }
+  .qp-provider-health tbody>tr:last-child>td { border-bottom:0; }
   .qp-provider-health .qp-provider-table small { font-size:9px; line-height:1.2; }
-  .qp-provider-table:focus-visible { outline:2px solid var(--qp-accent); outline-offset:2px; }
   .qp-provider-card-head { align-items:start; gap:8px; }
   .qp-provider-card-head button { font-size:14px; }
   .qp-provider-detail { padding:14px; gap:10px; }
