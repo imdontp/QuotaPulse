@@ -176,7 +176,24 @@ try {
  await page.route(graphPattern,async route=>{if(!new URL(route.request().url()).searchParams.has('project')){await route.continue();return;}const response=await route.fetch();signalGraph();await graphRelease;await route.fulfill({response});});
  const pendingGraphId=insert('motion81-held-selected-graph');await Promise.race([graphHeld,page.waitForTimeout(10_000).then(()=>{throw new Error('Selected graph did not arrive')})]);
  assert.equal(await page.evaluate(id=>(window as any).__motionLog.some((v:any)=>v.id===String(id)),pendingGraphId),false,'Motion waits for the exact selected graph');
- await runtime.evaluate(e=>{(e as HTMLElement).style.transform='translateY(2500px)'});await page.waitForTimeout(100);await runtime.evaluate(e=>{(e as HTMLElement).style.transform=''});await runtime.scrollIntoViewIfNeeded();await page.waitForTimeout(100);
+ const setRuntimeOffscreen = (offscreen: boolean) => runtime.evaluate((element, offscreen) => new Promise<void>((resolve, reject) => {
+   const deadline = window.setTimeout(() => {
+     observer.disconnect();
+     reject(new Error('Runtime Map did not reach the requested intersection state'));
+   }, 5_000);
+   const observer = new IntersectionObserver(([entry]) => {
+     if (entry.isIntersecting === !offscreen) {
+       observer.disconnect();
+       window.clearTimeout(deadline);
+       resolve();
+     }
+   });
+   (element as HTMLElement).style.transform = offscreen ? 'translateY(2500px)' : '';
+   if (!offscreen) element.scrollIntoView({ block: 'nearest' });
+   observer.observe(element);
+ }), offscreen);
+ await setRuntimeOffscreen(true);
+ await setRuntimeOffscreen(false);
  releaseGraph();await settled(page,pending);await page.unroute(graphPattern);await page.waitForTimeout(800);
  assert.equal(await page.evaluate(id=>(window as any).__motionLog.some((v:any)=>v.id===String(id)),pendingGraphId),false,'A late selected graph must not revive motion across an eligibility loss');
  const postGraph=insert('motion81-post-selected-graph');assert.equal((await observe(postGraph)).state,'running');await dots.waitFor({state:'detached'});

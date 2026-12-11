@@ -53,13 +53,13 @@ checks passed, and page viewing issued no external or write requests.
 The recorded timings cover a single local browser run.
 [Runtime and timing report](production-runtime.json)
 
-The localized full Dashboard replay and the 99–100% concept acceptance
-remain open.
+The localized full Dashboard replay moved to Review373. The 99–100%
+concept acceptance remains open.
 
 ## Overview motion regression
 
 An independent dark-mode control found zero elements bound to the Pulse
 Core orbit animation in this ZIP. The concentric outlines are visible,
 and the activity-driven orbit animation is missing. This release remains
-available as a review checkpoint. The orbit fix requires a new version
-and tag.
+available as a review checkpoint. The [Review373 package](../redesign-v1.85.373/README.md)
+includes the orbit fix.

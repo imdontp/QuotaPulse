@@ -1,0 +1,55 @@
+{
+  "schema": 7,
+  "installation": "C:\\Users\\TH12367283\\Projects\\QuotaPulse\\tmp\\review373-install-d8693997",
+  "stages": [
+    {
+      "tokens": 75,
+      "profileSha256": "3e7be678e33a9703d13ac95ac59b9715df0f8057b4826d6b8b5acc88811fbdfc",
+      "checkpoint": "v1.85.372-review372",
+      "quotaReturnedFullOverview": false,
+      "amount": 3.25,
+      "plotFrom": 1743465600000,
+      "archiveSha256": "ca59a5668d76c900cb642f3e4b7660f6b64be78c7b3f43f733d1193966b36683",
+      "stage": "installed",
+      "quotaRequiresToken": true,
+      "indexSha256": "d7553987c07aedf371df57a74625ede5343e0229ada9846d48d5d846166347f9"
+    },
+    {
+      "tokens": 75,
+      "profileSha256": "3e7be678e33a9703d13ac95ac59b9715df0f8057b4826d6b8b5acc88811fbdfc",
+      "checkpoint": "v1.85.373-review373",
+      "quotaReturnedFullOverview": false,
+      "amount": 3.25,
+      "plotFrom": 1743465600000,
+      "archiveSha256": "9cbb543e6de53d56ecabf3bac3de74f92f2a4e804d504f4a499d88c630c1a665",
+      "stage": "upgrade",
+      "quotaRequiresToken": true,
+      "indexSha256": "f9d92cdd841306bb38d883692c2add5f3236e7b60282c17a55a8b4af5581a59f"
+    },
+    {
+      "tokens": 75,
+      "profileSha256": "3e7be678e33a9703d13ac95ac59b9715df0f8057b4826d6b8b5acc88811fbdfc",
+      "checkpoint": "v1.85.372-review372",
+      "quotaReturnedFullOverview": false,
+      "amount": 3.25,
+      "plotFrom": 1743465600000,
+      "archiveSha256": "ca59a5668d76c900cb642f3e4b7660f6b64be78c7b3f43f733d1193966b36683",
+      "stage": "rollback",
+      "quotaRequiresToken": true,
+      "indexSha256": "d7553987c07aedf371df57a74625ede5343e0229ada9846d48d5d846166347f9"
+    },
+    {
+      "tokens": 75,
+      "profileSha256": "3e7be678e33a9703d13ac95ac59b9715df0f8057b4826d6b8b5acc88811fbdfc",
+      "checkpoint": "v1.85.373-review373",
+      "quotaReturnedFullOverview": false,
+      "amount": 3.25,
+      "plotFrom": 1743465600000,
+      "archiveSha256": "9cbb543e6de53d56ecabf3bac3de74f92f2a4e804d504f4a499d88c630c1a665",
+      "stage": "recover",
+      "quotaRequiresToken": true,
+      "indexSha256": "f9d92cdd841306bb38d883692c2add5f3236e7b60282c17a55a8b4af5581a59f"
+    }
+  ],
+  "status": "passed"
+}

@@ -1,0 +1,95 @@
+{
+  "productionIndexSha256": "f9d92cdd841306bb38d883692c2add5f3236e7b60282c17a55a8b4af5581a59f",
+  "scope": "Actual local API/SSE and synthetic DB; Scheduler notification manually emitted; no adapter/native-minimize claim",
+  "records": [
+    {
+      "id": "19",
+      "kind": "node",
+      "state": null,
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "44",
+      "kind": "edge",
+      "state": "running",
+      "from": "\"codex\"",
+      "to": "\"deepseek\"",
+      "repeat": "1",
+      "duration": ".7s"
+    },
+    {
+      "id": "45",
+      "kind": "edge",
+      "state": "static",
+      "from": "\"codex\"",
+      "to": "\"deepseek\""
+    },
+    {
+      "id": "46",
+      "kind": "node",
+      "state": null,
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "46",
+      "kind": "node",
+      "state": null,
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "48",
+      "kind": "edge",
+      "state": "running",
+      "from": "\"codex\"",
+      "to": "\"deepseek\"",
+      "repeat": "1",
+      "duration": ".7s"
+    },
+    {
+      "id": "50",
+      "kind": "edge",
+      "state": "running",
+      "from": "\"codex\"",
+      "to": "\"deepseek\"",
+      "repeat": "1",
+      "duration": ".7s"
+    },
+    {
+      "id": "52",
+      "kind": "edge",
+      "state": "running",
+      "from": "\"codex\"",
+      "to": "\"deepseek\"",
+      "repeat": "1",
+      "duration": ".7s"
+    },
+    {
+      "id": "53",
+      "kind": "edge",
+      "state": "running",
+      "from": "\"codex\"",
+      "to": "\"deepseek\"",
+      "repeat": "1",
+      "duration": ".7s"
+    }
+  ],
+  "offscreenId": 47,
+  "inFlightId": 49,
+  "pendingGraphId": 51,
+  "firstExpiryObservedMs": 628.3796000000002,
+  "expirySchedulingAllowanceMs": 600,
+  "sameDocumentUnmount": true,
+  "pulse": {
+    "durationSeconds": 6,
+    "idle": true,
+    "stale": true,
+    "unavailable": true,
+    "reduced": true,
+    "offscreen": true,
+    "resumedWhileRecent": true
+  },
+  "cleanup": true
+}

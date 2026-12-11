@@ -1,0 +1,78 @@
+{
+  "archiveSha256": "9cbb543e6de53d56ecabf3bac3de74f92f2a4e804d504f4a499d88c630c1a665",
+  "externalRequests": [],
+  "routes": [
+    {
+      "destination": "overview",
+      "readyMs": 2636.4687000000004
+    },
+    {
+      "destination": "live",
+      "readyMs": 464.4303
+    },
+    {
+      "destination": "projects",
+      "readyMs": 160.40619999999944
+    },
+    {
+      "destination": "providers",
+      "readyMs": 83.996000000001
+    },
+    {
+      "destination": "models",
+      "readyMs": 176.95710000000145
+    },
+    {
+      "destination": "cost",
+      "readyMs": 240.90530000000035
+    },
+    {
+      "destination": "history",
+      "readyMs": 421.15619999999944
+    },
+    {
+      "destination": "alerts",
+      "readyMs": 114.99179999999978
+    },
+    {
+      "destination": "settings",
+      "readyMs": 104.71689999999944
+    }
+  ],
+  "httpErrors": [],
+  "browser": "159.0.8154.59",
+  "status": "passed",
+  "historySummaryHttpMs": [
+    27.103499999999258,
+    19.937200000000303,
+    20.978000000000975,
+    28.941100000000006,
+    23.198999999998705,
+    21.001000000000204,
+    22.36750000000029,
+    22.98070000000007,
+    22.548099999999977,
+    20.02639999999883
+  ],
+  "checks": [
+    "nine routes returned and had a main heading",
+    "unauthorized history summary returned 401",
+    "authorized summary retained fixture record and token totals",
+    "serialized summary excluded fixture private root"
+  ],
+  "limitations": [
+    "single local machine and one browser run",
+    "first document cold; later routes share browser cache",
+    "route ready is selector readiness, not every asynchronous detail panel",
+    "no comparison against prior version; no CPU improvement claim",
+    "not packaged Electron or installed tray verification"
+  ],
+  "fixture": {
+    "database": "in-memory synthetic",
+    "records": 5000,
+    "tokens": 500000
+  },
+  "productionIndexSha256": "f9d92cdd841306bb38d883692c2add5f3236e7b60282c17a55a8b4af5581a59f",
+  "writeRequests": [],
+  "errors": []
+}
