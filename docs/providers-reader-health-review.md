@@ -39,3 +39,10 @@ checks confirmed the caption and icon stay clear of each other in the
 narrow layout. Quota comparison and diagnostics checks also passed.
 All 393 web unit tests passed.
 [Browser evidence](../tmp/providers-reader-health-stable/verification.json)
+
+The same build produced eight byte-identical canonical capture pairs.
+Six routes matched the Review373 images. The History capture matched the
+independent control with the alternate native filter raster, and the
+Providers pixels changed within the reader health panel.
+[Eight-page viewer](../tmp/fidelity235/providers-checkpoint-all8/comparison.html) ·
+[Per-page measurements](../tmp/fidelity235/providers-checkpoint-all8/comparison-verification.json)
