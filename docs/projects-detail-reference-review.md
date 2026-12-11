@@ -34,3 +34,13 @@ unmasked capture pairs matched byte for byte. The test covered project
 selection, details, focus restoration, chart data and viewport overflow.
 All 393 web unit tests passed.
 [Browser evidence](../tmp/projects-detail-reference-stable/verification.json)
+
+The same build produced eight byte-identical canonical repeat pairs.
+In the cross-build comparison, the intended changes appear in Projects
+and Providers. An independent full-raster control produced an identical
+Overview PNG from both builds. History and Cost showed cross-run
+differences localized to native select labels. The History image matched
+the previously observed alternate control, and the Cost difference remains
+unresolved across independent captures.
+[Eight-page comparison](../tmp/fidelity235/project-rail-checkpoint-all8/comparison.html) ·
+[Per-page measurements](../tmp/fidelity235/project-rail-checkpoint-all8/comparison-verification.json)
