@@ -55,3 +55,11 @@ The recorded timings cover a single local browser run.
 
 The localized full Dashboard replay and the 99–100% concept acceptance
 remain open.
+
+## Overview motion regression
+
+An independent dark-mode control found zero elements bound to the Pulse
+Core orbit animation in this ZIP. The concentric outlines are visible,
+and the activity-driven orbit animation is missing. This release remains
+available as a review checkpoint. The orbit fix requires a new version
+and tag.

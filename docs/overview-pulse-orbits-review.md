@@ -52,3 +52,12 @@ All four capture pairs matched byte for byte. The suite verified the
 selected quota values and progress boundaries, static decoration,
 52 Runtime Map geometry cases, keyboard actions and responsive checks.
 [Overview regression report](../tmp/overview-reference-orbits-stable/verification.json)
+
+## Motion correction after Review372
+
+Review372 had no animated orbit in dark production Overview. The dotted
+circle now uses the existing six-second rotation and activity controls.
+The real HTTP/SSE motion suite passed and covered reduced motion, idle,
+stale and unavailable quota states, offscreen pause and resume, and cleanup
+on route change. The reduced-motion Overview capture matched the preceding
+build byte for byte. [Motion evidence](../tmp/review373-orbit-motion-Z9lxds/verification.json)

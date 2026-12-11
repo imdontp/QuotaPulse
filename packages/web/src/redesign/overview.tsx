@@ -209,7 +209,7 @@ function PulseCore({ referenceAmbient = false, recentRuntime, quota, now, t, lan
       <g fill="none" stroke={`url(#${id}-arc)`} filter={`url(#${id}-glow)`}>
         <circle cx="180" cy="160" r="119" strokeWidth="1" opacity=".5"/>
         <circle cx="180" cy="160" r="137" strokeWidth="1" opacity={referenceAmbient ? '.36' : '.12'}/>
-        <circle cx="180" cy="160" r="145" pathLength="100" strokeWidth="1" strokeDasharray=".1 1.8" opacity=".6"/>
+        <circle className={referenceAmbient ? 'qp-orbit' : undefined} cx="180" cy="160" r="145" pathLength="100" strokeWidth="1" strokeDasharray=".1 1.8" opacity=".6"/>
         <circle cx="180" cy="160" r="157" stroke={referenceAmbient ? `url(#${id}-outer-orbit)` : '#2b62ff'} strokeWidth=".7" opacity={referenceAmbient ? '.85' : '.65'}/>
       </g>
       <circle cx="180" cy="3" r="1.7" fill="#78beff" filter={`url(#${id}-glow)`}/>
