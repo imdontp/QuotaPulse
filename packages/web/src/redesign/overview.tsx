@@ -181,6 +181,7 @@ function PulseCore({ referenceAmbient = false, recentRuntime, quota, now, t, lan
       <defs>
         <radialGradient id={`${id}-fill`}><stop stopColor="#225575" stopOpacity=".7"/><stop offset=".75" stopColor="#071f43" stopOpacity=".5"/><stop offset="1" stopColor="#32cdff" stopOpacity=".2"/></radialGradient>
         <linearGradient id={`${id}-arc`}><stop stopColor="#26dcff"/><stop offset=".55" stopColor="#367aff"/><stop offset="1" stopColor="#a26aff"/></linearGradient>
+        {referenceAmbient && <linearGradient id={`${id}-outer-orbit`}><stop stopColor="#1744ca"/><stop offset=".35" stopColor="#3071fd"/><stop offset=".68" stopColor="#4140e5"/><stop offset="1" stopColor="#ae64ff"/></linearGradient>}
         <linearGradient id={`${id}-progress-arc`} gradientTransform="rotate(90 .5 .5)"><stop stopColor="#26dcff"/><stop offset=".55" stopColor="#367aff"/><stop className="qp-core-progress-end" offset="1" stopColor="#a26aff"/></linearGradient>
         <linearGradient id={`${id}-ring-tr`} gradientUnits="userSpaceOnUse" x1="180" y1="34" x2="306" y2="160"><stop stopColor="#26dcff"/><stop offset="1" stopColor="#b664ff"/></linearGradient>
         <linearGradient id={`${id}-ring-br`} gradientUnits="userSpaceOnUse" x1="306" y1="160" x2="180" y2="286"><stop stopColor="#b664ff"/><stop offset="1" stopColor="#5b9cff"/></linearGradient>
@@ -195,10 +196,10 @@ function PulseCore({ referenceAmbient = false, recentRuntime, quota, now, t, lan
         <radialGradient id={`${id}-surface-shade`}><stop stopColor="#010913" stopOpacity=".28"/><stop offset=".7" stopColor="#010913" stopOpacity=".1"/><stop offset="1" stopColor="#010913" stopOpacity="0"/></radialGradient>
         <radialGradient id={`${id}-north-shade`} gradientUnits="userSpaceOnUse" cx="180" cy="78" r="38"><stop stopColor="#010913" stopOpacity=".18"/><stop offset="1" stopColor="#010913" stopOpacity="0"/></radialGradient>
       </defs>
-      <g className="qp-orbit" fill="none" stroke="#55baf3" strokeOpacity=".2">
+      {!referenceAmbient && <g className="qp-orbit" fill="none" stroke="#55baf3" strokeOpacity=".2">
         <ellipse cx="180" cy="160" rx="169" ry="73" transform="rotate(-26 180 160)"/>
         <ellipse cx="180" cy="160" rx="165" ry="96" transform="rotate(30 180 160)"/>
-      </g>
+      </g>}
       <circle cx="180" cy="160" r="117" fill={`url(#${id}-fill)`} stroke="#51b9ef" strokeOpacity=".4"/>
       <image data-testid="pulse-earth" href="/redesign/pulse-earth-v4.png" x="52" y="33" width="256" height="256" clipPath={`url(#${id}-world)`}/>
       <circle className="qp-core-surface-shade" cx="180" cy="160" r="114" fill={`url(#${id}-surface-shade)`}/>
@@ -207,9 +208,9 @@ function PulseCore({ referenceAmbient = false, recentRuntime, quota, now, t, lan
       <path className="qp-core-upper-limb-veil" d="M208.729 52.782 A111 111 0 0 1 284.306 122.032" fill="none" stroke={`url(#${id}-upper-limb-veil)`} strokeWidth="6" strokeOpacity=".5" clipPath={`url(#${id}-world)`}/>
       <g fill="none" stroke={`url(#${id}-arc)`} filter={`url(#${id}-glow)`}>
         <circle cx="180" cy="160" r="119" strokeWidth="1" opacity=".5"/>
-        <circle cx="180" cy="160" r="137" strokeWidth="1" opacity=".12"/>
+        <circle cx="180" cy="160" r="137" strokeWidth="1" opacity={referenceAmbient ? '.36' : '.12'}/>
         <circle cx="180" cy="160" r="145" pathLength="100" strokeWidth="1" strokeDasharray=".1 1.8" opacity=".6"/>
-        <circle cx="180" cy="160" r="157" stroke="#2b62ff" strokeWidth=".7" opacity=".65"/>
+        <circle cx="180" cy="160" r="157" stroke={referenceAmbient ? `url(#${id}-outer-orbit)` : '#2b62ff'} strokeWidth=".7" opacity={referenceAmbient ? '.85' : '.65'}/>
       </g>
       <circle cx="180" cy="3" r="1.7" fill="#78beff" filter={`url(#${id}-glow)`}/>
       <g className="qp-core-glints" filter={`url(#${id}-glow)`} aria-hidden="true">{[
