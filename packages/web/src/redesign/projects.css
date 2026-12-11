@@ -10,7 +10,7 @@
   gap:10px;
   font-size:22px;
 }
-.qp-project-header h1 svg,.qp-project-detail h2 svg {
+.qp-project-header h1 svg,.qp-project-detail-heading>.qp-project-icon svg {
   color:var(--qp-accent);
 }
 .qp-project-header p {
@@ -416,7 +416,9 @@
 /* The reference uses larger identity plates and a shared left inset at its native viewport. */
 .qp-project-card-heading { gap:16px; }
 .qp-project-card-heading .qp-project-icon svg { width:24px; height:24px; }
-.qp-project-detail h2 { gap:16px; font-weight:600; }
+.qp-project-detail-heading { display:grid; grid-template-columns:auto minmax(0,1fr); align-items:start; gap:12px; }
+.qp-project-detail-identity { display:grid; min-width:0; gap:4px; }
+.qp-project-detail-heading h2 { font-weight:600; overflow-wrap:anywhere; }
 .qp-redesign[data-theme=dark] .qp-project-icon {
   border-color:#087bff66;
   background:linear-gradient(135deg,#063a96,#06153c 70%,#03102b);
@@ -446,7 +448,8 @@
   .qp-project-card-heading { align-items:start; }
   .qp-project-card-identity { padding-top:2px; }
   .qp-project-detail h2 { font-size:22px; align-items:start; }
-  .qp-project-detail h2 .qp-project-icon { width:60px; height:60px; }
+  .qp-project-detail-heading { min-height:78px; gap:16px; }
+  .qp-project-detail-heading>.qp-project-icon { width:60px; height:60px; }
 }
 @media(min-width:1536px) {
   [data-testid=production-projects] main { padding-inline:17px; }

@@ -274,8 +274,13 @@ export function ProductionProjects() {
       </section>
       <div className="qp-project-rail"><aside ref={selectionDetail} className="qp-panel qp-project-detail" data-project-selection-detail={selectedMotionKey ?? undefined} data-tone={selected ? projectTone(selected.key) : undefined} aria-label={t('redesign.projectDetails')}>
         {selected ? <>
-          <h2><span className="qp-project-icon" aria-hidden="true"><ProjectMark project={selected.key} size={26}/></span>{projectName(selected.key)}</h2>
-          <div className="qp-project-detail-facts"><span data-project-fact="sessions"><strong>{number(selected.sessions)}</strong> <small>{t('redesign.sessions')}</small></span><span data-project-fact="calls"><strong>{number(selected.calls)}</strong> <small>{t('redesign.modelsCalls')}</small></span><span data-project-fact="harnesses"><strong>{number(observedHarnesses.length)}</strong> <small>{t('redesign.harnessesUsed')}</small></span><span data-project-fact="providers"><strong>{providerCount(observedProviders.length, observed.hasMissingProvider)}</strong> <small>{t('redesign.providersUsed')}</small></span></div>
+          <div className="qp-project-detail-heading">
+            <span className="qp-project-icon" aria-hidden="true"><ProjectMark project={selected.key} size={26}/></span>
+            <div className="qp-project-detail-identity">
+              <h2>{projectName(selected.key)}</h2>
+              <div className="qp-project-detail-facts"><span data-project-fact="sessions"><strong>{number(selected.sessions)}</strong> <small>{t('redesign.sessions')}</small></span><span data-project-fact="calls"><strong>{number(selected.calls)}</strong> <small>{t('redesign.modelsCalls')}</small></span><span data-project-fact="harnesses"><strong>{number(observedHarnesses.length)}</strong> <small>{t('redesign.harnessesUsed')}</small></span><span data-project-fact="providers"><strong>{providerCount(observedProviders.length, observed.hasMissingProvider)}</strong> <small>{t('redesign.providersUsed')}</small></span></div>
+            </div>
+          </div>
           <nav className="qp-project-detail-tabs" aria-label={t('redesign.projectDetails')}>{(['overview', 'sessions', 'usage', 'details'] as const).map(tab =>
             <button key={tab} data-project-detail-tab={tab} aria-current={route.detail === tab ? 'page' : undefined} onClick={() => selectDetail(tab)}>{tab === 'overview' ? <Layers size={15} aria-hidden="true"/> : tab === 'sessions' ? <Users size={15} aria-hidden="true"/> : tab === 'usage' ? <BarChart3 size={15} aria-hidden="true"/> : <Settings size={15} aria-hidden="true"/>}{t(tab === 'overview' ? 'redesign.projectOverviewTab' : tab === 'sessions' ? 'redesign.projectSessionsTab' : tab === 'usage' ? 'redesign.projectUsageTab' : 'redesign.projectMetadataTab')}</button>)}</nav>
           {currentDetailError && detail && <p role="status" className="qp-project-error">{t('redesign.staleSnapshot')} · {currentDetailError} <button onClick={detailState.onRetry} disabled={detailState.retrying}>{t('app.retry')}</button></p>}
