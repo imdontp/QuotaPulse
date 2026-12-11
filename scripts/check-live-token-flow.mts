@@ -194,7 +194,13 @@ async function checkValues(page: Page, data: MinuteTrendResponse, lang: string, 
       title: element.querySelector('title')?.textContent,
     }));
     const lines = Array.from(root.querySelectorAll('path.qp-live-flow-line')).map(element => ({ series: element.getAttribute('data-series'), path: element.getAttribute('d') ?? '', stroke: getComputedStyle(element).stroke }));
+    const referenceGrid = root.querySelector('.qp-live-flow-reference-grid')!;
+    const frame = root.querySelector('.qp-live-flow-axis-frame')!;
     return { maximum: Number(root.getAttribute('data-maximum')), points, lines,
+      gridDivisions: Array.from((referenceGrid.getAttribute('d') ?? '').matchAll(/M([^ ]+) 6V94/g), match => Number(match[1])),
+      gridVisible: getComputedStyle(referenceGrid).display !== 'none',
+      frameVisible: getComputedStyle(frame).display !== 'none',
+      gridDecorative: referenceGrid.closest('svg')?.getAttribute('aria-hidden') === 'true',
       totalOnly: Array.from(root.querySelectorAll('.qp-live-chart>circle')).every(element => element.getAttribute('data-series') === 'total'),
       axis: Array.from(root.querySelectorAll('.qp-live-flow-axis>span')).map(element => ({ at: Number(element.getAttribute('data-at')), text: element.textContent, left: Number.parseFloat((element as HTMLElement).style.left) })),
       guides: Array.from(root.querySelectorAll('.qp-live-flow-time-guide')).map(element => ({ at: Number(element.getAttribute('data-at')), x1: Number(element.getAttribute('x1')), x2: Number(element.getAttribute('x2')), y1: Number(element.getAttribute('y1')), y2: Number(element.getAttribute('y2')) })),
@@ -215,6 +221,15 @@ async function checkValues(page: Page, data: MinuteTrendResponse, lang: string, 
     };
   });
   assert.equal(snapshot.maximum, maximum, `${state}: the shared scale ignored an actual component`);
+  const showReferenceGrid = theme === 'dark' && page.viewportSize()!.width >= 1536;
+  assert.equal(snapshot.gridVisible, showReferenceGrid);
+  assert.equal(snapshot.frameVisible, showReferenceGrid);
+  assert.equal(snapshot.gridDecorative, true);
+  assert.equal(snapshot.gridDivisions.length, 36);
+  snapshot.gridDivisions.forEach((value, index) => {
+    assert.ok(Math.abs(value - (8 + (index + 1) * 984 / 37)) < .0001,
+      'Decorative subdivisions must retain the reference pitch across data states');
+  });
   assert.equal(snapshot.totalOnly, true, 'Existing .qp-live-chart point selector must retain total only');
   assert.equal(snapshot.role, 'group');
   const descriptions = snapshot.description?.split(' ') ?? [];

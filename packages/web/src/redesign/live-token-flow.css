@@ -39,6 +39,7 @@
 .qp-live-flow-input { --qp-flow-trace:var(--qp-flow-input); }
 .qp-live-flow-output { --qp-flow-trace:var(--qp-flow-output); }
 .qp-live-flow-total { --qp-flow-trace:var(--qp-flow-total); }
+.qp-live-flow-reference-grid,.qp-live-flow-axis-frame { display:none; }
 .qp-redesign[data-theme=dark] .qp-live-flow-canvas {
   background:linear-gradient(90deg,#060f1d,#071123 56%,#07182d);
 }
@@ -153,6 +154,11 @@
 
 /* Native plot, full metadata, and an intrinsic summary share the reference panel. */
 @media(min-width:1536px) {
+  .qp-redesign[data-testid=production-live][data-theme=dark] :is(.qp-live-flow-reference-grid,.qp-live-flow-axis-frame) {
+    display:inline;
+    stroke:#17365c;
+    stroke-opacity:.65;
+  }
   [data-testid=production-live] .qp-live-main .qp-live-trend:has(.qp-live-token-flow[data-panel-summary]) {
     grid-template-columns:minmax(0,1fr) 197px;
     grid-template-rows:minmax(24px,auto) minmax(14px,auto) auto auto;

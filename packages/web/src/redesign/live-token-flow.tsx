@@ -21,6 +21,8 @@ type Translate = (key: MessageKey) => string;
 const labels: Record<LiveTokenFlowSeries, MessageKey> = { input: 'history.inputCombined', output: 'col.output', total: 'col.total' };
 const series: readonly LiveTokenFlowSeries[] = ['input', 'output', 'total'];
 const latestSeries: readonly LiveTokenFlowSeries[] = ['total', 'input', 'output'];
+// The reference mesh is decoration. The labelled time guides follow the selected window.
+const plotSubdivisions = Array.from({ length: 36 }, (_, index) => `M${8 + (index + 1) * 984 / 37} 6V94`).join(' ');
 
 /** Place this beside the existing Live heading when the plot renders with showLegend=false. */
 export function LiveTokenFlowLegend({ t }: { t: Translate }) {
@@ -163,6 +165,9 @@ export function LiveTokenFlow({ data, language, t, showLegend = true, excludedDe
       {/* The total SVG retains the existing total-point selector; the other traces use separate SVGs. */}
       <svg className="qp-live-chart qp-live-flow-total" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
         <defs><linearGradient id={`${id}-area`} x1="0" y1="0" x2="0" y2="1"><stop stopColor="var(--qp-flow-total)" stopOpacity=".18"/><stop offset="1" stopColor="var(--qp-flow-total)" stopOpacity="0"/></linearGradient></defs>
+        <path className="qp-live-flow-reference-grid" d={plotSubdivisions}
+          fill="none" strokeDasharray="1 2.2" vectorEffect="non-scaling-stroke"/>
+        <path className="qp-live-flow-axis-frame" d="M8 6V94H992" fill="none" vectorEffect="non-scaling-stroke"/>
         {xTicks.map((at, index) => <line key={`${at}-${index}`} className="qp-live-flow-time-guide" data-at={at} x1={x(at)} x2={x(at)} y1="6" y2="94" stroke="var(--qp-border)" strokeDasharray="2 4" vectorEffect="non-scaling-stroke"/>)}
         {yTicks.map((value, index) => <line key={`${value}-${index}`} x1="8" x2="992" y1={y(value)} y2={y(value)} stroke="var(--qp-border)" strokeDasharray="2 4" vectorEffect="non-scaling-stroke"/>)}
         {flow.points.length > 1 && <path className="qp-live-flow-area" d={liveTokenFlowArea(flow.points.map(point => ({ x:x(point.start), y:y(point.total) })))} fill={`url(#${id}-area)`}/>}
